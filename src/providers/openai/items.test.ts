@@ -62,9 +62,9 @@ describe("OpenAI Realtime's items: the sources", () => {
 
   it("opens, writes and closes typed text at once, under the adapter's own item id", () => {
     const m = machine();
-    m.items.typed('sokuji_text_1', 'Hello there');
+    m.items.typed('namdv_trans_text_1', 'Hello there');
     expect(m.log.map((e) => [e.kind, e.payload])).toEqual([
-      ['segmentOpened', { ref: 1, side: 'source', origin: 'sokuji_text_1' }],
+      ['segmentOpened', { ref: 1, side: 'source', origin: 'namdv_trans_text_1' }],
       ['segmentText', { ref: 1, text: 'Hello there' }],
       ['segmentClosed', { ref: 1 }],
     ]);
@@ -142,29 +142,29 @@ describe("OpenAI Realtime's items: translations, paired exactly (choice 8)", () 
   it('does not fall back to a typed text the server does not hold yet; it does once the server added it', () => {
     const m = machine();
     m.items.committed('item_a');
-    m.items.typed('sokuji_text_1', 'queued words');
+    m.items.typed('namdv_trans_text_1', 'queued words');
     m.items.responseCreated('resp_1', false);
     m.items.outputDelta('item_x', 'resp_1', 'x');
-    m.items.inputAdded('sokuji_text_1');
+    m.items.inputAdded('namdv_trans_text_1');
     m.items.responseCreated('resp_2', false);
     m.items.outputDelta('item_y', 'resp_2', 'y');
-    expect(m.of('segmentOpened').filter((e) => e.side === 'translation').map((e) => e.origin)).toEqual(['item_a', 'sokuji_text_1']);
+    expect(m.of('segmentOpened').filter((e) => e.side === 'translation').map((e) => e.origin)).toEqual(['item_a', 'namdv_trans_text_1']);
   });
 
   it('takes the newest input in the order the server came to hold them, not the order this leg opened them: a typed text queued behind a response is added after a commit made meanwhile (choice 8)', () => {
     const m = machine();
     // Typed while a response runs: shown at once, its item not yet sent.
-    m.items.typed('sokuji_text_1', 'queued words');
+    m.items.typed('namdv_trans_text_1', 'queued words');
     // Spoken meanwhile: committed, and answered.
     m.items.committed('item_a');
     m.items.responseCreated('resp_1', false);
     m.items.assistantAdded('item_x', 'item_a');
     m.items.responseDone('resp_1');
     // The text's item reaches the server after the commit; its translation is announced late, naming nothing.
-    m.items.inputAdded('sokuji_text_1');
+    m.items.inputAdded('namdv_trans_text_1');
     m.items.responseCreated('resp_2', false);
     m.items.outputDelta('item_y', 'resp_2', 'y');
-    expect(m.of('segmentOpened').filter((e) => e.side === 'translation').map((e) => e.origin)).toEqual(['item_a', 'sokuji_text_1']);
+    expect(m.of('segmentOpened').filter((e) => e.side === 'translation').map((e) => e.origin)).toEqual(['item_a', 'namdv_trans_text_1']);
   });
 
   it('leaves an input no response answers as a source of its own: an utterance spoken over a playing translation', () => {
@@ -261,7 +261,7 @@ describe("OpenAI Realtime's items: karaoke by arrival (ruling 3; choice 9)", () 
     const n = m.log.length;
     m.items.stop();
     m.items.committed('item_b');
-    m.items.typed('sokuji_text_1', 'x');
+    m.items.typed('namdv_trans_text_1', 'x');
     m.items.responseCreated('resp_2', false);
     m.items.outputDelta('item_y', 'resp_2', 'y');
     m.items.audio('item_y', 'resp_2', pcm());

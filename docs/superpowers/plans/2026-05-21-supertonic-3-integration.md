@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Add Supertonic 3 (Supertone Inc.) as a new local-inference TTS engine in Sokuji, covering 31 languages from a single ~383 MiB ONNX bundle. Ship in two PRs: PR-1 adds the engine with 10 preset voices, PR-2 adds an IndexedDB-backed library for user-imported `voice_style.json` files.
+**Goal:** Add Supertonic 3 (Supertone Inc.) as a new local-inference TTS engine in namdv-trans, covering 31 languages from a single ~383 MiB ONNX bundle. Ship in two PRs: PR-1 adds the engine with 10 preset voices, PR-2 adds an IndexedDB-backed library for user-imported `voice_style.json` files.
 
 **Architecture:** ESM module Web Worker dynamically imports `onnxruntime-web` 1.23 (WebGPU with automatic WASM fallback). The worker runs a 4-stage diffusion pipeline (text_encoder → duration_predictor → vector_estimator ×16 steps → vocoder) and reports a named voice list back to the main thread, extending the existing `TtsReadyMessage` protocol. Imported voices live in a new `voice_styles` IndexedDB object store and merge with manifest presets at engine init; deltas trigger a worker dispose+reinit (acceptable because imports are rare).
 
@@ -939,7 +939,7 @@ git commit -m "feat(tts): supertonic worker parses voice_style JSONs into tensor
 **Files:**
 - Modify: `public/workers/supertonic-tts.worker.js`
 
-Port the official Space's `preprocessText` + `textToUnicodeValues` + `getTextMask` helpers. We **intentionally skip** the 300+ LOC `detectLanguage` function — sokuji passes `lang` explicitly.
+Port the official Space's `preprocessText` + `textToUnicodeValues` + `getTextMask` helpers. We **intentionally skip** the 300+ LOC `detectLanguage` function — namdv-trans passes `lang` explicitly.
 
 - [ ] **Step 1: Add the language allow-list constant**
 
@@ -2355,7 +2355,7 @@ export function VoiceLibrarySection({
         </a>
         <div className="voice-library-info-sub">
           {t('voiceLibrary.voiceBuilderDisclaimer',
-            'Paid Supertone service. Sokuji is not involved in that transaction.')}
+            'Paid Supertone service. namdv-trans is not involved in that transaction.')}
         </div>
       </div>
 

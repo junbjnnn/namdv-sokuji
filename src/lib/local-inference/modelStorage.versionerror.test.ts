@@ -51,7 +51,7 @@ describe('getDb version resilience', () => {
     expect(db.version).toBe(3);
     // The fallback is reported, not silent.
     expect(warn).toHaveBeenCalledWith(
-      "[Sokuji] [ModelStorage] 'sokuji-models' is at newer version 3 (this build expects 2); opened unversioned since all required stores exist",
+      "[namdv-trans] [ModelStorage] 'sokuji-models' is at newer version 3 (this build expects 2); opened unversioned since all required stores exist",
     );
     warn.mockRestore();
     // Still usable through the normal API (string payload: fake-indexeddb's

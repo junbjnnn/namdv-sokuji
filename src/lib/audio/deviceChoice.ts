@@ -19,11 +19,11 @@ export interface DeviceChoice {
 
 /**
  * Pick a default microphone from an enumerated input list, excluding virtual
- * ones (e.g. Sokuji's own "Sokuji_Virtual_Mic" — the monitor of Sokuji's own
- * virtual speaker, meant for other apps to consume, not for Sokuji to listen
+ * ones (e.g. namdv-trans's own "Sokuji_Virtual_Mic" — the monitor of namdv-trans's own
+ * virtual speaker, meant for other apps to consume, not for namdv-trans to listen
  * to itself). Returns null when only virtual/loopback devices are available
  * rather than falling back to one — auto-selecting a loopback device as the
- * mic would feed Sokuji's own TTS output back into ASR as "user speech",
+ * mic would feed namdv-trans's own TTS output back into ASR as "user speech",
  * creating a self-sustaining transcription loop (observed on machines with
  * no physical microphone, where a virtual device is the only input listed).
  *
@@ -39,7 +39,7 @@ export function pickDefaultInputDevice(inputs: readonly AudioDevice[]): AudioDev
 /** The microphone to use: the saved one, else the current one, else the first real input; null when none is left. */
 export function chooseInput({ devices, savedId, currentId, unusable = new Set() }: DeviceChoice): AudioDevice | null {
   const usable = devices.filter((device) => !unusable.has(device.deviceId));
-  // A saved virtual device is refused: an old auto-select bug persisted Sokuji's own virtual mic.
+  // A saved virtual device is refused: an old auto-select bug persisted namdv-trans's own virtual mic.
   const saved = savedId ? usable.find((device) => device.deviceId === savedId && !device.isVirtual) : undefined;
   const current = currentId ? usable.find((device) => device.deviceId === currentId) : undefined;
   return saved ?? current ?? pickDefaultInputDevice(usable);

@@ -92,7 +92,7 @@ export async function settleReports(): Promise<void>;
 ```ts
 // report() body, the whole policy
 function emit(level: 'error' | 'warning', scope, message, opts) {
-  const line = `[Sokuji] [${scope}] ${message}`;                       // 513/643 existing calls use this prefix;
+  const line = `[namdv-trans] [${scope}] ${message}`;                       // 513/643 existing calls use this prefix;
   (level === 'error' ? console.error : console.warn)(                  // console-text tests keep passing
     ...(opts?.cause === undefined ? [line] : [line, opts.cause]));
   const key = `${scope}|${opts?.dedupeKey ?? message}`;
@@ -141,7 +141,7 @@ onDiagnostic: (d) => {
 // filing under the speaker tab and the participant leg stops being untracked.
 onConnectFailed: (error: unknown) => {
   const message = describeCause(error);
-  console.error(`[Sokuji] [MainPanel] [${channel}] connect failed:`, error);
+  console.error(`[namdv-trans] [MainPanel] [${channel}] connect failed:`, error);
   ports.addRealtimeEvent(
     { type: channel === 'speaker' ? 'session.init_error' : 'participant.error', data: { message } },
     'client', channel === 'speaker' ? 'session.init_error' : 'participant.error', channel);
@@ -275,7 +275,7 @@ Every PR is green alone and lowers the ledger for the files it touches. Sizes ar
 **Basic-mode surfaces (§6) — filed as a separate issue, not PR5.** (~9 files, ≈ +220 / −20)
 Two banner components with closed reason unions and a 30-catalog locale change per key is a user-facing feature series, not part of routing caught errors. #441 closes at PR4; §6 is the design for the follow-up issue so the seams (`audioStore.lastError`, `settingsStore.loadError`) are named now.
 
-**Later, under the ledger, file-by-file when touched:** `src/components` (73) and `src/lib/modern-audio` (75). `AppAudioRecorder.test.ts`/`WebRTCAudioBridge.test.ts` console-text assertions keep passing because the `[Sokuji] [Scope] message` line still fires.
+**Later, under the ledger, file-by-file when touched:** `src/components` (73) and `src/lib/modern-audio` (75). `AppAudioRecorder.test.ts`/`WebRTCAudioBridge.test.ts` console-text assertions keep passing because the `[namdv-trans] [Scope] message` line still fires.
 
 ### 7.1 The regression guard
 

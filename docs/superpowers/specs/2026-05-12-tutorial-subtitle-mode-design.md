@@ -6,7 +6,7 @@
 
 ## Context
 
-Sokuji v0.26.0 shipped one user-facing feature: **Floating Subtitle Mode** (PR #225, Electron-only). The main window transforms into a translucent always-on-top bar showing the live bilingual translation — similar to iFlytek Tingjian. v0.26.1 was an internal model-list filter fix with no user-facing impact.
+namdv-trans v0.26.0 shipped one user-facing feature: **Floating Subtitle Mode** (PR #225, Electron-only). The main window transforms into a translucent always-on-top bar showing the live bilingual translation — similar to iFlytek Tingjian. v0.26.1 was an internal model-list filter fix with no user-facing impact.
 
 The `sokuji-backend` documentation site currently has one feature page (`/docs/features/participant-audio`) plus per-platform / per-provider tutorials. It does not yet document subtitle mode. This spec adds a new feature page that explains the floating bar — what it does, how to enter and exit, the layout of each control, customization options, pin/lock behavior, and limitations.
 
@@ -38,7 +38,7 @@ The page itself is laid out as a sequence of titled sections, each section being
 3. **Overview** — what subtitle mode is, when to use it, prerequisites. Includes an info-box callout for extension users: "Subtitle Mode is available in the desktop app (v0.26.0+) only. Browser extension support is planned for a future release."
 4. **How to enter and exit** — entry button screenshot, ESC and `✕` exit instructions, note that the entry button is disabled until a session is active.
 5. **Floating bar layout** — annotated screenshot (`bar-annotated.png`) plus a 3-row legend table:
-   - Left segment: Sokuji logo, quota slot (reserved for future use).
+   - Left segment: namdv-trans logo, quota slot (reserved for future use).
    - Center segment: Session timer (`HH:MM:SS`) and language pair (e.g., `ZH → EN`).
    - Right segment: Display-mode buttons (speaker / participant), font − / +, compact toggle, Export, Clear, Settings (⚙), Pin (📌), Lock (🔒), Exit (✕).
 6. **Customization** — settings popover screenshot plus a 6-row table of customizable fields and their effect:
@@ -221,7 +221,7 @@ All images live under `web/public/features/subtitle-mode/`. Reference from the p
 **Capture guidance:**
 
 - PNG format. Target each file < 500 KB; lossy re-encode is acceptable if needed (the lightbox is generous, not pixel-perfect).
-- Sokuji's default dark theme.
+- namdv-trans's default dark theme.
 - Retina / 2× display capture is fine; the lightbox will render appropriately.
 - Annotations preferred over plain captures for #2 and #3 — use red or yellow circles, arrows, or numbered badges.
 - Crop tightly on UI elements (do not include OS window chrome) except for the hero (#1) where the surrounding video-call window is part of the story.
@@ -337,4 +337,4 @@ Performed once on each of `en`, `zh`, `ja` locales, and once on a stub locale (e
 
 - Translate the 9 stub locales (`de`, `fr`, `es`, `it`, `pt`, `ru`, `uk`, `ko`, `ar`) into their native languages.
 - Decide whether to highlight subtitle mode on the marketing landing page (`LandingLayout.tsx` features section).
-- Once browser-extension support for subtitle mode lands in a future Sokuji release, update the Overview's "extensionNote" and Tips/FAQ.
+- Once browser-extension support for subtitle mode lands in a future namdv-trans release, update the Overview's "extensionNote" and Tips/FAQ.

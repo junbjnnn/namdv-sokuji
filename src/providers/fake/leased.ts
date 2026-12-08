@@ -64,7 +64,7 @@ export const fakeLeasedProvider: Provider<FakeLeasedSettings, FakeLeasedCredenti
   kind: 'managed',
   platforms: ['electron', 'extension', 'web'],
   icon: KeyRound,
-  vendor: 'Sokuji',
+  vendor: 'namdv-trans',
   settings: { key: 'fakeLeased', defaults: FAKE_LEASED_DEFAULTS, migrate: migrateFakeLeasedSettings },
   Settings: FakeLeasedSettingsView,
   credentials: {

@@ -66,7 +66,7 @@ describe('listAudioDevices', () => {
     vi.restoreAllMocks();
     reportWarningSpy.mockClear();
     reportErrorSpy.mockClear();
-    document.getElementById('sokuji-mic-error')?.remove();
+    document.getElementById('namdv-trans-mic-error')?.remove();
   });
 
   it('returns devices WITHOUT opening the mic when labels are already present', async () => {
@@ -106,7 +106,7 @@ describe('listAudioDevices', () => {
     expect(reportErrorSpy).not.toHaveBeenCalled();
 
     // The permission toast is shown.
-    const notification = document.getElementById('sokuji-mic-error');
+    const notification = document.getElementById('namdv-trans-mic-error');
     expect(notification).not.toBeNull();
     expect(notification?.textContent).toContain('already in use by another application');
   });
@@ -159,7 +159,7 @@ describe('listAudioDevices', () => {
     const devices = await listAudioDevices({ warmUp: false });
 
     expect(getUserMedia).not.toHaveBeenCalled();
-    expect(document.getElementById('sokuji-mic-error')).toBeNull();
+    expect(document.getElementById('namdv-trans-mic-error')).toBeNull();
     expect(devices.complete).toBe(false);
     expect(devices.inputs.map((d) => d.deviceId)).toEqual(['mic-1']);
   });

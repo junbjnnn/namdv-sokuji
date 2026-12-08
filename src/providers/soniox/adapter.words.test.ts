@@ -59,11 +59,11 @@ describe('the word list in the request Soniox is sent', () => {
   it("sends a person's and a product's written forms, a translation and the background, and no \"often heard as\"", async () => {
     const frame = await firstFrame([
       { written: 'Tanaka Hiroshi', heardAs: 'tana car, tanaka hero' },
-      { written: 'Sokuji', translation: '即時', heardAs: 'so cooj' },
+      { written: 'namdv-trans', translation: '即時', heardAs: 'so cooj' },
     ], '  Weekly product review with the Osaka team. ');
     expect(frame.context).toEqual({
-      terms: ['Tanaka Hiroshi', 'Sokuji'],
-      translation_terms: [{ source: 'Sokuji', target: '即時' }],
+      terms: ['Tanaka Hiroshi', 'namdv-trans'],
+      translation_terms: [{ source: 'namdv-trans', target: '即時' }],
       text: 'Weekly product review with the Osaka team.',
     });
     const sent = JSON.stringify(frame);
@@ -78,7 +78,7 @@ describe('the word list in the request Soniox is sent', () => {
   });
 
   it('sends no translation_terms when no entry has a translation, and no terms for a background alone', async () => {
-    expect((await firstFrame([{ written: 'Sokuji' }], '')).context).toEqual({ terms: ['Sokuji'] });
+    expect((await firstFrame([{ written: 'namdv-trans' }], '')).context).toEqual({ terms: ['namdv-trans'] });
     expect((await firstFrame([], 'Quarterly planning.')).context).toEqual({ text: 'Quarterly planning.' });
   });
 });

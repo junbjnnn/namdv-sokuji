@@ -59,7 +59,7 @@ describe('renderTranscriptTxt', () => {
 
 describe('scope, header and metadata', () => {
   const header = {
-    labels: { title: 'Sokuji conversation export', sessionStarted: 'Session started', exported: 'Exported', provider: 'Provider', models: 'Models', source: 'My Language', target: "Other's Language", narrowed: 'Note: narrowed.' },
+    labels: { title: 'namdv-trans conversation export', sessionStarted: 'Session started', exported: 'Exported', provider: 'Provider', models: 'Models', source: 'My Language', target: "Other's Language", narrowed: 'Note: narrowed.' },
     meta: { sessionStartedAt: -1000, exportedAt: 0, appVersion: '1.2.3', provider: 'fake', models: { asr: 'a1', translation: '', tts: 't1' } },
     formatDateTime: (ms: number) => `<${ms}>`,
   };
@@ -74,7 +74,7 @@ describe('scope, header and metadata', () => {
   it('starts a file with the header: provider, models, the speaker pair, and the narrowed note only when narrowed', () => {
     const full = renderTranscriptTxt(entries, legs, { ...options, header });
     expect(full.split('\n').slice(0, 7)).toEqual([
-      'Sokuji conversation export',
+      'namdv-trans conversation export',
       'Session started: <-1000>',
       'Exported: <0>',
       'Provider: fake',

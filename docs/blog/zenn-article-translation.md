@@ -8,7 +8,7 @@ published: false
 
 ## はじめに
 
-このシリーズでは、リアルタイム AI 翻訳アプリ **[Sokuji](https://github.com/kizuna-ai-lab/sokuji)** の開発を通じて、ブラウザ上で完全オフラインの音声→音声（Speech-to-Speech）翻訳パイプラインを構築しています。
+このシリーズでは、リアルタイム AI 翻訳アプリ **[namdv-trans](https://github.com/kizuna-ai-lab/sokuji)** の開発を通じて、ブラウザ上で完全オフラインの音声→音声（Speech-to-Speech）翻訳パイプラインを構築しています。
 
 [前回の記事](https://zenn.dev/shinonome_tk/articles/7b27eac0eb7ab6)では、sherpa-onnx WASM を使ってブラウザ上で完全ローカルの音声認識（ASR）を実現しました。今回は、認識されたテキストを**ブラウザ内でリアルタイム翻訳する仕組み**を解説します。クラウドAPIを一切使わずに、Transformers.js と ONNX モデルを組み合わせて、ブラウザだけで機械翻訳を動かします。
 
@@ -652,9 +652,9 @@ ASR が発話を認識するたびに `translate()` が呼ばれ、結果は即�
 
 ---
 
-## Sokuji を試してみる
+## namdv-trans を試してみる
 
-**Sokuji** は、本シリーズで解説している技術を搭載したリアルタイム AI 翻訳アプリです。Chrome 拡張機能として無料で公開しており、Google Meet や Zoom などのビデオ会議で、相手の発言をリアルタイムで翻訳・読み上げできます。
+**namdv-trans** は、本シリーズで解説している技術を搭載したリアルタイム AI 翻訳アプリです。Chrome 拡張機能として無料で公開しており、Google Meet や Zoom などのビデオ会議で、相手の発言をリアルタイムで翻訳・読み上げできます。
 
 ローカル推論モードを使えば、API キー不要・完全オフラインで動作します。ぜひお試しください：
 

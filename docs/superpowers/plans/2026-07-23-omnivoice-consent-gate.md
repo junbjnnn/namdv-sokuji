@@ -12,7 +12,7 @@
 
 - The `license` descriptor is DATA, not hardcoded UI: `{ spdx, name, url, nonCommercial: bool, sourceRepo, attribution }`. Only cards that set it (OmniVoice) gate; everything else is unaffected.
 - Consent is **accept-once, persisted per model id** (survives reload); re-download after delete need not re-prompt.
-- The dialog states the TRUE license (CC-BY-NC-4.0) even though onnx-community mislabels it apache-2.0; Sokuji disclaims relationship/warranty; non-commercial reminder; k2-fsa attribution.
+- The dialog states the TRUE license (CC-BY-NC-4.0) even though onnx-community mislabels it apache-2.0; namdv-trans disclaims relationship/warranty; non-commercial reminder; k2-fsa attribution.
 - Reuse the existing `Modal` primitive (`src/components/Modal/Modal.tsx`) — do not build a new overlay.
 - i18n: every new key added to ALL 30 `src/locales/*/translation.json` (enforced by `src/locales/locales.consistency.test.ts`), camelCase leaf keys, English fallback as 2nd `t()` arg.
 - Comments/strings English (UI text via i18n).

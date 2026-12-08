@@ -36,7 +36,6 @@ describe('sonioxProvider', () => {
       id: 'soniox',
       kind: 'own-key',
       platforms: ['electron', 'extension', 'web'],
-      guideUrl: 'https://sokuji.kizuna.ai/docs/tutorials/soniox-setup',
     });
     expect(sonioxProvider.flagged).toBeUndefined();
     expect(sonioxProvider.icon).toBe(SonioxIcon);

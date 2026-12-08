@@ -125,7 +125,7 @@ Unchanged from rev 1 except the source repo is **ours**:
   `nonCommercial=true`, `sourceRepo`, `attribution="k2-fsa/OmniVoice"`, `url`.
 - `LicenseConsentModal` (on `Modal`, `WarningModal`-style) fired from `handleDownload`
   (`NativeModelManagementSection.tsx:243`) **before** `download()` when `license.nonCommercial`; states the
-  true CC-BY-NC terms, Sokuji disclaimer, non-commercial reminder, k2-fsa attribution; **accept once,
+  true CC-BY-NC terms, namdv-trans disclaimer, non-commercial reminder, k2-fsa attribution; **accept once,
   persisted per-model**.
 - Clone UX: reuse `NativeVoiceSection`/`VoiceLibrarySection` — but since `transcript_required=False`, the
   transcript field is hidden (clip-only import/record).

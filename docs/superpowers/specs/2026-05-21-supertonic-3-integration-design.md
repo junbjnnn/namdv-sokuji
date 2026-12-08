@@ -11,14 +11,14 @@
 > imported `voice_style.json` files keep working, and the weights now download
 > from our verbatim mirror `jiangzhuo9357/supertonic-3` pinned to a commit via
 > the manifest's `hfRevision`, which supersedes the "no self-hosted mirror" goal
-> and non-goal below. A Sokuji-operated custom-voice service (style-tensor
+> and non-goal below. A namdv-trans-operated custom-voice service (style-tensor
 > inversion through the open weights, hosted by sokuji-backend) is being designed
 > separately; until it ships there is no way to create a new custom voice.
 
 ## Summary
 
 Integrate **Supertonic 3** (Supertone Inc., HYBE subsidiary) as a new local
-TTS engine in Sokuji's local-inference stack. Supertonic 3 is a ~99M-parameter
+TTS engine in namdv-trans's local-inference stack. Supertonic 3 is a ~99M-parameter
 ONNX TTS model covering **31 languages** from a single checkpoint, with
 WebGPU + WASM browser inference. After this change Supertonic 3 becomes the
 **recommended default** local TTS model for its 31 supported languages, while
@@ -61,9 +61,9 @@ This spec covers two phases shipped together:
 - **Voice cloning encoder**: not open-sourced by Supertone. We do not attempt
   to reconstruct it. Users wanting custom voices must use the (paid) hosted
   Voice Builder. *(Amended 2026-09-04: Voice Builder no longer exists; the
-  replacement is a Sokuji-hosted service designed separately, and it stays
+  replacement is a namdv-trans-hosted service designed separately, and it stays
   out of this app.)*
-- **Brand voice packs** (Kizuna AI's own preset voices bundled with sokuji):
+- **Brand voice packs** (Kizuna AI's own preset voices bundled with namdv-trans):
   legal review required first; out of scope for this spec.
 - **Voice Mixer** (community PyQt5 tool for blending existing voice JSONs):
   not exposed in the UI; legal grey area, low product value.
@@ -76,7 +76,7 @@ This spec covers two phases shipped together:
 - **Expression tag (`<laugh>` / `<breath>` / `<sigh>`) injection**: pass-through
   only; we do not prompt-engineer or post-process to insert them.
 - **Built-in language detection**: the official `script.js` carries a 300+ LOC
-  Unicode-script + stopword detector. Sokuji already knows source/target
+  Unicode-script + stopword detector. namdv-trans already knows source/target
   language explicitly; we drop the detector entirely.
 - **Replacing existing TTS models**: no piper/matcha removal; existing
   downloads keep working.
@@ -104,7 +104,7 @@ This spec covers two phases shipped together:
 - Outputs offline-usable `voice_style.json` containing `style_ttl` + `style_dp`
   tensors (~292 KB each)
 - We do **not** integrate with Voice Builder programmatically — users obtain
-  the JSON externally and import it into sokuji.
+  the JSON externally and import it into namdv-trans.
 
 ### Existing local-inference TTS landscape
 
@@ -637,13 +637,13 @@ WebGPU OOM thresholds — not a merge gate.
 
 ### Legal — OpenRAIL-M scope
 
-OpenRAIL-M's use-based restrictions need legal sign-off before sokuji ships
+OpenRAIL-M's use-based restrictions need legal sign-off before namdv-trans ships
 Supertonic 3 to its commercial userbase. Conservative read: shipping the
 ONNX runtime locally and letting users synthesize their own text is
 defensible; bundling celebrity-impersonation voices would not be. This
 spec only ships the 10 official presets, leaving voice cloning to the
 user's own Voice Builder transaction with Supertone. *(Amended 2026-09-04:
-that transaction is no longer possible; cloning moves to the Sokuji-hosted
+that transaction is no longer possible; cloning moves to the namdv-trans-hosted
 service designed separately, which inherits the same OpenRAIL-M use
 restrictions.)*
 
@@ -677,7 +677,7 @@ from `true` for users without WebGPU.
 `new Worker(url, { type: 'module' })` works in modern browsers and Electron
 renderer. Need to confirm:
 
-- Sokuji's Electron build's CSP allows ESM workers (it should — they're
+- namdv-trans's Electron build's CSP allows ESM workers (it should — they're
   treated like normal scripts)
 - The browser extension's content security policy doesn't choke on dynamic
   ESM imports from `chrome-extension://...` origin

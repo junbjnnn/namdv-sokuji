@@ -1,7 +1,7 @@
 // src/stores/vbCableStore.ts
 //
 // VB-CABLE on Windows (spec 2026-10-17 §4): which build this is, an install
-// Sokuji started this session, and whether the one-time introduction was seen.
+// namdv-trans started this session, and whether the one-time introduction was seen.
 // The device's presence is not stored here: it is read from audioStore's list,
 // the same one the routing reads.
 import { create } from 'zustand';
@@ -15,7 +15,7 @@ import useAudioStore from './audioStore';
 export const VB_CABLE_INTRO_SEEN_KEY = 'audio.vbCableIntroSeen';
 
 export type DistributionChannel = 'website' | 'store';
-/** An install Sokuji started this session; `succeeded` is main's word, the device list may lag. */
+/** An install namdv-trans started this session; `succeeded` is main's word, the device list may lag. */
 export type VbCableAttempt = 'none' | 'running' | 'failed' | 'succeeded';
 
 export interface VbCableState {

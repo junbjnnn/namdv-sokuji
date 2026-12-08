@@ -28,7 +28,7 @@ export interface CaptureSourceInfo {
   appIcon: string | null;
 }
 
-/** How the picker gets its choices: 'list' draws Sokuji's own, 'portal' hands over to the OS's. */
+/** How the picker gets its choices: 'list' draws namdv-trans's own, 'portal' hands over to the OS's. */
 export function captureSourceMode(invoke: Invoke): Promise<{ mode: 'list' | 'portal'; screenRecording: string }> {
   return invoke('capture-source-mode') as Promise<{ mode: 'list' | 'portal'; screenRecording: string }>;
 }
@@ -39,7 +39,7 @@ export function listCaptureSources(invoke: Invoke): Promise<{ ok: true; sources:
 }
 
 /**
- * macOS: Sokuji's Screen Recording entry reset and the prompt raised (the picker's Ask macOS again); `status` is the
+ * macOS: namdv-trans's Screen Recording entry reset and the prompt raised (the picker's Ask macOS again); `status` is the
  * permission read afterwards, which a new grant changes only after a restart. `resetError` and `requestError` say why
  * the reset or the listing failed.
  */

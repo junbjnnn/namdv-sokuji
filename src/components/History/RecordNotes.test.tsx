@@ -26,7 +26,7 @@ const complete: HistoryNotes = {
       { topic: 1, text: 'Customs may hold it', sentences: [8], kinds: ['risk'] },
     ],
     names: [
-      { written: 'Soku G', likely: 'Sokuji', sentences: [4] },
+      { written: 'Soku G', likely: 'namdv-trans', sentences: [4] },
       { written: 'Tanaka-san', likely: null, sentences: [7], dismissed: true },
       { written: 'Ozaka', likely: 'Osaka', sentences: [9] },
     ],
@@ -252,7 +252,7 @@ describe("a record's notes", () => {
     const names = screen.getByRole('region', { name: 'Names to check' });
     expect(within(names).getAllByRole('listitem')).toHaveLength(2);
     expect(within(names).queryByText(/Tanaka-san/)).toBeNull();
-    fireEvent.click(within(names).getByRole('button', { name: 'Soku G → Sokuji' }));
+    fireEvent.click(within(names).getByRole('button', { name: 'Soku G → namdv-trans' }));
     expect(p.onJump).toHaveBeenCalledWith(4);
     fireEvent.click(within(names).getAllByRole('button', { name: 'Dismiss' })[1]);
     expect(p.onDismissName).toHaveBeenCalledWith(2);
@@ -260,12 +260,12 @@ describe("a record's notes", () => {
 
   it('adds a name with a suggestion to the word list at once, and asks for the spelling of one without', async () => {
     const p = props({ notes: { ...complete, body: { ...complete.body!, names: [
-      { written: 'Soku G', likely: 'Sokuji', sentences: [4] }, { written: 'Mr Kawase', likely: null, sentences: [7] },
+      { written: 'Soku G', likely: 'namdv-trans', sentences: [4] }, { written: 'Mr Kawase', likely: null, sentences: [7] },
     ] } } });
     render(<RecordNotes {...p} />);
     const names = screen.getByRole('region', { name: 'Names to check' });
     fireEvent.click(within(names).getAllByRole('button', { name: 'Add to word list' })[0]);
-    expect(p.onAddName).toHaveBeenCalledWith(0, 'Sokuji');
+    expect(p.onAddName).toHaveBeenCalledWith(0, 'namdv-trans');
     fireEvent.click(within(names).getAllByRole('button', { name: 'Add to word list' })[1]);
     const spelling = within(names).getByLabelText('How it is spelled');
     // The settings' own text field, as every other field in the app.
@@ -280,17 +280,17 @@ describe("a record's notes", () => {
     render(<RecordNotes {...p} />);
     const names = screen.getByRole('region', { name: 'Names to check' });
     await act(async () => { fireEvent.click(within(names).getAllByRole('button', { name: 'Add to word list' })[0]); });
-    expect(screen.getByRole('status')).toHaveTextContent('“Sokuji” is already in the word list.');
+    expect(screen.getByRole('status')).toHaveTextContent('“namdv-trans” is already in the word list.');
   });
 
   it('keeps saying what happened when the last name to check was added and its list is gone', async () => {
-    const one = { ...complete, body: { ...complete.body!, names: [{ written: 'Soku G', likely: 'Sokuji', sentences: [4] }] } };
+    const one = { ...complete, body: { ...complete.body!, names: [{ written: 'Soku G', likely: 'namdv-trans', sentences: [4] }] } };
     const p = props({ notes: one, onAddName: vi.fn(async () => 'added' as const) });
     const { rerender } = render(<RecordNotes {...p} />);
     await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Add to word list' })); });
     rerender(<RecordNotes {...p} notes={{ ...one, body: { ...one.body!, names: [{ ...one.body!.names[0], dismissed: true }] } }} />);
     expect(screen.queryByRole('region', { name: 'Names to check' })).toBeNull();
-    expect(screen.getByRole('status')).toHaveTextContent('“Sokuji” was added to the word list.');
+    expect(screen.getByRole('status')).toHaveTextContent('“namdv-trans” was added to the word list.');
   });
 
   it('keeps the complete notes in view when a newer attempt failed, and says so above them', () => {
@@ -347,7 +347,7 @@ describe("a record's notes", () => {
       'wallet-frozen': 'Your Kizuna AI wallet is frozen.',
       'not-member': 'You are no longer a member of the organization that pays for Kizuna AI.',
       'too-large': 'This record is too long for Kizuna AI to write notes from.',
-      'update-required': 'Update Sokuji to write notes with Kizuna AI.',
+      'update-required': 'Update namdv-trans to write notes with Kizuna AI.',
     };
     for (const code of new Set([...Object.values(FINAL_CODES), 'sign-in', 'unavailable'])) {
       render(<RecordNotes {...props({ notes: failed(`notes:${code}`) })} />);

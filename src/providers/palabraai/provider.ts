@@ -29,7 +29,6 @@ export const palabraProvider: Provider<PalabraSettings, PalabraCredentials, Pala
   platforms: ['electron', 'extension', 'web'],
   icon: PalabraAIIcon,
   // Today's TUTORIAL_URLS value, as a literal (no import from src/services); its text is updated later (ruling 18).
-  guideUrl: 'https://sokuji.kizuna.ai/docs/tutorials/palabraai-setup',
 
   // No `legacyKeys`: nothing stored is converted (ruling 2).
   settings: { key: 'palabraai', defaults: PALABRA_DEFAULTS, migrate: migratePalabraSettings },

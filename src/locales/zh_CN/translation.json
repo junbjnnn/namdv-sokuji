@@ -11,7 +11,7 @@
     "autoDetect": "自动检测",
     "signIn": "登录",
     "signUp": "注册",
-    "signInRequired": "<signInLink>登录或注册</signInLink>即可使用 Kizuna AI，无需 API key。",
+    "signInRequired": "<signInLink>登录或注册</signInLink>即可使用 Cloud AI，无需 API key。",
     "dismiss": "忽略",
     "none": "无",
     "retry": "重试",
@@ -62,12 +62,12 @@
     },
     "echoCancellation": "回声消除",
     "echoCancellationTooltip": {
-      "app": "仅 Sokuji — 麦克风收进 Sokuji 播放的翻译语音时将其消除。麦克风是 BlackHole 等虚拟声卡时请选择此项。",
+      "app": "仅 namdv-trans — 麦克风收进 namdv-trans 播放的翻译语音时将其消除。麦克风是 BlackHole 等虚拟声卡时请选择此项。",
       "browser": "仅浏览器 — 麦克风收进本浏览器播放的声音（包括会议标签页）时将其消除。麦克风是传送其他应用声音的 BlackHole 等虚拟声卡时请选择此项。",
       "all": "全部声音 — 连其他应用从扬声器播放的声音（例如会议软件）也一并消除。用作麦克风的虚拟声卡传送的正是这些声音，因此会变成静音。"
     },
     "echoCancellationMode": {
-      "app": "仅 Sokuji",
+      "app": "仅 namdv-trans",
       "browser": "仅浏览器",
       "all": "全部声音"
     },
@@ -234,7 +234,7 @@
     "simpleMode": "快捷",
     "sonioxSharedSession": "「两者」模式下共享会话",
     "sonioxSharedSessionTooltip": "「两者」模式可以用一个共享的 Soniox 会话，也可以每个方向各用一个独立会话。\n\n已启用：单个会话同时翻译双方，并自动区分声音——成本和延迟更低。\n\n禁用：每个方向各一个独立会话——两人同时说话时更可靠，但成本约为两倍。\n\n仅影响「两者」模式。",
-    "sonioxSharedSessionManagedCost": "Kizuna AI 两种方式都支持。关闭后会同时运行两个会话——每分钟成本约为两倍，因此可用会话时长大约减半，开始会话所需的余额也更高。",
+    "sonioxSharedSessionManagedCost": "Cloud AI 两种方式都支持。关闭后会同时运行两个会话——每分钟成本约为两倍，因此可用会话时长大约减半，开始会话所需的余额也更高。",
     "sonioxEndpointTuning": "断句检测调节",
     "sonioxEndpointSensitivity": "断句灵敏度",
     "sonioxEndpointSensitivityTooltip": "停顿被判定为句子结束的容易程度——数值越高，证据不足也倾向断句（更快，但更易过早截断）；数值越低，需要更充分的句末证据。等待时长受下方最大停顿时长的上限约束。0 为 Soniox 默认值。",
@@ -250,7 +250,7 @@
     "sonioxVoiceCloneTitle": "克隆声音",
     "sonioxVoiceCloneReview": "上传前请先试听您的片段并为声音命名。",
     "sonioxVoiceCloneReviewNoName": "上传前请先试听您的片段。",
-    "sonioxManagedCloneNotice": "此录音会发送给 Kizuna AI，并转交给 Soniox 以生成您的声音。它不会存储在我们的服务器上 — 而是保留在本设备上，以便日后可以重新生成您的声音。",
+    "sonioxManagedCloneNotice": "此录音会发送给 Cloud AI，并转交给 Soniox 以生成您的声音。它不会存储在我们的服务器上 — 而是保留在本设备上，以便日后可以重新生成您的声音。",
     "sonioxVoiceNamePlaceholder": "新克隆声音的名称（可选）",
     "sonioxVoiceDefaultName": "我的声音 {{n}}",
     "sonioxManagedVoiceName": "我的声音",
@@ -368,9 +368,9 @@
     "virtualMicrophone": "虚拟麦克风",
     "virtualMicrophoneNotice": "虚拟麦克风说明",
     "iUnderstand": "我明白了",
-    "virtualMicWarningTitle": "这是由Sokuji创建的虚拟麦克风。",
+    "virtualMicWarningTitle": "这是由namdv-trans创建的虚拟麦克风。",
     "virtualMicWarningText1": "请不要在此处选择此设备。相反，请在您的视频会议应用程序（如Google Meet、Zoom、Microsoft Teams等）中使用此虚拟麦克风来接收实时语音翻译输出。",
-    "virtualMicWarningText2": "为了让Sokuji正常工作，请从列表中选择您的实际物理麦克风。",
+    "virtualMicWarningText2": "为了让namdv-trans正常工作，请从列表中选择您的实际物理麦克风。",
     "realVoicePassthrough": "原声直通",
     "passthroughManagedByPushToTranslate": "按住翻译模式下原声直通自动管理：未按住按键时以 100% 音量直通，按住时进行录音翻译、不直通。",
     "speechTitle": "语音",
@@ -410,7 +410,7 @@
     "screenRecordingDeniedNotice": "需要权限",
     "screenRecordingDeniedTitle": "屏幕录制权限被拒绝",
     "screenRecordingDeniedText1": "对方音频需要屏幕录制权限才能捕获系统音频。",
-    "screenRecordingDeniedText2": "请前往 系统偏好设置 > 隐私与安全性 > 屏幕录制，启用 Sokuji。",
+    "screenRecordingDeniedText2": "请前往 系统偏好设置 > 隐私与安全性 > 屏幕录制，启用 namdv-trans。",
     "screenRecordingDeniedText3": "启用权限后，请重新启动应用。",
     "turnOnMicrophone": "打开麦克风",
     "turnOffMicrophone": "关闭麦克风",
@@ -427,9 +427,9 @@
     "participantFellBackToSystemAudio": "所选应用的采集已停止，现在改为翻译整个系统的声音。请重新选择该应用以缩小范围。",
     "loopbackMicNotice": "环回输入提示",
     "loopbackMicWarningTitle": "该输入设备会重新采集本机正在播放的声音。",
-    "loopbackMicWarningText1": "「立体声混音」或「Monitor of ...」这类环回输入录制的是系统自身的音频输出。在包含 Sokuji 翻译语音的会话中，Sokuji 会听到并循环翻译自己。",
+    "loopbackMicWarningText1": "「立体声混音」或「Monitor of ...」这类环回输入录制的是系统自身的音频输出。在包含 namdv-trans 翻译语音的会话中，namdv-trans 会听到并循环翻译自己。",
     "loopbackMicWarningText2": "如果这种路由是有意为之，设备会保持选中；正常使用请改选真实麦克风。",
-    "participantNoAudioYet": "所选来源尚未传来任何音频。如果它正在播放却没有译文，请在 系统设置 > 隐私与安全性 > 仅系统录音 中允许 Sokuji（macOS），然后重新开始会话。",
+    "participantNoAudioYet": "所选来源尚未传来任何音频。如果它正在播放却没有译文，请在 系统设置 > 隐私与安全性 > 仅系统录音 中允许 namdv-trans（macOS），然后重新开始会话。",
     "audioCaptureUnprovenNotice": "尚未捕获到音频",
     "audioCaptureUnprovenTitle": "所选来源尚未传来任何音频",
     "audioCaptureUnprovenText1": "如果来源正在播放却没有译文，很可能是 macOS 只给出了静音：捕获某个应用的音频需要“仅系统录音”权限，没有该权限时不会报错，只会是静音。",
@@ -473,7 +473,7 @@
     "verificationEmailFailed": "发送验证邮件失败。请重试",
     "alreadyVerified": "您的邮箱已经验证！",
     "cooldownMessage": "请等待 {{seconds}} 秒",
-    "checkYourEmail": "验证邮件已发送。请在收件箱中完成验证后返回，Sokuji 会自动识别。",
+    "checkYourEmail": "验证邮件已发送。请在收件箱中完成验证后返回，namdv-trans 会自动识别。",
     "emailVerifiedToast": "邮箱已验证",
     "sessionExpired": "登录状态已失效，请重新登录。",
     "forgotPassword": "忘记密码？",
@@ -493,20 +493,20 @@
     "backToSignIn": "返回登录",
     "forgotPasswordError": "发送验证码失败。请重试。",
     "resetPasswordError": "重置密码失败。请重试。",
-    "signedOut": "登录后即可使用 Kizuna AI 自带的翻译服务。"
+    "signedOut": "登录后即可使用 Cloud AI 自带的翻译服务。"
   },
   "simpleConfig": {
     "interfaceLanguage": "界面语言",
-    "interfaceLanguageDesc": "这会更改Sokuji菜单和按钮的语言。它不会影响您可以在哪些语言之间翻译。",
+    "interfaceLanguageDesc": "这会更改namdv-trans菜单和按钮的语言。它不会影响您可以在哪些语言之间翻译。",
     "translationLanguages": "翻译语言",
     "translationLanguagesDesc": "选择您说的语言（我的语言）和您想要听到翻译的语言（对方语言）。如果您不确定自己会说哪种语言，请选择“自动检测”。",
     "yourLanguage": "我的语言",
     "userAccount": "用户账户",
     "userAccountTooltip": "对于拥有技术知识和自己API密钥的用户，无论是否登录都可以使用自己的API密钥。用户账户是为希望简化设置、无需复杂配置的新用户设计的。",
-    "signInRequired": "注册后即可使用 Sokuji 自带的翻译服务，无需申请任何 API key。也可以继续使用你自己的服务商和密钥。",
+    "signInRequired": "注册后即可使用 namdv-trans 自带的翻译服务，无需申请任何 API key。也可以继续使用你自己的服务商和密钥。",
     "targetLanguage": "对方语言",
     "microphone": "麦克风",
-    "microphoneDesc": "选择用于捕获您语音的麦克风。对着此麦克风说您的语言，Sokuji会实时翻译麦克风接收到的所有内容。",
+    "microphoneDesc": "选择用于捕获您语音的麦克风。对着此麦克风说您的语言，namdv-trans会实时翻译麦克风接收到的所有内容。",
     "swapLanguages": "交换语言",
     "textOnly": "仅文本",
     "textOnlyDesc": "仅翻译为文本 — 不生成语音",
@@ -516,11 +516,11 @@
   },
   "providers": {
     "kizunaai_soniox": {
-      "name": "KizunaAI",
+      "name": "Cloud AI",
       "description": "60 种语言，3,600 个语言对 · 可克隆您自己的声音"
     },
     "kizunaai_qwen": {
-      "name": "KizunaAI",
+      "name": "Cloud AI",
       "description": "60 种语言（29 种可配音）· 共享画面，人名和术语更准"
     },
     "openai": {
@@ -577,7 +577,7 @@
       "voiceSummaryCloneTheirs": "对方自己的声音（复刻）",
       "keyRegion": "密钥所属区域：{{region}}",
       "screenContext": "屏幕上下文",
-      "screenContextTooltip": "让模型看到你选择的一个窗口、标签页或屏幕，使其中的名称和术语按原文被识别和翻译。该区域内的所有内容都会以图片形式发送到 Alibaba Cloud 的 Qwen 服务（位于本次会话所在的区域）；Kizuna AI 永远不会收到这些图片。开启期间，每一秒语音的费用都会增加——使用自己的密钥时计入你的 Alibaba Cloud 账单，使用 Kizuna AI 账户时按你账户定价页面上的说明计费；在「两者」模式下，每个方向的会话分别计费。",
+      "screenContextTooltip": "让模型看到你选择的一个窗口、标签页或屏幕，使其中的名称和术语按原文被识别和翻译。该区域内的所有内容都会以图片形式发送到 Alibaba Cloud 的 Qwen 服务（位于本次会话所在的区域）；Cloud AI 永远不会收到这些图片。开启期间，每一秒语音的费用都会增加——使用自己的密钥时计入你的 Alibaba Cloud 账单，使用 Cloud AI 账户时按你账户定价页面上的说明计费；在「两者」模式下，每个方向的会话分别计费。",
       "screenContextPicked": "模型将看到：{{name}}",
       "screenContextStill": "选择时的画面",
       "screenContextPortal": "会话开始时，系统会询问使用哪个窗口或屏幕。",
@@ -611,6 +611,10 @@
     "edge": {
       "name": "Edge",
       "note": "免费 · 联网，微软的服务"
+    },
+    "llm_api": {
+      "name": "LLM API",
+      "note": "自己的密钥 · 任何兼容 OpenAI 的服务"
     }
   },
   "logsPanel": {
@@ -702,7 +706,7 @@
       "scopeLabel": "包含",
       "scopeItemAria": "{{scope}} — {{line}}",
       "scopeEmpty": "未选择任何内容",
-      "headerTitle": "Sokuji 对话导出",
+      "headerTitle": "namdv-trans 对话导出",
       "headerSessionStarted": "会话开始时间",
       "headerExported": "导出时间",
       "headerProvider": "服务商",
@@ -946,7 +950,7 @@
     "gpuSoftwareOnly": "GPU 加速不可用 — 正在使用 CPU 运行",
     "gpuUnavailable": "GPU 加速不可用",
     "gpuSlowWarning": "本地模型仍可使用，但转录和翻译会明显变慢。",
-    "gpuWaylandRemedy": "在 Wayland 会话中 Chromium 无法使用 GPU。使用 --ozone-platform=x11 启动 Sokuji 可恢复加速。",
+    "gpuWaylandRemedy": "在 Wayland 会话中 Chromium 无法使用 GPU。使用 --ozone-platform=x11 启动 namdv-trans 可恢复加速。",
     "othersGroup": "其他模型",
     "requiresGpu": "需要 GPU",
     "licenseConsent": {
@@ -957,7 +961,7 @@
       "viewLicense": "查看完整许可文本",
       "nonCommercial": "该许可仅允许非商业用途——请勿在任何商业产品或服务中使用此模型。",
       "restrictedTerms": "该许可并非开源许可，它对模型及其输出的使用方式设有条件——在依赖它之前请阅读许可全文。",
-      "disclaimer": "Sokuji 与模型作者无任何关联或合作关系。此集成为非官方提供,按现状提供,不附带任何形式的保证。",
+      "disclaimer": "namdv-trans 与模型作者无任何关联或合作关系。此集成为非官方提供,按现状提供,不附带任何形式的保证。",
       "attribution": "署名:{{attribution}}",
       "cancel": "取消",
       "accept": "我已了解——仅限非商业用途",
@@ -1039,25 +1043,25 @@
     "linuxMigrateTitle": "有新版本 v{{version}}"
   },
   "audioSystem": {
-    "pactlMissingBody": "未检测到 pactl（PulseAudio 命令行工具），Sokuji 无法创建虚拟麦克风/扬声器。请安装后重试：",
+    "pactlMissingBody": "未检测到 pactl（PulseAudio 命令行工具），namdv-trans 无法创建虚拟麦克风/扬声器。请安装后重试：",
     "installCommand": "sudo apt install pulseaudio-utils",
-    "unavailableBody": "Sokuji 无法创建虚拟麦克风/扬声器，请确认 PulseAudio 或 PipeWire 正在运行。",
+    "unavailableBody": "namdv-trans 无法创建虚拟麦克风/扬声器，请确认 PulseAudio 或 PipeWire 正在运行。",
     "retry": "重试",
     "retrying": "重试中...",
-    "macDriverNotLoadedBody": "Sokuji 的虚拟麦克风已安装，但 macOS 没有加载它，会议软件听不到你的翻译。点击修复，macOS 会要求输入管理员密码。",
-    "macRepairFailedBody": "修复后虚拟麦克风仍未出现。请重启 Mac，或用 .pkg 安装包重新安装 Sokuji。",
+    "macDriverNotLoadedBody": "namdv-trans 的虚拟麦克风已安装，但 macOS 没有加载它，会议软件听不到你的翻译。点击修复，macOS 会要求输入管理员密码。",
+    "macRepairFailedBody": "修复后虚拟麦克风仍未出现。请重启 Mac，或用 .pkg 安装包重新安装 namdv-trans。",
     "repair": "修复",
     "repairing": "正在修复...",
-    "macRepairPrompt": "Sokuji 需要修复它的虚拟麦克风。"
+    "macRepairPrompt": "namdv-trans 需要修复它的虚拟麦克风。"
   },
   "vbCable": {
     "title": "让对方听到翻译",
-    "body": "会议软件通过虚拟麦克风接收翻译语音。在 Windows 上，这需要 VB-CABLE——VB-Audio 提供的免费驱动。不装它，Sokuji 的其他功能照常可用。",
+    "body": "会议软件通过虚拟麦克风接收翻译语音。在 Windows 上，这需要 VB-CABLE——VB-Audio 提供的免费驱动。不装它，namdv-trans 的其他功能照常可用。",
     "install": "安装 VB-CABLE",
     "about": "了解 VB-CABLE",
     "adminOnce": "Windows 会请求一次管理员权限。",
     "installingTitle": "正在安装 VB-CABLE…",
-    "installingBody": "请在 Windows 的提示中点“是”，然后在 VB-CABLE 的窗口里点 “Install Driver”。装好后 Sokuji 会立刻识别。",
+    "installingBody": "请在 Windows 的提示中点“是”，然后在 VB-CABLE 的窗口里点 “Install Driver”。装好后 namdv-trans 会立刻识别。",
     "installingBusy": "正在安装…",
     "failedTitle": "VB-CABLE 没有装上",
     "failedBody": "安装被取消，或者没有完成。可以重试，也可以去 VB-Audio 官网自己安装。",
@@ -1070,7 +1074,7 @@
     "storeStep3": "点 “Install Driver”，然后重启电脑。",
     "openWebsite": "打开 VB-Audio 官网",
     "checkAgain": "重新检测",
-    "picksUp": "装好后 Sokuji 会自动识别。",
+    "picksUp": "装好后 namdv-trans 会自动识别。",
     "notNow": "以后再说"
   },
   "subtitle": {
@@ -1169,7 +1173,7 @@
     "previewChargedToBalance": "试听会合成一小段样本，并从您的账户余额中扣费。",
     "previewFailed": "无法为这个声音合成试听。",
     "renameFailed": "无法重命名这个声音。",
-    "recordStartFailed": "无法开始录音。请检查是否已连接麦克风，以及是否允许 Sokuji 使用麦克风。",
+    "recordStartFailed": "无法开始录音。请检查是否已连接麦克风，以及是否允许 namdv-trans 使用麦克风。",
     "previewLanguageUnsupported": "该模型所支持的语言中没有可用的示例句。",
     "previewNeedsBalance": "请先为账户充值余额，再试听此声音。",
     "previewNeedsSessionStopped": "请先结束会话，再试听此声音。",
@@ -1277,10 +1281,10 @@
     }
   },
   "echoNotice": {
-    "ttsEcho": "您的扬声器正把 Sokuji 的翻译语音送回麦克风。",
+    "ttsEcho": "您的扬声器正把 namdv-trans 的翻译语音送回麦克风。",
     "meetingEcho": "扬声器播放的会议声音正进入麦克风。",
     "farEndEcho": "某位参会者的设备正把您的翻译回声传回会议。",
-    "selfCapture": "对方音频来源正在采集 Sokuji 自己的声音。",
+    "selfCapture": "对方音频来源正在采集 namdv-trans 自己的声音。",
     "routingLoop": "所选输入设备正在直接采集本机播放的声音。",
     "actionHeadphones": "使用耳机即可切断回路。",
     "actionAskRemote": "请该参会者佩戴耳机。",
@@ -1302,7 +1306,7 @@
     "clearAllKeepsPicks": "你的选择会被记住，模型再次下载后会自动恢复。"
   },
   "setup": {
-    "title": "设置 Sokuji",
+    "title": "设置 namdv-trans",
     "stepOf": "第 {{current}} 步，共 {{total}} 步",
     "back": "上一步",
     "next": "下一步",
@@ -1312,12 +1316,12 @@
     "rerun": "重新运行设置向导",
     "steps": {
       "language": {
-        "title": "Sokuji 用什么语言和你交流？",
+        "title": "namdv-trans 用什么语言和你交流？",
         "desc": "这是菜单和按钮的语言。翻译用的语言稍后再选。",
         "label": "界面语言"
       },
       "scenario": {
-        "title": "你想用 Sokuji 做什么？",
+        "title": "你想用 namdv-trans 做什么？",
         "desc": "选最接近的一个，之后都可以改。"
       },
       "path": {
@@ -1325,7 +1329,7 @@
       },
       "credentials": {
         "offlineTitle": "无需填写",
-        "managedTitle": "你的 Kizuna AI 账号",
+        "managedTitle": "你的 Cloud AI 账号",
         "ownKeyTitle": "你的 API 密钥"
       },
       "languagePair": {
@@ -1380,8 +1384,8 @@
       "offlineFlavor": "选择哪个引擎？",
       "managed": {
         "title": "直接开始",
-        "desc": "由 Kizuna AI 为你运行翻译。",
-        "cost": "用邮箱注册 Kizuna AI 账号并完成邮箱验证——验证后即可获得试用额度。之后自行充值，按用量计费。",
+        "desc": "由 Cloud AI 为你运行翻译。",
+        "cost": "用邮箱注册 Cloud AI 账号并完成邮箱验证——验证后即可获得试用额度。之后自行充值，按用量计费。",
         "options": {
           "kizunaai_soniox": "实时出转写，翻译很快。",
           "kizunaai_qwen": "可以看屏幕，转写和翻译十分准确。"
@@ -1390,7 +1394,7 @@
       "own-key": {
         "title": "我有自己的 API 密钥",
         "desc": "自备 OpenAI、Gemini、豆包（火山引擎）等服务的 API 密钥。",
-        "cost": "密钥只保存在这台设备上，由本机直接访问该服务。你是该服务的客户，按用量直接付费给它，不经过 Kizuna AI。"
+        "cost": "密钥只保存在这台设备上，由本机直接访问该服务。你是该服务的客户，按用量直接付费给它，不经过 Cloud AI。"
       },
       "offline": {
         "title": "不用密钥",
@@ -1426,7 +1430,7 @@
       "pendingKey": "可以稍后在「设置 → 账号与密钥」里添加密钥。密钥校验通过前无法开始。",
       "pendingSignIn": "可以稍后从账户按钮登录。登录前无法开始。",
       "verifyEmail": "已登录。请到邮箱打开我们发送的链接完成验证——验证后试用额度才会到账。",
-      "ownKeyDesc": "密钥只保存在这台设备上，由本机直接调用该服务，不会传给 Kizuna AI。用量费用由你直接付给该服务。",
+      "ownKeyDesc": "密钥只保存在这台设备上，由本机直接调用该服务，不会传给 Cloud AI。用量费用由你直接付给该服务。",
       "guide": "如何获取这个密钥",
       "onFile": "已保存密钥——留空即沿用。",
       "offlineHardware": "有 GPU 和足够显存时运行流畅；仅用 CPU 会明显变慢。",
@@ -1456,7 +1460,7 @@
     "steps": {
       "welcome": {
         "title": "设置完成",
-        "content": "Sokuji 已按你的场景配置好。下面用不到一分钟认一下界面。"
+        "content": "namdv-trans 已按你的场景配置好。下面用不到一分钟认一下界面。"
       },
       "mode-picker": {
         "title": "翻译模式",
@@ -1467,7 +1471,7 @@
       },
       "microphone": {
         "title": "你的麦克风",
-        "content": "你的声音从这里进来，已选好系统默认设备。不要选 Sokuji 虚拟麦克风——那个是给会议软件用的。"
+        "content": "你的声音从这里进来，已选好系统默认设备。不要选 namdv-trans 虚拟麦克风——那个是给会议软件用的。"
       },
       "monitor": {
         "title": "听一听翻译后的自己",
@@ -1476,15 +1480,15 @@
       "output-routing": {
         "title": "对方怎么听到你",
         "content": "你的翻译语音会送到一个虚拟麦克风；在会议软件里把它选为麦克风。",
-        "content_extension": "在 Google Meet、Zoom 或 Teams 里，把麦克风选为「Sokuji Virtual Microphone」。Sokuji 会自动把它加到支持的会议网站。",
-        "content_electronLinux": "Sokuji 已在本机创建了虚拟麦克风。在会议软件里把它选为麦克风。",
-        "content_electronOther": "需要一个虚拟声卡（例如 VB-Cable）。把 Sokuji 的输出接到它，再在会议软件里把它选为麦克风。"
+        "content_extension": "在 Google Meet、Zoom 或 Teams 里，把麦克风选为「namdv-trans Virtual Microphone」。namdv-trans 会自动把它加到支持的会议网站。",
+        "content_electronLinux": "namdv-trans 已在本机创建了虚拟麦克风。在会议软件里把它选为麦克风。",
+        "content_electronOther": "需要一个虚拟声卡（例如 VB-Cable）。把 namdv-trans 的输出接到它，再在会议软件里把它选为麦克风。"
       },
       "participant-source": {
         "title": "对方的声音",
-        "content": "Sokuji 在这里听对方说话。",
+        "content": "namdv-trans 在这里听对方说话。",
         "content_electron": "选择要翻译的应用，或整个系统音频。对方的原声照常播放。",
-        "content_extension": "Sokuji 翻译当前标签页的声音。对方的原声照常播放。"
+        "content_extension": "namdv-trans 翻译当前标签页的声音。对方的原声照常播放。"
       },
       "subtitle": {
         "title": "字幕模式",
@@ -1534,7 +1538,7 @@
     "source_ended": "音频来源已消失（已拔出、关闭或停止）。",
     "still_stopping": "上一个会话仍在停止中，请稍后再试。",
     "connection_restored": "连接已中断并已恢复",
-    "session_in_use": "另一个窗口或设备正在使用此账户。请在那里停止会话；如果 Sokuji 刚刚意外关闭，请 1 分钟后重试。",
+    "session_in_use": "另一个窗口或设备正在使用此账户。请在那里停止会话；如果 namdv-trans 刚刚意外关闭，请 1 分钟后重试。",
     "previous_session_ending": "您的上一个会话仍在结束中。请 1 分钟后重试。",
     "app_capture_lost_using_system_audio": "应用采集已停止，现在改为翻译整个系统的声音。",
     "app_capture_monitor_missing": "应用采集未能启动，现在改为翻译整个系统的声音。",
@@ -1556,14 +1560,14 @@
     "translation_unavailable": "此方向没有翻译模型：其语音仅被转录。",
     "local_models_missing": "请先在设置中下载所需的模型才能开始使用。",
     "no_microphone": "请为此模式配置设备以开始。",
-    "silent_no_permission": "所选来源尚未传来任何音频。如果它正在播放却没有译文，请在 系统设置 > 隐私与安全性 > 仅系统录音 中允许 Sokuji（macOS），然后重新开始会话。",
+    "silent_no_permission": "所选来源尚未传来任何音频。如果它正在播放却没有译文，请在 系统设置 > 隐私与安全性 > 仅系统录音 中允许 namdv-trans（macOS），然后重新开始会话。",
     "loopback_denied": "对方音频需要屏幕录制权限才能捕获系统音频。",
     "mic_lost_using_other": "麦克风「{{lost}}」已断开，现在改用「{{device}}」。",
     "mic_lost_waiting": "麦克风已断开。接上麦克风后会自动继续翻译你说的话。",
     "mic_now_using": "现在使用麦克风「{{device}}」。",
     "mic_in_use": "麦克风「{{device}}」正被 {{apps}} 占用。请关闭 {{apps}} 后重新开始，或选择其他麦克风。",
     "mic_unreadable": "Windows 无法打开麦克风「{{device}}」。可能有其他应用占用了它，或者它的驱动没有响应。请关闭正在使用它的应用或重新连接麦克风，然后重新开始。",
-    "mic_blocked": "Windows 不允许 Sokuji 使用麦克风。请在 设置 › 隐私和安全性 › 麦克风 中打开桌面应用的麦克风访问权限，然后重新开始。",
+    "mic_blocked": "Windows 不允许 namdv-trans 使用麦克风。请在 设置 › 隐私和安全性 › 麦克风 中打开桌面应用的麦克风访问权限，然后重新开始。",
     "speaker_tts_missing": "对方听到的翻译只显示文字：没有能说{{target}}的语音模型。",
     "participant_tts_missing": "我听到的翻译只显示文字：没有能说{{target}}的语音模型。",
     "participant_tts_over_budget": "我听到的翻译只显示文字：内存不够同时加载对方的语音模型。",
@@ -1576,11 +1580,13 @@
     "not_org_member_unnamed": "您已不在所属的组织中。",
     "org_wallet_frozen": "{{organization}} 的账户已暂停。请联系其所有者，或使用您自己的余额。",
     "org_wallet_frozen_unnamed": "该组织的账户已暂停。请联系其所有者，或使用您自己的余额。",
-    "org_wallet_frozen_owner": "{{organization}} 的账户已暂停。请联系 Sokuji 支持团队，或使用您自己的余额。",
-    "org_wallet_frozen_owner_unnamed": "该组织的账户已暂停。请联系 Sokuji 支持团队，或使用您自己的余额。"
+    "org_wallet_frozen_owner": "{{organization}} 的账户已暂停。请联系 namdv-trans 支持团队，或使用您自己的余额。",
+    "org_wallet_frozen_owner_unnamed": "该组织的账户已暂停。请联系 namdv-trans 支持团队，或使用您自己的余额。",
+    "llm_translation_unconfigured": "请先在设置中填写 LLM API 的基础 URL 和模型再开始。",
+    "translation_fallback": "你的 LLM API 响应过慢或无响应，暂时显示快速翻译。"
   },
   "viewer": {
-    "title": "Sokuji 字幕",
+    "title": "namdv-trans 字幕",
     "connecting": "正在连接…",
     "original": "原文",
     "enter": {
@@ -1638,7 +1644,7 @@
     },
     "shortcuts": "+ − 字号 · B 双语 · F 全屏 · End 回到当前",
     "transcript": {
-      "header": "Sokuji 字幕，保存于 {{time}}"
+      "header": "namdv-trans 字幕，保存于 {{time}}"
     },
     "present": {
       "title": "用手机或电脑看字幕",
@@ -1651,7 +1657,7 @@
       "androidChrome": "安卓 Chrome 打不开？在「设置 → 应用 → Chrome → 权限 → 附近设备」里允许。",
       "watching": "在看：{{count}}",
       "fullscreen": "全屏",
-      "windowTitle": "Sokuji 投屏页",
+      "windowTitle": "namdv-trans 投屏页",
       "ended": "分享已结束"
     }
   },
@@ -1660,7 +1666,7 @@
     "buttonActive": "正在分享字幕：{{count}} 台设备在看",
     "intro": "让同一个网络里的人用手机或电脑看这里的字幕和译文。",
     "enable": "开启分享",
-    "firewallNote": "开启后 Windows 可能会问是否允许 Sokuji 访问网络，请选「专用网络」。",
+    "firewallNote": "开启后 Windows 可能会问是否允许 namdv-trans 访问网络，请选「专用网络」。",
     "address": "地址",
     "copy": "复制",
     "copied": "已复制",
@@ -1683,7 +1689,7 @@
     "openPresent": "打开投屏页",
     "stop": "结束分享",
     "stopNote": "结束后，听众的页面显示「分享已结束」。",
-    "warnNoViewers": "开了 2 分钟，还没有设备连上。这个网络可能把设备互相隔离了（访客 Wi‑Fi、部分公司网络会这样），也可能是防火墙拦住了。可以试试：确认大家和这台电脑连的是同一个网络；在 Windows 上允许 Sokuji 访问专用网络；或者改用手机热点、自带的路由器。",
+    "warnNoViewers": "开了 2 分钟，还没有设备连上。这个网络可能把设备互相隔离了（访客 Wi‑Fi、部分公司网络会这样），也可能是防火墙拦住了。可以试试：确认大家和这台电脑连的是同一个网络；在 Windows 上允许 namdv-trans 访问专用网络；或者改用手机热点、自带的路由器。",
     "warnAddressChanged": "网络变了，地址已经换成 {{address}}，请重新发链接或重新投屏。",
     "errorPortsBusy": "没能开启分享：端口 7788–7797 都被占用了。",
     "errorListen": "没能开启分享：{{reason}}"
@@ -1703,7 +1709,7 @@
   "screenContext": {
     "picker": {
       "title": "选择模型可以看到的内容",
-      "privacy": "你所选区域内的一切都会以图片形式发送到 Alibaba Cloud 的 Qwen 服务（位于本次会话所在的区域）——屏幕上的其他内容都不会发送。Kizuna AI 不会收到这些图片。",
+      "privacy": "你所选区域内的一切都会以图片形式发送到 Alibaba Cloud 的 Qwen 服务（位于本次会话所在的区域）——屏幕上的其他内容都不会发送。Cloud AI 不会收到这些图片。",
       "windows": "窗口",
       "screens": "屏幕",
       "portal": "选择窗口或屏幕…",
@@ -1711,11 +1717,11 @@
       "none": "没有找到可共享的窗口或屏幕。",
       "minimizedHint": "最小化的窗口无法共享：先还原窗口，再点击刷新。",
       "deniedTitle": "需要屏幕录制权限",
-      "deniedText": "macOS 不允许 Sokuji 查看屏幕。即使系统设置中已打开 Sokuji，如果这项权限是授予旧版本的，也会出现这种情况。",
+      "deniedText": "macOS 不允许 namdv-trans 查看屏幕。即使系统设置中已打开 namdv-trans，如果这项权限是授予旧版本的，也会出现这种情况。",
       "openSettings": "打开系统设置",
       "reask": "重新向 macOS 申请",
-      "askedText": "在 macOS 询问时允许 Sokuji，或在系统设置中打开它。macOS 要在 Sokuji 重新启动后才会使权限生效。",
-      "restart": "重新启动 Sokuji",
+      "askedText": "在 macOS 询问时允许 namdv-trans，或在系统设置中打开它。macOS 要在 namdv-trans 重新启动后才会使权限生效。",
+      "restart": "重新启动 namdv-trans",
       "refresh": "刷新",
       "cancel": "不使用屏幕上下文直接开始",
       "nothingVisible": "你选择的区域目前没有显示任何内容。请另选一个，或不使用屏幕上下文直接开始。",
@@ -1850,7 +1856,8 @@
         "keyRefused": "密钥不可用",
         "keyNotVerified": "密钥未验证",
         "checkingKey": "正在验证密钥…",
-        "notUsed": "本次不使用"
+        "notUsed": "本次不使用",
+        "needsSetup": "需要设置"
       },
       "speechModeHint": "一段话什么时候送去翻译，会话中不能换",
       "hint": "每个阶段由哪个服务来做",
@@ -1874,15 +1881,40 @@
       "wordsLeftOut": "词表：超出这个服务上限的 {{count}} 条没有发送。",
       "wordsUnused": "词表：这个型号用不上。",
       "wordsLeftOut_one": "词表：超出这个服务上限的 {{count}} 条没有发送。",
-      "notesKizunaPrice": "Kizuna AI 估价：实时纪要每小时约 {{live}}，会后纪要每小时约 {{after}}，从支付会话费用的余额中扣除。",
+      "notesKizunaPrice": "Cloud AI 估价：实时纪要每小时约 {{live}}，会后纪要每小时约 {{after}}，从支付会话费用的余额中扣除。",
       "notesNeedSignInOrKey": "登录，或在“账号与密钥”里添加 OpenAI 的 key，才能写纪要。",
       "jointCard": "{{stages}}共用一条连接，会一起换。",
-      "notesKizunaLine": "经 Kizuna AI 由 OpenAI 写纪要，从余额扣费。",
+      "notesKizunaLine": "经 Cloud AI 由 OpenAI 写纪要，从余额扣费。",
       "notesOpenAiLine": "用你自己的 OpenAI key 写纪要。",
       "notesNeedSignInOrChoose": "登录，或在这里选 OpenAI，才能写纪要。",
       "notesNeedSignInOrKeyAndChoose": "登录，或在“账号与密钥”里添加 OpenAI 的 key 并在这里选 OpenAI，才能写纪要。",
       "speechNotUsed": "这次没有译文要读出来，只显示文字。",
-      "speechHowToHear": "要读出来，在上面那句话里选「听到」。"
+      "speechHowToHear": "要读出来，在上面那句话里选「听到」。",
+      "llm": {
+        "hint": "任何提供兼容 OpenAI 的 chat completions API 的服务：OpenAI, OpenRouter, Groq, DeepSeek, Ollama, LM Studio…密钥只保存在此设备上。",
+        "baseUrl": "基础 URL",
+        "invalidUrl": "请输入以 https:// 或 http:// 开头的 URL。",
+        "model": "模型",
+        "modelPlaceholder": "模型，例如 gpt-4o-mini",
+        "apiKey": "API 密钥",
+        "apiKeyPlaceholder": "API 密钥（服务不需要时留空）",
+        "test": "测试",
+        "save": "保存",
+        "testOk": "可以使用：“{{sample}}”",
+        "testFailed": "未能使用：{{detail}}",
+        "accessDenied": "已保存，但浏览器未允许访问 {{host}}：翻译可能会被拒绝。",
+        "quickDraft": "先显示快速翻译",
+        "quickDraftHint": "Chrome 在本设备上即时翻译每句话；LLM API 的翻译到达后会替换它，若 LLM API 过慢或失败则保留快速翻译。",
+        "draftReady": "已就绪",
+        "draftNeedsDownload": "需要下载",
+        "draftUnavailable": "Chrome 不支持",
+        "draftUnsupported": "此浏览器没有设备端翻译（需要 Chrome 138 或更高版本）：LLM API 未及时翻译的句子将由 Bing 翻译。",
+        "draftDownloading": "正在下载… {{percent}}%",
+        "draftDownload": "下载语言包",
+        "thinkingBudget": "思考预算（token）",
+        "thinkingBudgetPlaceholder": "思考预算（token），留空则不限制",
+        "thinkingBudgetHint": "限制推理模型回答前的思考量（vLLM 的 thinking_token_budget）。设为 64 可在每句约 1 秒内保持翻译质量；不支持该字段的服务会去掉它后重新请求。"
+      }
     },
     "display": {
       "surface": "哪个界面",
@@ -1991,7 +2023,7 @@
     "foundInNotes": "在纪要中找到",
     "foundInTitle": "在标题中找到",
     "unavailable": "无法打开历史。",
-    "unavailableNewer": "这份历史由更新版本的 Sokuji 写入。请更新 Sokuji 后再打开。",
+    "unavailableNewer": "这份历史由更新版本的 namdv-trans 写入。请更新 namdv-trans 后再打开。",
     "failed": "没有成功，请再试一次。",
     "me": "我",
     "other": "对方",
@@ -2097,14 +2129,14 @@
       "no-answer": "纪要模型没有回答。",
       "network": "连不上写纪要的服务。",
       "refused": "服务拒绝了请求（{{status}}）。",
-      "sign-in": "要用 Kizuna AI 写纪要，请先登录 Kizuna AI。",
-      "unavailable": "Kizuna AI 的纪要服务还没有开放。",
-      "no-balance": "Kizuna AI 的余额用完了。",
-      "daily-limit": "今天用 Kizuna AI 写纪要的次数已达上限，请明天再试。",
-      "wallet-frozen": "你的 Kizuna AI 钱包已被冻结。",
-      "not-member": "你已经不是为 Kizuna AI 付费的那个组织的成员了。",
-      "too-large": "这条记录太长，Kizuna AI 没法据此写纪要。",
-      "update-required": "要用 Kizuna AI 写纪要，请先更新 Sokuji。",
+      "sign-in": "要用 Cloud AI 写纪要，请先登录 Cloud AI。",
+      "unavailable": "Cloud AI 的纪要服务还没有开放。",
+      "no-balance": "Cloud AI 的余额用完了。",
+      "daily-limit": "今天用 Cloud AI 写纪要的次数已达上限，请明天再试。",
+      "wallet-frozen": "你的 Cloud AI 钱包已被冻结。",
+      "not-member": "你已经不是为 Cloud AI 付费的那个组织的成员了。",
+      "too-large": "这条记录太长，Cloud AI 没法据此写纪要。",
+      "update-required": "要用 Cloud AI 写纪要，请先更新 namdv-trans。",
       "other": "写纪要的服务拒绝了请求。"
     },
     "notesLatestFailed": "最近一次没能写成：{{reason}}",
@@ -2170,14 +2202,14 @@
       "eachSide": "各自译成对方语言",
       "asked": "主要语言：{{main}} · 译为：{{target}}",
       "askedEachSide": "主要语言：{{main}} · 各自译成对方的语言",
-      "serviceHosted": "由 Soniox 经 Kizuna AI 转写，从你的余额扣费。",
-      "serviceHostedOrg": "由 Soniox 经 Kizuna AI 转写，从你所在组织的余额扣费。",
+      "serviceHosted": "由 Soniox 经 Cloud AI 转写，从你的余额扣费。",
+      "serviceHostedOrg": "由 Soniox 经 Cloud AI 转写，从你所在组织的余额扣费。",
       "estimate": "约 {{price}}。",
-      "blockedSignIn": "登录 Kizuna AI 后才能用它转写文件。",
-      "blockedNoBalance": "你的 Kizuna AI 余额不够这次转写。",
-      "blockedFrozen": "你的 Kizuna AI 钱包已冻结。",
-      "blockedHostedTooLong": "这段录音超过了 Kizuna AI 一次能转写的长度（{{hours}} 小时）。请联系我们，我们来帮你：",
-      "blockedHostedUnavailable": "Kizuna AI 的文件转写暂时还不能用。",
+      "blockedSignIn": "登录 Cloud AI 后才能用它转写文件。",
+      "blockedNoBalance": "你的 Cloud AI 余额不够这次转写。",
+      "blockedFrozen": "你的 Cloud AI 钱包已冻结。",
+      "blockedHostedTooLong": "这段录音超过了 Cloud AI 一次能转写的长度（{{hours}} 小时）。请联系我们，我们来帮你：",
+      "blockedHostedUnavailable": "Cloud AI 的文件转写暂时还不能用。",
       "cancelCharged": "Soniox 已经开始转写：现在取消仍会计费。"
     },
     "transcriptStopped": "这次会话的部分转写没能保存：无法写入磁盘。",
@@ -2192,9 +2224,9 @@
     "keptHereNotes": "纪要开启时，每次会话的转写文字也会发给 {{service}}，用来写纪要。",
     "notesModelOther": "其他",
     "notesModelName": "模型名",
-    "notesExplainKizuna": "每次会话的这些内容会经过 Kizuna AI 的服务器发给 OpenAI，由 OpenAI 写纪要：各句的文字、句子编号、是哪一方哪位说话人说的，以及词表里的写法。Kizuna AI 不保存其中任何内容。费用从支付会话费用的余额中扣除。不会发送声音或译文。",
-    "liveExplainKizuna": "会话中每 20 秒，新的句子（文字、编号、是哪一方哪位说话人说的）、目前为止的纪要和词表里的写法会经过 Kizuna AI 的服务器发给 OpenAI，由 OpenAI 写纪要。Kizuna AI 不保存其中任何内容。费用从支付会话费用的余额中扣除。不会发送声音或译文。",
-    "notesModelKizuna": "Kizuna AI 用 {{model}} 写纪要。",
+    "notesExplainKizuna": "每次会话的这些内容会经过 Cloud AI 的服务器发给 OpenAI，由 OpenAI 写纪要：各句的文字、句子编号、是哪一方哪位说话人说的，以及词表里的写法。Cloud AI 不保存其中任何内容。费用从支付会话费用的余额中扣除。不会发送声音或译文。",
+    "liveExplainKizuna": "会话中每 20 秒，新的句子（文字、编号、是哪一方哪位说话人说的）、目前为止的纪要和词表里的写法会经过 Cloud AI 的服务器发给 OpenAI，由 OpenAI 写纪要。Cloud AI 不保存其中任何内容。费用从支付会话费用的余额中扣除。不会发送声音或译文。",
+    "notesModelKizuna": "Cloud AI 用 {{model}} 写纪要。",
     "copyConversation": "复制对话",
     "saveConversationTxt": "保存对话（.txt）",
     "saveConversationJson": "保存对话（.json）",
@@ -2230,7 +2262,7 @@
     "notInHistory": "实时纪要不保存，这次会话也不在历史记录里。",
     "notKeptOnly": "实时纪要不保存。",
     "noBalance": "余额已用完，实时纪要已停止。",
-    "stoppedByService": "Kizuna AI 现在无法写实时纪要，已停止。",
+    "stoppedByService": "Cloud AI 现在无法写实时纪要，已停止。",
     "costSoFar": "本次实时纪要已用：约 {{cost}}",
     "lowBalance": "余额不多了：还剩 {{balance}}。",
     "hide": "收起实时纪要",

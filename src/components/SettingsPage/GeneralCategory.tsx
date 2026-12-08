@@ -102,14 +102,6 @@ export function GeneralCategory({ locked }: CategoryBodyProps) {
           <button type="button" className="model-row__btn" onClick={startTour}>{t('settingsPage.general.restart', 'Start again')}</button>
         </Row>
       </div>
-
-      <p className="general-links">
-        <span>{t('settingsPage.general.needHelp', 'Need help:')}</span>
-        <button type="button" className="models-page__link" onClick={() => openExternalUrl('mailto:support@kizuna.ai')}>support@kizuna.ai</button>
-        <button type="button" className="models-page__link" onClick={() => openExternalUrl('https://github.com/kizuna-ai-lab/sokuji/discussions')}>
-          {t('settings.helpDiscussions', 'Discussions')}
-        </button>
-      </p>
     </div>
   );
 }

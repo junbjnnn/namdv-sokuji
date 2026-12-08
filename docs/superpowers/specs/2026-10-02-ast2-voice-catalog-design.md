@@ -73,7 +73,7 @@ the branch's own code unless noted. Probe scripts are throwaway and not committe
 ## Rulings (the user's, in order)
 
 1. **R1** — a voice speaks only the languages its documentation lists, even if a probe shows more;
-   a probe may only narrow (memory `sokuji-voice-languages-as-documented`).
+   a probe may only narrow (memory `namdv-trans-voice-languages-as-documented`).
 2. **R2** — open the catalog by each voice's documented languages, exclude one-way-only voices, and
    drop the AST document's "fixed-voice targets must be zh/en" rule.
 3. **R3** — filters: language, gender, age (not scene categories).

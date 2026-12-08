@@ -52,7 +52,7 @@ const cjk = url.includes('script=cjk');
 // immediately (it is a plain string, not a function), so this must exist first.
 const compact = url.includes('compact=1');
 const measureWire = url.includes('wire=1');
-const WIRE = 'JSON.stringify(window.__sokujiWire ?? null)';
+const WIRE = 'JSON.stringify(window.__namdvTransWire ?? null)';
 const WIRE_WINDOW_S = 30;
 const ENTRIES_BUDGET = 64 * 1024;
 const kb = (n) => `${(n / 1024).toFixed(1)} KB`;

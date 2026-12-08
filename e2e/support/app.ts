@@ -6,7 +6,7 @@ import path from 'node:path';
 
 export const REPO = path.resolve(__dirname, '../..');
 
-export interface Sokuji {
+export interface NamdvTrans {
   app: ElectronApplication;
   page: Page;
   /** The app's whole state: settings (localStorage), history/history.db, history/records/. */
@@ -49,12 +49,12 @@ export function baseStorage(provider = 'fake'): Record<string, string> {
 }
 
 export function newUserData(): string {
-  return fs.mkdtempSync(path.join(os.tmpdir(), 'sokuji-e2e-'));
+  return fs.mkdtempSync(path.join(os.tmpdir(), 'namdv-trans-e2e-'));
 }
 
 /** Deletes a user-data directory. For the end of a test that passed: a failed test leaves its directory behind to be looked at. */
 export function removeUserData(userData: string): void {
-  if (path.basename(userData).startsWith('sokuji-e2e-')) fs.rmSync(userData, { recursive: true, force: true });
+  if (path.basename(userData).startsWith('namdv-trans-e2e-')) fs.rmSync(userData, { recursive: true, force: true });
 }
 
 /**
@@ -66,7 +66,7 @@ export async function launch(options: {
   seed?: Seed;
   /** The services the main process calls are answered by the test's fakes (e2e/support/main/fake-services.cjs). */
   fakeServices?: boolean;
-} = {}): Promise<Sokuji> {
+} = {}): Promise<NamdvTrans> {
   const main = path.join(REPO, 'dist-electron/main.js');
   if (!fs.existsSync(path.join(REPO, 'build/index.html')) || !fs.existsSync(main)) {
     throw new Error('No E2E build found. Run `npm run e2e:build` first.');

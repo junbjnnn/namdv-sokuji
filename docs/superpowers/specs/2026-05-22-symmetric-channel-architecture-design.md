@@ -6,7 +6,7 @@
 
 ## Problem
 
-Sokuji's session model assumes the user is being translated *out* to others (scenario 1). Two consequences:
+namdv-trans's session model assumes the user is being translated *out* to others (scenario 1). Two consequences:
 
 1. **Architectural coupling.** `connectConversation()` in `MainPanel.tsx:1273` always creates the speaker client (`clientRef`), regardless of whether the user actually needs their own voice translated. The participant client (`systemAudioClientRef`) is bolted on conditionally. Three impacts:
    - Scenario 2 (only translate other participants) wastes a client connection. For Kizuna AI this means billed token usage on a channel the user never wanted.

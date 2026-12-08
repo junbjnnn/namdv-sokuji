@@ -1166,7 +1166,7 @@ README.md
 ```python
 #!/usr/bin/env python3
 # Apache License 2.0
-"""Assemble the Sokuji CosyVoice3 HF model repo from the ayousanz export.
+"""Assemble the namdv-trans CosyVoice3 HF model repo from the ayousanz export.
 
 Precision set (phase-1 spike verdicts, .spike/out/README.md):
   - LLM backbones: int4 MatMulNBits (RTN, block 32) — 6.4x smaller than
@@ -1280,7 +1280,7 @@ def main():
     with open(f"{args.out}/README.md", "w") as f:
         f.write(
             "---\nlicense: apache-2.0\n---\n\n"
-            "# CosyVoice 3 0.5B — ONNX for Sokuji Local Native\n\n"
+            "# CosyVoice 3 0.5B — ONNX for namdv-trans Local Native\n\n"
             "Converted from [ayousanz/cosy-voice3-onnx]"
             "(https://huggingface.co/ayousanz/cosy-voice3-onnx) (Apache-2.0),\n"
             "itself exported from [FunAudioLLM/Fun-CosyVoice3-0.5B-2512]"

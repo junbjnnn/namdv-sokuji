@@ -58,7 +58,12 @@ export function buildRealtime(context: SessionContext, s: RealtimeSettings, shar
   if (!model) return { refused: 'No OpenAI Realtime model is available to this key.', code: 'models_required' };
   const { source, target } = context.direction;
   // The participant's direction reads Other's prompt, as Gemini's and LocalInference's builders do.
-  const instructions = resolveInstructions(s, { participant: shared.reversed(context.direction), source: realtimeLanguageName(source), target: realtimeLanguageName(target) });
+  const instructions = resolveInstructions(s, {
+    participant: shared.reversed(context.direction),
+    source: realtimeLanguageName(source),
+    target: realtimeLanguageName(target),
+    words: shared.words,
+  });
   const turnDetection: TurnDetection | null = context.turns === 'manual'
     ? null
     : s.turnDetectionMode === 'Semantic'

@@ -18,6 +18,8 @@ export const NOTICE_TARGETS: Readonly<Record<string, string>> = {
   sign_in_required: 'provider',
   // The missing models are chosen and downloaded in the local engine, among the provider's options.
   local_models_missing: 'provider-options',
+  // The LLM API chosen for translation has no URL or model: its fields are in the translation card.
+  llm_translation_unconfigured: 'llm-translation',
   no_asr: 'provider-options',
   memory_exceeded: 'provider-options',
   gpu_out_of_memory: 'provider-options',

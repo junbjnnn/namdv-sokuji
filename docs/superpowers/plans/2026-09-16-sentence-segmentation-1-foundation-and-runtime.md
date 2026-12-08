@@ -2534,7 +2534,7 @@ The spec calls this out as a must-measure-before-shipping: WebGPU sessions kept 
 Use `benchmark/punctuation-restoration/tools/electron-bench.cjs`, which already mirrors the app's GPU switches (`enable-unsafe-webgpu`, `enable-features=Vulkan,SharedArrayBuffer`) and reads `app.getAppMetrics()`. Start `node tools/serve.mjs`, then run the driver once per model and EP:
 
 ```bash
-<sokuji>/node_modules/electron/dist/electron tools/electron-bench.cjs \
+<namdv-trans>/node_modules/electron/dist/electron tools/electron-bench.cjs \
   'http://127.0.0.1:8787/?model=fireredpunc-q8w&ep=webgpu&threads=1'
 ```
 

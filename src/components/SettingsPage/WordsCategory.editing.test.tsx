@@ -45,7 +45,7 @@ describe('word list edit and persistence', () => {
     fireEvent.blur(screen.getByLabelText('Often heard as 1'));
     await settle();
     fireEvent.click(screen.getByRole('button', { name: 'Add a row' }));
-    fireEvent.change(screen.getByLabelText('Written as 2'), { target: { value: 'Sokuji' } });
+    fireEvent.change(screen.getByLabelText('Written as 2'), { target: { value: 'namdv-trans' } });
     fireEvent.blur(screen.getByLabelText('Written as 2'));
     await settle();
     fireEvent.change(screen.getByLabelText('Session background'), { target: { value: 'Weekly design review of the mobile app.' } });
@@ -58,7 +58,7 @@ describe('word list edit and persistence', () => {
     await settle();
     expect(rowCount()).toBe(2);
     expect([value('Written as 1'), value('Translation 1'), value('Often heard as 1')]).toEqual(['Kizuna AI', 'キズナAI', 'kizuna eye, kids una']);
-    expect([value('Written as 2'), value('Translation 2'), value('Often heard as 2')]).toEqual(['Sokuji', '', '']);
+    expect([value('Written as 2'), value('Translation 2'), value('Often heard as 2')]).toEqual(['namdv-trans', '', '']);
     expect(value('Session background')).toBe('Weekly design review of the mobile app.');
   });
 
@@ -84,18 +84,18 @@ describe('word list edit and persistence', () => {
   });
 
   it('removes a row at once: from the table and the list in memory, then from storage', async () => {
-    useWordList.setState({ entries: [{ written: 'Soniox' }, { written: 'Sokuji' }], background: '', loaded: true });
+    useWordList.setState({ entries: [{ written: 'Soniox' }, { written: 'namdv-trans' }], background: '', loaded: true });
     render(<WordsCategory locked={false} />);
     fireEvent.click(screen.getByRole('button', { name: 'Remove 1' }));
     // No waiting: the row and the in-memory list change in the same act.
     expect(rowCount()).toBe(1);
-    expect(value('Written as 1')).toBe('Sokuji');
-    expect(useWordList.getState().entries).toEqual([{ written: 'Sokuji' }]);
+    expect(value('Written as 1')).toBe('namdv-trans');
+    expect(useWordList.getState().entries).toEqual([{ written: 'namdv-trans' }]);
     await settle();
-    expect(storedEntries()).toEqual([{ written: 'Sokuji' }]);
+    expect(storedEntries()).toEqual([{ written: 'namdv-trans' }]);
     restart();
     await act(async () => { await useWordList.getState().load(); });
-    expect(useWordList.getState().entries).toEqual([{ written: 'Sokuji' }]);
+    expect(useWordList.getState().entries).toEqual([{ written: 'namdv-trans' }]);
   });
 });
 
@@ -140,11 +140,11 @@ describe('bulk paste and replacement translations', () => {
 
 describe('which columns each provider uses', () => {
   const NAMES: Record<string, string> = {
-    soniox: 'Soniox', openai: 'OpenAI Realtime', qwen_livetranslate: 'Qwen LiveTranslate', volcengine_ast2: 'Doubao AST 2.0', gemini: 'Gemini Live', local_inference: 'This device',
+    soniox: 'Soniox', openai: 'OpenAI Realtime', qwen_livetranslate: 'Qwen LiveTranslate', volcengine_ast2: 'Doubao AST 2.0', gemini: 'Gemini Live', local_inference: 'This device', llm_api: 'LLM API',
   };
   const cells = (name: string) => Array.from(screen.getByRole('rowheader', { name }).closest('tr')!.querySelectorAll('td')).map((td) => td.textContent);
 
-  it('lists the six word-list services, each once', () => {
+  it('lists the seven word-list services, each once', () => {
     render(<WordsCategory locked={false} />);
     expect(Object.keys(WORD_LIMITS).sort()).toEqual(Object.keys(NAMES).sort());
     for (const name of Object.values(NAMES)) expect(screen.getAllByRole('rowheader', { name })).toHaveLength(1);
@@ -176,8 +176,8 @@ describe('a name added from the notes appears in the settings', () => {
   it('shows a word added outside the page (from the notes) while the page is open', async () => {
     useWordList.setState({ entries: [{ written: 'Kizuna AI' }], background: '', loaded: true });
     render(<WordsCategory locked={false} />);
-    await act(async () => { await addWord({ written: 'Sokuji', heardAs: 'Soku G' }); });
+    await act(async () => { await addWord({ written: 'namdv-trans', heardAs: 'Soku G' }); });
     expect(rowCount()).toBe(2);
-    expect([value('Written as 2'), value('Often heard as 2')]).toEqual(['Sokuji', 'Soku G']);
+    expect([value('Written as 2'), value('Often heard as 2')]).toEqual(['namdv-trans', 'Soku G']);
   });
 });

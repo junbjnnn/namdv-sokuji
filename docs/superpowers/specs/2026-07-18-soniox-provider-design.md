@@ -43,7 +43,7 @@ src/services/clients/SonioxTtsStream.ts   TTS wire component (protocol layer)
 src/services/providers/SonioxProviderConfig.ts   descriptor
 ```
 
-Boundary rule: the two Stream classes speak only the Soniox wire protocol and emit structured events; they know nothing about each other or about `IClient`. `SonioxClient` owns all Sokuji semantics (conversation items, feeding policy, degradation). This gives independent seams for future cross-provider composition ("other STT → Soniox TTS" and "Soniox STT → other TTS") without building a generic abstraction now.
+Boundary rule: the two Stream classes speak only the Soniox wire protocol and emit structured events; they know nothing about each other or about `IClient`. `SonioxClient` owns all namdv-trans semantics (conversation items, feeding policy, degradation). This gives independent seams for future cross-provider composition ("other STT → Soniox TTS" and "Soniox STT → other TTS") without building a generic abstraction now.
 
 ### SonioxSttStream
 

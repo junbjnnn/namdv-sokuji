@@ -49,7 +49,7 @@ describe("a record's export", () => {
         fireEvent.click(screen.getByRole('button', { name: /Export/ }));
         fireEvent.click(screen.getByRole('menuitem', { name }));
       }
-      expect(saved.map((s) => s.name)).toEqual(['sokuji-conversation-20260115-090000.txt', 'sokuji-conversation-20260115-090000.json']);
+      expect(saved.map((s) => s.name)).toEqual(['namdv-trans-conversation-20260115-090000.txt', 'namdv-trans-conversation-20260115-090000.json']);
       const read = (blob: Blob) => new Promise<string>((resolve) => { const r = new FileReader(); r.onload = () => resolve(String(r.result)); r.readAsText(blob); });
       const [txt, json] = await Promise.all(saved.map((s) => read(s.blob)));
       expect(txt.split('\n').slice(1, 3)).toEqual(['Session started: 2026-01-15 09:00:00', 'Exported: 2026-02-03 18:30:00']);

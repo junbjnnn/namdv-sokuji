@@ -364,7 +364,7 @@ const SonioxVoiceSection: React.FC<SonioxVoiceSectionProps> = ({
       // below, which describe a direct Soniox call and would otherwise
       // misdescribe these as an auth or rate-limit problem. Gated on
       // `managed`: a BYOK user's OWN Soniox account can also answer 402 (out
-      // of Soniox credit) or 409, and telling them to top up their SOKUJI
+      // of Soniox credit) or 409, and telling them to top up their NAMDV-TRANS
       // balance — a page that is perfectly healthy — would be actively
       // wrong, not just imprecise. 503 stays ungated below: Soniox capacity
       // being full reads the same regardless of which credential hit it.
@@ -968,7 +968,7 @@ const SonioxVoiceSection: React.FC<SonioxVoiceSectionProps> = ({
           notice: managed
             ? t(
                 'settings.sonioxManagedCloneNotice',
-                'This recording is sent to Kizuna AI and passed on to Soniox to build your voice. It is not stored on our servers — it stays on this device so your voice can be rebuilt later.'
+                'This recording is sent to Cloud AI and passed on to Soniox to build your voice. It is not stored on our servers — it stays on this device so your voice can be rebuilt later.'
               )
             : undefined,
           onConfirm: (name: string) => void handleConfirm(name),

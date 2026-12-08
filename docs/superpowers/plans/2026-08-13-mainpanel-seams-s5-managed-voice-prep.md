@@ -231,7 +231,7 @@ After the `if (!prepared.ok) { … return; }` block, replace the `// sessionPatc
           }
           prepareNotice = prepared.notice ?? null;
         } else {
-          console.info('[Sokuji] [MainPanel] prepareToStart finished after its inputs changed — leaving the newer choice alone.');
+          console.info('[namdv-trans] [MainPanel] prepareToStart finished after its inputs changed — leaving the newer choice alone.');
         }
 ```
 
@@ -260,7 +260,7 @@ with locals declared just above the dispatch block (replacing the deleted ones):
           if (expectationHolds(pendingExpectAtApply, useSettingsStore.getState()[startDescriptor.settingsSliceKey as keyof SettingsStore])) {
             Object.assign(sessionConfig, pendingSessionPatch);
           } else {
-            console.info('[Sokuji] [MainPanel] Selection changed after preparation — using the newly selected value for this session.');
+            console.info('[namdv-trans] [MainPanel] Selection changed after preparation — using the newly selected value for this session.');
             // The patch is simply not applied. The notice IS cleared, because
             // it is read further down (after connect()) and would otherwise
             // announce a substitution this session did not take.

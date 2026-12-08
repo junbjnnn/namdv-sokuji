@@ -9,9 +9,9 @@ import { Provider } from '../../types/Provider';
 import type { ProviderType } from '../../types/Provider';
 
 /** The index page listing every provider's guide. */
-export const AI_PROVIDERS_DOCS_URL = 'https://sokuji.kizuna.ai/docs/ai-providers';
+export const AI_PROVIDERS_DOCS_URL = '';
 
 /** Per-provider guide, for the one provider the old section still shows. */
 export const TUTORIAL_URLS: Partial<Record<ProviderType, string>> = {
-  [Provider.LOCAL_NATIVE]: 'https://sokuji.kizuna.ai/docs/tutorials/local-native-setup',
+  [Provider.LOCAL_NATIVE]: '',
 };

@@ -1,15 +1,15 @@
 {
   "extensionName": {
-    "message": "Sokuji - AI-vergadervertaler"
+    "message": "namdv-trans"
   },
   "extensionDescription": {
     "message": "AI-aangedreven directe spraakvertaling voor alle videovergaderingen. Doorbreek taalbarrières met realtime stemvertaling."
   },
   "popupTitle": {
-    "message": "Sokuji - Ondersteunde Sites"
+    "message": "namdv-trans - Ondersteunde Sites"
   },
-  "openSokuji": {
-    "message": "Sokuji Openen"
+  "openNamdvTrans": {
+    "message": "namdv-trans Openen"
   },
   "chromeWebStore": {
     "message": "Chrome Web Store"
@@ -17,8 +17,8 @@
   "edgeAddons": {
     "message": "Edge-invoegtoepassingen"
   },
-  "sokujiAvailable": {
-    "message": "✓ Sokuji is beschikbaar op $SITE_NAME$!",
+  "namdvTransAvailable": {
+    "message": "✓ namdv-trans is beschikbaar op $SITE_NAME$!",
     "placeholders": {
       "site_name": {
         "content": "$1",
@@ -27,25 +27,25 @@
     }
   },
   "clickToStart": {
-    "message": "Klik op \"Sokuji Openen\" hieronder om realtime vertaling te starten."
+    "message": "Klik op \"namdv-trans Openen\" hieronder om realtime vertaling te starten."
   },
   "quickStart": {
     "message": "Snelle Start:"
   },
   "quickStartInstructions": {
-    "message": "Selecteer in uw vergadering \"Sokuji Virtual Microphone\" als microfoon → Begin met spreken!"
+    "message": "Selecteer in uw vergadering \"namdv-trans Virtual Microphone\" als microfoon → Begin met spreken!"
   },
   "gatherTownTitle": {
-    "message": "Sokuji voor Gather Town"
+    "message": "namdv-trans voor Gather Town"
   },
   "gatherTownGuidance": {
-    "message": "Om Sokuji te gebruiken, selecteer <strong>\"Sokuji Virtual Microphone\"</strong> in uw microfooninstellingen."
+    "message": "Om namdv-trans te gebruiken, selecteer <strong>\"namdv-trans Virtual Microphone\"</strong> in uw microfooninstellingen."
   },
   "wherebyTitle": {
-    "message": "Sokuji voor Whereby"
+    "message": "namdv-trans voor Whereby"
   },
   "wherebyGuidance": {
-    "message": "Om Sokuji te gebruiken, selecteer <strong>\"Sokuji Virtual Microphone\"</strong> in de microfooninstellingen en <strong>schakel ruisonderdrukking uit</strong> voor betere prestaties."
+    "message": "Om namdv-trans te gebruiken, selecteer <strong>\"namdv-trans Virtual Microphone\"</strong> in de microfooninstellingen en <strong>schakel ruisonderdrukking uit</strong> voor betere prestaties."
   },
   "gotIt": {
     "message": "Begrepen"
@@ -54,37 +54,37 @@
     "message": "Later herinneren"
   },
   "defaultTitle": {
-    "message": "Sokuji"
+    "message": "namdv-trans"
   },
   "defaultGuidance": {
-    "message": "Om Sokuji te gebruiken, selecteer \"Sokuji Virtual Microphone\" in uw microfooninstellingen."
+    "message": "Om namdv-trans te gebruiken, selecteer \"namdv-trans Virtual Microphone\" in uw microfooninstellingen."
   },
   "discordTitle": {
-    "message": "Sokuji voor Discord"
+    "message": "namdv-trans voor Discord"
   },
   "discordGuidance": {
-    "message": "Om Sokuji te gebruiken, selecteer <strong>\"Sokuji Virtual Microphone\"</strong> in uw microfooninstellingen en <strong>schakel Ruisonderdrukking uit</strong> in de Discord-spraakinstellingen voor betere prestaties."
+    "message": "Om namdv-trans te gebruiken, selecteer <strong>\"namdv-trans Virtual Microphone\"</strong> in uw microfooninstellingen en <strong>schakel Ruisonderdrukking uit</strong> in de Discord-spraakinstellingen voor betere prestaties."
   },
   "slackTitle": {
-    "message": "Sokuji voor Slack"
+    "message": "namdv-trans voor Slack"
   },
   "slackGuidance": {
-    "message": "Om Sokuji in Slack Huddles te gebruiken, <strong>start een Huddle</strong>, selecteer dan <strong>\"Sokuji Virtual Microphone\"</strong> in je video- en microfooninstellingen, en <strong>schakel ruisonderdrukking uit</strong> in audio- en videovoorkeuren voor betere prestaties."
+    "message": "Om namdv-trans in Slack Huddles te gebruiken, <strong>start een Huddle</strong>, selecteer dan <strong>\"namdv-trans Virtual Microphone\"</strong> in je video- en microfooninstellingen, en <strong>schakel ruisonderdrukking uit</strong> in audio- en videovoorkeuren voor betere prestaties."
   },
   "teamsTitle": {
-    "message": "Sokuji voor Microsoft Teams"
+    "message": "namdv-trans voor Microsoft Teams"
   },
   "teamsGuidance": {
-    "message": "Als u de volledige lijst met audioapparaten niet ziet in de Teams-instellingen:<br><strong>1)</strong> Schakel de Sokuji-extensie tijdelijk uit en vernieuw de pagina<br><strong>2)</strong> Sta Teams toegang tot uw microfoon en camera toe wanneer daarom wordt gevraagd<br><strong>3)</strong> Schakel de Sokuji-extensie opnieuw in en vernieuw de pagina opnieuw<br><strong>4)</strong> Sta Sokuji toegang tot uw microfoon toe wanneer daarom wordt gevraagd. Nu zou u zowel echte apparaten als <strong>\"Sokuji Virtual Microphone\"</strong> in uw instellingen moeten zien."
+    "message": "Als u de volledige lijst met audioapparaten niet ziet in de Teams-instellingen:<br><strong>1)</strong> Schakel de namdv-trans-extensie tijdelijk uit en vernieuw de pagina<br><strong>2)</strong> Sta Teams toegang tot uw microfoon en camera toe wanneer daarom wordt gevraagd<br><strong>3)</strong> Schakel de namdv-trans-extensie opnieuw in en vernieuw de pagina opnieuw<br><strong>4)</strong> Sta namdv-trans toegang tot uw microfoon toe wanneer daarom wordt gevraagd. Nu zou u zowel echte apparaten als <strong>\"namdv-trans Virtual Microphone\"</strong> in uw instellingen moeten zien."
   },
   "jitsiTitle": {
-    "message": "Sokuji voor Jitsi Meet"
+    "message": "namdv-trans voor Jitsi Meet"
   },
   "jitsiGuidance": {
-    "message": "Om Sokuji in Jitsi Meet te gebruiken, open <strong>Settings > Devices</strong> en selecteer <strong>\"Sokuji Virtual Microphone\"</strong> als uw microfoon. Open vervolgens <strong>Advanced audio settings</strong> en <strong>schakel Ruisonderdrukking, Echo-onderdrukking en Automatische versterkingsregeling uit</strong> voor heldere vertaalde audio."
+    "message": "Om namdv-trans in Jitsi Meet te gebruiken, open <strong>Settings > Devices</strong> en selecteer <strong>\"namdv-trans Virtual Microphone\"</strong> als uw microfoon. Open vervolgens <strong>Advanced audio settings</strong> en <strong>schakel Ruisonderdrukking, Echo-onderdrukking en Automatische versterkingsregeling uit</strong> voor heldere vertaalde audio."
   },
   "unsupportedHeadline": {
-    "message": "Sokuji is nog niet beschikbaar op $HOSTNAME$.",
+    "message": "namdv-trans is nog niet beschikbaar op $HOSTNAME$.",
     "placeholders": {
       "hostname": {
         "content": "$1",
@@ -102,7 +102,7 @@
     "message": "Desktop-app downloaden"
   },
   "browserSitesHeading": {
-    "message": "Liever de browser? Sokuji werkt op deze sites — klik om te openen:"
+    "message": "Liever de browser? namdv-trans werkt op deze sites — klik om te openen:"
   },
   "requestSiteLink": {
     "message": "Vraag een site aan"
@@ -114,6 +114,6 @@
     "message": "Dit tabblad kon niet worden gedetecteerd"
   },
   "detectFailBody": {
-    "message": "Ververs de pagina en open Sokuji opnieuw."
+    "message": "Ververs de pagina en open namdv-trans opnieuw."
   }
 }

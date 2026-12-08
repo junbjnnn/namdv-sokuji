@@ -14,9 +14,9 @@ Tighten the OpenAI Translate provider's source-language UX:
 
 ## Motivation
 
-The OpenAI Translate API auto-detects source language, but Sokuji's UX requires the source value for two reasons:
+The OpenAI Translate API auto-detects source language, but namdv-trans's UX requires the source value for two reasons:
 
-- **Participant translation**: when the user enables participant mode, Sokuji opens a second realtime client that translates "their speech" → "our language". For OPENAI_TRANSLATE, "our language" comes from the speaker session's `sourceLanguage` setting. Therefore the value is not cosmetic, and "Auto detect" — which would leave the participant target undefined — is meaningless here.
+- **Participant translation**: when the user enables participant mode, namdv-trans opens a second realtime client that translates "their speech" → "our language". For OPENAI_TRANSLATE, "our language" comes from the speaker session's `sourceLanguage` setting. Therefore the value is not cosmetic, and "Auto detect" — which would leave the participant target undefined — is meaningless here.
 - **Transcript display**: source-language captions get rendered with the language's font/RTL/direction hints.
 
 Currently the source dropdown carries 50+ regional codes inherited from `OpenAIProviderConfig.LANGUAGES`. The translate API operates on coarse codes (no `_BR`/`_CN` distinctions), and the existing dropdown is wider than necessary while missing several languages that the model actually supports (e.g., Dzongkha, Latin, Maori, Yoruba). Aligning the dropdown with the cookbook's exact 75 input languages eliminates both inconsistencies.

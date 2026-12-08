@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Add OpenAI Translate (`gpt-realtime-translate`) as an independent provider in Sokuji, with both WebSocket and WebRTC transports, mirroring the existing OpenAI provider's two-client structure.
+**Goal:** Add OpenAI Translate (`gpt-realtime-translate`) as an independent provider in namdv-trans, with both WebSocket and WebRTC transports, mirroring the existing OpenAI provider's two-client structure.
 
 **Architecture:** New `Provider.OPENAI_TRANSLATE` with its own settings shape, `OpenAITranslateProviderConfig`, and two transport-specific client classes (`OpenAITranslateGAClient` for WebSocket, `OpenAITranslateWebRTCClient` for WebRTC). Conversation modeling uses paired user+assistant `ConversationItem`s so MainPanel renders unchanged. Audio infrastructure (`ModernAudioRecorder`, `ModernAudioPlayer`, `WebRTCAudioBridge`) is reused as-is. Server events (`session.input_transcript.delta`, `session.output_transcript.delta`, `session.output_audio.delta`) drive a pairing state machine with 1.5s silence-based segmentation as fallback for missing `.done` events or `item_id`.
 
@@ -658,10 +658,10 @@ static async validateApiKeyAndFetchModels(apiKey: string, apiHost?: string): Pro
     return { validation: error, models: [] };
   }
 
-  console.info("[Sokuji] [OpenAIClient] Available models:", models);
+  console.info("[namdv-trans] [OpenAIClient] Available models:", models);
 
   const hasRealtimeModel = this.checkRealtimeModelAvailability(models);
-  console.info("[Sokuji] [OpenAIClient] Has realtime model:", hasRealtimeModel);
+  console.info("[namdv-trans] [OpenAIClient] Has realtime model:", hasRealtimeModel);
 
   const filteredModels = this.filterRelevantModels(models);
 
@@ -780,7 +780,7 @@ static async mintTranslationClientSecret(
   // alongside other session metadata. Defensive: log the full response on
   // first failure so we can verify the shape against real API responses.
   if (!data.client_secret) {
-    console.error('[Sokuji] [EphemeralTokenService] Unexpected client_secret response shape:', data);
+    console.error('[namdv-trans] [EphemeralTokenService] Unexpected client_secret response shape:', data);
     throw new Error('Translation client_secret missing from response');
   }
   return typeof data.client_secret === 'string'

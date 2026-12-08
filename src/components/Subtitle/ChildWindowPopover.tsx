@@ -59,7 +59,7 @@ const EDGE_PAD = 8;
 // Off-screen "parking" is not an option — mutter clamps both the initial
 // position and runtime moveTo back onto the screen (measured: a window
 // parked at (-10000, 0) sat at (0, 32), fully visible).
-const POPOVER_PREFIX = 'sokuji-popover:';
+const POPOVER_PREFIX = 'namdv-trans-popover:';
 let popoverSerial = 0;
 
 function setNativeVisibility(name: string, visible: boolean): void {

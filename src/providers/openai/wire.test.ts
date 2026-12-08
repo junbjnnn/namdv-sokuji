@@ -123,9 +123,9 @@ describe("OpenAI Realtime's wire: session.update", () => {
   });
 
   it('sends a chosen noise reduction as its type, the context hints to the models that take them, and reasoning to gpt-realtime-2* alone', () => {
-    const update = sessionUpdate(buildRealtime(AUTO_CTX, { ...REALTIME_DEFAULTS, noiseReduction: 'Far field', transcriptModel: 'gpt-live-transcribe' }, { ...SHARED, words: { entries: [{ written: 'Sokuji' }, { written: 'Kizuna AI' }], background: '' } }) as RealtimeConfig);
+    const update = sessionUpdate(buildRealtime(AUTO_CTX, { ...REALTIME_DEFAULTS, noiseReduction: 'Far field', transcriptModel: 'gpt-live-transcribe' }, { ...SHARED, words: { entries: [{ written: 'namdv-trans' }, { written: 'Kizuna AI' }], background: '' } }) as RealtimeConfig);
     expect(update.session.audio.input.noise_reduction).toEqual({ type: 'far_field' });
-    expect(update.session.audio.input.transcription).toEqual({ model: 'gpt-live-transcribe', languages: ['ja'], keywords: ['Sokuji', 'Kizuna AI'] });
+    expect(update.session.audio.input.transcription).toEqual({ model: 'gpt-live-transcribe', languages: ['ja'], keywords: ['namdv-trans', 'Kizuna AI'] });
     // Through `takesReasoning` itself (`settings.ts`), not a hand-built config: a plain mini and
     // a dated 1.0 snapshot (whose year starts with the same digit as the 2.x family) take none;
     // a 2.x model does.
@@ -147,23 +147,23 @@ describe("OpenAI Realtime's wire: the client's frames", () => {
   });
 
   it('sends typed text as an input item of its own id, and an in-band response by an event id (`OpenAIGAClient.ts:819-867`; choice 10)', () => {
-    expect(textItem('sokuji_text_1', 'Hello there')).toEqual({
+    expect(textItem('namdv_trans_text_1', 'Hello there')).toEqual({
       type: 'conversation.item.create',
-      item: { id: 'sokuji_text_1', type: 'message', role: 'user', content: [{ type: 'input_text', text: 'Hello there' }] },
+      item: { id: 'namdv_trans_text_1', type: 'message', role: 'user', content: [{ type: 'input_text', text: 'Hello there' }] },
     });
-    expect(responseCreate('sokuji_3')).toEqual({ type: 'response.create', event_id: 'sokuji_3', response: { metadata: { request: 'sokuji_3' } } });
-    expect(requestOf({ metadata: { request: 'sokuji_3' } })).toBe('sokuji_3');
+    expect(responseCreate('namdv_trans_3')).toEqual({ type: 'response.create', event_id: 'namdv_trans_3', response: { metadata: { request: 'namdv_trans_3' } } });
+    expect(requestOf({ metadata: { request: 'namdv_trans_3' } })).toBe('namdv_trans_3');
     expect(requestOf({ metadata: null })).toBeUndefined();
     expect(requestOf({ metadata: { request: 3 } })).toBeUndefined();
     expect(requestOf(undefined)).toBeUndefined();
   });
 
   it('sends the drift anchor out of band, as text, with the instructions when there are any, marked as the anchor (ruling 2)', () => {
-    expect(anchorResponse('sokuji_1', 'Translate.')).toEqual({
-      type: 'response.create', event_id: 'sokuji_1',
+    expect(anchorResponse('namdv_trans_1', 'Translate.')).toEqual({
+      type: 'response.create', event_id: 'namdv_trans_1',
       response: { conversation: 'none', output_modalities: ['text'], instructions: 'Translate.', metadata: { purpose: 'anchor' } },
     });
-    expect(anchorResponse('sokuji_2', '').response).not.toHaveProperty('instructions');
+    expect(anchorResponse('namdv_trans_2', '').response).not.toHaveProperty('instructions');
   });
 });
 

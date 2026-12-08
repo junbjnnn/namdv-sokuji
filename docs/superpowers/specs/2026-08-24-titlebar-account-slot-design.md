@@ -245,8 +245,8 @@ registration as a purchase — on the one control whose job is to produce regist
 Reverse the order: lead with what signing up gives, keep bring-your-own-key as the
 fallback, and do not mention money in the first sentence.
 
-- **en**: `Sign up to use Sokuji's built-in translation service — no API key needed. You can also keep using your own provider and key.`
-- **zh_CN**: `注册后即可使用 Sokuji 自带的翻译服务，无需申请任何 API key。也可以继续使用你自己的服务商和密钥。`
+- **en**: `Sign up to use namdv-trans's built-in translation service — no API key needed. You can also keep using your own provider and key.`
+- **zh_CN**: `注册后即可使用 namdv-trans 自带的翻译服务，无需申请任何 API key。也可以继续使用你自己的服务商和密钥。`
 
 All 30 locales are updated. Existing catalogue phrasings are reused where they exist
 (each locale already renders "API key" its own way).
@@ -259,7 +259,7 @@ Step 2 targets `#user-account-section`, which §5 deletes. **Re-pointing it at
 `#provider-section` is not viable**: step 4 already targets that same element
 (`:83`), and two consecutive steps spotlighting one element reads as a bug.
 
-So step 2 is **deleted** and its message — that Sokuji has a built-in service needing
+So step 2 is **deleted** and its message — that namdv-trans has a built-in service needing
 no API key — is folded into step 4's provider copy, which already enumerates the
 provider choices. Basic onboarding goes from 9 steps to 8, and the "Step N" prefixes
 in `onboarding.basic.steps.*.title` renumber accordingly across all 30 locales.
@@ -345,7 +345,7 @@ Three parts, and they ship together:
    feedback is the absence of a warning, which is not feedback.
 3. **Say what to expect.** The popover message names the address and the return trip:
    `Verification e-mail sent. Finish it in your inbox and come back —
-   Sokuji picks it up automatically.`
+   namdv-trans picks it up automatically.`
 
 Part 3's wording is only honest if part 1 ships, which is why they are one change.
 

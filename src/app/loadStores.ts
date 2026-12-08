@@ -14,6 +14,7 @@ import type { ISettingsService } from '../services/interfaces/ISettingsService';
 import { ServiceFactory } from '../services/ServiceFactory';
 import { useProviderStore } from '../stores/providerStore';
 import { useLineUpStore } from '../stores/lineUpStore';
+import { useLlmTranslationStore } from '../stores/llmTranslationStore';
 import { useRoutingStore } from '../stores/routingStore';
 import { useSegmentationStore } from '../stores/segmentationStore';
 import { useTurnModeStore } from '../stores/turnModeStore';
@@ -54,6 +55,7 @@ export async function loadSessionStores(): Promise<void> {
     ['turn mode', () => loadTurnMode(service)],
     ['routing switches', () => useRoutingStore.getState().load()],
     ['punctuation pack', () => useSegmentationStore.getState().refresh()],
+    ['LLM API settings', () => useLlmTranslationStore.getState().load()],
     ['selected provider', () => loadSelectedProvider(service, offered)],
   ];
   await Promise.all(loads.map(async ([what, load]) => {

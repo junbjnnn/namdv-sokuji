@@ -5,7 +5,7 @@ Mock: https://claude.ai/artifact/FGR2Z85T3MasCtph8QGkeP (boards WebOff, Main, We
 
 ## Goal
 
-On Windows, the translation reaches a meeting app through VB-CABLE, a free driver from VB-Audio. Today Sokuji offers to install it with a native dialog at every launch. The Microsoft Store rejected v0.45.5 for that offer (policy 10.2.3.2, Software Bundling). This change does three things:
+On Windows, the translation reaches a meeting app through VB-CABLE, a free driver from VB-Audio. Today namdv-trans offers to install it with a native dialog at every launch. The Microsoft Store rejected v0.45.5 for that offer (policy 10.2.3.2, Software Bundling). This change does three things:
 
 - The website's build keeps a one-click install, but offers it inside the app: once in a modal, and in the Speech settings where the driver is needed.
 - The Store's build never installs anything. It explains where to get VB-CABLE and links to VB-Audio.
@@ -17,8 +17,8 @@ On Windows, the translation reaches a meeting app through VB-CABLE, a free drive
 |---|---|---|
 | R1 | Store vs. website | Option B: the website's build keeps the one-click install; the Store's build only links to VB-Audio. |
 | R2 | Where the offer appears | "2+3": a one-time in-app modal (2), and a prompt under "Translation the other side hears" while that switch is on and VB-CABLE is missing (3). No native dialog at startup. |
-| R3 | Tone | Softer: VB-CABLE is optional, and "Everything else in Sokuji works without it." Localized. |
-| R4 | The success notice | "VB-CABLE is ready…" appears only after an install Sokuji started. It has a × and never hides by itself. It is not persisted. |
+| R3 | Tone | Softer: VB-CABLE is optional, and "Everything else in namdv-trans works without it." Localized. |
+| R4 | The success notice | "VB-CABLE is ready…" appears only after an install namdv-trans started. It has a × and never hides by itself. It is not persisted. |
 | R5 | Release artifacts | Two installers per release, signed in one SignPath request. |
 | R6 | Backend | The pinned download route also serves the Store installer. |
 | R7 | Listing | The Store listing's VB-CABLE sentences change, and the certification notes say the app only links to VB-Audio. |
@@ -40,11 +40,11 @@ On Windows, the translation reaches a meeting app through VB-CABLE, a free drive
   - maker-squirrel always writes `out/make/squirrel.windows/x64`, so a second make overwrites the first.
 - **Updater.** `electron/update-manager.js:219` installs the first `.exe` listed in latest.yml.
 - **Backend.** In sokuji-backend:
-  - `pinnedAssetUrl` serves only `Sokuji-X.Y.Z.Setup.exe` (`src/routes/pinned-download.ts:62-67`).
+  - `pinnedAssetUrl` serves only `namdv-trans-X.Y.Z.Setup.exe` (`src/routes/pinned-download.ts:62-67`).
   - `/api/download/windows` picks the asset ending `.Setup.exe` (`src/index.ts:852`).
-- **Listing.** The Store listing (`~/Desktop/kizunaai/sokuji-store-listing/master_en.json`) says:
-  - "if it is missing, Sokuji offers to install it for you";
-  - "which Sokuji can install with your consent".
+- **Listing.** The Store listing (`~/Desktop/kizunaai/namdv-trans-store-listing/master_en.json`) says:
+  - "if it is missing, namdv-trans offers to install it for you";
+  - "which namdv-trans can install with your consent".
 
 ## Design
 
@@ -158,12 +158,12 @@ New keys under `vbCable.*`. The other side's device name is the `{{mic}}` value,
 | Key | en | zh_CN |
 |---|---|---|
 | title | Let the other side hear the translation | 让对方听到翻译 |
-| body | Meeting apps take the spoken translation through a virtual microphone. On Windows that is VB-CABLE, a free driver from VB-Audio. Everything else in Sokuji works without it. | 会议软件通过虚拟麦克风接收翻译语音。在 Windows 上，这需要 VB-CABLE——VB-Audio 提供的免费驱动。不装它，Sokuji 的其他功能照常可用。 |
+| body | Meeting apps take the spoken translation through a virtual microphone. On Windows that is VB-CABLE, a free driver from VB-Audio. Everything else in namdv-trans works without it. | 会议软件通过虚拟麦克风接收翻译语音。在 Windows 上，这需要 VB-CABLE——VB-Audio 提供的免费驱动。不装它，namdv-trans 的其他功能照常可用。 |
 | install | Install VB-CABLE | 安装 VB-CABLE |
 | about | About VB-CABLE | 了解 VB-CABLE |
 | adminOnce | Windows asks for administrator permission once. | Windows 会请求一次管理员权限。 |
 | installingTitle | Installing VB-CABLE… | 正在安装 VB-CABLE… |
-| installingBody | Approve the Windows prompt, then click "Install Driver" in the VB-CABLE window. Sokuji picks it up as soon as it is installed. | 请在 Windows 的提示中点“是”，然后在 VB-CABLE 的窗口里点 “Install Driver”。装好后 Sokuji 会立刻识别。 |
+| installingBody | Approve the Windows prompt, then click "Install Driver" in the VB-CABLE window. namdv-trans picks it up as soon as it is installed. | 请在 Windows 的提示中点“是”，然后在 VB-CABLE 的窗口里点 “Install Driver”。装好后 namdv-trans 会立刻识别。 |
 | installingBusy | Installing… | 正在安装… |
 | failedTitle | VB-CABLE wasn't installed | VB-CABLE 没有装上 |
 | failedBody | The installation was cancelled or didn't finish. Try again, or install it yourself from VB-Audio's website. | 安装被取消，或者没有完成。可以重试，也可以去 VB-Audio 官网自己安装。 |
@@ -176,7 +176,7 @@ New keys under `vbCable.*`. The other side's device name is the `{{mic}}` value,
 | storeStep3 | Click "Install Driver", then restart your PC. | 点 “Install Driver”，然后重启电脑。 |
 | openWebsite | Open VB-Audio website | 打开 VB-Audio 官网 |
 | checkAgain | Check again | 重新检测 |
-| picksUp | Sokuji picks it up automatically once it is installed. | 装好后 Sokuji 会自动识别。 |
+| picksUp | namdv-trans picks it up automatically once it is installed. | 装好后 namdv-trans 会自动识别。 |
 | notNow | Not now | 以后再说 |
 
 **Rules for the other 28 catalogs:**
@@ -192,7 +192,7 @@ The × uses the existing `common.dismiss`.
 2. Write the marker into the packaged app.
 3. Run `electron-forge make --from-package`.
 4. Check that only the new package contains `resources/distribution.json`; the two installers are the same size, because Setup.exe is padded.
-5. Rename the new Setup to `Sokuji-X.Y.Z-store-installer.exe`.
+5. Rename the new Setup to `namdv-trans-X.Y.Z-store-installer.exe`.
 
 This runs on every Windows build, so a PR exercises it. Only a tag uploads.
 
@@ -209,17 +209,17 @@ This runs on every Windows build, so a PR exercises it. Only a tag uploads.
 
 ### 7. Backend (kizuna-ai-lab/sokuji-backend)
 
-`pinnedAssetUrl` also accepts `Sokuji-X.Y.Z-store-installer.exe` for tag `vX.Y.Z`. Everything else about the route is unchanged. The Store submission's installer URL becomes `https://sokuji.kizuna.ai/api/download/vX.Y.Z/Sokuji-X.Y.Z-store-installer.exe`.
+`pinnedAssetUrl` also accepts `namdv-trans-X.Y.Z-store-installer.exe` for tag `vX.Y.Z`. Everything else about the route is unchanged. The Store submission's installer URL becomes `https://sokuji.kizuna.ai/api/download/vX.Y.Z/Sokuji-X.Y.Z-store-installer.exe`.
 
 ### 8. Listing and certification notes
 
-**Description.** The sentence becomes: "On Windows this uses VB-CABLE, a free virtual audio driver from VB-Audio that you install separately; Sokuji links to it and picks it up automatically."
+**Description.** The sentence becomes: "On Windows this uses VB-CABLE, a free virtual audio driver from VB-Audio that you install separately; namdv-trans links to it and picks it up automatically."
 
 **License terms.** They become: "The VB-CABLE virtual audio driver, which you can install separately for the virtual microphone, is third-party software from VB-Audio under its own license."
 
 Both change in the 29 translations, and the CSV is regenerated.
 
-**Certification notes:** "Sokuji does not install any third-party software. One optional feature, sending the translated voice into meeting apps as a microphone, works when the user has installed the free VB-CABLE driver from VB-Audio. The app only links to vb-audio.com for that. Every other feature works without it."
+**Certification notes:** "namdv-trans does not install any third-party software. One optional feature, sending the translated voice into meeting apps as a microphone, works when the user has installed the free VB-CABLE driver from VB-Audio. The app only links to vb-audio.com for that. Every other feature works without it."
 
 ## Assumptions (made in writing; the owner may overrule)
 
@@ -240,6 +240,6 @@ Both change in the 29 translations, and the CSV is regenerated.
 
 1. Website build, VB-CABLE absent: no dialog at launch; after setup, the modal once; Install → UAC → VB-Audio window → the ready notice in the modal and in Speech; × hides it; it is not back after a restart.
 2. Declining UAC → the failed state; Try again works.
-3. The Store build (the store installer, or `distribution.json` written by hand into `%LocalAppData%\sokuji\app-X.Y.Z\resources`): link and steps, no install button; `install-vbcable` refuses; after an in-app update to the website build, still store.
+3. The Store build (the store installer, or `distribution.json` written by hand into `%LocalAppData%\namdv-trans\app-X.Y.Z\resources`): link and steps, no install button; `install-vbcable` refuses; after an in-app update to the website build, still store.
 4. VB-CABLE present: no modal, no prompt; the field reads "Virtual microphone · CABLE Output (VB-Audio Virtual Cable)".
 5. Smart App Control on: both installers install.

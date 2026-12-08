@@ -7,7 +7,7 @@
 
 ## Context
 
-Issue #231 ("add high-contrast subtitle themes") came from a classroom user (Ray Chow, Youth Night School English group) projecting Sokuji on a large screen under varying lighting. The original email asked for "more background and font color options" and listed four example combinations (white-on-black, black-on-white, dark-blue-on-light, larger high-contrast). The issue draft re-cast the request as a "theme presets" feature with a `presentation` preset that bundles colors with a larger font size.
+Issue #231 ("add high-contrast subtitle themes") came from a classroom user (Ray Chow, Youth Night School English group) projecting namdv-trans on a large screen under varying lighting. The original email asked for "more background and font color options" and listed four example combinations (white-on-black, black-on-white, dark-blue-on-light, larger high-contrast). The issue draft re-cast the request as a "theme presets" feature with a `presentation` preset that bundles colors with a larger font size.
 
 Re-reading the email against the existing UI confirms a simpler diagnosis: the subtitle settings popover already exposes background, source-text, and translation-text color chips, but the source/translation chip palettes contain only light and warm colors. The user can configure three of the four example combinations today; the fourth (white background with dark text) is unreachable because no chip palette includes a dark color. Larger font is tracked separately in [#230](2026-05-14-conversation-font-size-cap-design.md) and is out of scope here.
 

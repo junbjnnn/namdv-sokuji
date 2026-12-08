@@ -190,7 +190,7 @@ const SubtitleBar: React.FC<Props> = ({
                 : <Play size={14} />}
           </button>
         )}
-        <span className="subtitle-bar__logo">Sokuji</span>
+        <span className="subtitle-bar__logo">namdv-trans</span>
         <span className="subtitle-bar__quota" />
       </div>
 

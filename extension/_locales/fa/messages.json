@@ -1,15 +1,15 @@
 {
   "extensionName": {
-    "message": "Sokuji - مترجم جلسات AI"
+    "message": "namdv-trans"
   },
   "extensionDescription": {
     "message": "ترجمه فوری گفتار با هوش مصنوعی برای تمام جلسات ویدیویی. شکستن موانع زبانی با ترجمه صوتی بلادرنگ."
   },
   "popupTitle": {
-    "message": "Sokuji - وب‌سایت‌های پشتیبانی شده"
+    "message": "namdv-trans - وب‌سایت‌های پشتیبانی شده"
   },
-  "openSokuji": {
-    "message": "باز کردن Sokuji"
+  "openNamdvTrans": {
+    "message": "باز کردن namdv-trans"
   },
   "chromeWebStore": {
     "message": "فروشگاه وب کروم"
@@ -17,8 +17,8 @@
   "edgeAddons": {
     "message": "افزونه‌های Edge"
   },
-  "sokujiAvailable": {
-    "message": "✓ Sokuji در $SITE_NAME$ در دسترس است!",
+  "namdvTransAvailable": {
+    "message": "✓ namdv-trans در $SITE_NAME$ در دسترس است!",
     "placeholders": {
       "site_name": {
         "content": "$1",
@@ -27,25 +27,25 @@
     }
   },
   "clickToStart": {
-    "message": "روی \"باز کردن Sokuji\" در زیر کلیک کنید تا ترجمه بلادرنگ را شروع کنید."
+    "message": "روی \"باز کردن namdv-trans\" در زیر کلیک کنید تا ترجمه بلادرنگ را شروع کنید."
   },
   "quickStart": {
     "message": "شروع سریع:"
   },
   "quickStartInstructions": {
-    "message": "در جلسهٔ خود \"Sokuji Virtual Microphone\" را به عنوان میکروفون انتخاب کنید ← شروع به صحبت کنید!"
+    "message": "در جلسهٔ خود \"namdv-trans Virtual Microphone\" را به عنوان میکروفون انتخاب کنید ← شروع به صحبت کنید!"
   },
   "gatherTownTitle": {
-    "message": "Sokuji for Gather Town"
+    "message": "namdv-trans for Gather Town"
   },
   "gatherTownGuidance": {
-    "message": "برای استفاده از Sokuji، <strong>\"Sokuji Virtual Microphone\"</strong> را در تنظیمات میکروفون خود انتخاب کنید."
+    "message": "برای استفاده از namdv-trans، <strong>\"namdv-trans Virtual Microphone\"</strong> را در تنظیمات میکروفون خود انتخاب کنید."
   },
   "wherebyTitle": {
-    "message": "Sokuji for Whereby"
+    "message": "namdv-trans for Whereby"
   },
   "wherebyGuidance": {
-    "message": "برای استفاده از Sokuji، لطفاً <strong>\"Sokuji Virtual Microphone\"</strong> را در تنظیمات میکروفون خود انتخاب کنید و برای عملکرد بهتر <strong>کاهش نویز را غیرفعال کنید</strong>."
+    "message": "برای استفاده از namdv-trans، لطفاً <strong>\"namdv-trans Virtual Microphone\"</strong> را در تنظیمات میکروفون خود انتخاب کنید و برای عملکرد بهتر <strong>کاهش نویز را غیرفعال کنید</strong>."
   },
   "gotIt": {
     "message": "متوجه شدم"
@@ -54,37 +54,37 @@
     "message": "بعداً یادآوری کن"
   },
   "defaultTitle": {
-    "message": "Sokuji"
+    "message": "namdv-trans"
   },
   "defaultGuidance": {
-    "message": "برای استفاده از Sokuji، لطفاً \"Sokuji Virtual Microphone\" را در تنظیمات میکروفون خود انتخاب کنید."
+    "message": "برای استفاده از namdv-trans، لطفاً \"namdv-trans Virtual Microphone\" را در تنظیمات میکروفون خود انتخاب کنید."
   },
   "discordTitle": {
-    "message": "Sokuji for Discord"
+    "message": "namdv-trans for Discord"
   },
   "discordGuidance": {
-    "message": "برای استفاده از Sokuji، لطفاً <strong>\"Sokuji Virtual Microphone\"</strong> را در تنظیمات میکروفون خود انتخاب کنید و برای عملکرد بهتر <strong>سرکوب نویز را در تنظیمات صدای Discord غیرفعال کنید</strong>."
+    "message": "برای استفاده از namdv-trans، لطفاً <strong>\"namdv-trans Virtual Microphone\"</strong> را در تنظیمات میکروفون خود انتخاب کنید و برای عملکرد بهتر <strong>سرکوب نویز را در تنظیمات صدای Discord غیرفعال کنید</strong>."
   },
   "slackTitle": {
-    "message": "Sokuji for Slack"
+    "message": "namdv-trans for Slack"
   },
   "slackGuidance": {
-    "message": "To use Sokuji in Slack Huddles, please <strong>start a Huddle</strong>, then select <strong>\"Sokuji Virtual Microphone\"</strong> in your Video and Mic settings, and <strong>disable Noise Suppression</strong> in Audio & Video preferences for better performance."
+    "message": "To use namdv-trans in Slack Huddles, please <strong>start a Huddle</strong>, then select <strong>\"namdv-trans Virtual Microphone\"</strong> in your Video and Mic settings, and <strong>disable Noise Suppression</strong> in Audio & Video preferences for better performance."
   },
   "teamsTitle": {
-    "message": "Sokuji برای Microsoft Teams"
+    "message": "namdv-trans برای Microsoft Teams"
   },
   "teamsGuidance": {
-    "message": "اگر فهرست کامل دستگاه‌های صوتی را در تنظیمات Teams نمی‌بینید:<br><strong>1)</strong> افزونه Sokuji را به طور موقت غیرفعال کنید و صفحه را بارگیری مجدد کنید<br><strong>2)</strong> هنگام درخواست، به Teams اجازه دسترسی به میکروفون و دوربین خود را بدهید<br><strong>3)</strong> افزونه Sokuji را دوباره فعال کنید و صفحه را مجدداً بارگیری کنید<br><strong>4)</strong> هنگام درخواست، به Sokuji اجازه دسترسی به میکروفون خود را بدهید. اکنون باید هم دستگاه‌های واقعی و هم <strong>\"Sokuji Virtual Microphone\"</strong> را در تنظیمات خود ببینید."
+    "message": "اگر فهرست کامل دستگاه‌های صوتی را در تنظیمات Teams نمی‌بینید:<br><strong>1)</strong> افزونه namdv-trans را به طور موقت غیرفعال کنید و صفحه را بارگیری مجدد کنید<br><strong>2)</strong> هنگام درخواست، به Teams اجازه دسترسی به میکروفون و دوربین خود را بدهید<br><strong>3)</strong> افزونه namdv-trans را دوباره فعال کنید و صفحه را مجدداً بارگیری کنید<br><strong>4)</strong> هنگام درخواست، به namdv-trans اجازه دسترسی به میکروفون خود را بدهید. اکنون باید هم دستگاه‌های واقعی و هم <strong>\"namdv-trans Virtual Microphone\"</strong> را در تنظیمات خود ببینید."
   },
   "jitsiTitle": {
-    "message": "Sokuji for Jitsi Meet"
+    "message": "namdv-trans for Jitsi Meet"
   },
   "jitsiGuidance": {
-    "message": "برای استفاده از Sokuji در Jitsi Meet، <strong>Settings > Devices</strong> را باز کنید و <strong>\"Sokuji Virtual Microphone\"</strong> را به عنوان میکروفون خود انتخاب کنید. سپس <strong>Advanced audio settings</strong> را باز کنید و برای صدای ترجمه‌شده شفاف، <strong>کاهش نویز، حذف اکو و کنترل خودکار بهره را غیرفعال کنید</strong>."
+    "message": "برای استفاده از namdv-trans در Jitsi Meet، <strong>Settings > Devices</strong> را باز کنید و <strong>\"namdv-trans Virtual Microphone\"</strong> را به عنوان میکروفون خود انتخاب کنید. سپس <strong>Advanced audio settings</strong> را باز کنید و برای صدای ترجمه‌شده شفاف، <strong>کاهش نویز، حذف اکو و کنترل خودکار بهره را غیرفعال کنید</strong>."
   },
   "unsupportedHeadline": {
-    "message": "Sokuji هنوز در $HOSTNAME$ در دسترس نیست.",
+    "message": "namdv-trans هنوز در $HOSTNAME$ در دسترس نیست.",
     "placeholders": {
       "hostname": {
         "content": "$1",
@@ -102,7 +102,7 @@
     "message": "دانلود برنامه دسکتاپ"
   },
   "browserSitesHeading": {
-    "message": "مرورگر را ترجیح می‌دهید؟ Sokuji در این سایت‌ها کار می‌کند — برای باز کردن کلیک کنید:"
+    "message": "مرورگر را ترجیح می‌دهید؟ namdv-trans در این سایت‌ها کار می‌کند — برای باز کردن کلیک کنید:"
   },
   "requestSiteLink": {
     "message": "درخواست سایت"
@@ -114,6 +114,6 @@
     "message": "این تب شناسایی نشد"
   },
   "detectFailBody": {
-    "message": "صفحه را بازنشانی کنید و Sokuji را دوباره باز کنید."
+    "message": "صفحه را بازنشانی کنید و namdv-trans را دوباره باز کنید."
   }
 }

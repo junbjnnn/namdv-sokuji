@@ -105,7 +105,7 @@ export class ModernAudioRecorder extends BaseAudioRecorder {
   }
 
   protected getLogPrefix(): string {
-    return '[Sokuji] [ModernAudioRecorder]';
+    return '[namdv-trans] [ModernAudioRecorder]';
   }
 
   protected shouldConnectToDestination(): boolean {

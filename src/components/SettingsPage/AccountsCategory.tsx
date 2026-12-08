@@ -1,7 +1,7 @@
 // src/components/SettingsPage/AccountsCategory.tsx
 //
 // "Accounts and keys": one row per account the user fills in, not per
-// provider: one Kizuna AI sign-in for both hosted providers, one OpenAI key
+// provider: one Cloud AI sign-in for both hosted providers, one OpenAI key
 // for the three OpenAI providers (Plan 4), one row each for the other
 // providers with a key, and the ones that need none. Which provider serves a
 // stage is chosen in "Languages and line-up", never here.
@@ -95,7 +95,7 @@ export function AccountsCategory({ locked, openedBy = null }: CategoryBodyProps)
   const accounts = useMemo<Account[]>(() => {
     const list: Account[] = [];
     const managed = providers.filter((p) => p.kind === 'managed');
-    if (managed.length) list.push({ key: 'kizuna', name: 'Kizuna AI', kind: 'kizuna', serves: managed.map((p) => p.id), guide: managed.find((p) => p.guideUrl)?.guideUrl, icon: KizunaAIIcon });
+    if (managed.length) list.push({ key: 'kizuna', name: 'Cloud AI', kind: 'kizuna', serves: managed.map((p) => p.id), guide: managed.find((p) => p.guideUrl)?.guideUrl, icon: KizunaAIIcon });
     // The accounts that need no key come first (the mock's order), then the providers with a key.
     const local = providers.find((p) => p.id === 'local_inference');
     if (local) {

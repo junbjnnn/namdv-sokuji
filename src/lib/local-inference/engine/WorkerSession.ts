@@ -10,6 +10,9 @@
  * honors TtsEngine's supertonic constraint: the engine awaits its blobs, then
  * `new WorkerSession(...)` creates the worker in the same microtask.
  */
+/** Default upper bound for a worker's `init` → `ready` handshake (2 minutes). */
+export const DEFAULT_WORKER_INIT_TIMEOUT_MS = 120_000;
+
 export interface WorkerSessionOptions {
   /** Create the Worker. Called synchronously in the constructor. */
   makeWorker: () => Worker;
@@ -22,6 +25,8 @@ export interface WorkerSessionOptions {
   /** Worker-level failure: the pre-ready 'error' message, and any onerror
    *  event (pre- or post-ready). Mirrors each engine's `onError` callback. */
   onFatalError?: (message: string) => void;
+  /** Init handshake timeout in ms (default 120_000; pass 0 to disable). */
+  initTimeoutMs?: number;
 }
 
 export class WorkerSession {
@@ -32,6 +37,7 @@ export class WorkerSession {
   private _ready = false;
   private resolveReady: ((msg: any) => void) | null = null;
   private rejectReady: ((err: Error) => void) | null = null;
+  private initTimer: ReturnType<typeof setTimeout> | null = null;
 
   constructor(private readonly opts: WorkerSessionOptions) {
     this.worker = opts.makeWorker();
@@ -40,11 +46,25 @@ export class WorkerSession {
   }
 
   /** Post the init message and resolve when the worker reports 'ready'
-   *  (reject on a pre-ready 'error' message or onerror). */
+   *  (reject on a pre-ready 'error' message, onerror, or init timeout). */
   start(initMessage: object, transfer?: Transferable[]): Promise<any> {
     return new Promise((resolve, reject) => {
       this.resolveReady = resolve;
       this.rejectReady = reject;
+      const timeoutMs = this.opts.initTimeoutMs ?? DEFAULT_WORKER_INIT_TIMEOUT_MS;
+      if (timeoutMs > 0) {
+        this.initTimer = setTimeout(() => {
+          if (this.settled) return;
+          const seconds = Math.round(timeoutMs / 1000);
+          const message = `Model worker initialization timed out after ${seconds}s (device may be out of memory).`;
+          this.clearInitTimer();
+          this.settled = true;
+          this.revokeOnce();
+          this.opts.onFatalError?.(message);
+          this.rejectReady?.(new Error(message));
+          this.tearDownDeadWorker();
+        }, timeoutMs);
+      }
       this.post(initMessage, transfer);
     });
   }
@@ -67,6 +87,7 @@ export class WorkerSession {
 
   dispose(): void {
     if (this.torn) return;
+    this.clearInitTimer();
     // Disposed mid-handshake (e.g. a model switch aborts a still-loading init):
     // settle the pending start() so init() rejects instead of hanging forever —
     // terminating a Worker does not guarantee an onerror event.
@@ -90,6 +111,7 @@ export class WorkerSession {
 
   private handleMessage(msg: any): void {
     if (!this.settled && msg?.type === 'ready') {
+      this.clearInitTimer();
       this.settled = true;
       this._ready = true;
       this.revokeOnce();
@@ -97,6 +119,7 @@ export class WorkerSession {
       return;
     }
     if (!this.settled && msg?.type === 'error') {
+      this.clearInitTimer();
       this.settled = true;
       this.revokeOnce();
       this.opts.onFatalError?.(msg.error);
@@ -110,10 +133,18 @@ export class WorkerSession {
   private handleError(message: string): void {
     this.opts.onFatalError?.(message);
     if (!this.settled) {
+      this.clearInitTimer();
       this.settled = true;
       this.revokeOnce();
       this.rejectReady?.(new Error(message));
       this.tearDownDeadWorker();
+    }
+  }
+
+  private clearInitTimer(): void {
+    if (this.initTimer !== null) {
+      clearTimeout(this.initTimer);
+      this.initTimer = null;
     }
   }
 

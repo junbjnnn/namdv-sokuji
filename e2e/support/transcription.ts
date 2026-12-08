@@ -1,6 +1,6 @@
 import type { Page } from '@playwright/test';
 import { expect } from '@playwright/test';
-import type { Sokuji } from './app';
+import type { namdv-trans } from './app';
 
 /** A sentence the fake transcription returns: what was said, and when in the file. */
 export interface TranscribedSentence {
@@ -68,17 +68,17 @@ type Main = typeof globalThis & { e2eFakes: Fakes };
  * The file transcription service, faked. The app must have been launched with `fakeServices: true`: the service is
  * called from the main process, which the page's network routes do not reach.
  */
-export async function fakeTranscription(sokuji: Sokuji): Promise<FakeTranscription> {
-  const { app } = sokuji;
+export async function fakeTranscription(namdvTrans: NamdvTrans): Promise<FakeTranscription> {
+  const { app } = namdvTrans;
   // The fake of the service the line-up transcribes with: the tests read the same whichever it is.
-  const service = await sokuji.page.evaluate(() => (JSON.parse(localStorage.getItem('settings.lineup') ?? '{}') as { transcription?: string }).transcription ?? '');
+  const service = await namdvTrans.page.evaluate(() => (JSON.parse(localStorage.getItem('settings.lineup') ?? '{}') as { transcription?: string }).transcription ?? '');
   const known = await app.evaluate((_e, id) => {
     const fakes = (globalThis as Partial<Main>).e2eFakes;
     return fakes ? (id in fakes.services ? 'yes' : Object.keys(fakes.services).join(', ')) : null;
   }, service);
   if (known === null) throw new Error('The fakes are not in the main process: launch the app with `fakeServices: true`.');
   if (known !== 'yes') throw new Error(`No fake transcribes for "${service}" (fakes: ${known}). Add one in e2e/support/main/.`);
-  if (service === 'soniox') await sonioxAcceptsKeys(sokuji);
+  if (service === 'soniox') await sonioxAcceptsKeys(namdvTrans);
   // Each runs in the main process, which sees nothing of this file but what is passed (so no shared helper).
   return {
     answerWith: (answer) => app.evaluate((_e, [id, a]) => { (globalThis as Main).e2eFakes.services[id].answerWith(a); }, [service, answer] as const),
@@ -93,12 +93,12 @@ export async function fakeTranscription(sokuji: Sokuji): Promise<FakeTranscripti
 // --- Soniox, the one service with file transcription today -------------------------------------------------------
 // Its key is checked from the page (a temporary key asked for on each region's host), and put in from Settings.
 
-const keysAccepted = new WeakSet<Sokuji>();
+const keysAccepted = new WeakSet<NamdvTrans>();
 /** Soniox takes any key, on the US region; the other regions refuse it, as they do a real US key. Once per app. */
-async function sonioxAcceptsKeys(sokuji: Sokuji) {
-  if (keysAccepted.has(sokuji)) return;
-  keysAccepted.add(sokuji);
-  await sokuji.app.context().route(/^https:\/\/api(\.[a-z]+)?\.soniox\.com\/v1\/auth\/temporary-api-key$/, (route) => {
+async function sonioxAcceptsKeys(namdvTrans: NamdvTrans) {
+  if (keysAccepted.has(namdvTrans)) return;
+  keysAccepted.add(namdvTrans);
+  await namdvTrans.app.context().route(/^https:\/\/api(\.[a-z]+)?\.soniox\.com\/v1\/auth\/temporary-api-key$/, (route) => {
     const us = new URL(route.request().url()).hostname === 'api.soniox.com';
     return route.fulfill(us
       ? { status: 201, contentType: 'application/json', body: JSON.stringify({ api_key: 'e2e-temporary-key', expires_at: new Date(Date.now() + 3_600_000).toISOString() }) }
@@ -109,10 +109,10 @@ async function sonioxAcceptsKeys(sokuji: Sokuji) {
 /**
  * The transcription service's key put in from Settings, as a user does, and checked. Finding the key's region asks
  * every region, and the ones it does not belong to refuse it: the 401s logged while this runs are taken out of
- * `sokuji.errors`, and nothing else.
+ * `namdvTrans.errors`, and nothing else.
  */
-export async function addTranscriptionKey(sokuji: Sokuji, page: Page = sokuji.page) {
-  const before = sokuji.errors.length;
+export async function addTranscriptionKey(namdvTrans: NamdvTrans, page: Page = namdvTrans.page) {
+  const before = namdvTrans.errors.length;
   await page.locator('[data-tour="settings-button"]').click();
   await page.getByRole('navigation').getByRole('button', { name: /^Accounts and keys/ }).click();
   await page.getByRole('group', { name: 'Soniox', exact: true }).getByRole('button', { name: 'Add key' }).click();
@@ -120,7 +120,7 @@ export async function addTranscriptionKey(sokuji: Sokuji, page: Page = sokuji.pa
   await page.getByRole('button', { name: 'Save and find its region' }).click();
   await expect(page.locator('.soniox-key__line')).toContainText(/Key works/, { timeout: 30_000 });
   await page.keyboard.press('Escape');
-  for (let i = sokuji.errors.length - 1; i >= before; i--) if (/status of 401/.test(sokuji.errors[i])) sokuji.errors.splice(i, 1);
+  for (let i = namdvTrans.errors.length - 1; i >= before; i--) if (/status of 401/.test(namdvTrans.errors[i])) namdvTrans.errors.splice(i, 1);
 }
 
 /** The line-up that transcribes with the service that has file transcription. */

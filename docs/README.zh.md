@@ -1,5 +1,5 @@
 <p align="center">
-  <img width="200" src="https://github.com/kizuna-ai-lab/sokuji/raw/main/src/assets/logo.png" alt="Sokuji Logo">
+  <img width="200" src="https://github.com/kizuna-ai-lab/sokuji/raw/main/src/assets/logo.png" alt="namdv-trans Logo">
 </p>
 
 <h3 align="center">实时语音翻译 — 云端或完全离线在您的设备上运行</h3>
@@ -25,16 +25,16 @@
 </p>
 
 <p align="center">
-  <img src="../screenshots/demo.gif" alt="Sokuji 演示：在 Google Meet 中日语⇄英语双向翻译" width="960">
+  <img src="../screenshots/demo.gif" alt="namdv-trans 演示：在 Google Meet 中日语⇄英语双向翻译" width="960">
 </p>
 
 ---
 
-## 为什么选择 Sokuji？
+## 为什么选择 namdv-trans？
 
-由 [Kizuna AI Lab](https://github.com/kizuna-ai-lab) 开发 — 我们利用 AI 打破语言和无障碍壁垒，创造真正的人与人之间的连接。"絆"（Kizuna）在日语中意为"羁绊"，即時（Sokuji）是我们让跨语言实时沟通成为可能的旗舰工具。
+由 [Kizuna AI Lab](https://github.com/kizuna-ai-lab) 开发 — 我们利用 AI 打破语言和无障碍壁垒，创造真正的人与人之间的连接。"絆"（Kizuna）在日语中意为"羁绊"，即時（namdv-trans）是我们让跨语言实时沟通成为可能的旗舰工具。
 
-Sokuji 是一款跨平台实时语音翻译应用，同时支持桌面端和浏览器端。支持**本地推理** — 通过 WASM 和 WebGPU 在设备上运行 ASR、翻译和 TTS，无需 API 密钥，无需昂贵的 GPU，完全离线，隐私完全保护。同时集成 OpenAI、Google Gemini、Palabra.ai、Kizuna AI、豆包 AST 2.0、Soniox 和 OpenAI 兼容 API 等云端服务商。
+namdv-trans 是一款跨平台实时语音翻译应用，同时支持桌面端和浏览器端。支持**本地推理** — 通过 WASM 和 WebGPU 在设备上运行 ASR、翻译和 TTS，无需 API 密钥，无需昂贵的 GPU，完全离线，隐私完全保护。同时集成 OpenAI、Google Gemini、Palabra.ai、Kizuna AI、豆包 AST 2.0、Soniox 和 OpenAI 兼容 API 等云端服务商。
 
 ---
 
@@ -42,7 +42,7 @@ Sokuji 是一款跨平台实时语音翻译应用，同时支持桌面端和浏�
 
 ```mermaid
 graph LR
-    A["🗣️ 你说话<br/>（任意语言）"] --> B["🎙️ Sokuji"]
+    A["🗣️ 你说话<br/>（任意语言）"] --> B["🎙️ namdv-trans"]
     B --> C{"选择其一"}
     C -->|"☁️ 云端"| D["OpenAI · Gemini<br/>Palabra · 豆包..."]
     C -->|"🖥️ 本地"| E["设备端 AI<br/>ASR → 翻译 → TTS<br/>（完全离线，无需 GPU）"]
@@ -77,7 +77,7 @@ https://github.com/user-attachments/assets/f48e2bee-4cad-4b40-b551-8ba59fb5652a
 
 ## 安装
 
-Sokuji 提供**桌面应用**和**浏览器扩展**两种形式 — 功能完全相同，适用范围不同。
+namdv-trans 提供**桌面应用**和**浏览器扩展**两种形式 — 功能完全相同，适用范围不同。
 
 | | 桌面应用 | 浏览器扩展 |
 |---|---|---|
@@ -92,11 +92,11 @@ Sokuji 提供**桌面应用**和**浏览器扩展**两种形式 — 功能完全
 
 | 平台 | 安装包 |
 |----------|---------|
-| Windows | `Sokuji-x.y.z.Setup.exe` |
-| macOS (Apple Silicon) | `Sokuji-x.y.z-arm64.pkg` |
-| macOS (Intel) | `Sokuji-x.y.z-x64.pkg` |
-| Linux (Debian/Ubuntu x64) | `sokuji_x.y.z_amd64.deb` |
-| Linux (Debian/Ubuntu ARM64) | `sokuji_x.y.z_arm64.deb` |
+| Windows | `namdv-trans-x.y.z.Setup.exe` |
+| macOS (Apple Silicon) | `namdv-trans-x.y.z-arm64.pkg` |
+| macOS (Intel) | `namdv-trans-x.y.z-x64.pkg` |
+| Linux (Debian/Ubuntu x64) | `namdv_trans_x.y.z_amd64.deb` |
+| Linux (Debian/Ubuntu ARM64) | `namdv_trans_x.y.z_arm64.deb` |
 
 ### 浏览器扩展
 
@@ -112,7 +112,7 @@ Sokuji 提供**桌面应用**和**浏览器扩展**两种形式 — 功能完全
 <details>
 <summary>以开发者模式安装扩展</summary>
 
-1. 从[发布页面](https://github.com/kizuna-ai-lab/sokuji/releases)下载 `sokuji-extension.zip`
+1. 从[发布页面](https://github.com/kizuna-ai-lab/sokuji/releases)下载 `namdv-trans-extension.zip`
 2. 解压缩文件
 3. 访问 `chrome://extensions/` 并启用"开发者模式"
 4. 点击"加载已解压的扩展程序"并选择解压后的文件夹
@@ -123,7 +123,7 @@ Sokuji 提供**桌面应用**和**浏览器扩展**两种形式 — 功能完全
 
 ```bash
 git clone https://github.com/kizuna-ai-lab/sokuji.git
-cd sokuji && npm install
+cd namdv-trans && npm install
 npm run electron:dev        # 开发模式
 npm run electron:build      # 生产构建
 ```
@@ -134,7 +134,7 @@ npm run electron:build      # 生产构建
 
 ### 本地推理（边缘 AI）
 
-一切在设备上运行 — 无需 API 密钥，无需联网，无需昂贵的 GPU，完全保护隐私。通过 WASM 和 WebGPU，Sokuji 使用您现有的 CPU 和集成显卡即可高效运行。
+一切在设备上运行 — 无需 API 密钥，无需联网，无需昂贵的 GPU，完全保护隐私。通过 WASM 和 WebGPU，namdv-trans 使用您现有的 CPU 和集成显卡即可高效运行。
 
 - **44 个 ASR 模型**（23 个离线 + 10 个流式 + 11 个 WebGPU，包括 Whisper、Cohere Transcribe、Voxtral、Granite Speech）覆盖 99+ 种语言
 - **75 个翻译模型** — Opus-MT 的 69 个语言对 + 6 个多语言 LLM（Qwen 2.5 / 3 / 3.5、Hunyuan-MT 1.5、TranslateGemma）支持 WebGPU

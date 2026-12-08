@@ -1,6 +1,6 @@
 // src/lib/history/file/hostedFile.ts
 //
-// What Kizuna AI's service publishes for a file job in its public pricing table: how long and how large a track may
+// What Cloud AI's service publishes for a file job in its public pricing table: how long and how large a track may
 // be, and what an hour costs, untranslated or translated. The History page reads them before Start, so a recording the
 // service would refuse is never sent, and the price is known first. The estimate is the length at the published rate,
 // not padded (owner, 2026-11-18).

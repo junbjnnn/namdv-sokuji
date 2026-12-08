@@ -147,7 +147,7 @@ this lane.
   int8/b64 fails, FP32 passes. **Teacher-forcing the prefix fixes every variant**: appending
   the tokens of `language Chinese` + `<asr_text>` to the prompt yields the correct transcript
   with int4 and int8 (`results/cpu-int4-forcezh.json`, `cpu-int8-forcezh.json`), and the same
-  for Japanese. Sokuji always knows the source language, so the worker should force the prefix
+  for Japanese. namdv-trans always knows the source language, so the worker should force the prefix
   whenever a source language is selected and fall back to auto only for "auto". This also
   removes the language-ID mistakes a 0.6B model would otherwise make on short utterances.
 - Language ID (when not forced) was right on every clip and can be shown in the UI for free.

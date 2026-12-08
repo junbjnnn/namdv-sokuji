@@ -570,7 +570,7 @@ honest small numbers for `budgetMicroUsd` / `rateUsdPerHour` rather than nulls:
 changing those field types would leak this change into every client.
 
 **The frontend mirrors that floor as literals.**
-`sokuji/src/services/providers/sonioxManagedMinBalance.ts` is import-free by
+`namdv-trans/src/services/providers/sonioxManagedMinBalance.ts` is import-free by
 design — the subtitle window renders the same gate and must not pull the client
 into its bundle — and its test restates the arithmetic. The preview floor lands
 there in the same change, or the gate lies about its 402.

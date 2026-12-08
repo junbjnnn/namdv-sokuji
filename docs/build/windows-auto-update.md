@@ -1,7 +1,7 @@
 # Windows auto-update
 
 The Windows app is installed by Squirrel.Windows (`@electron-forge/maker-squirrel`):
-`%LocalAppData%\Sokuji\Update.exe` beside one `app-<version>\` folder per installed version.
+`%LocalAppData%\namdv-trans\Update.exe` beside one `app-<version>\` folder per installed version.
 In-app updates go through that `Update.exe`, driven by Electron's built-in `autoUpdater`
 (`electron/squirrel-update.js`, wired in `electron/update-manager.js`).
 
@@ -12,11 +12,11 @@ In-app updates go through that `Update.exe`, driven by Electron's built-in `auto
 2. **Download** — the user confirms; `autoUpdater.setFeedURL({ url })` points Squirrel at
    `https://github.com/kizuna-ai-lab/sokuji/releases/latest/download` and
    `autoUpdater.checkForUpdates()` makes `Update.exe` fetch `RELEASES` from there, download the
-   `Sokuji-<version>-full.nupkg` it names, verify the package against the SHA1 and size in
+   `namdv-trans-<version>-full.nupkg` it names, verify the package against the SHA1 and size in
    `RELEASES`, and unpack it into `app-<version>\` **next to** the running version. Squirrel
    reports no byte counts, so the renderer shows an indeterminate "downloading" state.
 3. **Install** — `autoUpdater.quitAndInstall()`: Electron runs
-   `Update.exe --processStartAndWait sokuji.exe` and quits; `--processStartAndWait` waits for its
+   `Update.exe --processStartAndWait namdv-trans.exe` and quits; `--processStartAndWait` waits for its
    parent (this app) to exit before starting the new executable, which is what makes the restart
    safe even when the close handshake holds the quit for a moment. The old `app-<version>\` stays
    until Squirrel's next clean-up, so a failure anywhere leaves the previous version runnable.
@@ -30,20 +30,20 @@ The release workflow uploads `RELEASES` together with the nupkg (`windows-nupkg`
 
 ## What it replaced, and why
 
-Until 0.46.4 the app downloaded the full `Sokuji-<version>.Setup.exe`, opened it, and quit
+Until 0.46.4 the app downloaded the full `namdv-trans-<version>.Setup.exe`, opened it, and quit
 500 ms later. Squirrel's `--install` on an existing install first deletes the whole install
 directory ("Install path … already exists, burning it to the ground"); with the old app still
-exiting it hit a locked `sokuji.exe`, crashed, and left the machine with no app
+exiting it hit a locked `namdv-trans.exe`, crashed, and left the machine with no app
 (`Squirrel-Install.log`, 2026-10-27 02:34 JST). Every update was an uninstall-and-reinstall
 with no fallback, and the download was never verified.
 
 That path still exists as the fallback for a run without `Update.exe` (a development run, or a
 damaged install), now with the download checked against `latest.yml` (size, sha512; a file the
 manifest does not describe is not run) and the installer started by a detached PowerShell only
-after every process under the install root — `sokuji.exe` and the audio helper — has exited. If
+after every process under the install root — `namdv-trans.exe` and the audio helper — has exited. If
 they have not within the bound, it writes `<installer>.launch.log` and exits without installing: a
 blocked update leaves a working app (`electron/update-install-windows.js`). The root it watches is
-`%LocalAppData%\Sokuji`, which is where Setup.exe installs — and first deletes — whatever directory
+`%LocalAppData%\namdv-trans`, which is where Setup.exe installs — and first deletes — whatever directory
 the running copy came from. A second Install click while the helper waits is refused with a
 message, not silently accepted.
 
@@ -52,9 +52,9 @@ message, not silently accepted.
 Every installed 0.46.4 or earlier still runs the **old** updater once, when it updates to the
 first release that carries this change: it downloads that release's `Setup.exe`, opens it and
 quits 500 ms later — the race described above. This repository cannot change shipped clients, so
-that release's notes must say: quit Sokuji completely before confirming the update, and if the
+that release's notes must say: quit namdv-trans completely before confirming the update, and if the
 app is gone afterwards, reinstall it from the website; settings and sign-in survive in
-`%AppData%\Sokuji`. From the next update on, Squirrel's path applies.
+`%AppData%\namdv-trans`. From the next update on, Squirrel's path applies.
 
 ## Testing an unreleased build
 
@@ -64,7 +64,7 @@ the installed app from a shell with that variable, and run Download → Install.
 accepts only a loopback address (`http://127.0.0.1:…` or `http://localhost:…`): Squirrel installs
 whatever the feed's `RELEASES` names, so a packaged app must not take a remote feed from its
 environment; a development run also accepts https. Squirrel writes
-`%LocalAppData%\Sokuji\SquirrelSetup.log`.
+`%LocalAppData%\namdv-trans\SquirrelSetup.log`.
 
 Precondition: the override redirects only the Squirrel **download**. The **check** still reads
 `latest.yml` from the latest GitHub release and offers Download only when that version is newer

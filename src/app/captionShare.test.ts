@@ -123,7 +123,7 @@ describe('caption share controller', () => {
     expect(channels(ipc).slice(before)).toContain('caption-share:state');
   });
 
-  it("opens the present window in Sokuji's UI language", async () => {
+  it("opens the present window in namdv-trans's UI language", async () => {
     const { ipc, controller } = setup();
     await controller.start();
     await controller.openPresent();

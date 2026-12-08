@@ -35,7 +35,7 @@ const portOver = (s: Record<string, (a: unknown) => unknown>, over: Partial<Hist
   get: (_t, name: string) => (over as Record<string, unknown>)[name] ?? (async (a: unknown) => s[name](a)),
 }) as HistoryPort;
 
-beforeEach(() => { dir = mkdtempSync(join(tmpdir(), 'sokuji-import-store-')); store = openHistory({ dir }); });
+beforeEach(() => { dir = mkdtempSync(join(tmpdir(), 'namdv-trans-import-store-')); store = openHistory({ dir }); });
 afterEach(() => { store.close(); rmSync(dir, { recursive: true, force: true }); });
 
 const run = (port: HistoryPort, silent: boolean) => importFile({

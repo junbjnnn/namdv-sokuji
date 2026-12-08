@@ -25,8 +25,8 @@ describe('old hot-word settings no longer appear (OpenAI)', () => {
     const s = { ...REALTIME_DEFAULTS, transcriptModel: 'gpt-live-transcribe', transcriptKeywords: 'OldKeyword' } as RealtimeSettings;
     const without = buildRealtime(SPEAKER, s, SHARED) as RealtimeConfig;
     expect(without.transcription).not.toHaveProperty('keywords');
-    const withWords = buildRealtime(SPEAKER, s, { ...SHARED, words: { entries: [{ written: 'Sokuji' }, { written: 'Sokuji' }], background: '' } }) as RealtimeConfig;
-    expect(withWords.transcription.keywords).toEqual(['Sokuji']);
+    const withWords = buildRealtime(SPEAKER, s, { ...SHARED, words: { entries: [{ written: 'namdv-trans' }, { written: 'namdv-trans' }], background: '' } }) as RealtimeConfig;
+    expect(withWords.transcription.keywords).toEqual(['namdv-trans']);
     expect(JSON.stringify(withWords)).not.toContain('OldKeyword');
   });
 });

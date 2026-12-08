@@ -20,7 +20,7 @@ OpenAI の Realtime API ファミリの中で、**`gpt-realtime-2` だけが受�
 
 通常の chat completions では既に存在していた概念ですが、Realtime API にも降りてきました。しかも段階は 5 つ：`minimal` / `low` / `medium` / `high` / **`xhigh`**。最後の `xhigh` は OpenAI のドキュメント上もあまり目立たず、API リファレンスを読み込まないと気づきにくい存在です。
 
-本記事は、リアルタイム AI 翻訳アプリ **[Sokuji](https://github.com/kizuna-ai-lab/sokuji)** で `gpt-realtime-2` を組み込んだ際にわかった `reasoning.effort` の実装上の注意点と、**Scale AI Labs の AudioMultiChallenge ベンチマーク**に出ている定量データから、各段階の実用的な使い分け方をまとめます。
+本記事は、リアルタイム AI 翻訳アプリ **[namdv-trans](https://github.com/kizuna-ai-lab/sokuji)** で `gpt-realtime-2` を組み込んだ際にわかった `reasoning.effort` の実装上の注意点と、**Scale AI Labs の AudioMultiChallenge ベンチマーク**に出ている定量データから、各段階の実用的な使い分け方をまとめます。
 
 シリーズの第 2 回：
 
@@ -52,7 +52,7 @@ Realtime API では `session.update` の `session.reasoning.effort` として渡
 | 段階 | 想定用途 | レイテンシ感 |
 |------|---------|------------|
 | `minimal` | 反射的応答が要る場合（ゲーム、通訳の即時性最優先） | 最速 |
-| `low` | バランス型。Sokuji の default | 速い |
+| `low` | バランス型。namdv-trans の default | 速い |
 | `medium` | 丁寧訳、整った敬語 | 中程度 |
 | `high` | 専門用語、論理一貫性が要る場面 | やや遅 |
 | `xhigh` | 最高品質。リサーチ、契約書級の通訳 | 遅い |
@@ -77,7 +77,7 @@ if (config.model?.startsWith('gpt-realtime-2') && config.reasoningEffort) {
 
 `startsWith` にしているのは、将来 `gpt-realtime-2-pro` のようなバリエーションが来ても自動的に拾うため。
 
-なお **`gpt-realtime-2` は現時点で WebRTC transport には対応していません**（OpenAI 側のサーバ制限）。WebSocket transport では問題なく動作するので、reasoning.effort を使いたい場合は WebSocket 経由で接続する必要があります。Sokuji の実装でも、上記 gate は WebSocket クライアント（`OpenAIGAClient.ts`）が事実上の対象になっています（WebRTC クライアントにも同じ gate コードが入っていますが、現状 -2 では到達しません）。
+なお **`gpt-realtime-2` は現時点で WebRTC transport には対応していません**（OpenAI 側のサーバ制限）。WebSocket transport では問題なく動作するので、reasoning.effort を使いたい場合は WebSocket 経由で接続する必要があります。namdv-trans の実装でも、上記 gate は WebSocket クライアント（`OpenAIGAClient.ts`）が事実上の対象になっています（WebRTC クライアントにも同じ gate コードが入っていますが、現状 -2 では到達しません）。
 
 ## 罠 ②：GA API の session 構造は Beta から大幅に変わっている
 
@@ -102,7 +102,7 @@ if (config.model?.startsWith('gpt-realtime-2') && config.reasoningEffort) {
 - **`voice` の接続時固定**：途中で voice を切り替えるロジックを書くと no-op になる。エラーは出ないので気づきにくい
 - **`temperature` の不在**：Beta で慣れてると最初に消えてて困る。GA では `reasoning.effort` でコントロールする発想に変わっている
 
-Sokuji ではこの全差分を `OpenAIGAClient.ts` の `sendSessionUpdate` で吸収しています。
+namdv-trans ではこの全差分を `OpenAIGAClient.ts` の `sendSessionUpdate` で吸収しています。
 
 ## 5 段階の実力差：Scale AI Labs の AudioMultiChallenge データ
 
@@ -157,17 +157,17 @@ reasoning なしの素の `gpt-realtime-2` は Gemini 2.5 Flash よりやや低�
 
 ## 翻訳タスクでの使い分け（実用ガイド）
 
-AudioMC は会話的知能のベンチマークなので翻訳特化ではありませんが、Sokuji を 1 ヶ月運用した実感も合わせると、翻訳でも以下のような使い分けが妥当です：
+AudioMC は会話的知能のベンチマークなので翻訳特化ではありませんが、namdv-trans を 1 ヶ月運用した実感も合わせると、翻訳でも以下のような使い分けが妥当です：
 
 | `effort` | 適した翻訳シーン | コメント |
 |----------|----------------|---------|
 | `minimal` | リアルタイム配信通訳、ゲーム実況 | 訳が雑になるが追従性最優先 |
-| `low`（Sokuji default） | Zoom / Meet / Teams での会議翻訳 | レイテンシ・品質・コストのスイートスポット |
+| `low`（namdv-trans default） | Zoom / Meet / Teams での会議翻訳 | レイテンシ・品質・コストのスイートスポット |
 | `medium` | 丁寧訳が要る商談、面接通訳 | 敬語の選択が安定する |
 | `high` | 技術プレゼン、論文の口頭通訳 | 専門用語の整合性が上がる |
 | `xhigh` | 契約交渉、医療通訳など最高品質要 | レイテンシ大、即時性犠牲、コストも高い |
 
-ポイントは **「`xhigh` は遅いが品質代償がはっきり見えるので使い所がある」**ということ。Sokuji でも UI から 5 段階すべて選べるようにしてあります。
+ポイントは **「`xhigh` は遅いが品質代償がはっきり見えるので使い所がある」**ということ。namdv-trans でも UI から 5 段階すべて選べるようにしてあります。
 
 ```ts
 // OpenAIProviderConfig.ts
@@ -176,7 +176,7 @@ private static readonly REASONING_EFFORTS: ReasoningEffort[] = [
 ];
 
 defaults: {
-  reasoningEffort: 'low',  // Sokuji default
+  reasoningEffort: 'low',  // namdv-trans default
   // ...
 }
 ```
@@ -214,7 +214,7 @@ if (config.model?.startsWith('gpt-realtime-2') && config.reasoningEffort) {
 
 `reasoning.effort` 5 段階を整理すると：
 
-1. **`minimal` / `low`** → 即時性重視。Sokuji default は `low`
+1. **`minimal` / `low`** → 即時性重視。namdv-trans default は `low`
 2. **`medium` / `high`** → 丁寧訳・専門用語に効く
 3. **`xhigh`** → AudioMC で +10.84 ポイント、Gemini 2.5 Pro を上回るレベル。実用価値あり
 
@@ -224,7 +224,7 @@ if (config.model?.startsWith('gpt-realtime-2') && config.reasoningEffort) {
 - ✅ GA API の session 構造（output_modalities 単独、voice 固定、temperature 削除など）も同時に意識
 - ✅ 翻訳役で使うときは `tool_choice: 'none'` + `tools: []` でロック
 
-Sokuji（OSS）では UI から 5 段階すべてを切り替えられるので、自分のユースケースで体感したい方はぜひ：
+namdv-trans（OSS）では UI から 5 段階すべてを切り替えられるので、自分のユースケースで体感したい方はぜひ：
 
 - GitHub: https://github.com/kizuna-ai-lab/sokuji
 - Web サイト: https://sokuji.kizuna.ai
@@ -235,7 +235,7 @@ Sokuji（OSS）では UI から 5 段階すべてを切り替えられるので�
 
 ここまで `gpt-realtime-2` の `reasoning.effort` を見てきました。一方、前回扱った `gpt-realtime-translate` は reasoning.effort を持たず、API 設計そのものが翻訳特化です。
 
-第 3 回では **「翻訳目的なら結局どちらを使うべきか」**を、レイテンシ / 言語サポート / コスト / カスタマイズ性 / Sokuji での実運用知見から、ユースケース別の選び方マトリクスとして整理します。
+第 3 回では **「翻訳目的なら結局どちらを使うべきか」**を、レイテンシ / 言語サポート / コスト / カスタマイズ性 / namdv-trans での実運用知見から、ユースケース別の選び方マトリクスとして整理します。
 
 ---
 
@@ -243,4 +243,4 @@ Sokuji（OSS）では UI から 5 段階すべてを切り替えられるので�
 
 - [Scale AI Labs — AudioMultiChallenge Leaderboard](https://labs.scale.com/leaderboard/audiomc)
 - [OpenAI Realtime API documentation](https://platform.openai.com/docs/guides/realtime)
-- [Sokuji on GitHub](https://github.com/kizuna-ai-lab/sokuji)
+- [namdv-trans on GitHub](https://github.com/kizuna-ai-lab/sokuji)

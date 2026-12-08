@@ -101,11 +101,11 @@ export const PalabraAIIcon: React.FC<IconProps> = ({ size = 24, className, style
   );
 };
 
-/** Kizuna AI logo - uses the project's own brand icon (not in LobeHub) */
+/** Cloud AI logo - uses the project's own brand icon (not in LobeHub) */
 export const KizunaAIIcon: React.FC<IconProps> = ({ size = 24, className, style }) => (
   <img
     src={new URL('../../assets/logo.png', import.meta.url).href}
-    alt="Kizuna AI"
+    alt="Cloud AI"
     width={size}
     height={size}
     className={className}
@@ -157,7 +157,7 @@ export const SonioxIcon: React.FC<IconProps> = ({ size = 18, className, style })
 );
 
 /* ------------------------------------------------------------------------ *
- * Kizuna-hosted composites — "Kizuna AI, powered by <vendor>"
+ * Kizuna-hosted composites — "Cloud AI, powered by <vendor>"
  * ------------------------------------------------------------------------ */
 
 /**
@@ -273,7 +273,7 @@ export function kizunaHostedIcon(
 }
 
 
-/** Kizuna AI's notes, written by OpenAI (owner, 2026-11-18): OpenAI's glyph in black on a white plate. */
+/** Cloud AI's notes, written by OpenAI (owner, 2026-11-18): OpenAI's glyph in black on a white plate. */
 export const KizunaOpenAIIcon = kizunaHostedIcon(OpenAIIcon, { plate: true, color: '#000' });
 
 /** Qwen's glyph (@lobehub/icons-static-svg 1.70.0, `qwen-color.svg` / `qwen.svg`, MIT). */

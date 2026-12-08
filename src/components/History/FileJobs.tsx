@@ -5,7 +5,7 @@
 // translate into, with one set of fields), the line that follows the running job and says how it ended, and the
 // choice between a record's transcripts. Each names the service; the stage of the line-up it belongs to
 // is called transcription, as the line-up calls it (B-35). With the user's own key no price is shown (owner, 2026-11-16);
-// through Kizuna AI an estimate is shown, and the running job says when cancelling it is still charged (owner, 2026-11-18).
+// through Cloud AI an estimate is shown, and the running job says when cancelling it is still charged (owner, 2026-11-18).
 import React, { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { X } from 'lucide-react';
@@ -36,9 +36,9 @@ export function myLanguageNow(ui: string): string {
   return source && source !== 'auto' && !source.includes('+') ? baseOf(source) : baseOf(ui);
 }
 
-/** Where to write when a recording is longer than Kizuna AI transcribes at once; an address, never translated. */
+/** Where to write when a recording is longer than Cloud AI transcribes at once; an address, never translated. */
 const SUPPORT_ADDRESS = 'support@kizuna.ai';
-/** The longest recording Kizuna AI transcribes at once as published today, in hours: said when its terms cannot be read. */
+/** The longest recording Cloud AI transcribes at once as published today, in hours: said when its terms cannot be read. */
 const HOSTED_HOURS = 4;
 const HOUR_MS = 3_600_000;
 /** The longest track the service takes, in hours, whole ones without decimals (4, not 4.00); the published four when not known. */
@@ -48,7 +48,7 @@ const hoursOf = (maxAudioMs: number | null) => (maxAudioMs === null ? HOSTED_HOU
 type Fix = { label: string; target: string } | { mail: string };
 
 /**
- * The words of the file panels and the job's line. `hours` is the longest recording Kizuna AI transcribes at once,
+ * The words of the file panels and the job's line. `hours` is the longest recording Cloud AI transcribes at once,
  * said when one is longer (`hoursOf`).
  */
 function useFileTexts(hours: number) {
@@ -62,26 +62,26 @@ function useFileTexts(hours: number) {
       const params = orgNoticeParams(account);
       return noticeText(t, { code, message: code, ...(params ? { params } : {}) });
     };
-    const ownWalletFrozen = t('history.file.blockedFrozen', 'Your Kizuna AI wallet is frozen.');
+    const ownWalletFrozen = t('history.file.blockedFrozen', 'Your Cloud AI wallet is frozen.');
     const blocks: Record<FileJobBlock | 'no-recording', string> = {
       'no-file-service': t('history.file.blockedNotSoniox', 'Files are transcribed only by Soniox. Choose it for transcription in the line-up.'),
       'no-key': t('history.file.blockedNoKey', 'Your Soniox key is not filled in yet.'),
-      'sign-in': t('history.file.blockedSignIn', 'Sign in to Kizuna AI to transcribe files with it.'),
+      'sign-in': t('history.file.blockedSignIn', 'Sign in to Cloud AI to transcribe files with it.'),
       session: t('history.file.blockedSession', 'Available when no session is running.'),
       busy: t('history.file.blockedBusy', 'Another import or transcription is running.'),
       unchecked: t('history.file.blockedUnchecked', 'The transcription service could not be checked. Close this and try again.'),
-      'no-balance': t('history.file.blockedNoBalance', 'Your Kizuna AI balance does not cover this transcription.'),
+      'no-balance': t('history.file.blockedNoBalance', 'Your Cloud AI balance does not cover this transcription.'),
       'wallet-frozen': payer === 'organization' ? orgWords(ORG_WALLET_FROZEN) : ownWalletFrozen,
       // `count` too, so a catalog can give the hours their plural forms.
-      'hosted-too-long': t('history.file.blockedHostedTooLong', 'This recording is longer than Kizuna AI transcribes at once ({{hours}} hours). Contact us and we will help:', { hours, count: hours }),
-      'hosted-unavailable': t('history.file.blockedHostedUnavailable', 'Transcribing files with Kizuna AI is not available yet.'),
+      'hosted-too-long': t('history.file.blockedHostedTooLong', 'This recording is longer than Cloud AI transcribes at once ({{hours}} hours). Contact us and we will help:', { hours, count: hours }),
+      'hosted-unavailable': t('history.file.blockedHostedUnavailable', 'Transcribing files with Cloud AI is not available yet.'),
       'no-recording': t('history.file.blockedNoRecording', 'This record keeps no recording.'),
     };
-    // What to change, as a link to it in Settings (owner, 2026-11-17; B-35): the line-up, the key, or the Kizuna AI
-    // account; for a recording longer than Kizuna AI takes, our address (owner, 2026-11-18): never the user's own key.
+    // What to change, as a link to it in Settings (owner, 2026-11-17; B-35): the line-up, the key, or the Cloud AI
+    // account; for a recording longer than Cloud AI takes, our address (owner, 2026-11-18): never the user's own key.
     const open = (category: 'lineup' | 'accounts', fallback: string) =>
       t('history.file.openSettings', 'Open {{place}}', { place: t(`settingsPage.categories.${category}`, fallback) });
-    // What the Kizuna AI account can change (its sign-in, its balance, its wallet, its organization): the account's row,
+    // What the Cloud AI account can change (its sign-in, its balance, its wallet, its organization): the account's row,
     // as the notes' failures lead there.
     const accountRow: Fix = { label: open('accounts', 'Accounts and keys'), target: 'user-account' };
     const contact: Fix = { mail: SUPPORT_ADDRESS };
@@ -118,7 +118,7 @@ function useFileTexts(hours: number) {
       CANCELLED: t('history.file.failure.CANCELLED', 'Cancelled.'),
       SERVICE: t('history.file.failure.SERVICE', 'Soniox could not transcribe the recording. Try again later.'),
       JOB_RUNNING: t('history.file.failure.JOB_RUNNING', 'Another file is being transcribed on this account. Try again when it has finished.'),
-      // Kizuna AI's refusals once the job runs: a block's words where there is one (the frozen wallet is the user's own:
+      // Cloud AI's refusals once the job runs: a block's words where there is one (the frozen wallet is the user's own:
       // the organization's has its own code), and the organization's in the words a refused session start uses.
       SIGN_IN: blocks['sign-in'],
       NO_BALANCE: blocks['no-balance'],
@@ -153,8 +153,8 @@ function useFileTexts(hours: number) {
       service: t('history.file.service', 'Transcribed by Soniox, with your own key.'),
       // Who pays is said as it is: the organization's balance when it pays, else the user's own.
       serviceHosted: payer === 'organization'
-        ? t('history.file.serviceHostedOrg', "Transcribed by Soniox through Kizuna AI, paid from your organization's balance.")
-        : t('history.file.serviceHosted', 'Transcribed by Soniox through Kizuna AI, paid from your balance.'),
+        ? t('history.file.serviceHostedOrg', "Transcribed by Soniox through Cloud AI, paid from your organization's balance.")
+        : t('history.file.serviceHosted', 'Transcribed by Soniox through Cloud AI, paid from your balance.'),
       // The price set apart from the sentence (first strong isolate … pop directional isolate), so in a right-to-left
       // language its dollar sign stays with its digits; left-to-right text looks the same.
       estimate: (amount: number) => t('history.file.estimate', 'About {{price}}.', { price: `\u2068${usd(amount)}\u2069` }),
@@ -226,7 +226,7 @@ function useBlocked(kind: 'import' | 'transcribe'): { known: boolean } & FileJob
 }
 
 /**
- * For a failure said after the fact: the longest recording Kizuna AI transcribes at once, in hours, from the terms it
+ * For a failure said after the fact: the longest recording Cloud AI transcribes at once, in hours, from the terms it
  * publishes (asked only when `wanted`); the published four when they cannot be read.
  */
 function useHostedHours(wanted: boolean): number {
@@ -244,7 +244,7 @@ function useHostedHours(wanted: boolean): number {
 }
 
 /**
- * Which service transcribes the file and, through Kizuna AI, what the job is estimated to cost: asked again whenever
+ * Which service transcribes the file and, through Cloud AI, what the job is estimated to cost: asked again whenever
  * the options change (a translation is priced higher), shown when there is a figure (none for an import, whose length
  * is not known before it is read). A price asked for other choices is dropped as the new one is asked for, so it is
  * never shown beside these.
@@ -464,7 +464,7 @@ export const FileJobLine: React.FC = () => {
         <p>{job.kind === 'import'
           ? t('history.file.importing', 'Importing “{{name}}”: {{phase}}', { name: job.name ?? '', phase })
           : t('history.file.transcribing', 'Transcribing: {{phase}}', { phase })}</p>
-        {/* Through Kizuna AI, a job Soniox is transcribing is charged even when cancelled (owner, 2026-11-18). */}
+        {/* Through Cloud AI, a job Soniox is transcribing is charged even when cancelled (owner, 2026-11-18). */}
         {job.hosted && job.phase === 'processing' && <p>{texts.cancelCharged}</p>}
         {/* Writing the transcript is the last, short step, and cannot be stopped half way. */}
         {job.phase !== 'writing' && (

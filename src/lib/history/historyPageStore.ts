@@ -50,15 +50,15 @@ export interface FileJob {
   name: string | null;
   phase: ImportPhase;
   /**
-   * Through Kizuna AI's service, which charges the account: set once the job knows its service (false until then).
+   * Through Cloud AI's service, which charges the account: set once the job knows its service (false until then).
    * Cancelled once Soniox is transcribing, such a job is still charged.
    */
   hosted: boolean;
 }
 
 /**
- * Why a file job cannot start now. `unchecked`: the line-up's recognition service, or Kizuna AI's terms for a file job,
- * could not be looked up. Through Kizuna AI: `hosted-unavailable`, its service has no file jobs (yet); `wallet-frozen`,
+ * Why a file job cannot start now. `unchecked`: the line-up's recognition service, or Cloud AI's terms for a file job,
+ * could not be looked up. Through Cloud AI: `hosted-unavailable`, its service has no file jobs (yet); `wallet-frozen`,
  * the paying wallet is frozen; `hosted-too-long`, a kept track is longer or larger than the service takes;
  * `no-balance`, the paying wallet (not an organization's: the service judges that one) holds less than the estimate,
  * or nothing at all for an import.
@@ -67,7 +67,7 @@ export type FileJobBlock = FileRecognitionMissing['missing'] | 'session' | 'busy
   | 'hosted-unavailable' | 'wallet-frozen' | 'hosted-too-long' | 'no-balance';
 
 /**
- * What a panel shows before Start, read once: why the job cannot start (null when it can), whether Kizuna AI's service
+ * What a panel shows before Start, read once: why the job cannot start (null when it can), whether Cloud AI's service
  * would run it, and the longest track that service takes, in ms (null unless its terms were read).
  */
 export interface FileJobCheck {
@@ -92,12 +92,12 @@ export interface FileJobs {
   /** Shared by every page (the app keeps one); a page makes its own when none is given. */
   state?: StoreApi<FileJobState>;
   service(): Promise<FileRecognitionService | FileRecognitionMissing>;
-  /** Kizuna AI's terms for a file job (`fetchHostedFileTerms`): asked for a hosted service only. */
+  /** Cloud AI's terms for a file job (`fetchHostedFileTerms`): asked for a hosted service only. */
   hostedTerms(): Promise<HostedFileTerms | null>;
-  /** The Kizuna AI account as the app last read it: which wallet pays a hosted job, what it holds, whether it is frozen. */
+  /** The Cloud AI account as the app last read it: which wallet pays a hosted job, what it holds, whether it is frozen. */
   account(): AccountState | null;
   /**
-   * Reads the Kizuna AI account again: resolves once `account()` answers what was read, rejects when it could not be
+   * Reads the Cloud AI account again: resolves once `account()` answers what was read, rejects when it could not be
    * read. Asked before a hosted job is refused for money, and after one ends.
    */
   refreshAccount(): Promise<void>;
@@ -181,17 +181,17 @@ export interface HistoryPageActions {
   showTranscript(id: number): Promise<void>;
   /**
    * Why an import or a transcription cannot start now, through which service, and the longest track it takes: from one
-   * read of the service (and, through Kizuna AI, of its terms). A read that fails answers `unchecked`.
+   * read of the service (and, through Cloud AI, of its terms). A read that fails answers `unchecked`.
    */
   fileJobCheck(kind: 'import' | 'transcribe'): Promise<FileJobCheck>;
   /** Why an import or a transcription cannot start now, or null: `fileJobCheck`'s block. */
   fileJobBlocked(kind: 'import' | 'transcribe'): Promise<FileJobBlock | null>;
   /**
-   * What transcribing the open record as `options` say is estimated to cost through Kizuna AI, in USD; null with the
+   * What transcribing the open record as `options` say is estimated to cost through Cloud AI, in USD; null with the
    * user's own key (no price is shown), for an import (its length is not known before it is read), or without the terms.
    */
   fileEstimate(kind: 'import' | 'transcribe', options: FileTranscriptionOptions): Promise<number | null>;
-  /** Kizuna AI's terms for a file job (what it takes at most); null without file jobs, or when it has none or they cannot be read. */
+  /** Cloud AI's terms for a file job (what it takes at most); null without file jobs, or when it has none or they cannot be read. */
   hostedTerms(): Promise<HostedFileTerms | null>;
   /** The languages a file can be transcribed in and translated into: the file service's; none without one; null when the service could not be asked. */
   fileLanguages(): Promise<readonly string[] | null>;
@@ -211,7 +211,7 @@ const codeOf = (error: unknown): string => {
 };
 
 /**
- * Why a job through Kizuna AI cannot start for this account (its wallet read as the main panel's balance gate reads it)
+ * Why a job through Cloud AI cannot start for this account (its wallet read as the main panel's balance gate reads it)
  * or for these tracks: the paying wallet frozen, a track longer or larger than the service takes, or a balance short of
  * the job; null when none of these. An account not known, or still loading, blocks nothing: the service decides.
  */
@@ -286,7 +286,7 @@ export function createHistoryPageStore(
     return job?.kind === 'transcribe' ? job.recordId : null;
   };
   /**
-   * A job through Kizuna AI has ended here, however it ended: the account is read again through the file jobs, as after
+   * A job through Cloud AI has ended here, however it ended: the account is read again through the file jobs, as after
    * a refused session start. After a cancel this can run before the service has ended the job, so the balance read may
    * still count what the job held.
    */
@@ -634,7 +634,7 @@ export function createHistoryPageStore(
         if (jobs.getState().job) return check('busy', hosted);
         if (kind === 'import' && files.sessionRunning()) return check('session', hosted);
         if (!hosted) return check(null);
-        // Through Kizuna AI, nothing starts without its terms: they say how long a recording may be.
+        // Through Cloud AI, nothing starts without its terms: they say how long a recording may be.
         let terms: HostedFileTerms | null;
         try {
           terms = await files.hostedTerms();

@@ -1,5 +1,6 @@
 import {
   AdapterStartError,
+  LegStartError,
   SAMPLE_RATE,
   type Adapter,
   type AdapterEvents,
@@ -9,6 +10,7 @@ import {
   type Ref,
   type StartRequest,
 } from '../../lib/contract/adapter';
+import type { LegName } from '../../lib/conversation/types';
 import { createSentClock, type SentClock } from '../../lib/contract/sentClock';
 import { framePayload } from '../../lib/contract/framePayload';
 import { fillIn, type Punctuator } from '../../lib/conversation/fillIn';
@@ -19,10 +21,27 @@ import { countSkeleton } from '../../lib/segmentation/sealCursor';
 import { gateChars, type SealedChunk } from '../../lib/segmentation/SentenceStream';
 import { DEFAULT_CHUNK_SENTENCES } from '../../lib/segmentation/segmentationMode';
 import type { TurnConnection } from '../../lib/turn/TurnRuntime';
-import { defaultEngines, type AsrInit, type AsrLike, type AsrResult, type LocalEngines, type TranslationLike, type TtsLike, type TtsReady } from './engines';
+import type { DraftTranslator } from '../../lib/llm-translation/chromeTranslator';
+import {
+  createSharedTranslationPair,
+  createSharedTtsPair,
+  defaultEngines,
+  type AsrInit,
+  type AsrLike,
+  type AsrResult,
+  type LocalEngines,
+  type TranslationLike,
+  type TtsLike,
+  type TtsReady,
+} from './engines';
 import { SentenceCut, runtimeOver } from './sentenceCut';
 import { speakTranslation } from './speech';
-import type { LocalInferenceConfig, TtsUnavailableCode } from './config';
+import {
+  canShareTranslationModel,
+  canShareTtsModel,
+  type LocalInferenceConfig,
+  type TtsUnavailableCode,
+} from './config';
 
 /**
  * LocalInference on the new contract (spec: "L0 — the client contract"): ASR,
@@ -45,6 +64,8 @@ interface Job {
   origin: string;
   /** Punctuate the text before translating: per-final and typed-text jobs under a sentences display; never a seal. */
   fill: boolean;
+  /** The quick draft's segment, opened as the job was queued (`openDraft`); null when no draft could be made. */
+  drafted?: Promise<{ ref: Ref; text: string } | null>;
 }
 
 /**
@@ -143,9 +164,30 @@ const BING_ERROR_MESSAGES: Record<string, string> = {
   network: 'Bing Translator is temporarily unavailable.',
 };
 
+/**
+ * The user's LLM API worker tags its errors the same way (`[llm:auth]`, …;
+ * `llm-api-translation.worker.ts`): the cause in a sentence, the service's own
+ * words after it, since only they say which model or quota is wrong.
+ */
+const LLM_ERROR_MESSAGES: Record<string, string> = {
+  auth: 'The LLM API did not accept the key.',
+  rate_limit: 'The LLM API is rate-limiting requests.',
+  model: 'The LLM API does not know this model or URL.',
+  network: 'The LLM API could not be reached.',
+  timeout: 'The LLM API did not answer in time.',
+  cooldown: 'The LLM API failed moments ago.',
+  empty: 'The LLM API answered without a translation.',
+  config: 'The LLM API needs a base URL and a model.',
+};
+
 function humanizeTranslationError(error: unknown): string {
   const raw = error instanceof Error ? error.message : String(error ?? '');
   if (!raw) return 'Translation failed.';
+  const llm = raw.match(/^\[llm:([a-z_]+)\]\s*(.*)$/);
+  if (llm) {
+    const known = LLM_ERROR_MESSAGES[llm[1]] ?? 'The LLM API failed.';
+    return llm[2] && llm[1] !== 'empty' && llm[1] !== 'config' ? `${known} (${llm[2]})` : known;
+  }
   const match = raw.match(/^\[bing:(token|unsupported|network|unknown)\]\s*(.*)$/);
   if (match) {
     const known = BING_ERROR_MESSAGES[match[1]];
@@ -156,15 +198,127 @@ function humanizeTranslationError(error: unknown): string {
   return raw;
 }
 
-export function createLocalInferenceAdapter(engines: LocalEngines = defaultEngines): Adapter<LocalInferenceConfig, LocalCredentials> {
+export interface LocalInferenceAdapter extends Adapter<LocalInferenceConfig, LocalCredentials> {
+  /**
+   * Starts both legs together, sharing a single worker whenever speaker and
+   * participant resolve to the same local multilingual translation model or
+   * the same local TTS model. Eliminates duplicate multi-GB WebGPU models in
+   * Both mode while keeping per-leg ASR and per-leg direction prompts intact.
+   */
+  startBoth(
+    requests: Record<LegName, StartRequest<LocalInferenceConfig, LocalCredentials>>,
+    events: Record<LegName, AdapterEvents>,
+  ): Promise<Record<LegName, AdapterSession>>;
+}
+
+export function createLocalInferenceAdapter(engines: LocalEngines = defaultEngines): LocalInferenceAdapter {
+  const startOne = async (
+    request: StartRequest<LocalInferenceConfig, LocalCredentials>,
+    events: AdapterEvents,
+    legEngines: LocalEngines,
+  ): Promise<AdapterSession> => {
+    if (request.signal.aborted) throw request.signal.reason ?? new Error('aborted');
+    const session = new LocalSession(request, events, legEngines);
+    await session.open();
+    // Once the start has resolved: a start that failed owes no notice.
+    queueMicrotask(() => session.announce());
+    return session;
+  };
+
   return {
-    async start(request, events): Promise<AdapterSession> {
-      if (request.signal.aborted) throw request.signal.reason ?? new Error('aborted');
-      const session = new LocalSession(request, events, engines);
-      await session.open();
-      // Once the start has resolved: a start that failed owes no notice.
-      queueMicrotask(() => session.announce());
-      return session;
+    start(request, events): Promise<AdapterSession> {
+      return startOne(request, events, engines);
+    },
+
+    async startBoth(requests, events): Promise<Record<LegName, AdapterSession>> {
+      const parentSignal = requests.speaker.signal;
+      if (parentSignal.aborted) throw parentSignal.reason ?? new Error('aborted');
+
+      const speakerCfg = requests.speaker.config;
+      const participantCfg = requests.participant.config;
+
+      // Share one multilingual local translation worker when both legs use the same model.
+      let sharedTranslation: [TranslationLike, TranslationLike] | null = null;
+      if (
+        speakerCfg.translation.kind === 'engine' &&
+        participantCfg.translation.kind === 'engine' &&
+        speakerCfg.translation.modelId === participantCfg.translation.modelId &&
+        canShareTranslationModel(speakerCfg.translation.modelId)
+      ) {
+        sharedTranslation = createSharedTranslationPair(engines.translation());
+      }
+
+      // Share one local TTS worker when both legs speak using the same model.
+      let sharedTts: [TtsLike, TtsLike] | null = null;
+      if (
+        speakerCfg.tts &&
+        participantCfg.tts &&
+        speakerCfg.tts.modelId === participantCfg.tts.modelId &&
+        canShareTtsModel(speakerCfg.tts.modelId)
+      ) {
+        sharedTts = createSharedTtsPair(engines.tts());
+      }
+
+      const speakerEngines: LocalEngines = {
+        ...engines,
+        ...(sharedTranslation ? { translation: () => sharedTranslation![0] } : {}),
+        ...(sharedTts ? { tts: () => sharedTts![0] } : {}),
+      };
+      const participantEngines: LocalEngines = {
+        ...engines,
+        ...(sharedTranslation ? { translation: () => sharedTranslation![1] } : {}),
+        ...(sharedTts ? { tts: () => sharedTts![1] } : {}),
+      };
+
+      // Link both legs to a shared start controller so if either leg fails
+      // during open(), the sibling leg is aborted and disposed immediately.
+      const startController = new AbortController();
+      const onParentAbort = () => startController.abort(parentSignal.reason ?? new Error('aborted'));
+      parentSignal.addEventListener('abort', onParentAbort, { once: true });
+
+      const speakerReq: StartRequest<LocalInferenceConfig, LocalCredentials> = {
+        ...requests.speaker,
+        signal: startController.signal,
+      };
+      const participantReq: StartRequest<LocalInferenceConfig, LocalCredentials> = {
+        ...requests.participant,
+        signal: startController.signal,
+      };
+
+      const failureBox: { value: { leg: LegName; error: unknown } | null } = { value: null };
+      const openLeg = async (
+        leg: LegName,
+        req: StartRequest<LocalInferenceConfig, LocalCredentials>,
+        ev: AdapterEvents,
+        legEngines: LocalEngines,
+      ): Promise<AdapterSession | null> => {
+        try {
+          return await startOne(req, ev, legEngines);
+        } catch (error) {
+          if (!failureBox.value) {
+            failureBox.value = { leg, error };
+            startController.abort(error);
+          }
+          return null;
+        }
+      };
+
+      try {
+        const [speaker, participant] = await Promise.all([
+          openLeg('speaker', speakerReq, events.speaker, speakerEngines),
+          openLeg('participant', participantReq, events.participant, participantEngines),
+        ]);
+
+        if (failureBox.value) {
+          await Promise.all([speaker?.stop(), participant?.stop()]);
+          if (parentSignal.aborted) throw parentSignal.reason ?? new Error('aborted');
+          throw new LegStartError(failureBox.value.leg, failureBox.value.error);
+        }
+
+        return { speaker: speaker!, participant: participant! };
+      } finally {
+        parentSignal.removeEventListener('abort', onParentAbort);
+      }
     },
   };
 }
@@ -175,6 +329,12 @@ class LocalSession implements AdapterSession {
   private readonly config: LocalInferenceConfig;
   private readonly asr: AsrLike;
   private readonly translation: TranslationLike | null;
+  /** Chrome's on-device translator for the quick draft (the LLM API, drafts on); null otherwise. */
+  private readonly draft: DraftTranslator | null;
+  /** Drafts are made for this direction: its language pack was there when the session opened. */
+  private draftOn = false;
+  /** Drafts open their segments in job order, one after another; each takes a fraction of a second. */
+  private draftChain: Promise<unknown> = Promise.resolve();
   private tts: TtsLike | null;
   private readonly connectTurn: LocalEngines['turn'];
   private turn: TurnConnection | null = null;
@@ -225,6 +385,7 @@ class LocalSession implements AdapterSession {
     this.asr = engines.asr(this.config.asr);
     this.connectTurn = engines.turn;
     this.translation = this.config.translation.kind === 'engine' ? engines.translation() : null;
+    this.draft = this.config.translation.kind === 'engine' && this.config.translation.draft ? engines.draft?.() ?? null : null;
     this.tts = this.config.tts ? engines.tts() : null;
     this.ttsDeath = new Promise<void>((resolve) => { this.ttsDeathSettle = resolve; });
     const { jobSentences } = this.config;
@@ -276,12 +437,16 @@ class LocalSession implements AdapterSession {
     });
     const { translation } = this;
     if (translation && config.translation.kind === 'engine') {
-      const { modelId } = config.translation;
+      const { modelId, llm } = config.translation;
       inits.push({
         stage: 'translation',
         model: modelId,
-        load: () => translation.init(source, target, modelId),
-        dispose: () => translation.dispose(),
+        load: async () => {
+          // A draft needs the direction's pack on this device; without one, a sentence the LLM API misses goes to Bing.
+          this.draftOn = this.draft ? await this.draft.prepare(source, target) : false;
+          return translation.init(source, target, modelId, llm && { ...llm, fallback: this.draftOn ? 'none' : 'bing' });
+        },
+        dispose: () => { translation.dispose(); this.draft?.dispose(); },
         loaded: () => {
           // A failure no request carries: `translate()` would never settle and the queue would wedge.
           translation.onError = (error) => this.fatal(`Translation stopped: ${error}`);
@@ -470,6 +635,7 @@ class LocalSession implements AdapterSession {
   private disposeEngines(): void {
     this.asr.dispose();
     this.translation?.dispose();
+    this.draft?.dispose();
     this.tts?.dispose();
     this.turn?.release();
     this.turn = null;
@@ -666,8 +832,31 @@ class LocalSession implements AdapterSession {
   }
 
   private enqueue(job: Job): void {
+    if (this.draftOn) job.drafted = this.openDraft(job);
     this.jobs.push(job);
     if (!this.processing) void this.drain();
+  }
+
+  /**
+   * The quick draft, at once and outside the serial queue: Chrome's on-device translation opens the job's translation
+   * segment, and the LLM API's answer replaces its text when the queue reaches the job (`run`). Chained, so segments
+   * open in job order.
+   */
+  private openDraft(job: Job): Promise<{ ref: Ref; text: string } | null> {
+    const { draft } = this;
+    if (!draft) return Promise.resolve(null);
+    const { source, target } = this.request.context.direction;
+    const step = this.draftChain.then(async () => {
+      const text = await draft.translate(job.text, source, target);
+      if (!text || this.ended) return null;
+      const ref = this.nextRef++;
+      this.emit('segmentOpened', { ref, side: 'translation', origin: job.origin });
+      this.emit('segmentText', { ref, text });
+      this.frame('in', 'local.translation.draft', { sourceText: job.text, draft: text });
+      return { ref, text };
+    }).catch(() => null);
+    this.draftChain = step;
+    return step;
   }
 
   /**
@@ -686,15 +875,21 @@ class LocalSession implements AdapterSession {
     }
   }
 
-  /** One job: its translation segment opens, carries the text, is spoken, and closes. A failure costs this job only. */
+  /**
+   * One job: its translation segment opens, carries the text, is spoken, and closes. A failure costs this job only.
+   * With a quick draft the segment is already open: the translation replaces the draft's text, or the draft stays when
+   * there is none (the LLM API too slow or failing), and what is spoken is what stays.
+   */
   private async run(job: Job): Promise<void> {
     try {
-      const text = await this.translated(job);
+      const translatedText = await this.translated(job);
+      const drafted = job.drafted ? await job.drafted : null;
+      const text = translatedText ?? drafted?.text;
       if (text === undefined || this.ended) return;
-      const ref = this.nextRef++;
-      this.emit('segmentOpened', { ref, side: 'translation', origin: job.origin });
+      const ref = drafted?.ref ?? this.nextRef++;
+      if (!drafted) this.emit('segmentOpened', { ref, side: 'translation', origin: job.origin });
       try {
-        this.emit('segmentText', { ref, text });
+        if (text !== drafted?.text) this.emit('segmentText', { ref, text });
         await this.speak(ref, text);
       } finally {
         this.emit('segmentClosed', { ref, origin: job.origin });
@@ -738,10 +933,21 @@ class LocalSession implements AdapterSession {
       const userMessage = humanizeTranslationError(error);
       this.frame('in', 'local.pipeline.error', { error: message, userMessage });
       if (isDeviceLost(message)) { this.fatal(`The GPU device was lost: ${message}`); return undefined; }
+      // A quick draft on screen stays as this sentence's translation: said as a fallback, not a failure.
+      if (job.drafted && await job.drafted) {
+        if (!this.ended) this.emit('degraded', { code: 'translation_fallback', message: `${userMessage} The quick translation stays.`, cause: error });
+        return undefined;
+      }
       this.emit('degraded', { code: 'translation_failed', message: userMessage, cause: error });
       return undefined;
     }
     if (this.ended || !result.translatedText) return undefined;
+    // The user's LLM API was too slow or failed: Bing translated this sentence. Said once per window (L1), not per sentence.
+    if (result.fallback) {
+      const why = result.fallback.reason === 'timeout' ? 'did not answer in time'
+        : result.fallback.reason === 'cooldown' ? 'failed moments ago' : `failed (${result.fallback.reason})`;
+      this.emit('degraded', { code: 'translation_fallback', message: `The LLM API ${why}, so Bing translated.` });
+    }
     this.frame('in', 'local.translation.end', {
       sourceText: text,
       translatedText: result.translatedText,

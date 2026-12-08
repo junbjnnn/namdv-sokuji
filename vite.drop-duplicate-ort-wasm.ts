@@ -2,7 +2,7 @@ import type { Plugin } from 'vite'
 
 /**
  * Rollup emits hashed ort-wasm-*.wasm assets because onnxruntime-web uses
- * `new URL('...wasm', import.meta.url)`. Sokuji's workers set ORT's
+ * `new URL('...wasm', import.meta.url)`. namdv-trans's workers set ORT's
  * `wasmPaths` to the canonical files under wasm/ort/, so those emitted assets
  * are unreachable duplicates of files copied from public/wasm/ort/.
  */

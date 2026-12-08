@@ -2,7 +2,7 @@
  * Soniox real-time TTS WebSocket wire component.
  *
  * Protocol-only: knows the Soniox TTS wire protocol and nothing about STT,
- * IClient or Sokuji semantics. Deliberately decoupled — it consumes a
+ * IClient or namdv-trans semantics. Deliberately decoupled — it consumes a
  * (text, language) event stream from ANY source, which is the seam for
  * future cross-provider composition (e.g. another STT → Soniox TTS).
  *

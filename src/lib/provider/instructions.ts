@@ -9,7 +9,8 @@
  * never moves or deletes it (spec: "Persisted settings that move").
  * Pure: no store, no React.
  */
-import type { MigrationInputs } from './types';
+import type { MigrationInputs, SessionWords } from './types';
+import { formatGlossaryPrompt } from '../words/forService';
 
 export interface InstructionsSettings {
   /** Quick (true): `INSTRUCTIONS_TEMPLATE`, filled with the direction's language names. Advanced (false): the two prompts below. */
@@ -138,9 +139,14 @@ export function migrateInstructions(stored: Readonly<Record<string, unknown>>, l
  * direction's English names; Advanced reads the user's prompt, and for the
  * participant's direction Other's prompt when it is not blank.
  */
-export function resolveInstructions(s: InstructionsSettings, o: { participant: boolean; source: string; target: string }): string {
-  if (s.useTemplateMode) {
-    return INSTRUCTIONS_TEMPLATE.replace(/\{\{SOURCE_LANGUAGE\}\}/g, o.source).replace(/\{\{TARGET_LANGUAGE\}\}/g, o.target);
-  }
-  return o.participant ? s.participantSystemInstructions.trim() || s.systemInstructions : s.systemInstructions;
+export function resolveInstructions(
+  s: InstructionsSettings,
+  o: { participant: boolean; source: string; target: string; words?: SessionWords },
+): string {
+  const base = s.useTemplateMode
+    ? INSTRUCTIONS_TEMPLATE.replace(/\{\{SOURCE_LANGUAGE\}\}/g, o.source).replace(/\{\{TARGET_LANGUAGE\}\}/g, o.target)
+    : (o.participant ? s.participantSystemInstructions.trim() || s.systemInstructions : s.systemInstructions);
+  const glossaryBlock = formatGlossaryPrompt(o.words);
+  if (!glossaryBlock) return base;
+  return base.trim() ? `${base.trimEnd()}\n\n${glossaryBlock}` : glossaryBlock;
 }

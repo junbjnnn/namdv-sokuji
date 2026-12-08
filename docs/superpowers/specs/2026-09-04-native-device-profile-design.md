@@ -58,7 +58,7 @@ Three things this buys:
 3. **No per-rung "acceleration path" field, no kernel micro-benchmark.** Both were the
    first draft of this design and both failed review against the pinned ggml
    (v0.22.0) and this fleet:
-   - CPU: `ggml_get_type_traits_cpu(type)->vec_dot` is non-NULL for every type Sokuji
+   - CPU: `ggml_get_type_traits_cpu(type)->vec_dot` is non-NULL for every type namdv-trans
      publishes (SIMD vs scalar is an `#ifdef` inside each function), and the symbol
      lives in the dlopen'd CPU module (`GGML_BACKEND_DL=ON`), not in anything
      `libsokuji_native` links. CPU is bandwidth-bound; the existing rule "no GPU →
@@ -208,7 +208,7 @@ Three things this buys:
   (`planner.py:183`) under namespaces `""`, `"tps:"`, `"tts:"`, written by
   `accel._measure` (511-532) and **read** by `planner._resolve_model` and
   `resolve_translate`'s `_tps`, stored as a flat `{key: float}` file in
-  `~/.cache/sokuji-sidecar/accel-bench.json` by `bench_load() -> dict` /
+  `~/.cache/namdv-trans-sidecar/accel-bench.json` by `bench_load() -> dict` /
   `bench_save(cache)` (490-509) with a plain `open(path, "w")`. `_h_hardware_info`
   (731) returns `gpus[]` as `{vendor, name, vramMb}` plus the four `_engine_identity`
   fields; `wire_schema.json` pins each message's **top-level** required and optional

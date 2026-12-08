@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** The Sokuji desktop app serves its live conversation over the local network so people on the same network read the captions and translations in a browser, on a phone or a laptop.
+**Goal:** The namdv-trans desktop app serves its live conversation over the local network so people on the same network read the captions and translations in a browser, on a phone or a laptop.
 
 **Architecture:** A share publisher in the host renderer mirrors the conversation view into `ViewerEntry` patches and sends them over IPC; a Node `http` server in the Electron main process keeps the shared conversation and pushes it to viewers with Server-Sent Events; the viewer and projector pages are a second Vite input (`viewer.html`), a small React app that loads nothing from outside the host.
 
@@ -30,7 +30,7 @@
 1. **A phone wakes up and reconnects.** The new `snapshot` must replace the page's entries, not append duplicates. Test: Task 10, "a snapshot after entries replaces them".
 2. **A line the viewer already has changes** (partial → final, rows re-cut). The `upsert` of a known id replaces it in place and order stays by `t`. Test: Task 10, "an upsert of a known id replaces it".
 3. **The host changes the language pair while sharing.** A viewer whose chosen language is no longer in the pair falls back to both languages, target first. Tests: Task 10 `validChoice`, Task 11 wiring.
-4. **Someone types the computer's name** (`http://DESKTOP-ABC:7788`) instead of the IP. They get a 403 with a sentence telling them to use the address Sokuji shows, not a blank page. Test: Task 4.
+4. **Someone types the computer's name** (`http://DESKTOP-ABC:7788`) instead of the IP. They get a 403 with a sentence telling them to use the address namdv-trans shows, not a blank page. Test: Task 4.
 5. **macOS: the main window is closed and reopened from the dock** while sharing is off. IPC handlers stay registered once, and status pushes go to the new window. Test: Task 5.
 
 ## Execution and reporting
@@ -130,7 +130,7 @@ describe('request predicates', () => {
     for (const host of ['192.168.1.23:7788', '127.0.0.1:7788', 'localhost:7788', 'localhost', '[::1]:7788', '10.0.0.5']) {
       expect(core.hostAllowed(host), host).toBe(true);
     }
-    for (const host of ['DESKTOP-ABC:7788', 'evil.example.com:7788', 'sokuji.local:7788', '', undefined, '[nope]:1']) {
+    for (const host of ['DESKTOP-ABC:7788', 'evil.example.com:7788', 'namdv-trans.local:7788', '', undefined, '[nope]:1']) {
       expect(core.hostAllowed(host), String(host)).toBe(false);
     }
   });
@@ -629,7 +629,7 @@ describe('viewer strings', () => {
   it('builds a t for the browser languages', () => {
     const { t, catalog } = viewerT(['en-US']);
     expect(catalog).toBe('en');
-    expect(t('viewer.title')).toBe('Sokuji captions');
+    expect(t('viewer.title')).toBe('namdv-trans captions');
   });
 });
 ```
@@ -645,7 +645,7 @@ Add this as the last top-level key of the file (keep its 2-space indentation and
 
 ```json
   "viewer": {
-    "title": "Sokuji captions",
+    "title": "namdv-trans captions",
     "connecting": "Connecting…",
     "original": "Original",
     "enter": {
@@ -703,7 +703,7 @@ Add this as the last top-level key of the file (keep its 2-space indentation and
     },
     "shortcuts": "+ − text size · B both languages · F full screen · End back to live",
     "transcript": {
-      "header": "Sokuji captions, saved {{time}}"
+      "header": "namdv-trans captions, saved {{time}}"
     },
     "present": {
       "title": "Read the captions on your phone or computer",
@@ -715,7 +715,7 @@ Add this as the last top-level key of the file (keep its 2-space indentation and
       "sameNetwork": "This address only opens on the same network",
       "watching": "Watching: {{count}}",
       "fullscreen": "Full screen",
-      "windowTitle": "Sokuji projector page",
+      "windowTitle": "namdv-trans projector page",
       "ended": "Sharing has ended"
     }
   }
@@ -807,7 +807,7 @@ Expected: PASS (the locale lockstep test included).
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="referrer" content="no-referrer" />
-    <title>Sokuji</title>
+    <title>namdv-trans</title>
   </head>
   <body>
     <div id="root"></div>
@@ -1056,7 +1056,7 @@ describe('caption share server', () => {
     const { port } = await server.start(STATE);
     const res = await get(port, '/', `DESKTOP-ABC:${port}`);
     expect(res.status).toBe(403);
-    expect(res.body).toMatch(/address Sokuji shows/);
+    expect(res.body).toMatch(/address namdv-trans shows/);
     expect(res.body).toMatch(/192\.168\.1\.23/);
   });
 
@@ -1161,7 +1161,7 @@ const core = require('./caption-share-core.js');
 
 const PORTS = Array.from({ length: 10 }, (_, i) => 7788 + i);
 const HEARTBEAT_MS = 15_000;
-const WRONG_HOST = 'Open the address Sokuji shows. It starts with http:// and a number such as 192.168.1.23.';
+const WRONG_HOST = 'Open the address namdv-trans shows. It starts with http:// and a number such as 192.168.1.23.';
 
 function listen(server, port) {
   return new Promise((resolve, reject) => {
@@ -1805,7 +1805,7 @@ function setupCaptionShare({
     presentWindow = new BrowserWindow({
       width: 1100,
       height: 700,
-      title: 'Sokuji',
+      title: 'namdv-trans',
       backgroundColor: '#111111',
       autoHideMenuBar: true,
       webPreferences: { contextIsolation: true, nodeIntegration: false, sandbox: true },
@@ -2656,7 +2656,7 @@ Expected: FAIL, modules not found.
 /**
  * The host side of LAN caption sharing (spec 2026-10-04 §7.4): what the
  * panel shows. Nothing here is persisted (decision 9): every option is gone
- * when Sokuji quits, and sharing is off at every launch.
+ * when namdv-trans quits, and sharing is off at every launch.
  */
 import { create } from 'zustand';
 import type { ShareStatus, WifiHint } from '../lib/share/types';
@@ -2937,7 +2937,7 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
     "buttonActive": "Sharing captions: {{count}} watching",
     "intro": "Let people on the same network read the captions and translations here on their phones or computers.",
     "enable": "Share captions",
-    "firewallNote": "Windows may ask whether Sokuji can use the network. Choose Private networks.",
+    "firewallNote": "Windows may ask whether namdv-trans can use the network. Choose Private networks.",
     "address": "Address",
     "copy": "Copy",
     "copied": "Copied",
@@ -2960,7 +2960,7 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
     "openPresent": "Open projector page",
     "stop": "Stop sharing",
     "stopNote": "Viewers' pages will show that sharing has ended.",
-    "warnNoViewers": "Two minutes in and no device has connected. This network may keep devices from reaching each other (guest Wi‑Fi and some company networks do), or a firewall may be blocking Sokuji. Check that everyone is on the same network as this computer, allow Sokuji on private networks in Windows, or use a phone hotspot or your own router.",
+    "warnNoViewers": "Two minutes in and no device has connected. This network may keep devices from reaching each other (guest Wi‑Fi and some company networks do), or a firewall may be blocking namdv-trans. Check that everyone is on the same network as this computer, allow namdv-trans on private networks in Windows, or use a phone hotspot or your own router.",
     "warnAddressChanged": "The network changed. The address is now {{address}}: send the link again or reopen the projector page.",
     "errorPortsBusy": "Could not start sharing: ports 7788–7797 are all in use.",
     "errorListen": "Could not start sharing: {{reason}}"
@@ -3263,7 +3263,7 @@ const CaptionSharePanel: React.FC = () => {
         <p className="caption-share-panel__intro">{t('captionShare.intro', 'Let people on the same network read the captions and translations here on their phones or computers.')}</p>
         <ToggleSwitch checked={false} onChange={() => void start()} label={t('captionShare.enable', 'Share captions')} disabled={busy} />
         {platform() === 'win32' && !firewallNoteSeen && (
-          <p className="caption-share-panel__note">{t('captionShare.firewallNote', 'Windows may ask whether Sokuji can use the network. Choose Private networks.')}</p>
+          <p className="caption-share-panel__note">{t('captionShare.firewallNote', 'Windows may ask whether namdv-trans can use the network. Choose Private networks.')}</p>
         )}
         {error && (
           <StatusMessage variant="error">
@@ -5075,7 +5075,7 @@ describe('PresentApp', () => {
     expect(screen.getByRole('img', { name: 'http://192.168.1.23:7788/' })).toBeTruthy();
     expect(screen.getByText('Watching: 12')).toBeTruthy();
     expect(screen.queryByText(/^Join the Wi/)).toBeNull();
-    expect(document.title).toBe('Sokuji projector page');
+    expect(document.title).toBe('namdv-trans projector page');
   });
 
   it('adds the Wi-Fi step with name, password and its own QR code', () => {
@@ -5319,7 +5319,7 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
     "buttonActive": "正在分享字幕：{{count}} 台设备在看",
     "intro": "让同一个网络里的人用手机或电脑看这里的字幕和译文。",
     "enable": "开启分享",
-    "firewallNote": "开启后 Windows 可能会问是否允许 Sokuji 访问网络，请选「专用网络」。",
+    "firewallNote": "开启后 Windows 可能会问是否允许 namdv-trans 访问网络，请选「专用网络」。",
     "address": "地址",
     "copy": "复制",
     "copied": "已复制",
@@ -5337,13 +5337,13 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
     "openPresent": "打开投屏页",
     "stop": "结束分享",
     "stopNote": "结束后，听众的页面显示「分享已结束」。",
-    "warnNoViewers": "开了 2 分钟，还没有设备连上。这个网络可能把设备互相隔离了（访客 Wi‑Fi、部分公司网络会这样），也可能是防火墙拦住了。可以试试：确认大家和这台电脑连的是同一个网络；在 Windows 上允许 Sokuji 访问专用网络；或者改用手机热点、自带的路由器。",
+    "warnNoViewers": "开了 2 分钟，还没有设备连上。这个网络可能把设备互相隔离了（访客 Wi‑Fi、部分公司网络会这样），也可能是防火墙拦住了。可以试试：确认大家和这台电脑连的是同一个网络；在 Windows 上允许 namdv-trans 访问专用网络；或者改用手机热点、自带的路由器。",
     "warnAddressChanged": "网络变了，地址已经换成 {{address}}，请重新发链接或重新投屏。",
     "errorPortsBusy": "没能开启分享：端口 7788–7797 都被占用了。",
     "errorListen": "没能开启分享：{{reason}}"
   },
   "viewer": {
-    "title": "Sokuji 字幕",
+    "title": "namdv-trans 字幕",
     "connecting": "正在连接…",
     "original": "原文",
     "enter": {
@@ -5375,7 +5375,7 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
       "aiNote": "字幕由 AI 生成，仅供参考。"
     },
     "shortcuts": "+ − 字号 · B 双语 · F 全屏 · End 回到当前",
-    "transcript": { "header": "Sokuji 字幕，保存于 {{time}}" },
+    "transcript": { "header": "namdv-trans 字幕，保存于 {{time}}" },
     "present": {
       "title": "用手机或电脑看字幕",
       "step1": "连上 Wi‑Fi",
@@ -5386,7 +5386,7 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
       "sameNetwork": "这个地址只在同一个网络里打得开",
       "watching": "在看：{{count}}",
       "fullscreen": "全屏",
-      "windowTitle": "Sokuji 投屏页",
+      "windowTitle": "namdv-trans 投屏页",
       "ended": "分享已结束"
     }
   }
@@ -5396,7 +5396,7 @@ The catalogs are written by `sync-locale-keys.mjs` with expanded objects; keep e
 
 - [ ] **Step 2: Translate the other 28 catalogs**
 
-For each remaining id, replace the English placeholder values under `captionShare` and `viewer` with natural translations. Rules: keep every `{{placeholder}}` exactly; keep "Sokuji", "Wi‑Fi", ".txt", "app", the key symbols in `viewer.shortcuts` (`+ −`, `B`, `F`, `End`) and the port range `7788–7797`; no empty strings; follow the tone of the same catalog's existing `subtitle.*` and `mainPanel.*` strings. `zh_TW` uses Traditional Chinese with Taiwan wording (e.g. 「字幕」「設定」「網路」「複製」).
+For each remaining id, replace the English placeholder values under `captionShare` and `viewer` with natural translations. Rules: keep every `{{placeholder}}` exactly; keep "namdv-trans", "Wi‑Fi", ".txt", "app", the key symbols in `viewer.shortcuts` (`+ −`, `B`, `F`, `End`) and the port range `7788–7797`; no empty strings; follow the tone of the same catalog's existing `subtitle.*` and `mainPanel.*` strings. `zh_TW` uses Traditional Chinese with Taiwan wording (e.g. 「字幕」「設定」「網路」「複製」).
 
 - [ ] **Step 3: Verify**
 

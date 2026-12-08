@@ -14,7 +14,7 @@ published: false
 
 https://github.com/kizuna-ai-lab/sokuji
 
-**Sokuji** はリアルタイムAI翻訳アプリです。OpenAI や Gemini などのクラウドAPIに加え、ローカル推論モードではブラウザ内で ASR → 翻訳 → TTS のパイプライン全体をオフラインで実行できます。
+**namdv-trans** はリアルタイムAI翻訳アプリです。OpenAI や Gemini などのクラウドAPIに加え、ローカル推論モードではブラウザ内で ASR → 翻訳 → TTS のパイプライン全体をオフラインで実行できます。
 
 本記事はシリーズの第1回です：
 
@@ -518,7 +518,7 @@ https://huggingface.co/datasets/jiangzhuo9357/sherpa-onnx-asr-models/resolve/mai
 
 RTF（Real-Time Factor）は処理時間と音声長の比率で、1.0 未満であればリアルタイムより高速に処理できていることを意味します。Moonshine Tiny は RTF 0.058 と、音声の約17倍の速度で認識を完了しています。
 
-上記は代表的なモデルの結果です。Sokuji では Whisper、Paraformer、NeMo、Zipformer など **20以上のオフラインASRモデル**に対応しています。他のモデルのパフォーマンスは、[ASR デモページ](https://huggingface.co/spaces/jiangzhuo9357/sherpa-onnx-asr-demos)や [Sokuji](https://github.com/kizuna-ai-lab/sokuji) でお手元のブラウザで実際にお試しいただけます。
+上記は代表的なモデルの結果です。namdv-trans では Whisper、Paraformer、NeMo、Zipformer など **20以上のオフラインASRモデル**に対応しています。他のモデルのパフォーマンスは、[ASR デモページ](https://huggingface.co/spaces/jiangzhuo9357/sherpa-onnx-asr-demos)や [namdv-trans](https://github.com/kizuna-ai-lab/sokuji) でお手元のブラウザで実際にお試しいただけます。
 
 - ネットワーク遅延なし、プライバシーも完全に保護
 
@@ -575,9 +575,9 @@ Push-to-Talk モードでは、ボタンを離した瞬間に VAD に未処理�
 
 ---
 
-## Sokuji を試してみる
+## namdv-trans を試してみる
 
-**Sokuji** は、本記事で解説した技術を搭載したリアルタイム AI 翻訳アプリです。Chrome 拡張機能として無料で公開しており、Google Meet や Zoom などのビデオ会議で、相手の発言をリアルタイムで翻訳・読み上げできます。
+**namdv-trans** は、本記事で解説した技術を搭載したリアルタイム AI 翻訳アプリです。Chrome 拡張機能として無料で公開しており、Google Meet や Zoom などのビデオ会議で、相手の発言をリアルタイムで翻訳・読み上げできます。
 
 ローカル推論モードを使えば、API キー不要・完全オフラインで動作します。ぜひお試しください：
 

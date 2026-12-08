@@ -474,7 +474,7 @@ describe('MainPanel', () => {
     expect(lastModal()).toMatchObject({ isOpen: true, type: 'screen-recording-denied' });
   });
 
-  it("opens Windows' microphone privacy page from the status line when Windows keeps Sokuji off the microphone (spec 2026-10-13 §3)", async () => {
+  it("opens Windows' microphone privacy page from the status line when Windows keeps namdv-trans off the microphone (spec 2026-10-13 §3)", async () => {
     const { container } = await renderPanel();
     // After the render: the listeners the panel mounts need the whole bridge, the click only `invoke`.
     const invoke = vi.fn();

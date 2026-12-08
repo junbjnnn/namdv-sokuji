@@ -7,7 +7,7 @@ per-sentence measurements)
 
 ## Decision
 
-`NLLB-200-distilled-600M` is **not usable for Sokuji**. It fails on translation
+`NLLB-200-distilled-600M` is **not usable for namdv-trans**. It fails on translation
 quality — degenerate repetition, mid-sentence truncation, systematic sentence
 dropping on multi-sentence input, and frequent meaning errors on ordinary
 meeting speech.
@@ -158,7 +158,7 @@ Everything that disqualifies the model is present in Meta's own weights at fp32.
 
 - Quality was judged on six directions among 200 supported languages, by one
   reviewer, without reference translations. A pass would not have established
-  that NLLB is good at Vietnamese or Swahili. A failure on Sokuji's core pairs
+  that NLLB is good at Vietnamese or Swahili. A failure on namdv-trans's core pairs
   settles the question without needing that.
 - `en→xh` was a speed probe only. Nobody here reads Xhosa and no quality claim
   is made about it.
@@ -207,7 +207,7 @@ Worth keeping even though NLLB is rejected.
 
 Recorded so a future revisit starts informed rather than from zero.
 
-- **License.** NLLB-200 is CC-BY-NC-4.0. Sokuji is a commercial product. The repo
+- **License.** NLLB-200 is CC-BY-NC-4.0. namdv-trans is a commercial product. The repo
   has a non-commercial consent gate, but only in the native sidecar lane
   (`nativeCatalog.ts` `license.nonCommercial` → `LicenseConsentModal` →
   `licenseConsentStore`). The WASM lane has no `license` field on
@@ -222,7 +222,7 @@ Recorded so a future revisit starts informed rather than from zero.
 - **Language codes.** NLLB uses script-qualified FLORES-200 codes. The tokenizer
   exposes 202; `eng_Latn`, `jpn_Jpan`, `zho_Hans` and `xho_Latn` were all
   confirmed present, and the zh family is `zho_Hans` / `zho_Hant` / `yue_Hant`.
-  Sokuji has a single `zh` with no script variant, so a mapping decision would
+  namdv-trans has a single `zh` with no script variant, so a mapping decision would
   have been needed.
 - **A new worker type.** `translation.worker.ts` accepts `sourceLang` and
   `targetLang` and explicitly ignores them (lines 29 and 38, "ignored by

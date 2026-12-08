@@ -45,7 +45,8 @@ const APP_CAPTURE_LABEL = 'sokuji_app_capture';
  */
 export const isVirtualDevice = (device: LabeledDevice): boolean => {
   const label = device.label.toLowerCase();
-  return label.includes('sokuji_virtual_mic') ||
+  return label.includes('namdv-trans virtual microphone') ||
+         label.includes('sokuji_virtual_mic') ||
          label.includes('sokuji_virtual_speaker') ||
          label.includes('sokuji virtual output') || // Windows display name
          label.includes('sokujivirtualaudio') || // Mac virtual device
@@ -59,8 +60,8 @@ export const isVirtualDevice = (device: LabeledDevice): boolean => {
 export const isVirtualMic = (device: LabeledDevice): boolean => {
   const label = device.label.toLowerCase();
   return label.includes('sokuji_virtual_mic') ||
-         // The monitor of Sokuji's own virtual speaker ("Monitor of
-         // Sokuji_Virtual_Speaker" on PulseAudio) carries Sokuji's TTS output
+         // The monitor of namdv-trans's own virtual speaker ("Monitor of
+         // Sokuji_Virtual_Speaker" on PulseAudio) carries namdv-trans's TTS output
          // verbatim; used as the mic it is a guaranteed feedback loop.
          label.includes('sokuji_virtual_speaker') ||
          label.includes('sokujivirtualaudio') ||
@@ -71,7 +72,7 @@ export const isVirtualMic = (device: LabeledDevice): boolean => {
 
 /**
  * OS loopback-style inputs that re-capture whatever the machine is playing —
- * which during a session includes Sokuji's own TTS. Unlike Sokuji's virtual
+ * which during a session includes namdv-trans's own TTS. Unlike namdv-trans's virtual
  * devices these are legitimate OS devices a user may have deliberately wired
  * up (VoiceMeeter routing setups in particular), so callers warn on manual
  * selection and skip them for automatic selection, but never hide or block

@@ -46,8 +46,8 @@ const rowStarts = (page: Page) => page.locator('.record-page__transcript .record
 // "Play from here" starts at that sentence; after a change of speed or a jump on the position bar, the sound and
 // the marked sentence agree.
 test('a recorded session plays back with the sentence being played marked, from a sentence, faster, and from a jump', async ({ launchApp }) => {
-  const sokuji = await launchApp({ seed: { storage: longSession() } });
-  const { page } = sokuji;
+  const namdvTrans = await launchApp({ seed: { storage: longSession() } });
+  const { page } = namdvTrans;
   await recordASession(page);
   await openTheRecord(page);
   const player = page.getByRole('group', { name: 'Recording' });
@@ -110,5 +110,5 @@ test('a recorded session plays back with the sentence being played marked, from 
   expect(marked).toBeGreaterThanOrEqual(0);
   expect(starts[marked]).toBeLessThanOrEqual(middle);
   if (marked + 1 < starts.length) expect(starts[marked + 1]).toBeGreaterThan(middle - 1);
-  expect(sokuji.errors).toEqual([]);
+  expect(namdvTrans.errors).toEqual([]);
 });

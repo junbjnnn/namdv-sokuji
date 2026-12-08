@@ -2,7 +2,7 @@
 /**
  * The host side of LAN caption sharing (spec 2026-10-04 §7.4): what the
  * panel shows. Nothing here is persisted (decision 9): every option is gone
- * when Sokuji quits, and sharing is off at every launch.
+ * when namdv-trans quits, and sharing is off at every launch.
  */
 import { create } from 'zustand';
 import type { ShareStatus, WifiHint } from '../lib/share/types';

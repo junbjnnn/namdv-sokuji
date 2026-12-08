@@ -1,5 +1,5 @@
 <p align="center">
-  <img width="200" src="https://github.com/kizuna-ai-lab/sokuji/raw/main/src/assets/logo.png" alt="Sokuji Logo">
+  <img width="200" src="https://github.com/kizuna-ai-lab/sokuji/raw/main/src/assets/logo.png" alt="namdv-trans Logo">
 </p>
 
 <h3 align="center">リアルタイム双方向音声翻訳 — バイリンガル会議向け、クラウドまたは完全オフラインでデバイス上で動作</h3>
@@ -25,16 +25,16 @@
 </p>
 
 <p align="center">
-  <img src="../screenshots/demo.gif" alt="Sokuji デモ：Google Meet での日本語⇄英語の双方向翻訳" width="960">
+  <img src="../screenshots/demo.gif" alt="namdv-trans デモ：Google Meet での日本語⇄英語の双方向翻訳" width="960">
 </p>
 
 ---
 
-## なぜSokujiなのか？
+## なぜnamdv-transなのか？
 
-[Kizuna AI Lab](https://github.com/kizuna-ai-lab) が開発 — AIを活用して言語とアクセシビリティの壁を打ち破り、人と人との真のつながりを創造します。「絆」は日本語で「bond」、即時（Sokuji）はリアルタイムコミュニケーションを可能にするフラッグシップツールです。
+[Kizuna AI Lab](https://github.com/kizuna-ai-lab) が開発 — AIを活用して言語とアクセシビリティの壁を打ち破り、人と人との真のつながりを創造します。「絆」は日本語で「bond」、即時（namdv-trans）はリアルタイムコミュニケーションを可能にするフラッグシップツールです。
 
-Sokujiは、デスクトップとブラウザに対応したクロスプラットフォームのリアルタイム音声翻訳アプリです。**ローカル推論**をサポート — WASMとWebGPUによるオンデバイスASR・翻訳・TTSで、APIキー不要、高価なGPU不要、完全オフライン、プライバシー完全保護。OpenAI、Google Gemini、Palabra.ai、Kizuna AI、豆包 AST 2.0、Soniox、OpenAI互換APIなどのクラウドプロバイダーにも対応。
+namdv-transは、デスクトップとブラウザに対応したクロスプラットフォームのリアルタイム音声翻訳アプリです。**ローカル推論**をサポート — WASMとWebGPUによるオンデバイスASR・翻訳・TTSで、APIキー不要、高価なGPU不要、完全オフライン、プライバシー完全保護。OpenAI、Google Gemini、Palabra.ai、Kizuna AI、豆包 AST 2.0、Soniox、OpenAI互換APIなどのクラウドプロバイダーにも対応。
 
 ---
 
@@ -42,7 +42,7 @@ Sokujiは、デスクトップとブラウザに対応したクロスプラッ�
 
 ```mermaid
 graph LR
-    A["🗣️ あなたが話す<br/>（任意の言語）"] --> B["🎙️ Sokuji"]
+    A["🗣️ あなたが話す<br/>（任意の言語）"] --> B["🎙️ namdv-trans"]
     B --> C{"どちらかを選択"}
     C -->|"☁️ クラウド"| D["OpenAI · Gemini<br/>Palabra · 豆包..."]
     C -->|"🖥️ ローカル"| E["オンデバイスAI<br/>ASR → 翻訳 → TTS<br/>（完全オフライン、GPU不要）"]
@@ -77,7 +77,7 @@ https://github.com/user-attachments/assets/f48e2bee-4cad-4b40-b551-8ba59fb5652a
 
 ## インストール
 
-Sokujiは**デスクトップアプリ**と**ブラウザ拡張機能**の両方で利用可能 — 同じ機能、異なる利用範囲。
+namdv-transは**デスクトップアプリ**と**ブラウザ拡張機能**の両方で利用可能 — 同じ機能、異なる利用範囲。
 
 | | デスクトップアプリ | ブラウザ拡張機能 |
 |---|---|---|
@@ -92,11 +92,11 @@ Sokujiは**デスクトップアプリ**と**ブラウザ拡張機能**の両方
 
 | プラットフォーム | パッケージ |
 |----------|---------|
-| Windows | `Sokuji-x.y.z.Setup.exe` |
-| macOS (Apple Silicon) | `Sokuji-x.y.z-arm64.pkg` |
-| macOS (Intel) | `Sokuji-x.y.z-x64.pkg` |
-| Linux (Debian/Ubuntu x64) | `sokuji_x.y.z_amd64.deb` |
-| Linux (Debian/Ubuntu ARM64) | `sokuji_x.y.z_arm64.deb` |
+| Windows | `namdv-trans-x.y.z.Setup.exe` |
+| macOS (Apple Silicon) | `namdv-trans-x.y.z-arm64.pkg` |
+| macOS (Intel) | `namdv-trans-x.y.z-x64.pkg` |
+| Linux (Debian/Ubuntu x64) | `namdv_trans_x.y.z_amd64.deb` |
+| Linux (Debian/Ubuntu ARM64) | `namdv_trans_x.y.z_arm64.deb` |
 
 ### ブラウザ拡張機能
 
@@ -112,7 +112,7 @@ Sokujiは**デスクトップアプリ**と**ブラウザ拡張機能**の両方
 <details>
 <summary>開発者モードで拡張機能をインストール</summary>
 
-1. [リリースページ](https://github.com/kizuna-ai-lab/sokuji/releases)から`sokuji-extension.zip`をダウンロード
+1. [リリースページ](https://github.com/kizuna-ai-lab/sokuji/releases)から`namdv-trans-extension.zip`をダウンロード
 2. zipファイルを解凍
 3. `chrome://extensions/`にアクセスし「デベロッパーモード」を有効化
 4. 「パッケージ化されていない拡張機能を読み込む」をクリックし、解凍したフォルダを選択
@@ -123,7 +123,7 @@ Sokujiは**デスクトップアプリ**と**ブラウザ拡張機能**の両方
 
 ```bash
 git clone https://github.com/kizuna-ai-lab/sokuji.git
-cd sokuji && npm install
+cd namdv-trans && npm install
 npm run electron:dev        # 開発モード
 npm run electron:build      # 本番ビルド
 ```
@@ -132,7 +132,7 @@ npm run electron:build      # 本番ビルド
 
 ## 双方向翻訳（バイリンガル会議向け）
 
-2人、2つの言語、1つの会話。Sokujiは話されている言語を自動検出し、
+2人、2つの言語、1つの会話。namdv-transは話されている言語を自動検出し、
 もう一方の言語へ翻訳します — 双方向に、リアルタイムで。
 言語Aと言語Bを設定し、システム音声とマイクを同時にキャプチャすれば、
 全員が会話についていけます。

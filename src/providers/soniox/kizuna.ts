@@ -23,7 +23,7 @@ const KizunaSonioxVoiceSummary = createSonioxVoiceSummary({ managed: true });
 export const KIZUNA_PARTICIPANT_SPEECH = true;
 
 /**
- * Kizuna AI's managed Soniox (spec: "Managed twins are composition"):
+ * Cloud AI's managed Soniox (spec: "Managed twins are composition"):
  * Soniox's languages, builder and adapter under the old enum's id and
  * slice, so a stored selection and settings carry over; the sign-in in
  * place of a key; the lease that mints each leg's keys and ends the run
@@ -36,13 +36,12 @@ export function createKizunaSonioxProvider({ participantSpeech }: { participantS
     id: 'kizunaai_soniox',
     vendor: 'Soniox',
     icon: kizunaHostedIcon(SonioxIcon),
-    guideUrl: 'https://sokuji.kizuna.ai/docs/kizuna-ai/quick-start',
     settingsKey: 'kizunaSoniox',
     Settings: KizunaSonioxSettingsView,
     VoiceSummary: KizunaSonioxVoiceSummary,
-    signedOut: 'Sign in to use Kizuna AI Soniox.',
+    signedOut: 'Sign in to use Cloud AI Soniox.',
     participantSpeech,
-    // A saved recording as a file job of the signed-in account at the Kizuna AI service, which runs it at Soniox in the
+    // A saved recording as a file job of the signed-in account at the Cloud AI service, which runs it at Soniox in the
     // region the settings name, the same one live sessions use (owner, 2026-11-18). No key: the History page attaches
     // the service's address and the sign-in.
     fileRecognition: (settings, _credentials, words) => ({

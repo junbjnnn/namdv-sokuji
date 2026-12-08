@@ -67,7 +67,7 @@ Settled in brainstorming; each was a choice between listed alternatives.
    exist. The condition dates from #142, when the toolbar held only the Clear button; nothing
    depends on it being hidden. The Export button is always openable; its three actions are
    disabled while the conversation is empty.
-8. **The filename is the generic `sokuji-conversation-<YYYYMMDD-HHMMSS>.txt`** — never content.
+8. **The filename is the generic `namdv-trans-conversation-<YYYYMMDD-HHMMSS>.txt`** — never content.
 9. **Landing: carry onto the contributor's branch** (the #497 / #536 precedent). Pushing to
    `sivertillia`'s fork is an outward act and needs jiangzhuo's confirmation at that time.
 

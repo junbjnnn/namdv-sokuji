@@ -7,11 +7,11 @@
 
 ## Why
 
-Soniox runs three regional deployments. Today Sokuji dials the US/global one and only the
+Soniox runs three regional deployments. Today namdv-trans dials the US/global one and only the
 US/global one: five hardcoded hostnames across the client, one hardcoded `API_BASE` in the
 backend.
 
-Users who need their audio to stay in the EU or in Japan cannot use Sokuji's Soniox
+Users who need their audio to stay in the EU or in Japan cannot use namdv-trans's Soniox
 provider at all — not as a degraded experience, but not at all, because a US-region key
 does not authenticate against an EU or JP host, and a regional key does not authenticate
 against the US host either. Regional projects are separate projects with

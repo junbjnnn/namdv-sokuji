@@ -51,7 +51,6 @@ describe('the Palabra AI definition', () => {
       kind: 'own-key',
       platforms: ['electron', 'extension', 'web'],
       icon: PalabraAIIcon,
-      guideUrl: 'https://sokuji.kizuna.ai/docs/tutorials/palabraai-setup',
       settings: { key: 'palabraai', defaults: PALABRA_DEFAULTS, migrate: migratePalabraSettings },
       Settings: PalabraSettingsView,
       TurnDetection: { Summary: PalabraTurnDetectionSummary, Controls: PalabraTurnDetectionControls },

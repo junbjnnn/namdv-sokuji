@@ -1281,7 +1281,7 @@
   5. Typed text: `.text-input` must exist; set its value through the native setter and dispatch `input`, then `keydown` Enter; within 5 s a row contains `probe text`.
   6. `--ptt`: `Input.dispatchKeyEvent` Space down → the hold button reads `Release` within 1 s; Space up → it reads `Hold` again.
   7. `--advanced`: at least two `.waveform-strip canvas` (mic, output); read the mic canvas's pixels (`getImageData`, count non-transparent) — `> 0` while the fake microphone plays.
-  8. Export: click `.export-btn`, then the `[role="menuitem"]` reading `Download as .txt`; within 5 s a `.txt` lands whose text starts `Sokuji conversation export\n` and contains `\nProvider: fake\n`.
+  8. Export: click `.export-btn`, then the `[role="menuitem"]` reading `Download as .txt`; within 5 s a `.txt` lands whose text starts `namdv-trans conversation export\n` and contains `\nProvider: fake\n`.
   9. Stop: click the main action; within 8 s `.status-dot` has no `active`, and a second `.txt` (the auto-save) lands with the same header.
   10. Print `long tasks: <count>, longest: <max> ms` (informational; a longest task over 500 ms fails — a hung frame, not a slow one).
   11. `--shot`: a screenshot of the page.

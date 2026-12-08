@@ -5,24 +5,24 @@ import type { WordEntry } from './list';
 
 const LIST: WordEntry[] = [
   { written: 'Kizuna AI', translation: 'キズナAI', heardAs: 'kizuna eye' },
-  { written: 'Sokuji' },
+  { written: 'namdv-trans' },
   { written: 'Soniox', heardAs: 'sonic ox' },
 ];
 
 describe('the word list for each service', () => {
   it('gives each service exactly the columns it has a field for', () => {
     expect(wordsFor('soniox', LIST, 'Weekly sync.')).toEqual({
-      terms: ['Kizuna AI', 'Sokuji', 'Soniox'], translations: [['Kizuna AI', 'キズナAI']], background: 'Weekly sync.', leftOut: 0,
+      terms: ['Kizuna AI', 'namdv-trans', 'Soniox'], translations: [['Kizuna AI', 'キズナAI']], background: 'Weekly sync.', leftOut: 0,
     });
     expect(wordsFor('volcengine_ast2', LIST, 'Weekly sync.')).toEqual({
-      terms: ['Kizuna AI', 'Sokuji', 'Soniox'], translations: [['Kizuna AI', 'キズナAI']],
+      terms: ['Kizuna AI', 'namdv-trans', 'Soniox'], translations: [['Kizuna AI', 'キズナAI']],
       heardAs: [['kizuna eye', 'Kizuna AI'], ['sonic ox', 'Soniox']], leftOut: 0,
     });
     expect(wordsFor('qwen_livetranslate', LIST, 'Weekly sync.')).toEqual({ translations: [['Kizuna AI', 'キズナAI']], leftOut: 0 });
-    expect(wordsFor('openai', LIST, 'Weekly sync.')).toEqual({ terms: ['Kizuna AI', 'Sokuji', 'Soniox'], background: 'Weekly sync.', leftOut: 0 });
-    expect(wordsFor('gemini', LIST, 'Weekly sync.')).toEqual({ terms: ['Kizuna AI', 'Sokuji', 'Soniox'], leftOut: 0 });
+    expect(wordsFor('openai', LIST, 'Weekly sync.')).toEqual({ terms: ['Kizuna AI', 'namdv-trans', 'Soniox'], background: 'Weekly sync.', leftOut: 0 });
+    expect(wordsFor('gemini', LIST, 'Weekly sync.')).toEqual({ terms: ['Kizuna AI', 'namdv-trans', 'Soniox'], leftOut: 0 });
     expect(wordsFor('local_inference', LIST, 'Weekly sync.')).toEqual({
-      terms: ['Kizuna AI', 'Sokuji', 'Soniox'], translations: [['Kizuna AI', 'キズナAI']], background: 'Weekly sync.', leftOut: 0,
+      terms: ['Kizuna AI', 'namdv-trans', 'Soniox'], translations: [['Kizuna AI', 'キズナAI']], background: 'Weekly sync.', leftOut: 0,
     });
     for (const none of ['openai_translate', 'openai_live', 'palabraai', 'fake']) expect(wordsFor(none, LIST, 'Weekly sync.')).toEqual({ leftOut: 0 });
   });
@@ -103,5 +103,17 @@ describe('the word list for each service', () => {
       expect(modelTakesWords('gemini', model)).toBe(false);
     }
     expect(modelTakesWords('soniox', null)).toBe(true);
+  });
+});
+
+describe("the user's LLM API", () => {
+  const entries = Array.from({ length: 84 }, (_, i) => ({ written: `Term${i}`, translation: i % 2 ? `Thuật ngữ ${i}` : undefined }));
+  it('takes far more of the list than this device\'s small models', () => {
+    expect(wordsFor('local_inference', entries, '').leftOut).toBe(54);
+    const llm = wordsFor('llm_api', entries, 'x'.repeat(5000));
+    expect(llm.leftOut).toBe(0);
+    expect(llm.terms).toHaveLength(84);
+    expect(llm.translations).toHaveLength(42);
+    expect(llm.background).toHaveLength(4000);
   });
 });

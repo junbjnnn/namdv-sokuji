@@ -347,7 +347,7 @@ Locate the block (grep `Re-validate before starting session`). Replace the whole
             signal: prepareAbort.signal,
           });
         } catch (prepareError) {
-          console.error('[Sokuji] [MainPanel] prepareToStart rejected:', prepareError);
+          console.error('[namdv-trans] [MainPanel] prepareToStart rejected:', prepareError);
           prepared = { ok: false, message: t('mainPanel.startPreparationFailed', 'Could not prepare the session. Please try again.') };
         }
         if (!prepared.ok) {

@@ -1,15 +1,15 @@
 {
   "extensionName": {
-    "message": "Sokuji - AI Meeting Translator"
+    "message": "namdv-trans"
   },
   "extensionDescription": {
     "message": "Instant na speech translation na may AI para sa lahat ng video meetings. Sirain ang mga hadlang sa wika gamit ang real-time voice translation."
   },
   "popupTitle": {
-    "message": "Sokuji - Mga Suportadong Website"
+    "message": "namdv-trans - Mga Suportadong Website"
   },
-  "openSokuji": {
-    "message": "Buksan ang Sokuji"
+  "openNamdvTrans": {
+    "message": "Buksan ang namdv-trans"
   },
   "chromeWebStore": {
     "message": "Chrome Web Store"
@@ -17,8 +17,8 @@
   "edgeAddons": {
     "message": "Mga Edge Add-on"
   },
-  "sokujiAvailable": {
-    "message": "✓ Available ang Sokuji sa $SITE_NAME$!",
+  "namdvTransAvailable": {
+    "message": "✓ Available ang namdv-trans sa $SITE_NAME$!",
     "placeholders": {
       "site_name": {
         "content": "$1",
@@ -27,25 +27,25 @@
     }
   },
   "clickToStart": {
-    "message": "I-click ang \"Buksan ang Sokuji\" sa ibaba para simulan ang real-time translation."
+    "message": "I-click ang \"Buksan ang namdv-trans\" sa ibaba para simulan ang real-time translation."
   },
   "quickStart": {
     "message": "Mabilis na Simula:"
   },
   "quickStartInstructions": {
-    "message": "Sa inyong meeting, piliin ang \"Sokuji Virtual Microphone\" bilang microphone → Simulang magsalita!"
+    "message": "Sa inyong meeting, piliin ang \"namdv-trans Virtual Microphone\" bilang microphone → Simulang magsalita!"
   },
   "gatherTownTitle": {
-    "message": "Sokuji for Gather Town"
+    "message": "namdv-trans for Gather Town"
   },
   "gatherTownGuidance": {
-    "message": "Para gamitin ang Sokuji, piliin ang <strong>\"Sokuji Virtual Microphone\"</strong> sa inyong microphone settings."
+    "message": "Para gamitin ang namdv-trans, piliin ang <strong>\"namdv-trans Virtual Microphone\"</strong> sa inyong microphone settings."
   },
   "wherebyTitle": {
-    "message": "Sokuji for Whereby"
+    "message": "namdv-trans for Whereby"
   },
   "wherebyGuidance": {
-    "message": "Upang gamitin ang Sokuji, mangyaring piliin ang <strong>\"Sokuji Virtual Microphone\"</strong> sa inyong microphone settings at <strong>i-disable ang Noise reduction</strong> para sa mas magandang performance."
+    "message": "Upang gamitin ang namdv-trans, mangyaring piliin ang <strong>\"namdv-trans Virtual Microphone\"</strong> sa inyong microphone settings at <strong>i-disable ang Noise reduction</strong> para sa mas magandang performance."
   },
   "gotIt": {
     "message": "Naintindihan"
@@ -54,37 +54,37 @@
     "message": "Paalalahanan mamaya"
   },
   "defaultTitle": {
-    "message": "Sokuji"
+    "message": "namdv-trans"
   },
   "defaultGuidance": {
-    "message": "Upang gamitin ang Sokuji, pakipili ang \"Sokuji Virtual Microphone\" sa inyong microphone settings."
+    "message": "Upang gamitin ang namdv-trans, pakipili ang \"namdv-trans Virtual Microphone\" sa inyong microphone settings."
   },
   "discordTitle": {
-    "message": "Sokuji for Discord"
+    "message": "namdv-trans for Discord"
   },
   "discordGuidance": {
-    "message": "Upang gamitin ang Sokuji, pakipili ang <strong>\"Sokuji Virtual Microphone\"</strong> sa inyong microphone settings at <strong>i-disable ang Noise Suppression</strong> sa voice settings ng Discord para sa mas magandang performance."
+    "message": "Upang gamitin ang namdv-trans, pakipili ang <strong>\"namdv-trans Virtual Microphone\"</strong> sa inyong microphone settings at <strong>i-disable ang Noise Suppression</strong> sa voice settings ng Discord para sa mas magandang performance."
   },
   "slackTitle": {
-    "message": "Sokuji for Slack"
+    "message": "namdv-trans for Slack"
   },
   "slackGuidance": {
-    "message": "To use Sokuji in Slack Huddles, please <strong>start a Huddle</strong>, then select <strong>\"Sokuji Virtual Microphone\"</strong> in your Video and Mic settings, and <strong>disable Noise Suppression</strong> in Audio & Video preferences for better performance."
+    "message": "To use namdv-trans in Slack Huddles, please <strong>start a Huddle</strong>, then select <strong>\"namdv-trans Virtual Microphone\"</strong> in your Video and Mic settings, and <strong>disable Noise Suppression</strong> in Audio & Video preferences for better performance."
   },
   "teamsTitle": {
-    "message": "Sokuji para sa Microsoft Teams"
+    "message": "namdv-trans para sa Microsoft Teams"
   },
   "teamsGuidance": {
-    "message": "Kung hindi mo nakikita ang kumpletong listahan ng audio device sa mga setting ng Teams:<br><strong>1)</strong> Pansamantalang i-disable ang Sokuji extension at i-refresh ang page<br><strong>2)</strong> Payagan ang Teams na ma-access ang iyong microphone at camera kapag hiniling<br><strong>3)</strong> I-enable muli ang Sokuji extension at i-refresh muli ang page<br><strong>4)</strong> Payagan ang Sokuji na ma-access ang iyong microphone kapag hiniling. Ngayon ay dapat mong makita ang parehong mga tunay na device at <strong>\"Sokuji Virtual Microphone\"</strong> sa iyong mga setting."
+    "message": "Kung hindi mo nakikita ang kumpletong listahan ng audio device sa mga setting ng Teams:<br><strong>1)</strong> Pansamantalang i-disable ang namdv-trans extension at i-refresh ang page<br><strong>2)</strong> Payagan ang Teams na ma-access ang iyong microphone at camera kapag hiniling<br><strong>3)</strong> I-enable muli ang namdv-trans extension at i-refresh muli ang page<br><strong>4)</strong> Payagan ang namdv-trans na ma-access ang iyong microphone kapag hiniling. Ngayon ay dapat mong makita ang parehong mga tunay na device at <strong>\"namdv-trans Virtual Microphone\"</strong> sa iyong mga setting."
   },
   "jitsiTitle": {
-    "message": "Sokuji for Jitsi Meet"
+    "message": "namdv-trans for Jitsi Meet"
   },
   "jitsiGuidance": {
-    "message": "Upang gamitin ang Sokuji sa Jitsi Meet, buksan ang <strong>Settings > Devices</strong> at piliin ang <strong>\"Sokuji Virtual Microphone\"</strong> bilang inyong microphone. Pagkatapos ay buksan ang <strong>Advanced audio settings</strong> at <strong>i-disable ang Noise suppression, Echo cancellation, at Automatic gain control</strong> para sa malinaw na isinaling audio."
+    "message": "Upang gamitin ang namdv-trans sa Jitsi Meet, buksan ang <strong>Settings > Devices</strong> at piliin ang <strong>\"namdv-trans Virtual Microphone\"</strong> bilang inyong microphone. Pagkatapos ay buksan ang <strong>Advanced audio settings</strong> at <strong>i-disable ang Noise suppression, Echo cancellation, at Automatic gain control</strong> para sa malinaw na isinaling audio."
   },
   "unsupportedHeadline": {
-    "message": "Hindi pa available ang Sokuji sa $HOSTNAME$.",
+    "message": "Hindi pa available ang namdv-trans sa $HOSTNAME$.",
     "placeholders": {
       "hostname": {
         "content": "$1",
@@ -102,7 +102,7 @@
     "message": "I-download ang desktop app"
   },
   "browserSitesHeading": {
-    "message": "Mas gusto ang browser? Gumagana ang Sokuji sa mga site na ito — i-click para buksan:"
+    "message": "Mas gusto ang browser? Gumagana ang namdv-trans sa mga site na ito — i-click para buksan:"
   },
   "requestSiteLink": {
     "message": "Humiling ng site"
@@ -114,6 +114,6 @@
     "message": "Hindi ma-detect ang tab na ito"
   },
   "detectFailBody": {
-    "message": "I-refresh ang pahina at buksan muli ang Sokuji."
+    "message": "I-refresh ang pahina at buksan muli ang namdv-trans."
   }
 }

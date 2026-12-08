@@ -108,7 +108,7 @@ function effortFor(model: string, effort: ChatEffort): ChatEffort | null {
   return effort === 'none' && refusesNone ? 'low' : effort;
 }
 
-/** The request body for `model`: the same bytes with an own key and through Kizuna AI. */
+/** The request body for `model`: the same bytes with an own key and through Cloud AI. */
 export function chatBody(model: string, r: Pick<ChatRequest, 'system' | 'user' | 'effort' | 'maxTokens'>): string {
   const reasoning = effortFor(model, r.effort);
   return JSON.stringify({

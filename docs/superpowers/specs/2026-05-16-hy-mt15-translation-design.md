@@ -7,10 +7,10 @@
 ## Summary
 
 Add Tencent **HY-MT1.5-1.8B** (Hunyuan Machine Translation 1.5) as a new local
-translation option in Sokuji's WebGPU pipeline, sourced from
+translation option in namdv-trans's WebGPU pipeline, sourced from
 `onnx-community/HY-MT1.5-1.8B-ONNX`. The model is a translation-specialized LLM
 (WMT25 championship lineage) covering 36 languages from a single checkpoint,
-including low-resource targets relevant to Sokuji's audience (Khmer, Burmese,
+including low-resource targets relevant to namdv-trans's audience (Khmer, Burmese,
 Tibetan, Mongolian, Uyghur, Kazakh, Cantonese-adjacent).
 
 After this change HY-MT1.5 becomes the **default-recommended multilingual local
@@ -444,7 +444,7 @@ The worker's internal `LANG_NAMES` table is the authoritative
 `LANG_NAMES` / `NATIVE_NAMES` / `LANG_FILLERS` tables in `prompts.ts`, since
 HY-MT does not consume `buildDefaultLocalPrompt`.
 
-If a future Sokuji feature (UI language picker, log labels) needs English
+If a future namdv-trans feature (UI language picker, log labels) needs English
 names for the low-resource codes (`km`, `my`, `bo`, `kk`, `mn`, `ug`), that
 extension should live in its own dedicated table — not piggyback on a worker
 file.

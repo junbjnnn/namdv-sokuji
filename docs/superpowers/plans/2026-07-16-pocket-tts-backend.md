@@ -29,7 +29,7 @@
 4. **Existing `pocket_inference.py` functions are load-bearing and must not change behavior** (`load_sessions`, `resample_to_24k`, `encode_reference`, `build_voice_conditioned_state`, `generate`, `init_state_from_manifest`, `update_state_from_outputs`, `_filled`, `_meta`, `_run`, `_DT`). This plan only ADDS functions there. The only deletions anywhere are the ones this plan names explicitly.
 5. **Gated real-model tests** use the existing `POCKET_MODEL_DIR` env-gate pattern (see `test_pocket_inference.py::test_end_to_end_produces_audio`). The bundle is already cached on this machine; resolve the dir with:
    ```bash
-   export HF_HOME=$HOME/.config/Sokuji/hf-cache
+   export HF_HOME=$HOME/.config/namdv-trans/hf-cache
    export POCKET_MODEL_DIR=$(/home/jiangzhuo/Desktop/kizunaai/sokuji-react/sidecar/.venv/bin/python -c "from huggingface_hub import snapshot_download; print(snapshot_download(repo_id='KevinAHM/pocket-tts-web', repo_type='space', allow_patterns=['onnx/english_2026-04/*'], local_files_only=True) + '/onnx/english_2026-04')")
    ```
 6. **`tsc` is NOT a gate** (repo builds with Vite/esbuild; the gate is vitest/pytest). This branch touches no TS, so don't run tsc at all. Do not run `npm install` — this worktree's `node_modules` is already installed and running install on Linux corrupts `package-lock.json` (drops the `win-core-audio` optional dep). `package-lock.json` must not appear in any commit.
@@ -1067,7 +1067,7 @@ if __name__ == "__main__":
 - [ ] **Step 3: Run the script (network access needed)**
 
 ```bash
-export HF_HOME=$HOME/.config/Sokuji/hf-cache
+export HF_HOME=$HOME/.config/namdv-trans/hf-cache
 /home/jiangzhuo/Desktop/kizunaai/sokuji-react/sidecar/.venv/bin/python scripts/mirror_pocket_tts.py
 ```
 Expected: five ` <lang>: pocket-mirrors/pocket-tts-<lang>-onnx  198,64x,xxx bytes  OK` lines, exit 0 (four bundles download ~200MB each on first run; english is already cached). A `MISMATCH` means upstream changed since the plan was written — stop and report, do not adjust `EXPECTED`.

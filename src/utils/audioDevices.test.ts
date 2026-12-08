@@ -12,7 +12,7 @@ describe('isVirtualMic', () => {
 
   it('matches the monitor of Sokuji virtual speaker', () => {
     // PulseAudio exposes the sink monitor as "Monitor of <description>". That
-    // monitor carries Sokuji's own TTS verbatim, so selecting it as the mic is
+    // monitor carries namdv-trans's own TTS verbatim, so selecting it as the mic is
     // a guaranteed feedback loop — it must warn (and never be auto-picked).
     expect(isVirtualMic(d('Monitor of Sokuji_Virtual_Speaker'))).toBe(true);
     expect(isVirtualMic(d('sokuji_virtual_speaker.monitor'))).toBe(true);

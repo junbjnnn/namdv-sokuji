@@ -50,7 +50,6 @@ describe('the OpenAI Live definition', () => {
       kind: 'own-key',
       platforms: ['electron', 'extension'],
       icon: OpenAIIcon,
-      guideUrl: 'https://sokuji.kizuna.ai/docs/tutorials/openai-setup',
       settings: { key: 'openaiLive', defaults: LIVE_DEFAULTS, legacyKeys: LIVE_LEGACY_KEYS, migrate: migrateLiveSettings },
       Settings: LiveSettingsView,
       credentials: liveCredentials,

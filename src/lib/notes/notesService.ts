@@ -1,6 +1,6 @@
 // The line-up's notes service. The line-up always names one (owner, 2026-11-17: no "None"): the one chosen, or, with
-// none stored, the default: Kizuna AI where it can write the notes (offered, and signed in to), otherwise OpenAI once it
-// has a key, otherwise the one to set up (Kizuna AI where offered, OpenAI otherwise). Whether notes are written at all
+// none stored, the default: Cloud AI where it can write the notes (offered, and signed in to), otherwise OpenAI once it
+// has a key, otherwise the one to set up (Cloud AI where offered, OpenAI otherwise). Whether notes are written at all
 // is the two switches' call (History and notes), not the line-up's.
 import type { LineUp } from '../lineup/types';
 import { presentProviders } from '../../providers/registry';
@@ -8,23 +8,23 @@ import { isElectron } from '../../utils/environment';
 import { currentAuth } from '../../app/currentAuth';
 import { useProviderStore } from '../../stores/providerStore';
 
-/** The line-up's notes service: Kizuna AI's, by OpenAI, named like the other hosted services (owner, 2026-11-18). */
+/** The line-up's notes service: Cloud AI's, by OpenAI, named like the other hosted services (owner, 2026-11-18). */
 export const KIZUNA_NOTES = 'kizunaai_openai';
 /** The line-up's notes service with the user's own OpenAI key: the provider's own id. */
 export const OPENAI_NOTES = 'openai';
 /** The notes services the app knows. */
 const NOTES_SERVICES: readonly string[] = [KIZUNA_NOTES, OPENAI_NOTES];
 
-/** Whether this build offers Kizuna AI's notes: the desktop app, with the hosted services in it. */
+/** Whether this build offers Cloud AI's notes: the desktop app, with the hosted services in it. */
 export function hostedNotesOffered(): boolean {
   return isElectron() && presentProviders().some((p) => p.kind === 'managed');
 }
 
 /** What the default notes service depends on. */
 export interface NotesDefaults {
-  /** Kizuna AI's notes are in this build. */
+  /** Cloud AI's notes are in this build. */
   hostedOffered: boolean;
-  /** Signed in: Kizuna AI can write them. */
+  /** Signed in: Cloud AI can write them. */
   signedIn: boolean;
   /** OpenAI has a key: it can write them. */
   openAiKeyed: boolean;

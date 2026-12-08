@@ -36,7 +36,7 @@ export class ServiceFactory {
     }
     
     // Create unified settings service for all platforms
-    console.info('[Sokuji] [ServiceFactory] Creating unified settings service');
+    console.info('[namdv-trans] [ServiceFactory] Creating unified settings service');
     ServiceFactory.settingsServiceInstance = new SettingsService();
     
     return ServiceFactory.settingsServiceInstance;

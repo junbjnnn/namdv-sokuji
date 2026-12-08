@@ -11,7 +11,7 @@
     "autoDetect": "Otomatik Algılama",
     "signIn": "Giriş Yap",
     "signUp": "Kayıt Ol",
-    "signInRequired": "<signInLink>Giriş yapın veya kayıt olun</signInLink> — API anahtarı olmadan Kizuna AI kullanın.",
+    "signInRequired": "<signInLink>Giriş yapın veya kayıt olun</signInLink> — API anahtarı olmadan Cloud AI kullanın.",
     "dismiss": "Kapat",
     "none": "Yok",
     "retry": "Yeniden dene",
@@ -62,12 +62,12 @@
     },
     "echoCancellation": "Yankı Giderme",
     "echoCancellationTooltip": {
-      "app": "Yalnızca Sokuji — Mikrofon Sokuji'nin çevrilmiş konuşmasını alırsa onu kaldırır. Mikrofon BlackHole gibi sanal bir kablo ise bunu seçin.",
+      "app": "Yalnızca namdv-trans — Mikrofon namdv-trans'nin çevrilmiş konuşmasını alırsa onu kaldırır. Mikrofon BlackHole gibi sanal bir kablo ise bunu seçin.",
       "browser": "Yalnızca tarayıcı — Mikrofon bu tarayıcının çaldığı sesleri (toplantı sekmeleri dahil) alırsa onları kaldırır. Mikrofon, başka bir uygulamanın sesini taşıyan BlackHole gibi sanal bir kablo ise bunu seçin.",
       "all": "Tüm sesler — Toplantı uygulaması gibi diğer uygulamaların hoparlörden çaldığı sesleri de kaldırır. Mikrofon olarak kullanılan sanal kablo tam olarak bu sesi taşıdığından sessiz kalır."
     },
     "echoCancellationMode": {
-      "app": "Yalnızca Sokuji",
+      "app": "Yalnızca namdv-trans",
       "browser": "Yalnızca tarayıcı",
       "all": "Tüm sesler"
     },
@@ -234,7 +234,7 @@
     "simpleMode": "Hızlı",
     "sonioxSharedSession": "Her ikisi modunda paylaşılan oturum",
     "sonioxSharedSessionTooltip": "Her ikisi modu, tek bir paylaşılan Soniox oturumu veya her yön için ayrı bir oturum kullanabilir.\n\nEtkin: tek bir oturum her iki tarafı otomatik ses ayrımıyla çevirir — daha düşük maliyet ve gecikme.\n\nDevre dışı: her yön için ayrı bir oturum — iki kişi aynı anda konuştuğunda daha güvenilir, ancak maliyeti yaklaşık iki katı.\n\nYalnızca Her ikisi modunu etkiler.",
-    "sonioxSharedSessionManagedCost": "Kizuna AI her ikisini de destekler. Devre dışı, aynı anda iki oturum çalıştırır — dakika başına yaklaşık iki katı maliyet, bu yüzden oturum süreniz yaklaşık yarı sürede biter ve başlamak için daha yüksek bakiye gerekir.",
+    "sonioxSharedSessionManagedCost": "Cloud AI her ikisini de destekler. Devre dışı, aynı anda iki oturum çalıştırır — dakika başına yaklaşık iki katı maliyet, bu yüzden oturum süreniz yaklaşık yarı sürede biter ve başlamak için daha yüksek bakiye gerekir.",
     "sonioxEndpointTuning": "Konuşma Bitişi Algılama Ayarı",
     "sonioxEndpointSensitivity": "Konuşma Bitişi Algılama Hassasiyeti",
     "sonioxEndpointSensitivityTooltip": "Bir duraklamanın ifadenin sonu sayılma kolaylığı — yüksek değerler daha zayıf işaretlerle böler (daha hızlı, daha çok erken kesilme), düşük değerler daha güçlü işaret ister. Bekleme süresi aşağıdaki en uzun duraklama ayarıyla sınırlıdır. 0, Soniox varsayılanıdır.",
@@ -250,7 +250,7 @@
     "sonioxVoiceCloneTitle": "Sesi klonla",
     "sonioxVoiceCloneReview": "Yüklemeden önce klibinizi dinleyin ve sese bir ad verin.",
     "sonioxVoiceCloneReviewNoName": "Yüklemeden önce klibinizi dinleyin.",
-    "sonioxManagedCloneNotice": "Bu kayıt Kizuna AI'ya gönderilir ve sesinizi oluşturmak üzere Soniox'a iletilir. Sunucularımızda saklanmaz — sesinizin daha sonra yeniden oluşturulabilmesi için bu cihazda kalır.",
+    "sonioxManagedCloneNotice": "Bu kayıt Cloud AI'ya gönderilir ve sesinizi oluşturmak üzere Soniox'a iletilir. Sunucularımızda saklanmaz — sesinizin daha sonra yeniden oluşturulabilmesi için bu cihazda kalır.",
     "sonioxVoiceNamePlaceholder": "Yeni klonlanmış ses için ad (isteğe bağlı)",
     "sonioxVoiceDefaultName": "Sesim {{n}}",
     "sonioxManagedVoiceName": "Sesim",
@@ -368,9 +368,9 @@
     "virtualMicrophone": "Sanal mikrofon",
     "virtualMicrophoneNotice": "Sanal Mikrofon Uyarısı",
     "iUnderstand": "Anladım",
-    "virtualMicWarningTitle": "Bu, Sokuji tarafından oluşturulan bir sanal mikrofondur.",
+    "virtualMicWarningTitle": "Bu, namdv-trans tarafından oluşturulan bir sanal mikrofondur.",
     "virtualMicWarningText1": "Lütfen burada bu cihazı seçmeyin. Bunun yerine, canlı konuşma çevirisi çıktısını almak için bu sanal mikrofonu video konferans uygulamalarınızda (Google Meet, Zoom, Microsoft Teams vb.) kullanın.",
-    "virtualMicWarningText2": "Sokuji'nin düzgün çalışması için lütfen listeden gerçek fiziksel mikrofonunuzu seçin.",
+    "virtualMicWarningText2": "namdv-trans'nin düzgün çalışması için lütfen listeden gerçek fiziksel mikrofonunuzu seçin.",
     "realVoicePassthrough": "Doğrudan geçiş",
     "passthroughManagedByPushToTranslate": "Bas-Çevir modunda ses geçişi otomatik yönetilir: tuşu basılı tutmadığınızda %100 ses düzeyinde geçer, tuşu basılı tuttuğunuzda ise kayıt ve çeviri yapılır (geçiş olmaz).",
     "speechTitle": "Konuşma",
@@ -410,7 +410,7 @@
     "screenRecordingDeniedNotice": "İzin Gerekli",
     "screenRecordingDeniedTitle": "Ekran Kaydı İzni Reddedildi",
     "screenRecordingDeniedText1": "Karşı tarafın sesi, sistem sesini yakalamak için Ekran Kaydı izni gerektirir.",
-    "screenRecordingDeniedText2": "Lütfen Sistem Tercihleri > Gizlilik ve Güvenlik > Ekran Kaydı bölümüne gidip Sokuji'yi etkinleştirin.",
+    "screenRecordingDeniedText2": "Lütfen Sistem Tercihleri > Gizlilik ve Güvenlik > Ekran Kaydı bölümüne gidip namdv-trans'yi etkinleştirin.",
     "screenRecordingDeniedText3": "İzni etkinleştirdikten sonra lütfen uygulamayı yeniden başlatın.",
     "turnOnMicrophone": "Mikrofonu aç",
     "turnOffMicrophone": "Mikrofonu kapat",
@@ -427,9 +427,9 @@
     "participantFellBackToSystemAudio": "Seçili uygulamanın yakalaması durdu, bu yüzden artık tüm sistem sesi çevriliyor. Kapsamı yeniden daraltmak için uygulamayı tekrar seçin.",
     "loopbackMicNotice": "Loopback Girişi Bildirimi",
     "loopbackMicWarningTitle": "Bu giriş, bilgisayarın çaldığı sesi yeniden yakalar.",
-    "loopbackMicWarningText1": "\"Stereo Mix\" veya \"Monitor of ...\" gibi loopback girişleri sistemin kendi ses çıkışını kaydeder. Sokuji'nin çevrilmiş sesini içeren bir oturumda Sokuji kendini duyar ve döngü hâlinde çevirir.",
+    "loopbackMicWarningText1": "\"Stereo Mix\" veya \"Monitor of ...\" gibi loopback girişleri sistemin kendi ses çıkışını kaydeder. namdv-trans'nin çevrilmiş sesini içeren bir oturumda namdv-trans kendini duyar ve döngü hâlinde çevirir.",
     "loopbackMicWarningText2": "Bu yönlendirme kasıtlıysa aygıt seçili kalır, ancak normal kullanım için lütfen fiziksel bir mikrofon seçin.",
-    "participantNoAudioYet": "Seçilen kaynaktan henüz ses gelmedi. Kaynak oynatılıyor ve hiçbir şey çevrilmiyorsa Sistem Ayarları > Gizlilik ve Güvenlik > Yalnızca Sistem Sesi Kaydı (macOS) altında Sokuji'ye izin verin, ardından oturumu yeniden başlatın.",
+    "participantNoAudioYet": "Seçilen kaynaktan henüz ses gelmedi. Kaynak oynatılıyor ve hiçbir şey çevrilmiyorsa Sistem Ayarları > Gizlilik ve Güvenlik > Yalnızca Sistem Sesi Kaydı (macOS) altında namdv-trans'ye izin verin, ardından oturumu yeniden başlatın.",
     "audioCaptureUnprovenNotice": "Henüz hiçbir şey yakalanmadı",
     "audioCaptureUnprovenTitle": "Seçilen kaynaktan henüz ses gelmedi",
     "audioCaptureUnprovenText1": "Kaynak oynatılıyor ve hiçbir şey çevrilmiyorsa macOS büyük olasılıkla sessizlik iletiyordur: bir uygulamayı yakalamak \"Yalnızca Sistem Sesi Kaydı\" iznini gerektirir ve bu izin olmadan hata oluşmaz, yalnızca sessizlik olur.",
@@ -473,7 +473,7 @@
     "verificationEmailFailed": "Doğrulama e-postası gönderilemedi. Lütfen tekrar deneyin",
     "alreadyVerified": "E-postanız zaten doğrulandı!",
     "cooldownMessage": "Lütfen {{seconds}} saniye bekleyin",
-    "checkYourEmail": "Doğrulama e-postası gönderildi. Gelen kutunuzdan doğrulamayı tamamlayıp geri dönün — Sokuji bunu otomatik olarak algılar.",
+    "checkYourEmail": "Doğrulama e-postası gönderildi. Gelen kutunuzdan doğrulamayı tamamlayıp geri dönün — namdv-trans bunu otomatik olarak algılar.",
     "emailVerifiedToast": "E-posta doğrulandı",
     "sessionExpired": "Oturumunuzun süresi doldu. Lütfen tekrar oturum açın.",
     "forgotPassword": "Şifrenizi mi unuttunuz?",
@@ -493,20 +493,20 @@
     "backToSignIn": "Giriş Yap'a Dön",
     "forgotPasswordError": "Doğrulama kodu gönderilemedi. Lütfen tekrar deneyin.",
     "resetPasswordError": "Şifre sıfırlanamadı. Lütfen tekrar deneyin.",
-    "signedOut": "Kizuna AI'nin yerleşik çeviri hizmetini kullanmak için giriş yapın."
+    "signedOut": "Cloud AI'nin yerleşik çeviri hizmetini kullanmak için giriş yapın."
   },
   "simpleConfig": {
     "interfaceLanguage": "Arayüz Dili",
-    "interfaceLanguageDesc": "Bu, Sokuji'nin menülerinin ve düğmelerinin dilini değiştirir. Çeviri yapabileceğiniz dilleri ETKİLEMEZ.",
+    "interfaceLanguageDesc": "Bu, namdv-trans'nin menülerinin ve düğmelerinin dilini değiştirir. Çeviri yapabileceğiniz dilleri ETKİLEMEZ.",
     "translationLanguages": "Çeviri Dilleri",
     "translationLanguagesDesc": "Hangi dilde konuştuğunuzu (Benim dilim) ve çeviriyi hangi dilde duymak istediğinizi (Karşı tarafın dili) seçin. Hangi dili konuşacağınızdan emin değilseniz 'Otomatik Algılama'yı seçin.",
     "yourLanguage": "Benim dilim",
     "userAccount": "Kullanıcı Hesabı",
     "userAccountTooltip": "Teknik kullanıcılar kendi API anahtarlarını kullanabilir. Kullanıcı hesabı basitleştirilmiş kurulum için tasarlanmıştır.",
-    "signInRequired": "Sokuji'nin yerleşik çeviri hizmetini kullanmak için kayıt olun — API anahtarı gerekmez. Dilerseniz kendi sağlayıcınızı ve anahtarınızı kullanmaya devam edebilirsiniz.",
+    "signInRequired": "namdv-trans'nin yerleşik çeviri hizmetini kullanmak için kayıt olun — API anahtarı gerekmez. Dilerseniz kendi sağlayıcınızı ve anahtarınızı kullanmaya devam edebilirsiniz.",
     "targetLanguage": "Karşı tarafın dili",
     "microphone": "Mikrofon",
-    "microphoneDesc": "Konuşmanızı yakalamak için mikrofonu seçin. Bu mikrofona dilinizle konuşun, Sokuji duyduğu her şeyi gerçek zamanda çevirecektir.",
+    "microphoneDesc": "Konuşmanızı yakalamak için mikrofonu seçin. Bu mikrofona dilinizle konuşun, namdv-trans duyduğu her şeyi gerçek zamanda çevirecektir.",
     "swapLanguages": "Dilleri değiştir",
     "textOnly": "Yalnızca metin",
     "textOnlyDesc": "Yalnızca metin olarak çevir — sesli çıkış yok",
@@ -516,11 +516,11 @@
   },
   "providers": {
     "kizunaai_soniox": {
-      "name": "KizunaAI",
+      "name": "Cloud AI",
       "description": "60 dil, 3.600 dil çifti · kendi sesinizi klonlayın"
     },
     "kizunaai_qwen": {
-      "name": "KizunaAI",
+      "name": "Cloud AI",
       "description": "60 dil (29'u sesli) · adlar ve terimler doğru çıksın diye ekranınızı paylaşın"
     },
     "openai": {
@@ -577,7 +577,7 @@
       "voiceSummaryCloneTheirs": "Karşı tarafın kendi sesi (klonlanmış)",
       "keyRegion": "Anahtarın bölgesi: {{region}}",
       "screenContext": "Ekran bağlamı",
-      "screenContextTooltip": "Seçtiğiniz bir pencereyi, sekmeyi veya ekranı modelin görmesini sağlar; böylece üzerindeki adlar ve terimler yazıldığı gibi tanınır ve çevrilir. Bu alanın içindeki her şey, bu oturumun bölgesindeki Alibaba Cloud'un Qwen hizmetine görüntü olarak gönderilir; Kizuna AI bunları hiçbir zaman almaz. Açık olduğu sürece konuşmanın her saniyesi için ücrete ek getirir — kendi anahtarınızla Alibaba Cloud faturanıza, Kizuna AI hesabıyla hesabınızın fiyatlandırma sayfasında belirtildiği gibi; Her ikisi modunda her yönün oturumu ücretlendirilir.",
+      "screenContextTooltip": "Seçtiğiniz bir pencereyi, sekmeyi veya ekranı modelin görmesini sağlar; böylece üzerindeki adlar ve terimler yazıldığı gibi tanınır ve çevrilir. Bu alanın içindeki her şey, bu oturumun bölgesindeki Alibaba Cloud'un Qwen hizmetine görüntü olarak gönderilir; Cloud AI bunları hiçbir zaman almaz. Açık olduğu sürece konuşmanın her saniyesi için ücrete ek getirir — kendi anahtarınızla Alibaba Cloud faturanıza, Cloud AI hesabıyla hesabınızın fiyatlandırma sayfasında belirtildiği gibi; Her ikisi modunda her yönün oturumu ücretlendirilir.",
       "screenContextPicked": "Modelin göreceği: {{name}}",
       "screenContextStill": "Seçtiğiniz andaki görüntü",
       "screenContextPortal": "Oturum başlarken sistem hangi pencere veya ekran olduğunu sorar.",
@@ -611,6 +611,10 @@
     "edge": {
       "name": "Edge",
       "note": "Ücretsiz · çevrimiçi, bir Microsoft hizmeti"
+    },
+    "llm_api": {
+      "name": "LLM API",
+      "note": "Kendi anahtarınız · OpenAI uyumlu her hizmet"
     }
   },
   "logsPanel": {
@@ -702,7 +706,7 @@
       "scopeLabel": "Dahil et",
       "scopeItemAria": "{{scope}} — {{line}}",
       "scopeEmpty": "Hiçbir şey seçilmedi",
-      "headerTitle": "Sokuji sohbet dışa aktarma",
+      "headerTitle": "namdv-trans sohbet dışa aktarma",
       "headerSessionStarted": "Oturum başlangıcı",
       "headerExported": "Dışa aktarıldı",
       "headerProvider": "Sağlayıcı",
@@ -946,7 +950,7 @@
     "gpuSoftwareOnly": "GPU hızlandırma kullanılamıyor — CPU üzerinde çalışıyor",
     "gpuUnavailable": "GPU hızlandırma kullanılamıyor",
     "gpuSlowWarning": "Yerel modeller çalışmaya devam eder, ancak deşifre ve çeviri belirgin şekilde yavaşlar.",
-    "gpuWaylandRemedy": "Wayland oturumunda Chromium bunun için GPU'yu kullanamaz. Sokuji'yi --ozone-platform=x11 ile başlatmak hızlandırmayı geri getirir.",
+    "gpuWaylandRemedy": "Wayland oturumunda Chromium bunun için GPU'yu kullanamaz. namdv-trans'yi --ozone-platform=x11 ile başlatmak hızlandırmayı geri getirir.",
     "othersGroup": "Diğer modeller",
     "requiresGpu": "GPU gerektirir",
     "licenseConsent": {
@@ -957,7 +961,7 @@
       "viewLicense": "Lisans metninin tamamını görüntüle",
       "nonCommercial": "Bu lisans yalnızca ticari olmayan kullanıma izin verir — bu modeli hiçbir ticari ürün veya hizmette kullanmayın.",
       "restrictedTerms": "Bu bir açık kaynak lisansı değildir. Modelin ve çıktısının nasıl kullanılabileceğine koşullar getirir — ona güvenmeden önce metnin tamamını okuyun.",
-      "disclaimer": "Sokuji, model yazarlarıyla bağlantılı değildir ve onlarla hiçbir ilişkisi yoktur. Bu entegrasyon resmî değildir ve hiçbir garanti olmaksızın olduğu gibi sunulur.",
+      "disclaimer": "namdv-trans, model yazarlarıyla bağlantılı değildir ve onlarla hiçbir ilişkisi yoktur. Bu entegrasyon resmî değildir ve hiçbir garanti olmaksızın olduğu gibi sunulur.",
       "attribution": "Atıf: {{attribution}}",
       "cancel": "İptal",
       "accept": "Anladım — yalnızca ticari olmayan kullanım",
@@ -1039,25 +1043,25 @@
     "linuxMigrateTitle": "Yeni sürüm v{{version}} mevcut"
   },
   "audioSystem": {
-    "pactlMissingBody": "pactl (PulseAudio komut satırı araçları) bulunamadığı için Sokuji sanal mikrofonunu/hoparlörünü kuramadı. Kurun ve ardından yeniden deneyin:",
+    "pactlMissingBody": "pactl (PulseAudio komut satırı araçları) bulunamadığı için namdv-trans sanal mikrofonunu/hoparlörünü kuramadı. Kurun ve ardından yeniden deneyin:",
     "installCommand": "sudo apt install pulseaudio-utils",
-    "unavailableBody": "Sokuji sanal mikrofonunu/hoparlörünü kuramadı. PulseAudio veya PipeWire'ın çalıştığından emin olun.",
+    "unavailableBody": "namdv-trans sanal mikrofonunu/hoparlörünü kuramadı. PulseAudio veya PipeWire'ın çalıştığından emin olun.",
     "retry": "Yeniden dene",
     "retrying": "Yeniden deneniyor...",
-    "macDriverNotLoadedBody": "Sokuji'nin sanal mikrofonu yüklü ancak macOS onu yüklemedi; bu yüzden toplantı uygulamaları çevirinizi duyamıyor. Onarın; macOS yönetici parolanızı isteyecek.",
-    "macRepairFailedBody": "Onarım sanal mikrofonu geri getirmedi. Mac'inizi yeniden başlatın veya Sokuji'yi .pkg yükleyicisiyle yeniden yükleyin.",
+    "macDriverNotLoadedBody": "namdv-trans'nin sanal mikrofonu yüklü ancak macOS onu yüklemedi; bu yüzden toplantı uygulamaları çevirinizi duyamıyor. Onarın; macOS yönetici parolanızı isteyecek.",
+    "macRepairFailedBody": "Onarım sanal mikrofonu geri getirmedi. Mac'inizi yeniden başlatın veya namdv-trans'yi .pkg yükleyicisiyle yeniden yükleyin.",
     "repair": "Onar",
     "repairing": "Onarılıyor...",
-    "macRepairPrompt": "Sokuji sanal mikrofonunu onarmak istiyor."
+    "macRepairPrompt": "namdv-trans sanal mikrofonunu onarmak istiyor."
   },
   "vbCable": {
     "title": "Karşı taraf çeviriyi duysun",
-    "body": "Toplantı uygulamaları sesli çeviriyi sanal bir mikrofon üzerinden alır. Windows'ta bu, VB-Audio'nun ücretsiz sürücüsü VB-CABLE'dır. Sokuji'deki diğer her şey onsuz da çalışır.",
+    "body": "Toplantı uygulamaları sesli çeviriyi sanal bir mikrofon üzerinden alır. Windows'ta bu, VB-Audio'nun ücretsiz sürücüsü VB-CABLE'dır. namdv-trans'deki diğer her şey onsuz da çalışır.",
     "install": "VB-CABLE'ı yükle",
     "about": "VB-CABLE hakkında",
     "adminOnce": "Windows bir kez yönetici izni ister.",
     "installingTitle": "VB-CABLE yükleniyor…",
-    "installingBody": "Windows isteğini onaylayın, ardından VB-CABLE penceresinde \"Install Driver\" düğmesine tıklayın. Sokuji, yüklenir yüklenmez onu tanır.",
+    "installingBody": "Windows isteğini onaylayın, ardından VB-CABLE penceresinde \"Install Driver\" düğmesine tıklayın. namdv-trans, yüklenir yüklenmez onu tanır.",
     "installingBusy": "Yükleniyor…",
     "failedTitle": "VB-CABLE yüklenmedi",
     "failedBody": "Yükleme iptal edildi veya tamamlanmadı. Yeniden deneyin ya da VB-Audio'nun web sitesinden kendiniz yükleyin.",
@@ -1070,7 +1074,7 @@
     "storeStep3": "\"Install Driver\" düğmesine tıklayın, ardından bilgisayarınızı yeniden başlatın.",
     "openWebsite": "VB-Audio web sitesini aç",
     "checkAgain": "Yeniden denetle",
-    "picksUp": "Sokuji, yüklendikten sonra onu otomatik olarak tanır.",
+    "picksUp": "namdv-trans, yüklendikten sonra onu otomatik olarak tanır.",
     "notNow": "Şimdi değil"
   },
   "subtitle": {
@@ -1169,7 +1173,7 @@
     "previewChargedToBalance": "Önizlemeyi dinlemek kısa bir örnek sentezler ve hesap bakiyenizden düşülür.",
     "previewFailed": "Bu ses için önizleme oluşturulamadı.",
     "renameFailed": "Bu ses yeniden adlandırılamadı.",
-    "recordStartFailed": "Kayıt başlatılamadı. Bir mikrofonun bağlı olduğunu ve Sokuji'nin onu kullanmasına izin verildiğini kontrol edin.",
+    "recordStartFailed": "Kayıt başlatılamadı. Bir mikrofonun bağlı olduğunu ve namdv-trans'nin onu kullanmasına izin verildiğini kontrol edin.",
     "previewLanguageUnsupported": "Bu modelin konuştuğu bir dilde örnek cümlesi yok.",
     "previewNeedsBalance": "Bu sesin önizlemesini dinlemek için bakiyenizi yükleyin.",
     "previewNeedsSessionStopped": "Bu sesin önizlemesini dinlemek için oturumu sonlandırın.",
@@ -1277,10 +1281,10 @@
     }
   },
   "echoNotice": {
-    "ttsEcho": "Hoparlörleriniz Sokuji'nin çevrilmiş sesini mikrofona geri besliyor.",
+    "ttsEcho": "Hoparlörleriniz namdv-trans'nin çevrilmiş sesini mikrofona geri besliyor.",
     "meetingEcho": "Hoparlörlerinizden gelen toplantı sesi mikrofona ulaşıyor.",
     "farEndEcho": "Bir katılımcının cihazı çevirinizi toplantıya yankı olarak geri gönderiyor.",
-    "selfCapture": "Karşı tarafın ses kaynağı Sokuji'nin kendi sesini yakalıyor.",
+    "selfCapture": "Karşı tarafın ses kaynağı namdv-trans'nin kendi sesini yakalıyor.",
     "routingLoop": "Seçili giriş aygıtı bu bilgisayarın çalınan sesini doğrudan yakalıyor.",
     "actionHeadphones": "Kulaklık kullanmak döngüyü kıracaktır.",
     "actionAskRemote": "O katılımcıdan kulaklık kullanmasını isteyin.",
@@ -1302,7 +1306,7 @@
     "clearAllKeepsPicks": "Seçimleriniz hatırlanır ve modeller tekrar indirildiğinde geri döner."
   },
   "setup": {
-    "title": "Sokuji kurulumu",
+    "title": "namdv-trans kurulumu",
     "stepOf": "Adım {{current}} / {{total}}",
     "back": "Geri",
     "next": "İleri",
@@ -1312,7 +1316,7 @@
     "rerun": "Kurulumu tekrar çalıştır",
     "steps": {
       "language": {
-        "title": "Sokuji sizinle hangi dilde konuşsun?",
+        "title": "namdv-trans sizinle hangi dilde konuşsun?",
         "desc": "Bu, menülerin ve düğmelerin dilidir. Aralarında çeviri yapılacak dilleri daha sonra seçersiniz.",
         "label": "Arayüz dili"
       },
@@ -1325,7 +1329,7 @@
       },
       "credentials": {
         "offlineTitle": "Girecek bir şey yok",
-        "managedTitle": "Kizuna AI hesabınız",
+        "managedTitle": "Cloud AI hesabınız",
         "ownKeyTitle": "API anahtarınız"
       },
       "languagePair": {
@@ -1380,7 +1384,7 @@
       "offlineFlavor": "Hangi motor?",
       "managed": {
         "title": "Hemen başlayın",
-        "desc": "Çeviriyi Kizuna AI sizin için çalıştırır.",
+        "desc": "Çeviriyi Cloud AI sizin için çalıştırır.",
         "cost": "E-posta adresinizle kayıt olun ve doğrulayın — doğrulanmış hesaplar deneme kredisi kazanır. Ardından bakiyenizi yüklersiniz ve çeviri, kullandığınız miktara göre faturalandırılır.",
         "options": {
           "kizunaai_soniox": "Gerçek zamanlı transkripsiyon, hızlı çeviri.",
@@ -1390,7 +1394,7 @@
       "own-key": {
         "title": "Kendi API anahtarım var",
         "desc": "OpenAI, Gemini, Doubao (Volcengine) ve diğerlerinden kendi anahtarınızı getirin.",
-        "cost": "Anahtarınız bu cihazda kalır ve buradan doğrudan sağlayıcıya ulaşır. Onların müşterisi sizsiniz: kullandığınız kadar onlara ödersiniz ve hiçbir şey Kizuna AI üzerinden geçmez."
+        "cost": "Anahtarınız bu cihazda kalır ve buradan doğrudan sağlayıcıya ulaşır. Onların müşterisi sizsiniz: kullandığınız kadar onlara ödersiniz ve hiçbir şey Cloud AI üzerinden geçmez."
       },
       "offline": {
         "title": "Anahtar gerekmez",
@@ -1425,11 +1429,11 @@
       "offlineNotice": "Tanıma modeli kurulumdan sonra Ayarlar → Modeller ve depolama bölümünden indirilir. Çeviri Bing, konuşma Edge kullanır: indirilecek bir şey ve hesap yok; çevrilecek metin ve okunacak çeviri Microsoft’a gönderilir.",
       "pendingKey": "Anahtarı daha sonra Ayarlar → Hesaplar ve anahtarlar bölümünden ekleyebilirsiniz. Doğrulanana kadar başlatma kilitli kalır.",
       "pendingSignIn": "Daha sonra hesap düğmesinden giriş yapabilirsiniz. O zamana kadar Başlat kilitli kalır.",
-      "ownKeyDesc": "Bu anahtar yalnızca bu cihazda saklanır ve uygulama sağlayıcıyı doğrudan buradan çağırır — Kizuna AI'ye asla ulaşmaz. Kullandığınız için sağlayıcıya ödeme yaparsınız.",
+      "ownKeyDesc": "Bu anahtar yalnızca bu cihazda saklanır ve uygulama sağlayıcıyı doğrudan buradan çağırır — Cloud AI'ye asla ulaşmaz. Kullandığınız için sağlayıcıya ödeme yaparsınız.",
       "guide": "Bu anahtarı nasıl alırım",
       "verifyEmail": "Giriş yapıldı. Adresinizi doğrulamak için size e-postayla gönderdiğimiz bağlantıyı açın — doğruladığınızda deneme kredisi hesabınıza geçer.",
       "onFile": "Zaten kayıtlı bir anahtar var — onu korumak için bu alanı boş bırakın.",
-      "offlineHardware": "Sokuji, GPU ve yeterli VRAM ile iyi çalışır; yalnızca CPU ile belirgin şekilde yavaştır.",
+      "offlineHardware": "namdv-trans, GPU ve yeterli VRAM ile iyi çalışır; yalnızca CPU ile belirgin şekilde yavaştır.",
       "openaiOneKey": "Bu tek anahtar OpenAI Realtime, Translate ve Live için geçerlidir."
     },
     "summary": {
@@ -1456,7 +1460,7 @@
     "steps": {
       "welcome": {
         "title": "Kurulumunuz tamam",
-        "content": "Sokuji senaryonuza göre yapılandırıldı. İşte kısa bir tur — bir dakikadan az sürer."
+        "content": "namdv-trans senaryonuza göre yapılandırıldı. İşte kısa bir tur — bir dakikadan az sürer."
       },
       "mode-picker": {
         "title": "Çeviri modu",
@@ -1467,7 +1471,7 @@
       },
       "microphone": {
         "title": "Mikrofonunuz",
-        "content": "Konuşmanız buradan alınır. Sistem varsayılanı zaten seçili. Sokuji sanal mikrofonunu seçmeyin — o, toplantı uygulamanız içindir."
+        "content": "Konuşmanız buradan alınır. Sistem varsayılanı zaten seçili. namdv-trans sanal mikrofonunu seçmeyin — o, toplantı uygulamanız içindir."
       },
       "monitor": {
         "title": "Kendi çevirinizi duyun",
@@ -1476,15 +1480,15 @@
       "output-routing": {
         "title": "Karşı taraf sizi nasıl duyar",
         "content": "Çevrilmiş sesiniz bir sanal mikrofona gider; toplantı uygulamanızda mikrofon olarak onu seçin.",
-        "content_extension": "Google Meet, Zoom veya Teams'te mikrofon olarak \"Sokuji Virtual Microphone\" öğesini seçin. Sokuji bunu desteklenen toplantı sitelerine otomatik olarak ekler.",
-        "content_electronLinux": "Sokuji bu sistemde bir sanal mikrofon oluşturdu. Toplantı uygulamanızda mikrofon olarak onu seçin.",
-        "content_electronOther": "Bir sanal ses kablosuna ihtiyacınız var (örneğin VB-Cable). Sokuji'nin çıkışını buna gönderin ve toplantı uygulamanızda mikrofon olarak onu seçin."
+        "content_extension": "Google Meet, Zoom veya Teams'te mikrofon olarak \"namdv-trans Virtual Microphone\" öğesini seçin. namdv-trans bunu desteklenen toplantı sitelerine otomatik olarak ekler.",
+        "content_electronLinux": "namdv-trans bu sistemde bir sanal mikrofon oluşturdu. Toplantı uygulamanızda mikrofon olarak onu seçin.",
+        "content_electronOther": "Bir sanal ses kablosuna ihtiyacınız var (örneğin VB-Cable). namdv-trans'nin çıkışını buna gönderin ve toplantı uygulamanızda mikrofon olarak onu seçin."
       },
       "participant-source": {
         "title": "Karşı tarafın sesi",
-        "content": "Sokuji karşı tarafı burada dinler.",
+        "content": "namdv-trans karşı tarafı burada dinler.",
         "content_electron": "Çevrilecek uygulamayı veya tüm sistem sesini seçin. Onların orijinal sesi her zamanki gibi çalmaya devam eder.",
-        "content_extension": "Sokuji geçerli sekmenin sesini çevirir. Onların orijinal sesi her zamanki gibi çalmaya devam eder."
+        "content_extension": "namdv-trans geçerli sekmenin sesini çevirir. Onların orijinal sesi her zamanki gibi çalmaya devam eder."
       },
       "subtitle": {
         "title": "Altyazı modu",
@@ -1534,7 +1538,7 @@
     "source_ended": "Ses kaynağı ortadan kayboldu (bağlantısı kesildi, kapatıldı veya durduruldu).",
     "still_stopping": "Son oturum hâlâ durduruluyor; birazdan tekrar deneyin.",
     "connection_restored": "Bağlantı kesildi ve yeniden kuruldu",
-    "session_in_use": "Bu hesabı başka bir pencere veya cihaz kullanıyor. Oturumu orada durdurun ya da Sokuji az önce beklenmedik şekilde kapandıysa bir dakika sonra tekrar deneyin.",
+    "session_in_use": "Bu hesabı başka bir pencere veya cihaz kullanıyor. Oturumu orada durdurun ya da namdv-trans az önce beklenmedik şekilde kapandıysa bir dakika sonra tekrar deneyin.",
     "previous_session_ending": "Önceki oturumunuz hâlâ sonlandırılıyor. Lütfen bir dakika sonra tekrar deneyin.",
     "app_capture_lost_using_system_audio": "Uygulama yakalaması durdu, bu yüzden artık tüm sistem sesi çevriliyor.",
     "app_capture_monitor_missing": "Uygulama yakalaması başlamadı, bu yüzden artık tüm sistem sesi çevriliyor.",
@@ -1556,14 +1560,14 @@
     "translation_unavailable": "Bu yön için çeviri modeli yok: konuşması yalnızca yazıya dökülür.",
     "local_models_missing": "Başlamak için lütfen Ayarlar'dan gerekli modelleri indirin.",
     "no_microphone": "Başlamak için bu mod için cihazları yapılandırın.",
-    "silent_no_permission": "Seçilen kaynaktan henüz ses gelmedi. Kaynak oynatılıyor ve hiçbir şey çevrilmiyorsa Sistem Ayarları > Gizlilik ve Güvenlik > Yalnızca Sistem Sesi Kaydı (macOS) altında Sokuji'ye izin verin, ardından oturumu yeniden başlatın.",
+    "silent_no_permission": "Seçilen kaynaktan henüz ses gelmedi. Kaynak oynatılıyor ve hiçbir şey çevrilmiyorsa Sistem Ayarları > Gizlilik ve Güvenlik > Yalnızca Sistem Sesi Kaydı (macOS) altında namdv-trans'ye izin verin, ardından oturumu yeniden başlatın.",
     "loopback_denied": "Karşı tarafın sesi, sistem sesini yakalamak için Ekran Kaydı izni gerektirir.",
     "mic_lost_using_other": "“{{lost}}” mikrofonunun bağlantısı kesildi, bu yüzden bunun yerine “{{device}}” kullanılıyor.",
     "mic_lost_waiting": "Mikrofonun bağlantısı kesildi. Bir mikrofon bağlandığında konuşmanızın çevirisi devam edecek.",
     "mic_now_using": "Artık “{{device}}” mikrofonu kullanılıyor.",
     "mic_in_use": "“{{device}}” mikrofonu şu anda kullanımda ({{apps}}). Yeniden başlatmadan önce kapatın: {{apps}}. Ya da başka bir mikrofon seçin.",
     "mic_unreadable": "Windows “{{device}}” mikrofonunu açamadı. Başka bir uygulama kullanıyor olabilir veya sürücüsü yanıt vermiyor olabilir. Mikrofonu kullanan uygulamaları kapatın veya mikrofonu yeniden bağlayın, ardından yeniden başlatın.",
-    "mic_blocked": "Windows, Sokuji'nin mikrofonu kullanmasına izin vermiyor. Ayarlar › Gizlilik ve güvenlik › Mikrofon bölümünden masaüstü uygulamalarının mikrofon erişimini açın, ardından yeniden başlatın.",
+    "mic_blocked": "Windows, namdv-trans'nin mikrofonu kullanmasına izin vermiyor. Ayarlar › Gizlilik ve güvenlik › Mikrofon bölümünden masaüstü uygulamalarının mikrofon erişimini açın, ardından yeniden başlatın.",
     "speaker_tts_missing": "Karşı tarafın duyduğu çeviri yalnızca metin: {{target}} konuşan bir ses modeli yok.",
     "participant_tts_missing": "Duyduğum çeviri yalnızca metin: {{target}} konuşan bir ses modeli yok.",
     "participant_tts_over_budget": "Duyduğum çeviri yalnızca metin: karşı tarafın ses modelini de yüklemeye yetecek bellek yok.",
@@ -1576,11 +1580,13 @@
     "not_org_member_unnamed": "Artık kuruluşunuzda değilsiniz.",
     "org_wallet_frozen": "{{organization}} hesabı duraklatıldı. Sahibiyle iletişime geçin veya kendi bakiyenizi kullanın.",
     "org_wallet_frozen_unnamed": "Kuruluşun hesabı duraklatıldı. Sahibiyle iletişime geçin veya kendi bakiyenizi kullanın.",
-    "org_wallet_frozen_owner": "{{organization}} hesabı duraklatıldı. Sokuji desteğiyle iletişime geçin veya kendi bakiyenizi kullanın.",
-    "org_wallet_frozen_owner_unnamed": "Kuruluşun hesabı duraklatıldı. Sokuji desteğiyle iletişime geçin veya kendi bakiyenizi kullanın."
+    "org_wallet_frozen_owner": "{{organization}} hesabı duraklatıldı. namdv-trans desteğiyle iletişime geçin veya kendi bakiyenizi kullanın.",
+    "org_wallet_frozen_owner_unnamed": "Kuruluşun hesabı duraklatıldı. namdv-trans desteğiyle iletişime geçin veya kendi bakiyenizi kullanın.",
+    "llm_translation_unconfigured": "Başlamak için Ayarlar’da LLM API’nizin temel URL’sini ve modelini girin.",
+    "translation_fallback": "LLM API’niz yavaş kaldı ya da yanıt vermedi; şimdilik hızlı çeviri gösteriliyor."
   },
   "viewer": {
-    "title": "Sokuji altyazıları",
+    "title": "namdv-trans altyazıları",
     "connecting": "Bağlanıyor…",
     "original": "Orijinal",
     "enter": {
@@ -1638,7 +1644,7 @@
     },
     "shortcuts": "+ − metin boyutu · B her iki dil · F tam ekran · End canlıya dön",
     "transcript": {
-      "header": "Sokuji altyazıları, kaydedilme zamanı: {{time}}"
+      "header": "namdv-trans altyazıları, kaydedilme zamanı: {{time}}"
     },
     "present": {
       "title": "Altyazıları telefonunuzda veya bilgisayarınızda okuyun",
@@ -1651,7 +1657,7 @@
       "androidChrome": "Android'de Chrome açmıyor mu? Ayarlar → Uygulamalar → Chrome → İzinler → Yakındaki cihazlar bölümünden izin verin.",
       "watching": "İzleyen: {{count}}",
       "fullscreen": "Tam ekran",
-      "windowTitle": "Sokuji projeksiyon sayfası",
+      "windowTitle": "namdv-trans projeksiyon sayfası",
       "ended": "Paylaşım sona erdi"
     }
   },
@@ -1660,7 +1666,7 @@
     "buttonActive": "Altyazılar paylaşılıyor: {{count}} izleyici",
     "intro": "Aynı ağdaki kişiler buradaki altyazıları ve çevirileri telefonlarından veya bilgisayarlarından okuyabilsin.",
     "enable": "Altyazıları paylaş",
-    "firewallNote": "Windows, Sokuji'nin ağı kullanmasına izin verip vermeyeceğinizi sorabilir. “Özel ağlar” seçeneğini seçin.",
+    "firewallNote": "Windows, namdv-trans'nin ağı kullanmasına izin verip vermeyeceğinizi sorabilir. “Özel ağlar” seçeneğini seçin.",
     "address": "Adres",
     "copy": "Kopyala",
     "copied": "Kopyalandı",
@@ -1683,7 +1689,7 @@
     "openPresent": "Projeksiyon sayfasını aç",
     "stop": "Paylaşımı durdur",
     "stopNote": "İzleyicilerin sayfalarında paylaşımın sona erdiği gösterilir.",
-    "warnNoViewers": "İki dakika geçti ve hiçbir cihaz bağlanmadı. Bu ağ cihazların birbirine erişmesini engelliyor olabilir (misafir Wi‑Fi ağları ve bazı şirket ağları bunu yapar) ya da bir güvenlik duvarı Sokuji'yi engelliyor olabilir. Herkesin bu bilgisayarla aynı ağda olduğundan emin olun, Windows'ta Sokuji'ye özel ağlarda izin verin ya da telefonunuzun erişim noktasını veya kendi yönlendiricinizi kullanın.",
+    "warnNoViewers": "İki dakika geçti ve hiçbir cihaz bağlanmadı. Bu ağ cihazların birbirine erişmesini engelliyor olabilir (misafir Wi‑Fi ağları ve bazı şirket ağları bunu yapar) ya da bir güvenlik duvarı namdv-trans'yi engelliyor olabilir. Herkesin bu bilgisayarla aynı ağda olduğundan emin olun, Windows'ta namdv-trans'ye özel ağlarda izin verin ya da telefonunuzun erişim noktasını veya kendi yönlendiricinizi kullanın.",
     "warnAddressChanged": "Ağ değişti. Yeni adres {{address}}: bağlantıyı yeniden gönderin veya projeksiyon sayfasını yeniden açın.",
     "errorPortsBusy": "Paylaşım başlatılamadı: 7788–7797 bağlantı noktalarının hepsi kullanımda.",
     "errorListen": "Paylaşım başlatılamadı: {{reason}}"
@@ -1703,7 +1709,7 @@
   "screenContext": {
     "picker": {
       "title": "Modelin neyi görebileceğini seçin",
-      "privacy": "Seçtiğiniz alanın içindeki her şey, bu oturumun bölgesindeki Alibaba Cloud'un Qwen hizmetine görüntü olarak gönderilir — ekranınızdaki başka hiçbir şey gönderilmez. Kizuna AI bunları almaz.",
+      "privacy": "Seçtiğiniz alanın içindeki her şey, bu oturumun bölgesindeki Alibaba Cloud'un Qwen hizmetine görüntü olarak gönderilir — ekranınızdaki başka hiçbir şey gönderilmez. Cloud AI bunları almaz.",
       "windows": "Pencereler",
       "screens": "Ekranlar",
       "portal": "Bir pencere veya ekran seçin…",
@@ -1711,11 +1717,11 @@
       "none": "Paylaşılacak pencere veya ekran bulunamadı.",
       "minimizedHint": "Simge durumuna küçültülmüş bir pencere paylaşılamaz: pencereyi geri yükleyin, sonra Yenile’ye basın.",
       "deniedTitle": "Ekran Kaydı izni gerekli",
-      "deniedText": "macOS, Sokuji'nin ekranı görmesine izin vermiyor. Sokuji Sistem Ayarları'nda açık olduğunda da bu olabilir; o izin daha eski bir sürüme verildiyse.",
+      "deniedText": "macOS, namdv-trans'nin ekranı görmesine izin vermiyor. namdv-trans Sistem Ayarları'nda açık olduğunda da bu olabilir; o izin daha eski bir sürüme verildiyse.",
       "openSettings": "Sistem Ayarları'nı Aç",
       "reask": "macOS'a yeniden sor",
-      "askedText": "macOS sorduğunda Sokuji'ye izin verin ya da Sistem Ayarları'nda açın. macOS izni ancak Sokuji yeniden başlatıldıktan sonra uygular.",
-      "restart": "Sokuji'yi yeniden başlat",
+      "askedText": "macOS sorduğunda namdv-trans'ye izin verin ya da Sistem Ayarları'nda açın. macOS izni ancak namdv-trans yeniden başlatıldıktan sonra uygular.",
+      "restart": "namdv-trans'yi yeniden başlat",
       "refresh": "Yenile",
       "cancel": "Ekran bağlamı olmadan başlat",
       "nothingVisible": "Seçtiğiniz alan şu anda hiçbir şey göstermiyor. Başka bir alan seçin veya ekran bağlamı olmadan başlatın.",
@@ -1850,7 +1856,8 @@
         "keyRefused": "Anahtar kabul edilmedi",
         "keyNotVerified": "Anahtar doğrulanmadı",
         "checkingKey": "Anahtar kontrol ediliyor…",
-        "notUsed": "Bu sefer kullanılmıyor"
+        "notUsed": "Bu sefer kullanılmıyor",
+        "needsSetup": "Kurulum gerekli"
       },
       "speechModeHint": "Bir konuşma parçasının ne zaman çeviriye gideceği; oturum boyunca sabit",
       "hint": "Her aşamayı hangi hizmetin yaptığı",
@@ -1874,15 +1881,40 @@
       "wordsLeftOut": "Kelime listesi: bu hizmetin sınırını aşan {{count}} giriş dışarıda kalır.",
       "wordsUnused": "Kelime listesi: bu model kullanamaz.",
       "wordsLeftOut_one": "Kelime listesi: bu hizmetin sınırını aşan {{count}} kayıt gönderilmiyor.",
-      "notesKizunaPrice": "Kizuna AI tahmini: canlı notlar saatte yaklaşık {{live}}, oturum sonrası notlar saatte yaklaşık {{after}}; oturumlarınızı ödeyen bakiyeden ödenir.",
+      "notesKizunaPrice": "Cloud AI tahmini: canlı notlar saatte yaklaşık {{live}}, oturum sonrası notlar saatte yaklaşık {{after}}; oturumlarınızı ödeyen bakiyeden ödenir.",
       "notesNeedSignInOrKey": "Notların yazılması için oturum açın veya “Hesaplar ve anahtarlar” bölümünde bir OpenAI anahtarı ekleyin.",
       "jointCard": "{{stages}} tek bağlantı üzerinden çalışır; birlikte değişirler.",
-      "notesKizunaLine": "OpenAI notları Kizuna AI üzerinden yazar; bakiyenizden ödenir.",
+      "notesKizunaLine": "OpenAI notları Cloud AI üzerinden yazar; bakiyenizden ödenir.",
       "notesOpenAiLine": "Notları kendi OpenAI anahtarınızla yazar.",
       "notesNeedSignInOrChoose": "Notların yazılması için oturum açın veya burada OpenAI'ı seçin.",
       "notesNeedSignInOrKeyAndChoose": "Notların yazılması için oturum açın veya “Hesaplar ve anahtarlar” bölümünde bir OpenAI anahtarı ekleyip burada OpenAI'ı seçin.",
       "speechNotUsed": "Bu sefer hiçbir şey sesli okunmuyor: çeviri yalnızca metin olarak görünür.",
-      "speechHowToHear": "Sesli okunması için yukarıdaki cümlede “duymak”ı seç."
+      "speechHowToHear": "Sesli okunması için yukarıdaki cümlede “duymak”ı seç.",
+      "llm": {
+        "hint": "OpenAI uyumlu chat completions API’si olan her hizmet: OpenAI, OpenRouter, Groq, DeepSeek, Ollama, LM Studio… Anahtar bu cihazda kalır.",
+        "baseUrl": "Temel URL",
+        "invalidUrl": "https:// veya http:// ile başlayan bir URL girin.",
+        "model": "Model",
+        "modelPlaceholder": "Model, ör. gpt-4o-mini",
+        "apiKey": "API anahtarı",
+        "apiKeyPlaceholder": "API anahtarı (hizmet gerektirmiyorsa boş bırakın)",
+        "test": "Test et",
+        "save": "Kaydet",
+        "testOk": "Çalışıyor: “{{sample}}”",
+        "testFailed": "Çalışmadı: {{detail}}",
+        "accessDenied": "Kaydedildi, ancak tarayıcı {{host}} erişimine izin vermedi: çeviriler reddedilebilir.",
+        "quickDraft": "Önce hızlı çeviri",
+        "quickDraftHint": "Chrome her cümleyi bu cihazda anında çevirir; LLM API’nin çevirisi geldiğinde onun yerini alır, LLM API yavaşsa ya da başarısız olursa hızlı çeviri kalır.",
+        "draftReady": "hazır",
+        "draftNeedsDownload": "indirme gerekli",
+        "draftUnavailable": "Chrome sunmuyor",
+        "draftUnsupported": "Bu tarayıcıda cihaz üzerinde çevirmen yok (Chrome 138 veya üzeri gerekir): LLM API’nin kaçırdığı cümleleri Bing çevirir.",
+        "draftDownloading": "İndiriliyor… %{{percent}}",
+        "draftDownload": "Dil paketlerini indir",
+        "thinkingBudget": "Düşünme bütçesi (token)",
+        "thinkingBudgetPlaceholder": "Düşünme bütçesi (token), sınırsız için boş bırakın",
+        "thinkingBudgetHint": "Akıl yürüten bir modelin yanıttan önce ne kadar düşüneceğini sınırlar (vLLM’in thinking_token_budget alanı). 64, cümle başına ~1 sn’de çeviri kalitesini korur; bu alanı tanımayan bir hizmete istek alan olmadan yeniden gönderilir."
+      }
     },
     "display": {
       "surface": "Hangi görünüm",
@@ -1991,7 +2023,7 @@
     "foundInNotes": "Notlarda bulundu",
     "foundInTitle": "Başlıkta bulundu",
     "unavailable": "Geçmiş açılamadı.",
-    "unavailableNewer": "Bu geçmiş Sokuji’nin daha yeni bir sürümüyle yazıldı. Açmak için Sokuji’yi güncelleyin.",
+    "unavailableNewer": "Bu geçmiş namdv-trans’nin daha yeni bir sürümüyle yazıldı. Açmak için namdv-trans’yi güncelleyin.",
     "failed": "Olmadı. Yeniden deneyin.",
     "me": "Ben",
     "other": "Karşı taraf",
@@ -2097,14 +2129,14 @@
       "no-answer": "Not modeli yanıt vermedi.",
       "network": "Not hizmetine ulaşılamadı.",
       "refused": "Hizmet isteği reddetti ({{status}}).",
-      "sign-in": "Kizuna AI ile not yazmak için Kizuna AI'da oturum açın.",
-      "unavailable": "Kizuna AI notları henüz kullanılamıyor.",
-      "no-balance": "Kizuna AI bakiyeniz bitti.",
-      "daily-limit": "Kizuna AI notları için bugünkü sınıra ulaşıldı. Yarın yeniden deneyin.",
-      "wallet-frozen": "Kizuna AI cüzdanınız donduruldu.",
-      "not-member": "Artık Kizuna AI'ın ücretini ödeyen kuruluşun üyesi değilsiniz.",
-      "too-large": "Bu kayıt, Kizuna AI'ın not yazabilmesi için fazla uzun.",
-      "update-required": "Kizuna AI ile not yazmak için Sokuji'yi güncelleyin.",
+      "sign-in": "Cloud AI ile not yazmak için Cloud AI'da oturum açın.",
+      "unavailable": "Cloud AI notları henüz kullanılamıyor.",
+      "no-balance": "Cloud AI bakiyeniz bitti.",
+      "daily-limit": "Cloud AI notları için bugünkü sınıra ulaşıldı. Yarın yeniden deneyin.",
+      "wallet-frozen": "Cloud AI cüzdanınız donduruldu.",
+      "not-member": "Artık Cloud AI'ın ücretini ödeyen kuruluşun üyesi değilsiniz.",
+      "too-large": "Bu kayıt, Cloud AI'ın not yazabilmesi için fazla uzun.",
+      "update-required": "Cloud AI ile not yazmak için namdv-trans'yi güncelleyin.",
       "other": "Not hizmeti isteği reddetti."
     },
     "notesLatestFailed": "Son deneme yazılamadı: {{reason}}",
@@ -2170,14 +2202,14 @@
       "eachSide": "Her taraf diğerinin diline",
       "asked": "Ana dil: {{main}} · Çeviri dili: {{target}}",
       "askedEachSide": "Ana dil: {{main}} · Her taraf diğerinin diline çevrildi",
-      "serviceHosted": "Kizuna AI üzerinden Soniox tarafından yazıya dökülür; bakiyenizden ödenir.",
-      "serviceHostedOrg": "Kizuna AI üzerinden Soniox tarafından yazıya dökülür; kuruluşunuzun bakiyesinden ödenir.",
+      "serviceHosted": "Cloud AI üzerinden Soniox tarafından yazıya dökülür; bakiyenizden ödenir.",
+      "serviceHostedOrg": "Cloud AI üzerinden Soniox tarafından yazıya dökülür; kuruluşunuzun bakiyesinden ödenir.",
       "estimate": "Yaklaşık {{price}}.",
-      "blockedSignIn": "Kizuna AI ile dosyaları yazıya dökmek için Kizuna AI'da oturum açın.",
-      "blockedNoBalance": "Kizuna AI bakiyeniz bu döküm için yeterli değil.",
-      "blockedFrozen": "Kizuna AI cüzdanınız donduruldu.",
-      "blockedHostedTooLong": "Bu kayıt, Kizuna AI'ın tek seferde yazıya döktüğünden uzun ({{hours}} saat). Bize ulaşın, yardımcı olalım:",
-      "blockedHostedUnavailable": "Kizuna AI ile dosya dökümü henüz kullanılamıyor.",
+      "blockedSignIn": "Cloud AI ile dosyaları yazıya dökmek için Cloud AI'da oturum açın.",
+      "blockedNoBalance": "Cloud AI bakiyeniz bu döküm için yeterli değil.",
+      "blockedFrozen": "Cloud AI cüzdanınız donduruldu.",
+      "blockedHostedTooLong": "Bu kayıt, Cloud AI'ın tek seferde yazıya döktüğünden uzun ({{hours}} saat). Bize ulaşın, yardımcı olalım:",
+      "blockedHostedUnavailable": "Cloud AI ile dosya dökümü henüz kullanılamıyor.",
       "cancelCharged": "Soniox yazıya dökmeye başladı: şimdi iptal etseniz de ücretlendirilir."
     },
     "transcriptStopped": "Bu oturumun dökümünün bir kısmı kaydedilemedi: diske yazılamadı.",
@@ -2192,9 +2224,9 @@
     "keptHereNotes": "Notlar açıkken her oturumun döküm metni, notları yazmak için {{service}} hizmetine de gönderilir.",
     "notesModelOther": "Diğer",
     "notesModelName": "Model adı",
-    "notesExplainKizuna": "Her oturum için cümlelerinin metni, numaraları, hangi taraf ile hangi konuşmacının söylediği ve kelime listenizdeki yazımlar Kizuna AI sunucusu üzerinden notları yazan OpenAI’ye gider. Kizuna AI bunların hiçbirini saklamaz. Ücret, oturumlarınızı ödeyen bakiyeden ödenir. Ses veya çeviri asla gönderilmez.",
-    "liveExplainKizuna": "Oturum sırasında her 20 saniyede yeni cümleler (metni, numaraları ve hangi taraf ile hangi konuşmacının söylediği), şimdiye kadarki notlar ve kelime listenizdeki yazımlar Kizuna AI sunucusu üzerinden notları yazan OpenAI’ye gider. Kizuna AI bunların hiçbirini saklamaz. Ücret, oturumlarınızı ödeyen bakiyeden ödenir. Ses veya çeviri asla gönderilmez.",
-    "notesModelKizuna": "Kizuna AI notları {{model}} ile yazar.",
+    "notesExplainKizuna": "Her oturum için cümlelerinin metni, numaraları, hangi taraf ile hangi konuşmacının söylediği ve kelime listenizdeki yazımlar Cloud AI sunucusu üzerinden notları yazan OpenAI’ye gider. Cloud AI bunların hiçbirini saklamaz. Ücret, oturumlarınızı ödeyen bakiyeden ödenir. Ses veya çeviri asla gönderilmez.",
+    "liveExplainKizuna": "Oturum sırasında her 20 saniyede yeni cümleler (metni, numaraları ve hangi taraf ile hangi konuşmacının söylediği), şimdiye kadarki notlar ve kelime listenizdeki yazımlar Cloud AI sunucusu üzerinden notları yazan OpenAI’ye gider. Cloud AI bunların hiçbirini saklamaz. Ücret, oturumlarınızı ödeyen bakiyeden ödenir. Ses veya çeviri asla gönderilmez.",
+    "notesModelKizuna": "Cloud AI notları {{model}} ile yazar.",
     "copyConversation": "Konuşmayı kopyala",
     "saveConversationTxt": "Konuşmayı kaydet (.txt)",
     "saveConversationJson": "Konuşmayı kaydet (.json)",
@@ -2230,7 +2262,7 @@
     "notInHistory": "Canlı notlar saklanmaz ve bu oturum Geçmiş’te yok.",
     "notKeptOnly": "Canlı notlar saklanmaz.",
     "noBalance": "Bakiyeniz bitti; canlı notlar durdu.",
-    "stoppedByService": "Kizuna AI şu anda canlı not yazamıyor; notlar durdu.",
+    "stoppedByService": "Cloud AI şu anda canlı not yazamıyor; notlar durdu.",
     "costSoFar": "Şimdiye kadarki canlı notlar: yaklaşık {{cost}}",
     "lowBalance": "Bakiyeniz azaldı: {{balance}} kaldı.",
     "hide": "Canlı notları gizle",

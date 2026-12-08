@@ -17,7 +17,7 @@ const sent = (fetch: ReturnType<typeof vi.fn>) => fetch.mock.calls[0] as unknown
 
 describe('the notes through Kizuna AI', () => {
   it('sends the body an own key sends, without the prompt text (the relay puts in its own), with our address, the sign-in and our headers', async () => {
-    const relay = vi.fn(async () => answer(200, content({ title: 'T' }), { 'X-Sokuji-Balance-After': '123' }));
+    const relay = vi.fn(async () => answer(200, content({ title: 'T' }), { 'X-namdv-trans-Balance-After': '123' }));
     const own = vi.fn(async () => answer(200, content({ title: 'T' })));
     const onBalance = vi.fn();
     await expect(port(relay, { onBalance })(request())).resolves.toEqual({ title: 'T' });
@@ -28,8 +28,8 @@ describe('the notes through Kizuna AI', () => {
     ownBody.messages[0].content = '';
     expect(JSON.parse(init.body as string)).toEqual(ownBody);
     expect(init.headers).toMatchObject({
-      Authorization: 'Bearer tok', 'X-Sokuji-Session': 'run-0001', 'X-Sokuji-Payer': 'personal',
-      'X-Sokuji-Prompt': 'live-update', 'X-Sokuji-Prompt-Version': '2',
+      Authorization: 'Bearer tok', 'X-namdv-trans-Session': 'run-0001', 'X-namdv-trans-Payer': 'personal',
+      'X-namdv-trans-Prompt': 'live-update', 'X-namdv-trans-Prompt-Version': '2',
     });
     expect(onBalance).toHaveBeenCalledWith(123);
   });
@@ -56,7 +56,7 @@ describe('the notes through Kizuna AI', () => {
       [503, 'balance_unavailable', { retryable: true }],
     ];
     for (const [status, code, expected] of cases) {
-      const fetch = vi.fn(async () => answer(status, { error: { message: 'm', type: 'sokuji_error', code } }));
+      const fetch = vi.fn(async () => answer(status, { error: { message: 'm', type: 'namdv_trans_error', code } }));
       await expect(port(fetch)(request()), code).rejects.toMatchObject({ name: 'ChatError', status, ...expected });
     }
   });
@@ -105,8 +105,8 @@ describe('the notes through Kizuna AI', () => {
     const fetch = vi.fn(async () => answer(200, content({})));
     await port(fetch, { payer: undefined, sessionRef: undefined })(request({ prompt: 'check-names' }));
     const headers = sent(fetch)[1].headers as Record<string, string>;
-    expect(headers['X-Sokuji-Payer']).toBeUndefined();
-    expect(headers['X-Sokuji-Session']).toBeUndefined();
-    expect(headers['X-Sokuji-Prompt']).toBe('check-names');
+    expect(headers['X-namdv-trans-Payer']).toBeUndefined();
+    expect(headers['X-namdv-trans-Session']).toBeUndefined();
+    expect(headers['X-namdv-trans-Prompt']).toBe('check-names');
   });
 });

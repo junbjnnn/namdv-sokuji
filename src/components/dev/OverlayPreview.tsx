@@ -20,7 +20,7 @@ export function OverlayPreview() {
     if (new URLSearchParams(window.location.search).get('compact') === '1') void useSubtitleStore.getState().setCompactMode(true);
     const onMessage = (event: MessageEvent) => {
       if (event.origin !== window.location.origin) return;
-      if ((event.data as { type?: unknown } | null)?.type !== 'sokuji-subtitle:connect' || !event.ports[0]) return;
+      if ((event.data as { type?: unknown } | null)?.type !== 'namdv-trans-subtitle:connect' || !event.ports[0]) return;
       receiverRef.current?.dispose();
       const next = receiveSubtitles(messagePortWire(event.ports[0]));
       receiverRef.current = next;
@@ -30,7 +30,7 @@ export function OverlayPreview() {
     // Announces readiness once the listener above is actually live, rather
     // than making the parent guess how long that takes (this page mounts
     // asynchronously after `load` fires, behind an awaited style import).
-    window.parent.postMessage({ type: 'sokuji-subtitle:ready' }, window.location.origin);
+    window.parent.postMessage({ type: 'namdv-trans-subtitle:ready' }, window.location.origin);
     return () => window.removeEventListener('message', onMessage);
   }, []);
   if (!receiver) return null;

@@ -2,7 +2,7 @@
 
 ## Overview
 
-This guide covers the complete process of building, packaging, and distributing Sokuji for macOS, including the integrated virtual audio driver. The solution provides users with a one-click installation experience that includes both the application and virtual audio capabilities.
+This guide covers the complete process of building, packaging, and distributing namdv-trans for macOS, including the integrated virtual audio driver. The solution provides users with a one-click installation experience that includes both the application and virtual audio capabilities.
 
 ## Table of Contents
 
@@ -21,7 +21,7 @@ This guide covers the complete process of building, packaging, and distributing 
 ### Package Components
 
 ```
-Sokuji.pkg
+namdv-trans.pkg
 ├── Sokuji.app                          // Main Electron application
 ├── SokujiVirtualAudio.driver           // Custom virtual audio driver
 ├── preinstall script                   // Pre-installation checks
@@ -33,22 +33,22 @@ Sokuji.pkg
 
 - **Integrated Installation**: Virtual audio driver bundled with the application
 - **No Runtime Downloads**: All components included in the package
-- **Custom Driver**: Based on BlackHole (GPL-3.0) with Sokuji-specific modifications
+- **Custom Driver**: Based on BlackHole (GPL-3.0) with namdv-trans-specific modifications
 - **Cross-Platform**: Works on macOS 10.15+ with native audio subsystems
 
 ## Virtual Audio Driver
 
 ### Overview
 
-The Sokuji Virtual Audio driver is a customized version of the open-source BlackHole project, modified to avoid conflicts and provide seamless integration with Sokuji.
+The Sokuji Virtual Audio driver is a customized version of the open-source BlackHole project, modified to avoid conflicts and provide seamless integration with namdv-trans.
 
 ### Driver Customization
 
-#### Configuration File (`BlackHole/BlackHole/SokujiConfig.h`)
+#### Configuration File (`BlackHole/BlackHole/NamdvTransConfig.h`)
 
 ```c
-#define kDriver_Name                    "Sokuji"
-#define kPlugIn_BundleID               "com.sokuji.virtualaudio"
+#define kDriver_Name                    "namdv-trans"
+#define kPlugIn_BundleID               "com.namdv-trans.virtualaudio"
 #define kPlugIn_Name                   "Sokuji Virtual Audio"
 #define kDevice_Name                   "Sokuji Virtual Audio"
 #define kNumber_Of_Channels            2
@@ -60,7 +60,7 @@ The Sokuji Virtual Audio driver is a customized version of the open-source Black
 
 #### Key Modifications from BlackHole
 
-1. **Unique Bundle ID**: `com.sokuji.virtualaudio` prevents conflicts with original BlackHole
+1. **Unique Bundle ID**: `com.namdv-trans.virtualaudio` prevents conflicts with original BlackHole
 2. **Custom Device Name**: "Sokuji Virtual Audio" for clear identification in system preferences
 3. **Optimized Configuration**: 2-channel stereo optimized for voice communication
 4. **Sample Rate Support**: 44.1kHz and 48kHz for compatibility with video conferencing
@@ -81,8 +81,8 @@ The Sokuji Virtual Audio driver is a customized version of the open-source Black
 git clone https://github.com/ExistentialAudio/BlackHole.git
 cd BlackHole
 
-# Apply Sokuji customizations
-cp /path/to/SokujiConfig.h BlackHole/BlackHole/
+# Apply namdv-trans customizations
+cp /path/to/NamdvTransConfig.h BlackHole/BlackHole/
 ```
 
 2. **Build the Driver**:
@@ -133,7 +133,7 @@ Builds the customized Sokuji Virtual Audio driver from BlackHole source.
 
 #### PKG Build Script (`build-pkg.sh`)
 
-Creates an unsigned PKG installer that includes the Sokuji app with installation scripts.
+Creates an unsigned PKG installer that includes the namdv-trans app with installation scripts.
 
 #### PKG Build Script (`build-pkg.sh`)
 
@@ -156,7 +156,7 @@ Creates an unsigned PKG installer that includes the Sokuji app with installation
 {
   name: '@electron-forge/maker-pkg',
   config: {
-    name: 'Sokuji',
+    name: 'namdv-trans',
     identity: 'Developer ID Installer: Your Name (XXXXXXXXXX)',
     scripts: 'pkg-scripts',
     installLocation: '/Applications',
@@ -171,7 +171,7 @@ Creates an unsigned PKG installer that includes the Sokuji app with installation
 ### PKG Structure
 
 ```
-Sokuji.pkg
+namdv-trans.pkg
 ├── Distribution.xml           // Package configuration
 ├── Resources/
 │   ├── welcome.html          // Welcome page
@@ -181,7 +181,7 @@ Sokuji.pkg
 │   ├── preinstall           // Pre-installation checks
 │   └── postinstall          // Driver installation
 └── Packages/
-    └── Sokuji.pkg           // Application package
+    └── namdv-trans.pkg           // Application package
 ```
 
 ### Installation Scripts
@@ -265,20 +265,20 @@ codesign --force --deep --strict \
 
 ```bash
 productsign --sign "Developer ID Installer: Your Name (XXXXXXXXXX)" \
-  Sokuji-unsigned.pkg \
-  Sokuji.pkg
+  namdv-trans-unsigned.pkg \
+  namdv-trans.pkg
 ```
 
 ### Notarization
 
 ```bash
 # Submit for notarization
-xcrun notarytool submit Sokuji.pkg \
+xcrun notarytool submit namdv-trans.pkg \
   --keychain-profile "AC_PASSWORD" \
   --wait
 
 # Staple the ticket
-xcrun stapler staple Sokuji.pkg
+xcrun stapler staple namdv-trans.pkg
 ```
 
 ### Entitlements Configuration
@@ -302,7 +302,7 @@ xcrun stapler staple Sokuji.pkg
 
 ### User Experience Flow
 
-1. **Download**: User downloads Sokuji.pkg from official source
+1. **Download**: User downloads namdv-trans.pkg from official source
 2. **Launch Installer**: Double-click PKG file
 3. **Welcome Screen**: Display features and system requirements
 4. **License Agreement**: Show GPL-3.0 license for audio driver
@@ -316,8 +316,8 @@ xcrun stapler staple Sokuji.pkg
 
 - **Application**: `/Applications/Sokuji.app`
 - **Virtual Audio Driver**: `/Library/Audio/Plug-Ins/HAL/SokujiVirtualAudio.driver`
-- **Preferences**: `~/Library/Preferences/com.sokuji.app.plist`
-- **Application Support**: `~/Library/Application Support/Sokuji/`
+- **Preferences**: `~/Library/Preferences/com.namdv-trans.app.plist`
+- **Application Support**: `~/Library/Application Support/namdv-trans/`
 
 ### Post-Installation Verification
 
@@ -387,7 +387,7 @@ sudo killall coreaudiod
 log show --predicate 'process == "coreaudiod"' --last 1m
 
 # Verify permissions
-ls -la /Library/Audio/Plug-Ins/HAL/ | grep Sokuji
+ls -la /Library/Audio/Plug-Ins/HAL/ | grep namdv-trans
 ```
 
 #### Permission Issues
@@ -398,7 +398,7 @@ sudo chown -R root:wheel /Library/Audio/Plug-Ins/HAL/SokujiVirtualAudio.driver
 sudo chmod -R 755 /Library/Audio/Plug-Ins/HAL/SokujiVirtualAudio.driver
 
 # Reset audio system permissions
-tccutil reset Microphone com.sokuji.app
+tccutil reset Microphone com.namdv-trans.app
 ```
 
 #### Build Failures
@@ -414,7 +414,7 @@ xcodebuild -version
 security find-identity -v -p codesigning
 
 # Check for conflicting processes
-ps aux | grep -E "Sokuji|BlackHole"
+ps aux | grep -E "namdv-trans|BlackHole"
 ```
 
 #### Notarization Issues
@@ -453,13 +453,13 @@ sudo log show --predicate 'process == "installer"' --last 10m
 ls -la /Library/Audio/Plug-Ins/HAL/SokujiVirtualAudio.driver
 
 # Verify CoreAudio recognition
-system_profiler SPAudioDataType | grep -i sokuji
+system_profiler SPAudioDataType | grep -i namdv-trans
 
 # Check driver permissions
 stat -f "%Su:%Sg" /Library/Audio/Plug-Ins/HAL/SokujiVirtualAudio.driver
 
 # View recent CoreAudio logs
-log show --predicate 'process == "coreaudiod"' --last 5m | grep -i sokuji
+log show --predicate 'process == "coreaudiod"' --last 5m | grep -i namdv-trans
 ```
 
 ## License Compliance
@@ -491,7 +491,7 @@ Virtual audio functionality powered by a modified version of BlackHole
 Original project: https://github.com/ExistentialAudio/BlackHole
 Licensed under GPL-3.0
 
-Sokuji modifications:
+namdv-trans modifications:
 - Custom Bundle ID for compatibility
 - Optimized for voice communication
 - Integrated installation process
@@ -505,10 +505,10 @@ For enterprise deployments:
 
 ```bash
 # Silent installation
-installer -pkg Sokuji.pkg -target / -verboseR
+installer -pkg namdv-trans.pkg -target / -verboseR
 
 # Custom installation location
-installer -pkg Sokuji.pkg -target /Volumes/CustomDisk
+installer -pkg namdv-trans.pkg -target /Volumes/CustomDisk
 
 # MDM deployment
 # Create a configuration profile with:
@@ -535,7 +535,7 @@ Complete uninstallation script:
 #!/bin/bash
 
 # Stop application
-killall Sokuji 2>/dev/null
+killall namdv-trans 2>/dev/null
 
 # Remove application
 rm -rf /Applications/Sokuji.app
@@ -544,21 +544,21 @@ rm -rf /Applications/Sokuji.app
 sudo rm -rf /Library/Audio/Plug-Ins/HAL/SokujiVirtualAudio.driver
 
 # Remove preferences
-rm ~/Library/Preferences/com.sokuji.app.plist
+rm ~/Library/Preferences/com.namdv-trans.app.plist
 
 # Remove application support
-rm -rf ~/Library/Application\ Support/Sokuji
+rm -rf ~/Library/Application\ Support/namdv-trans
 
 # Restart CoreAudio
 sudo killall coreaudiod
 
-echo "Sokuji has been completely uninstalled"
+echo "namdv-trans has been completely uninstalled"
 ```
 
 ## Support and Resources
 
 ### Documentation
-- [Sokuji Documentation](https://github.com/user/sokuji/docs)
+- [namdv-trans Documentation](https://github.com/user/sokuji/docs)
 - [BlackHole Project](https://github.com/ExistentialAudio/BlackHole)
 - [Apple Developer Documentation](https://developer.apple.com/documentation/)
 
@@ -570,4 +570,4 @@ echo "Sokuji has been completely uninstalled"
 
 ---
 
-This guide provides comprehensive coverage of building, packaging, and distributing Sokuji for macOS with integrated virtual audio functionality. The solution ensures users have a seamless, one-click installation experience with all necessary components included.
+This guide provides comprehensive coverage of building, packaging, and distributing namdv-trans for macOS with integrated virtual audio functionality. The solution ensures users have a seamless, one-click installation experience with all necessary components included.

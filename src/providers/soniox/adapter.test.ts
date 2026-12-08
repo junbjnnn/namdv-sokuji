@@ -136,7 +136,7 @@ describe('the Soniox adapter: one leg', () => {
   });
 
   it("sends the leg's direction: one_way to the target, both languages as hints (the source first), the context and the knobs; no diarization, no client reference", async () => {
-    const { stt } = await live({ settings: { endpointMaxDelayMs: 3000 }, shared: { ...SHARED, words: { entries: [{ written: 'Sokuji' }], background: '' } } });
+    const { stt } = await live({ settings: { endpointMaxDelayMs: 3000 }, shared: { ...SHARED, words: { entries: [{ written: 'namdv-trans' }], background: '' } } });
     const config = stt().sentJson<Json>()[0];
     expect(stt().protocols).toEqual(['soniox-api-key', 'test-key']);
     expect(config).not.toHaveProperty('api_key');
@@ -146,7 +146,7 @@ describe('the Soniox adapter: one leg', () => {
       sample_rate: 24000,
       translation: { type: 'one_way', target_language: 'ja' },
       language_hints: ['en', 'ja'],
-      context: { terms: ['Sokuji'] },
+      context: { terms: ['namdv-trans'] },
       max_endpoint_delay_ms: 3000,
     });
     expect(config).not.toHaveProperty('enable_speaker_diarization');

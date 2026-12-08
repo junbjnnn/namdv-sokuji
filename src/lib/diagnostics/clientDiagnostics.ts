@@ -36,6 +36,8 @@ export const CLIENT_DIAGNOSTICS = {
   transcription_failed: { severity: 'warning' },
   /** One translation failed; the session continues. */
   translation_failed: { severity: 'warning' },
+  /** The user's LLM API was too slow or failed: the quick draft stays, or Bing translated; the session continues. */
+  translation_fallback: { severity: 'warning' },
   /** This direction has no translation model: its speech is transcribed only. */
   translation_unavailable: { severity: 'warning' },
   /** One segment of spoken translation was lost (the provider killed it); the next one speaks. */

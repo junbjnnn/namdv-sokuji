@@ -1,0 +1,137 @@
+// src/lib/llm-translation/client.ts
+//
+// One translation through the user's OpenAI-compatible LLM API. Runs in the
+// translation worker and in the settings card's "Test" button; it reads no
+// store and reports nothing: a failure is thrown as an `LlmTranslateError`
+// whose `kind` the caller puts into words.
+import { chatCompletionsUrl, type LlmConnection } from './connection';
+import { withoutRemark } from './prompt';
+
+export type LlmErrorKind = 'auth' | 'rate_limit' | 'model' | 'network' | 'timeout' | 'empty' | 'unknown';
+
+export class LlmTranslateError extends Error {
+  constructor(readonly kind: LlmErrorKind, message: string) {
+    super(message);
+    this.name = 'LlmTranslateError';
+  }
+}
+
+export interface LlmTranslateRequest {
+  systemPrompt: string;
+  /** The user message: the transcript, wrapped or not as the prompt expects. */
+  userContent: string;
+  signal?: AbortSignal;
+  /** Give up after this long (the whole request, body included) with a `timeout` error. */
+  timeoutMs?: number;
+  /** Cap the model's reasoning (vLLM `thinking_token_budget`, `reasoning_effort: none`, temperature 0). */
+  thinkingBudget?: number;
+  /** Called when the service refused those reasoning fields (HTTP 400) and the request went again without them. */
+  onReasoningFieldsRefused?: () => void;
+}
+
+interface ChatCompletionBody {
+  choices?: Array<{ message?: { content?: unknown } }>;
+  error?: { message?: unknown } | string;
+}
+
+/** A reasoning model's thoughts, when the service leaves them in the content. */
+const THINK_BLOCK = /<think>[\s\S]*?<\/think>/gi;
+
+/** The service's own error text, when its body carries one. */
+function errorText(body: ChatCompletionBody | null): string | null {
+  if (!body?.error) return null;
+  if (typeof body.error === 'string') return body.error;
+  return typeof body.error.message === 'string' ? body.error.message : null;
+}
+
+function kindOfStatus(status: number): LlmErrorKind {
+  if (status === 400) return 'unknown';
+  if (status === 401 || status === 403) return 'auth';
+  if (status === 429) return 'rate_limit';
+  if (status === 404) return 'model';
+  return 'unknown';
+}
+
+/** The translated text, or an `LlmTranslateError` saying why there is none. */
+export async function translateWithLlm(
+  connection: LlmConnection,
+  request: LlmTranslateRequest,
+  fetchImpl: typeof fetch = (input, init) => fetch(input, init),
+): Promise<string> {
+  const headers: Record<string, string> = { 'Content-Type': 'application/json' };
+  const key = connection.apiKey.trim();
+  if (key) headers.Authorization = `Bearer ${key}`;
+  // One signal for the caller's abort and the time limit, told apart afterwards.
+  const controller = new AbortController();
+  let timedOut = false;
+  const onAbort = () => controller.abort();
+  if (request.signal?.aborted) controller.abort();
+  request.signal?.addEventListener('abort', onAbort, { once: true });
+  const timer = request.timeoutMs !== undefined
+    ? setTimeout(() => { timedOut = true; controller.abort(); }, request.timeoutMs)
+    : undefined;
+  const late = () => new LlmTranslateError('timeout', `The LLM API did not answer within ${request.timeoutMs} ms.`);
+  try {
+    try {
+      return await send(connection, request, headers, controller.signal, fetchImpl, request.thinkingBudget);
+    } catch (err) {
+      // A service that does not know the reasoning fields (OpenAI's own API) answers 400: once more without them.
+      if (request.thinkingBudget === undefined || !(err instanceof LlmTranslateError) || !err.message.startsWith('HTTP 400')) throw err;
+      request.onReasoningFieldsRefused?.();
+      return await send(connection, request, headers, controller.signal, fetchImpl, undefined);
+    }
+  } catch (err) {
+    if (timedOut) throw late();
+    throw err;
+  } finally {
+    clearTimeout(timer);
+    request.signal?.removeEventListener('abort', onAbort);
+  }
+}
+
+async function send(
+  connection: LlmConnection,
+  request: LlmTranslateRequest,
+  headers: Record<string, string>,
+  signal: AbortSignal,
+  fetchImpl: typeof fetch,
+  thinkingBudget: number | undefined,
+): Promise<string> {
+  const reasoning = thinkingBudget !== undefined
+    ? { temperature: 0, reasoning_effort: 'none', thinking_token_budget: thinkingBudget }
+    : { temperature: 0.2 };
+  let response: Response;
+  try {
+    response = await fetchImpl(chatCompletionsUrl(connection.baseUrl), {
+      method: 'POST',
+      headers,
+      signal,
+      body: JSON.stringify({
+        model: connection.model.trim(),
+        ...reasoning,
+        stream: false,
+        messages: [
+          { role: 'system', content: request.systemPrompt },
+          { role: 'user', content: request.userContent },
+        ],
+      }),
+    });
+  } catch (err) {
+    if ((err as { name?: string } | null)?.name === 'AbortError') throw err;
+    // A refused connection, a CORS refusal and a host the extension may not reach all land here.
+    const detail = err instanceof Error ? err.message : String(err);
+    throw new LlmTranslateError('network', `Could not reach the LLM API: ${detail}`);
+  }
+  const body = (await response.json().catch((err) => {
+    if (signal.aborted) throw err;
+    return null;
+  })) as ChatCompletionBody | null;
+  if (!response.ok) {
+    const said = errorText(body);
+    throw new LlmTranslateError(kindOfStatus(response.status), `HTTP ${response.status}${said ? `: ${said}` : ''}`);
+  }
+  const content = body?.choices?.[0]?.message?.content;
+  const text = typeof content === 'string' ? withoutRemark(content.replace(THINK_BLOCK, '').trim()) : '';
+  if (!text) throw new LlmTranslateError('empty', 'The LLM API answered without a translation.');
+  return text;
+}

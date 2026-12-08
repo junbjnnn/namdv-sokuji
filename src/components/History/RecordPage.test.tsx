@@ -486,7 +486,7 @@ describe('a record', () => {
     openExport();
     fireEvent.click(screen.getByRole('menuitem', { name: 'Save the conversation (.txt)' }));
     now.mockRestore();
-    expect(downloadFile).toHaveBeenCalledWith(expectedTxt, 'sokuji-conversation-20260115-090000.txt', 'text/plain;charset=utf-8');
+    expect(downloadFile).toHaveBeenCalledWith(expectedTxt, 'namdv-trans-conversation-20260115-090000.txt', 'text/plain;charset=utf-8');
 
     openExport();
     fireEvent.click(screen.getByRole('menuitem', { name: 'Copy the conversation' }));
@@ -500,7 +500,7 @@ describe('a record', () => {
     fireEvent.click(screen.getByRole('menuitem', { name: 'Save subtitles (.srt)' }));
     const [content, name] = vi.mocked(downloadFile).mock.calls[0];
     expect(content.startsWith('1\n00:00:01,000 --> ')).toBe(true);
-    expect(name).toBe('sokuji-conversation-20260115-090000.srt');
+    expect(name).toBe('namdv-trans-conversation-20260115-090000.srt');
   });
 
   it('a transcript cut from the translation shows each sentence once, in the page and in subtitles of the translation', async () => {
@@ -615,8 +615,8 @@ describe('a record', () => {
     fireEvent.click(screen.getByRole('menuitem', { name: 'Save the recording (.opus)' }));
     await settle();
     expect(calls('saveTrack')).toEqual([
-      { recordId: A, source: 'speaker', title: 'Save your side’s recording', defaultName: 'sokuji-recording-20260115-090000-me.opus' },
-      { recordId: A, source: 'participant', title: 'Save the other side’s recording', defaultName: 'sokuji-recording-20260115-090000-other.opus' },
+      { recordId: A, source: 'speaker', title: 'Save your side’s recording', defaultName: 'namdv-trans-recording-20260115-090000-me.opus' },
+      { recordId: A, source: 'participant', title: 'Save the other side’s recording', defaultName: 'namdv-trans-recording-20260115-090000-other.opus' },
     ]);
     expect(fetch).not.toHaveBeenCalled();
     vi.unstubAllGlobals();
@@ -732,7 +732,7 @@ describe('a record', () => {
     openExport();
     fireEvent.click(screen.getByRole('menuitem', { name: 'Save notes (.txt)' }));
     const [txt, txtName, txtType] = vi.mocked(downloadFile).mock.calls[0] as [string, string, string];
-    expect([txtName, txtType]).toEqual(['sokuji-notes-20260115-090000.txt', 'text/plain;charset=utf-8']);
+    expect([txtName, txtType]).toEqual(['namdv-trans-notes-20260115-090000.txt', 'text/plain;charset=utf-8']);
     openExport();
     fireEvent.click(screen.getByRole('menuitem', { name: 'Copy notes' }));
     await settle();
@@ -761,7 +761,7 @@ describe('a record', () => {
     await renderRecord();
     openExport();
     fireEvent.click(screen.getByRole('menuitem', { name: 'Save notes (.md)' }));
-    expect(vi.mocked(downloadFile).mock.calls[0]).toEqual([expect.stringContaining('- Ships by Wednesday — Decision'), 'sokuji-notes-20260115-090000.md', 'text/markdown;charset=utf-8']);
+    expect(vi.mocked(downloadFile).mock.calls[0]).toEqual([expect.stringContaining('- Ships by Wednesday — Decision'), 'namdv-trans-notes-20260115-090000.md', 'text/markdown;charset=utf-8']);
     openExport();
     fireEvent.click(screen.getByRole('menuitem', { name: 'Copy notes' }));
     await settle();

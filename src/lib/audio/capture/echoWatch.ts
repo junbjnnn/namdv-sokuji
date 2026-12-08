@@ -40,7 +40,7 @@ export function createEchoWatch(
     onChange: (state) => listener?.(state),
     // Opt-in (the `sokuji.echoDiagnostics` flag), once a second: information, not a failure.
     onDiagnostic: (line) => {
-      if (diagnostics) console.info(`[Sokuji] [EchoMonitor] ${line}`);
+      if (diagnostics) console.info(`[namdv-trans] [EchoMonitor] ${line}`);
     },
   });
 

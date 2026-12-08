@@ -29,7 +29,7 @@ export interface CaptionShareDeps {
   runState: { getState(): RunState; subscribe(listener: () => void): () => void };
   pair: { get(): { source: string; target: string } | null; subscribe(listener: () => void): () => void };
   store: typeof useCaptionShareStore;
-  /** Sokuji's UI language (a catalog id such as `zh_CN`): the present window's OS locale may differ. */
+  /** namdv-trans's UI language (a catalog id such as `zh_CN`): the present window's OS locale may differ. */
   uiLanguage(): string;
   now(): number;
 }

@@ -125,9 +125,9 @@ Expected: the file starts with a copyright line naming the Nara Institute of Sci
 ```js
 /**
  * Copies Lindera's wasm (the IPADIC dictionary is inside it) into dist/reading/
- * under a versioned name, with its licence and IPADIC's. The Sokuji app downloads
+ * under a versioned name, with its licence and IPADIC's. The namdv-trans app downloads
  * it on first use of Japanese readings and checks the same size and SHA-256
- * (sokuji: src/lib/reading/ja/dictionary.ts), so a wasm that is not the pinned
+ * (namdv-trans: src/lib/reading/ja/dictionary.ts), so a wasm that is not the pinned
  * one fails the build here rather than every client later.
  * Runs after `vite build` (which empties dist/).
  */
@@ -181,7 +181,7 @@ In `web/package.json`, change `"build"` to append the copy:
 - [ ] **Step 8: Add the headers** — `web/public/_headers`
 
 ```txt
-# Japanese readings in the Sokuji app (sokuji src/lib/reading/ja/dictionary.ts).
+# Japanese readings in the namdv-trans app (namdv-trans src/lib/reading/ja/dictionary.ts).
 # Static assets are served without the Worker, so the Hono CORS middleware never
 # sees this path; the Electron renderer fetches it cross-origin. Versioned by name.
 /reading/*
@@ -313,7 +313,7 @@ Expected: FAIL, cannot resolve `./languages`.
 `src/lib/reading/types.ts`:
 
 ```ts
-/** A language Sokuji shows readings for (spec 2026-10-15 §1). */
+/** A language namdv-trans shows readings for (spec 2026-10-15 §1). */
 export type ReadingLanguage = 'zh' | 'ja' | 'ko' | 'ru' | 'uk';
 
 /** How a reading is written. */
@@ -1020,7 +1020,7 @@ describe('the Japanese dictionary', () => {
   });
 
   it("refuses the site's index.html answered with 200 for a missing path, stores nothing, and does not retry", async () => {
-    const fetchImpl = respond('<!doctype html><title>Sokuji</title>');
+    const fetchImpl = respond('<!doctype html><title>namdv-trans</title>');
     await expect(downloadDictionary({ signal: new AbortController().signal, fetchImpl, expected, sleep: noSleep }))
       .rejects.toBeInstanceOf(DictionaryIntegrityError);
     expect(fetchImpl).toHaveBeenCalledTimes(1);

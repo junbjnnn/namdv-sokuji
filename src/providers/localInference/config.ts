@@ -1,7 +1,9 @@
-import { wordsFor } from '../../lib/words/forService';
+import { WORD_LIMITS, wordsFor } from '../../lib/words/forService';
 import type { SessionContext } from '../../lib/contract/adapter';
 import type { LegName } from '../../lib/conversation/types';
 import { storedLocalStages } from '../../stores/lineUpStore';
+import { useLlmTranslationStore } from '../../stores/llmTranslationStore';
+import { LLM_TRANSLATOR_MODEL_ID, type LlmWorkerOptions } from '../../lib/llm-translation/connection';
 import type { ProviderRefusal, SharedSettings } from '../../lib/provider/types';
 import { useModelStore } from '../../stores/modelStore';
 import { guardAstCrossStage } from '../../services/providers/astGuard';
@@ -27,7 +29,13 @@ export interface LocalInferenceConfig {
   asr: { modelId: string; streaming: boolean };
   vad: { threshold: number; negativeThreshold?: number; minSilenceDuration: number; minSpeechDuration: number; maxSpeechDuration: number; preSpeechPadDuration: number; smartTurn?: { checkAfter: number; threshold: number } };
   translation:
-    | { kind: 'engine'; modelId: string; instructions: string; wrapTranscript: boolean }
+    | {
+      kind: 'engine'; modelId: string; instructions: string; wrapTranscript: boolean;
+      /** The user's LLM API, when the line-up gives it translation: the key rides here to the engine's init, never logged. */
+      llm?: LlmWorkerOptions;
+      /** With the LLM API: show Chrome's on-device translation first, replaced by the LLM API's (the setting). */
+      draft?: boolean;
+    }
     | { kind: 'ast' }
     | { kind: 'none' };
   tts?: { modelId: string; speakerId: number; speed: number; edgeVoice?: string };
@@ -70,6 +78,7 @@ function localInstructions(context: SessionContext, s: LocalInferenceSettings, s
 }
 
 /** The word list and the session background, as lines the translator's prompt ends with (spec §9); empty without them. */
+/** The word list in this device's translation prompt, at its small models' limits. */
 function wordsNote(shared: SharedSettings): string {
   const w = wordsFor('local_inference', shared.words?.entries ?? [], shared.words?.background ?? '');
   return [
@@ -145,8 +154,27 @@ export function buildLocalInference(
     const defaultReverse = buildDefaultLocalPrompt(target, source);
     // Whether the transcript is wrapped follows the prompt chosen, before the word list is added to it.
     const wrapTranscript = own === defaultForward || own === defaultReverse;
-    const note = wordsNote(shared);
-    translation = { kind: 'engine', modelId: resolved.translation.modelId, instructions: note ? `${own}\n\n${note}` : own, wrapTranscript };
+    const modelId = resolved.translation.modelId;
+    if (modelId === LLM_TRANSLATOR_MODEL_ID) {
+      // The user's LLM API: the word list goes to the worker, which puts only the entries each sentence mentions into
+      // its prompt (`prompt.ts`), not the whole list into every request. The readiness check refused a start without a
+      // URL and a model, so the connection read here is complete.
+      const llm = useLlmTranslationStore.getState();
+      const limit = WORD_LIMITS.llm_api;
+      translation = { kind: 'engine', modelId, instructions: own, wrapTranscript };
+      translation.llm = {
+        ...llm.connection,
+        ...(llm.thinkingBudget !== null ? { thinkingBudget: llm.thinkingBudget } : {}),
+        words: {
+          entries: (shared.words?.entries ?? []).slice(0, limit.entries),
+          background: (shared.words?.background ?? '').trim().slice(0, limit.backgroundChars),
+        },
+      };
+      if (llm.quickDraft) translation.draft = true;
+    } else {
+      const note = wordsNote(shared);
+      translation = { kind: 'engine', modelId, instructions: note ? `${own}\n\n${note}` : own, wrapTranscript };
+    }
   }
 
   const config: LocalInferenceConfig = { asr, vad, translation };
@@ -200,27 +228,81 @@ function readDebugNumber(key: string): number | null {
   return null;
 }
 
-/** The models these configs load: every leg's ASR, its translation model when a real engine loads (AST shares the ASR engine, so no second model to count), and TTS where a leg speaks. */
+/**
+ * Whether a local translation model can be shared across both legs (speaker and
+ * participant) inside a single Web Worker. Every multilingual local translation
+ * worker (Qwen, Qwen3.5, HY-MT, TranslateGemma) reads `sourceLang`/`targetLang`
+ * per request, so loading a second copy doubles multi-GB WebGPU memory for no gain.
+ */
+export function canShareTranslationModel(modelId: string | undefined): boolean {
+  if (!modelId) return false;
+  const entry = getManifestEntry(modelId);
+  return Boolean(entry && entry.multilingual === true && !entry.isCloudModel);
+}
+
+/**
+ * Whether a local TTS model can be shared across both legs inside a single Web
+ * Worker. `TtsEngine.generate()` passes `(sid, speed, lang)` per request, so
+ * both legs can queue onto one worker when they resolve to the same local model.
+ */
+export function canShareTtsModel(modelId: string | undefined): boolean {
+  if (!modelId) return false;
+  const entry = getManifestEntry(modelId);
+  return Boolean(entry && entry.type === 'tts' && !entry.isCloudModel);
+}
+
+/** The models these configs load: every leg's ASR, its translation model when a real engine loads (AST shares the ASR engine, so no second model to count; a shared multilingual translation or local TTS model in Both mode loads once), and TTS where a leg speaks. */
 function modelIdsOf(configs: Partial<Record<LegName, LocalInferenceConfig>>): string[] {
   const ids: string[] = [];
+  const sharedTranslation = new Set<string>();
+  const sharedTts = new Set<string>();
   for (const config of Object.values(configs)) {
     if (!config) continue;
     ids.push(config.asr.modelId);
-    if (config.translation.kind === 'engine') ids.push(config.translation.modelId);
-    if (config.tts) ids.push(config.tts.modelId);
+    if (config.translation.kind === 'engine') {
+      const trId = config.translation.modelId;
+      if (canShareTranslationModel(trId)) {
+        if (!sharedTranslation.has(trId)) {
+          sharedTranslation.add(trId);
+          ids.push(trId);
+        }
+      } else {
+        ids.push(trId);
+      }
+    }
+    if (config.tts) {
+      const ttsId = config.tts.modelId;
+      if (canShareTtsModel(ttsId)) {
+        if (!sharedTts.has(ttsId)) {
+          sharedTts.add(ttsId);
+          ids.push(ttsId);
+        }
+      } else {
+        ids.push(ttsId);
+      }
+    }
   }
   return ids;
 }
 
-/** Whether these models fit: VRAM only when its budget is set via localStorage (no API reports GPU memory), RAM always. */
+/**
+ * Whether these models fit in memory.
+ * - When `debug:vram-budget` is explicitly set (discrete GPU override), VRAM and RAM are checked separately.
+ * - Otherwise, `ramMb + vramMb` is checked against the device RAM budget: on unified-memory machines
+ *   (macOS Apple Silicon, integrated GPUs) VRAM and RAM are the same physical pool, and even on discrete
+ *   GPUs ONNX Runtime / WebGPU stages model weights in browser renderer RAM during initialization.
+ */
 function fitsBudget(modelIds: string[]): boolean {
   const { vramMb, ramMb } = estimateModelMemoryByDevice(modelIds, useModelStore.getState().deviceFeatures);
   const vramBudgetMb = readDebugNumber('debug:vram-budget');
-  if (vramBudgetMb !== null && vramMb > vramBudgetMb) return false;
   const deviceMemoryGb = readDebugNumber('debug:device-memory')
     ?? (navigator as unknown as { deviceMemory?: number }).deviceMemory
     ?? DEFAULT_DEVICE_MEMORY_GB;
-  return ramMb <= Math.round(deviceMemoryGb * RAM_BUDGET_RATIO * 1024);
+  const ramBudgetMb = Math.round(deviceMemoryGb * RAM_BUDGET_RATIO * 1024);
+  if (vramBudgetMb !== null) {
+    return vramMb <= vramBudgetMb && ramMb <= ramBudgetMb;
+  }
+  return ramMb + vramMb <= ramBudgetMb;
 }
 
 /**

@@ -11,7 +11,7 @@
     "autoDetect": "Automatyczne Wykrywanie",
     "signIn": "Zaloguj się",
     "signUp": "Zarejestruj się",
-    "signInRequired": "<signInLink>Zaloguj się lub zarejestruj</signInLink>, aby używać Kizuna AI — bez klucza API.",
+    "signInRequired": "<signInLink>Zaloguj się lub zarejestruj</signInLink>, aby używać Cloud AI — bez klucza API.",
     "dismiss": "Odrzuć",
     "none": "Brak",
     "retry": "Ponów",
@@ -62,12 +62,12 @@
     },
     "echoCancellation": "Usuwanie echa",
     "echoCancellationTooltip": {
-      "app": "Tylko Sokuji — Usuwa przetłumaczoną mowę Sokuji, jeśli mikrofon ją wychwyci. Wybierz tę opcję, gdy mikrofonem jest wirtualny kabel, np. BlackHole.",
+      "app": "Tylko namdv-trans — Usuwa przetłumaczoną mowę namdv-trans, jeśli mikrofon ją wychwyci. Wybierz tę opcję, gdy mikrofonem jest wirtualny kabel, np. BlackHole.",
       "browser": "Tylko przeglądarka — Usuwa to, co odtwarza ta przeglądarka, łącznie z kartami spotkań, jeśli mikrofon to wychwyci. Wybierz tę opcję, gdy mikrofonem jest wirtualny kabel, np. BlackHole, przenoszący dźwięk innej aplikacji.",
       "all": "Wszystkie dźwięki — Usuwa też to, co inne aplikacje odtwarzają przez głośniki, np. aplikacja do spotkań. Wirtualny kabel używany jako mikrofon przenosi właśnie ten dźwięk, więc by ucichł."
     },
     "echoCancellationMode": {
-      "app": "Tylko Sokuji",
+      "app": "Tylko namdv-trans",
       "browser": "Tylko przeglądarka",
       "all": "Wszystkie dźwięki"
     },
@@ -234,7 +234,7 @@
     "simpleMode": "Szybki",
     "sonioxSharedSession": "Współdzielona sesja w trybie Oba",
     "sonioxSharedSessionTooltip": "Tryb Oba może korzystać z jednej współdzielonej sesji Soniox lub z osobnej sesji dla każdego kierunku.\n\nWłączone: jedna sesja tłumaczy obie strony z automatycznym rozdzielaniem głosów — niższy koszt i opóźnienie.\n\nWyłączone: osobna sesja dla każdego kierunku — bardziej niezawodne, gdy obie osoby mówią jednocześnie, ale koszt jest około dwukrotnie wyższy.\n\nWpływa tylko na tryb Oba.",
-    "sonioxSharedSessionManagedCost": "Kizuna AI obsługuje oba tryby. Wyłączone uruchamia dwie sesje jednocześnie — około dwa razy większy koszt na minutę, więc limit sesji kończy się mniej więcej o połowę szybciej, a do rozpoczęcia potrzebne jest wyższe saldo.",
+    "sonioxSharedSessionManagedCost": "Cloud AI obsługuje oba tryby. Wyłączone uruchamia dwie sesje jednocześnie — około dwa razy większy koszt na minutę, więc limit sesji kończy się mniej więcej o połowę szybciej, a do rozpoczęcia potrzebne jest wyższe saldo.",
     "sonioxEndpointTuning": "Dostrajanie wykrywania końca wypowiedzi",
     "sonioxEndpointSensitivity": "Czułość wykrywania końca wypowiedzi",
     "sonioxEndpointSensitivityTooltip": "Jak łatwo pauza jest uznawana za koniec wypowiedzi: wyższe wartości dzielą przy słabszych przesłankach (szybciej, więcej przedwczesnych ucięć), niższe wymagają mocniejszych przesłanek. Czas oczekiwania ogranicza maksymalna pauza poniżej. 0 to wartość domyślna Soniox.",
@@ -250,7 +250,7 @@
     "sonioxVoiceCloneTitle": "Klonuj głos",
     "sonioxVoiceCloneReview": "Odsłuchaj swój klip i nazwij głos przed przesłaniem.",
     "sonioxVoiceCloneReviewNoName": "Odsłuchaj swój klip przed przesłaniem.",
-    "sonioxManagedCloneNotice": "To nagranie jest wysyłane do Kizuna AI i przekazywane do Soniox w celu zbudowania Twojego głosu. Nie jest przechowywane na naszych serwerach — pozostaje na tym urządzeniu, aby Twój głos można było później odtworzyć.",
+    "sonioxManagedCloneNotice": "To nagranie jest wysyłane do Cloud AI i przekazywane do Soniox w celu zbudowania Twojego głosu. Nie jest przechowywane na naszych serwerach — pozostaje na tym urządzeniu, aby Twój głos można było później odtworzyć.",
     "sonioxVoiceNamePlaceholder": "Nazwa dla nowego sklonowanego głosu (opcjonalnie)",
     "sonioxVoiceDefaultName": "Mój głos {{n}}",
     "sonioxManagedVoiceName": "Mój głos",
@@ -368,9 +368,9 @@
     "virtualMicrophone": "Wirtualny mikrofon",
     "virtualMicrophoneNotice": "Powiadomienie o wirtualnym mikrofonie",
     "iUnderstand": "Rozumiem",
-    "virtualMicWarningTitle": "To jest wirtualny mikrofon utworzony przez Sokuji.",
+    "virtualMicWarningTitle": "To jest wirtualny mikrofon utworzony przez namdv-trans.",
     "virtualMicWarningText1": "Proszę nie wybierać tego urządzenia tutaj. Zamiast tego użyj tego wirtualnego mikrofonu w swoich aplikacjach do wideokonferencji (takich jak Google Meet, Zoom, Microsoft Teams itp.), aby otrzymywać wyjście tłumaczenia mowy w czasie rzeczywistym.",
-    "virtualMicWarningText2": "Aby Sokuji działało prawidłowo, wybierz swój prawdziwy fizyczny mikrofon z listy.",
+    "virtualMicWarningText2": "Aby namdv-trans działało prawidłowo, wybierz swój prawdziwy fizyczny mikrofon z listy.",
     "realVoicePassthrough": "Przepuszczanie",
     "passthroughManagedByPushToTranslate": "W trybie Naciśnij i tłumacz przepuszczanie dźwięku jest automatyczne: po zwolnieniu klawisza odtwarza się ze 100% głośności, a po jego przytrzymaniu trwa nagrywanie i tłumaczenie (bez przepuszczania).",
     "speechTitle": "Mowa",
@@ -410,7 +410,7 @@
     "screenRecordingDeniedNotice": "Wymagane uprawnienie",
     "screenRecordingDeniedTitle": "Odmówiono uprawnienia do nagrywania ekranu",
     "screenRecordingDeniedText1": "Dźwięk rozmówcy wymaga uprawnienia do nagrywania ekranu, aby przechwycić dźwięk systemowy.",
-    "screenRecordingDeniedText2": "Przejdź do Preferencje systemowe > Prywatność i ochrona > Nagrywanie ekranu i włącz Sokuji.",
+    "screenRecordingDeniedText2": "Przejdź do Preferencje systemowe > Prywatność i ochrona > Nagrywanie ekranu i włącz namdv-trans.",
     "screenRecordingDeniedText3": "Po włączeniu uprawnienia uruchom ponownie aplikację.",
     "turnOnMicrophone": "Włącz mikrofon",
     "turnOffMicrophone": "Wyłącz mikrofon",
@@ -427,9 +427,9 @@
     "participantFellBackToSystemAudio": "Przechwytywanie wybranej aplikacji zostało przerwane, więc tłumaczony jest teraz cały dźwięk systemowy. Wybierz aplikację ponownie, aby zawęzić zakres.",
     "loopbackMicNotice": "Uwaga dot. wejścia loopback",
     "loopbackMicWarningTitle": "To wejście ponownie przechwytuje to, co odtwarza ten komputer.",
-    "loopbackMicWarningText1": "Wejścia loopback, takie jak \"Stereo Mix\" lub urządzenie \"Monitor of ...\", nagrywają własne wyjście audio systemu. Podczas sesji z przetłumaczoną mową Sokuji program słyszałby i tłumaczył sam siebie w pętli.",
+    "loopbackMicWarningText1": "Wejścia loopback, takie jak \"Stereo Mix\" lub urządzenie \"Monitor of ...\", nagrywają własne wyjście audio systemu. Podczas sesji z przetłumaczoną mową namdv-trans program słyszałby i tłumaczył sam siebie w pętli.",
     "loopbackMicWarningText2": "Urządzenie pozostaje wybrane, jeśli to trasowanie jest zamierzone, ale do normalnego użytku wybierz fizyczny mikrofon.",
-    "participantNoAudioYet": "Z wybranego źródła nie dotarł jeszcze żaden dźwięk. Jeśli źródło odtwarza, a nic nie jest tłumaczone, zezwól Sokuji w Ustawienia systemowe > Prywatność i ochrona > Tylko nagrywanie dźwięku systemowego (macOS), a następnie uruchom sesję ponownie.",
+    "participantNoAudioYet": "Z wybranego źródła nie dotarł jeszcze żaden dźwięk. Jeśli źródło odtwarza, a nic nie jest tłumaczone, zezwól namdv-trans w Ustawienia systemowe > Prywatność i ochrona > Tylko nagrywanie dźwięku systemowego (macOS), a następnie uruchom sesję ponownie.",
     "audioCaptureUnprovenNotice": "Nic jeszcze nie przechwycono",
     "audioCaptureUnprovenTitle": "Z wybranego źródła nie dotarł jeszcze żaden dźwięk",
     "audioCaptureUnprovenText1": "Jeśli źródło odtwarza, a nic nie jest tłumaczone, macOS prawdopodobnie dostarcza ciszę: przechwytywanie aplikacji wymaga uprawnienia „Tylko nagrywanie dźwięku systemowego”, a bez niego nie ma błędu, tylko cisza.",
@@ -473,7 +473,7 @@
     "verificationEmailFailed": "Nie udało się wysłać e-maila weryfikacyjnego. Spróbuj ponownie",
     "alreadyVerified": "Twój e-mail jest już zweryfikowany!",
     "cooldownMessage": "Poczekaj {{seconds}} sekund",
-    "checkYourEmail": "E-mail weryfikacyjny wysłany. Dokończ weryfikację w swojej skrzynce odbiorczej i wróć — Sokuji wykryje to automatycznie.",
+    "checkYourEmail": "E-mail weryfikacyjny wysłany. Dokończ weryfikację w swojej skrzynce odbiorczej i wróć — namdv-trans wykryje to automatycznie.",
     "emailVerifiedToast": "E-mail zweryfikowany",
     "sessionExpired": "Twoja sesja wygasła. Zaloguj się ponownie.",
     "forgotPassword": "Zapomniałeś hasła?",
@@ -493,20 +493,20 @@
     "backToSignIn": "Powrót do logowania",
     "forgotPasswordError": "Nie udało się wysłać kodu weryfikacyjnego. Spróbuj ponownie.",
     "resetPasswordError": "Nie udało się zresetować hasła. Spróbuj ponownie.",
-    "signedOut": "Zaloguj się, aby korzystać z wbudowanej usługi tłumaczenia Kizuna AI."
+    "signedOut": "Zaloguj się, aby korzystać z wbudowanej usługi tłumaczenia Cloud AI."
   },
   "simpleConfig": {
     "interfaceLanguage": "Język Interfejsu",
-    "interfaceLanguageDesc": "To zmienia język menu i przycisków Sokuji. NIE wpływa na języki, między którymi możesz tłumaczyć.",
+    "interfaceLanguageDesc": "To zmienia język menu i przycisków namdv-trans. NIE wpływa na języki, między którymi możesz tłumaczyć.",
     "translationLanguages": "Języki Tłumaczenia",
     "translationLanguagesDesc": "Wybierz język, którym mówisz (Mój język) i język, w którym chcesz słyszeć tłumaczenie (Język rozmówcy). Wybierz 'Automatyczne Wykrywanie', jeśli nie jesteś pewien, jakim językiem będziesz mówić.",
     "yourLanguage": "Mój język",
     "userAccount": "Konto Użytkownika",
     "userAccountTooltip": "Użytkownicy techniczni mogą używać własnych kluczy API. Konto Użytkownika jest zaprojektowane dla uproszczonej konfiguracji.",
-    "signInRequired": "Zarejestruj się, aby korzystać z wbudowanej usługi tłumaczenia Sokuji — bez klucza API. Możesz też nadal używać własnego dostawcy i klucza.",
+    "signInRequired": "Zarejestruj się, aby korzystać z wbudowanej usługi tłumaczenia namdv-trans — bez klucza API. Możesz też nadal używać własnego dostawcy i klucza.",
     "targetLanguage": "Język rozmówcy",
     "microphone": "Mikrofon",
-    "microphoneDesc": "Wybierz mikrofon do przechwytywania swojej mowy. Mów w swoim języku do tego mikrofonu, a Sokuji będzie tłumaczyć wszystko co usłyszy w czasie rzeczywistym.",
+    "microphoneDesc": "Wybierz mikrofon do przechwytywania swojej mowy. Mów w swoim języku do tego mikrofonu, a namdv-trans będzie tłumaczyć wszystko co usłyszy w czasie rzeczywistym.",
     "swapLanguages": "Zamień języki",
     "textOnly": "Tylko tekst",
     "textOnlyDesc": "Tłumacz tylko na tekst — bez wyjścia głosowego",
@@ -516,11 +516,11 @@
   },
   "providers": {
     "kizunaai_soniox": {
-      "name": "KizunaAI",
+      "name": "Cloud AI",
       "description": "60 języków, 3600 par językowych · sklonuj własny głos"
     },
     "kizunaai_qwen": {
-      "name": "KizunaAI",
+      "name": "Cloud AI",
       "description": "60 języków (29 z głosem) · udostępnij ekran, by nazwy i terminy były dokładne"
     },
     "openai": {
@@ -577,7 +577,7 @@
       "voiceSummaryCloneTheirs": "Własny głos rozmówcy (sklonowany)",
       "keyRegion": "Region klucza: {{region}}",
       "screenContext": "Kontekst ekranu",
-      "screenContextTooltip": "Pozwala modelowi zobaczyć jedno okno, kartę lub ekran wybrane przez Ciebie, aby widoczne na nim nazwy i terminy były rozpoznawane i tłumaczone tak, jak są zapisane. Wszystko, co znajduje się w tym obszarze, jest wysyłane jako obrazy do usługi Qwen firmy Alibaba Cloud w regionie tej sesji; Kizuna AI nigdy ich nie otrzymuje. Gdy jest włączone, zwiększa opłatę za każdą sekundę mowy — na rachunku Alibaba Cloud przy własnym kluczu albo według strony cennika Twojego konta przy koncie Kizuna AI; w trybie Oba naliczana jest sesja każdego kierunku.",
+      "screenContextTooltip": "Pozwala modelowi zobaczyć jedno okno, kartę lub ekran wybrane przez Ciebie, aby widoczne na nim nazwy i terminy były rozpoznawane i tłumaczone tak, jak są zapisane. Wszystko, co znajduje się w tym obszarze, jest wysyłane jako obrazy do usługi Qwen firmy Alibaba Cloud w regionie tej sesji; Cloud AI nigdy ich nie otrzymuje. Gdy jest włączone, zwiększa opłatę za każdą sekundę mowy — na rachunku Alibaba Cloud przy własnym kluczu albo według strony cennika Twojego konta przy koncie Cloud AI; w trybie Oba naliczana jest sesja każdego kierunku.",
       "screenContextPicked": "Model zobaczy: {{name}}",
       "screenContextStill": "Obraz z chwili wyboru",
       "screenContextPortal": "System zapyta o okno lub ekran przy rozpoczęciu sesji.",
@@ -611,6 +611,10 @@
     "edge": {
       "name": "Edge",
       "note": "Bezpłatnie · online, usługa Microsoft"
+    },
+    "llm_api": {
+      "name": "LLM API",
+      "note": "Własny klucz · dowolna usługa zgodna z OpenAI"
     }
   },
   "logsPanel": {
@@ -702,7 +706,7 @@
       "scopeLabel": "Uwzględnij",
       "scopeItemAria": "{{scope}} — {{line}}",
       "scopeEmpty": "Nic nie wybrano",
-      "headerTitle": "Eksport rozmowy Sokuji",
+      "headerTitle": "Eksport rozmowy namdv-trans",
       "headerSessionStarted": "Początek sesji",
       "headerExported": "Wyeksportowano",
       "headerProvider": "Dostawca",
@@ -946,7 +950,7 @@
     "gpuSoftwareOnly": "Przyspieszenie GPU niedostępne — działa na procesorze",
     "gpuUnavailable": "Przyspieszenie GPU niedostępne",
     "gpuSlowWarning": "Modele lokalne nadal będą działać, ale transkrypcja i tłumaczenie będą zauważalnie wolniejsze.",
-    "gpuWaylandRemedy": "W sesji Wayland Chromium nie może użyć do tego GPU. Uruchomienie Sokuji z --ozone-platform=x11 przywraca przyspieszenie.",
+    "gpuWaylandRemedy": "W sesji Wayland Chromium nie może użyć do tego GPU. Uruchomienie namdv-trans z --ozone-platform=x11 przywraca przyspieszenie.",
     "othersGroup": "Inne modele",
     "requiresGpu": "Wymaga GPU",
     "licenseConsent": {
@@ -957,7 +961,7 @@
       "viewLicense": "Zobacz pełny tekst licencji",
       "nonCommercial": "Ta licencja zezwala wyłącznie na użytek niekomercyjny — nie używaj tego modelu w żadnym komercyjnym produkcie ani usłudze.",
       "restrictedTerms": "To nie jest licencja open source. Określa warunki korzystania z modelu i jego wyników — przeczytaj pełny tekst, zanim zaczniesz na nim polegać.",
-      "disclaimer": "Sokuji nie jest powiązany z autorami modelu i nie ma z nimi żadnych relacji. Ta integracja jest nieoficjalna i dostarczana w stanie takim, w jakim jest, bez jakiejkolwiek gwarancji.",
+      "disclaimer": "namdv-trans nie jest powiązany z autorami modelu i nie ma z nimi żadnych relacji. Ta integracja jest nieoficjalna i dostarczana w stanie takim, w jakim jest, bez jakiejkolwiek gwarancji.",
       "attribution": "Autorstwo: {{attribution}}",
       "cancel": "Anuluj",
       "accept": "Rozumiem — tylko użytek niekomercyjny",
@@ -1039,25 +1043,25 @@
     "linuxMigrateTitle": "Nowa wersja v{{version}} dostępna"
   },
   "audioSystem": {
-    "pactlMissingBody": "Nie znaleziono pactl (narzędzi wiersza poleceń PulseAudio), więc Sokuji nie mógł skonfigurować wirtualnego mikrofonu/głośnika. Zainstaluj je, a następnie spróbuj ponownie:",
+    "pactlMissingBody": "Nie znaleziono pactl (narzędzi wiersza poleceń PulseAudio), więc namdv-trans nie mógł skonfigurować wirtualnego mikrofonu/głośnika. Zainstaluj je, a następnie spróbuj ponownie:",
     "installCommand": "sudo apt install pulseaudio-utils",
-    "unavailableBody": "Sokuji nie mógł skonfigurować wirtualnego mikrofonu/głośnika. Upewnij się, że PulseAudio lub PipeWire jest uruchomione.",
+    "unavailableBody": "namdv-trans nie mógł skonfigurować wirtualnego mikrofonu/głośnika. Upewnij się, że PulseAudio lub PipeWire jest uruchomione.",
     "retry": "Ponów",
     "retrying": "Ponawianie...",
-    "macDriverNotLoadedBody": "Wirtualny mikrofon Sokuji jest zainstalowany, ale macOS go nie wczytał, więc aplikacje do spotkań nie słyszą Twojego tłumaczenia. Napraw go; macOS poprosi o hasło administratora.",
-    "macRepairFailedBody": "Naprawa nie przywróciła wirtualnego mikrofonu. Uruchom ponownie Maca lub zainstaluj Sokuji ponownie z instalatora .pkg.",
+    "macDriverNotLoadedBody": "Wirtualny mikrofon namdv-trans jest zainstalowany, ale macOS go nie wczytał, więc aplikacje do spotkań nie słyszą Twojego tłumaczenia. Napraw go; macOS poprosi o hasło administratora.",
+    "macRepairFailedBody": "Naprawa nie przywróciła wirtualnego mikrofonu. Uruchom ponownie Maca lub zainstaluj namdv-trans ponownie z instalatora .pkg.",
     "repair": "Napraw",
     "repairing": "Naprawianie...",
-    "macRepairPrompt": "Sokuji chce naprawić swój wirtualny mikrofon."
+    "macRepairPrompt": "namdv-trans chce naprawić swój wirtualny mikrofon."
   },
   "vbCable": {
     "title": "Pozwól drugiej stronie usłyszeć tłumaczenie",
-    "body": "Aplikacje do spotkań odbierają mówione tłumaczenie przez wirtualny mikrofon. W systemie Windows jest to VB-CABLE, darmowy sterownik od VB-Audio. Wszystko inne w Sokuji działa bez niego.",
+    "body": "Aplikacje do spotkań odbierają mówione tłumaczenie przez wirtualny mikrofon. W systemie Windows jest to VB-CABLE, darmowy sterownik od VB-Audio. Wszystko inne w namdv-trans działa bez niego.",
     "install": "Zainstaluj VB-CABLE",
     "about": "O VB-CABLE",
     "adminOnce": "Windows raz poprosi o uprawnienia administratora.",
     "installingTitle": "Instalowanie VB-CABLE…",
-    "installingBody": "Zatwierdź monit systemu Windows, a następnie kliknij „Install Driver” w oknie VB-CABLE. Sokuji wykryje go, gdy tylko zostanie zainstalowany.",
+    "installingBody": "Zatwierdź monit systemu Windows, a następnie kliknij „Install Driver” w oknie VB-CABLE. namdv-trans wykryje go, gdy tylko zostanie zainstalowany.",
     "installingBusy": "Instalowanie…",
     "failedTitle": "Nie zainstalowano VB-CABLE",
     "failedBody": "Instalacja została anulowana lub się nie zakończyła. Spróbuj ponownie albo zainstaluj go samodzielnie ze strony VB-Audio.",
@@ -1070,7 +1074,7 @@
     "storeStep3": "Kliknij „Install Driver”, a potem uruchom ponownie komputer.",
     "openWebsite": "Otwórz stronę VB-Audio",
     "checkAgain": "Sprawdź ponownie",
-    "picksUp": "Sokuji wykryje go automatycznie po zainstalowaniu.",
+    "picksUp": "namdv-trans wykryje go automatycznie po zainstalowaniu.",
     "notNow": "Nie teraz"
   },
   "subtitle": {
@@ -1169,7 +1173,7 @@
     "previewChargedToBalance": "Odsłuchanie podglądu generuje krótką próbkę i jest rozliczane z salda Twojego konta.",
     "previewFailed": "Nie udało się wygenerować podglądu dla tego głosu.",
     "renameFailed": "Nie udało się zmienić nazwy tego głosu.",
-    "recordStartFailed": "Nie udało się rozpocząć nagrywania. Sprawdź, czy mikrofon jest podłączony i czy Sokuji ma pozwolenie na jego użycie.",
+    "recordStartFailed": "Nie udało się rozpocząć nagrywania. Sprawdź, czy mikrofon jest podłączony i czy namdv-trans ma pozwolenie na jego użycie.",
     "previewLanguageUnsupported": "Ten model nie ma przykładowego zdania w języku, którym mówi.",
     "previewNeedsBalance": "Doładuj saldo, aby odsłuchać podgląd tego głosu.",
     "previewNeedsSessionStopped": "Zakończ sesję, aby odsłuchać podgląd tego głosu.",
@@ -1277,10 +1281,10 @@
     }
   },
   "echoNotice": {
-    "ttsEcho": "Głośniki zawracają przetłumaczoną mowę Sokuji do mikrofonu.",
+    "ttsEcho": "Głośniki zawracają przetłumaczoną mowę namdv-trans do mikrofonu.",
     "meetingEcho": "Dźwięk spotkania z głośników dociera do mikrofonu.",
     "farEndEcho": "Urządzenie jednego z uczestników odbija Twoje tłumaczenie echem do spotkania.",
-    "selfCapture": "Źródło dźwięku rozmówcy przechwytuje dźwięk samego Sokuji.",
+    "selfCapture": "Źródło dźwięku rozmówcy przechwytuje dźwięk samego namdv-trans.",
     "routingLoop": "Wybrane urządzenie wejściowe przechwytuje bezpośrednio odtwarzanie tego komputera.",
     "actionHeadphones": "Użycie słuchawek przerwie pętlę.",
     "actionAskRemote": "Poproś tego uczestnika o użycie słuchawek.",
@@ -1302,7 +1306,7 @@
     "clearAllKeepsPicks": "Twoje wybory są zapamiętywane i wracają po ponownym pobraniu modeli."
   },
   "setup": {
-    "title": "Konfiguracja Sokuji",
+    "title": "Konfiguracja namdv-trans",
     "stepOf": "Krok {{current}} z {{total}}",
     "back": "Wstecz",
     "next": "Dalej",
@@ -1312,7 +1316,7 @@
     "rerun": "Uruchom konfigurację ponownie",
     "steps": {
       "language": {
-        "title": "W jakim języku Sokuji ma się do Ciebie zwracać?",
+        "title": "W jakim języku namdv-trans ma się do Ciebie zwracać?",
         "desc": "To język menu i przycisków. Języki do tłumaczenia wybierzesz później.",
         "label": "Język interfejsu"
       },
@@ -1325,7 +1329,7 @@
       },
       "credentials": {
         "offlineTitle": "Nic do wpisania",
-        "managedTitle": "Twoje konto Kizuna AI",
+        "managedTitle": "Twoje konto Cloud AI",
         "ownKeyTitle": "Twój klucz API"
       },
       "languagePair": {
@@ -1380,7 +1384,7 @@
       "offlineFlavor": "Który silnik?",
       "managed": {
         "title": "Zacznij od razu",
-        "desc": "Kizuna AI tłumaczy za Ciebie.",
+        "desc": "Cloud AI tłumaczy za Ciebie.",
         "cost": "Zarejestruj się, podając adres e-mail, i zweryfikuj go — zweryfikowane konta otrzymują kredyt próbny. Później doładowujesz saldo, a tłumaczenie jest rozliczane według zużycia.",
         "options": {
           "kizunaai_soniox": "Transkrypcja na żywo, szybkie tłumaczenie.",
@@ -1390,7 +1394,7 @@
       "own-key": {
         "title": "Mam własny klucz API",
         "desc": "Użyj własnego klucza od OpenAI, Gemini, Doubao (Volcengine) i innych dostawców.",
-        "cost": "Twój klucz pozostaje na tym urządzeniu i stąd łączy się bezpośrednio z dostawcą. Płacisz temu dostawcy za to, czego używasz — nic nie przechodzi przez Kizuna AI."
+        "cost": "Twój klucz pozostaje na tym urządzeniu i stąd łączy się bezpośrednio z dostawcą. Płacisz temu dostawcy za to, czego używasz — nic nie przechodzi przez Cloud AI."
       },
       "offline": {
         "title": "Bez klucza",
@@ -1425,11 +1429,11 @@
       "offlineNotice": "Model rozpoznawania pobierasz po konfiguracji, w Ustawienia → Modele i miejsce na dysku. Tłumaczenie korzysta z Bing, a mowa z Edge: nic do pobrania i bez konta; tekst do przetłumaczenia i tłumaczenie do odczytania trafiają do Microsoft.",
       "pendingKey": "Klucz możesz dodać później w Ustawienia → Konta i klucze. Start pozostaje zablokowany, dopóki klucz nie zostanie zweryfikowany.",
       "pendingSignIn": "Możesz zalogować się później za pomocą przycisku konta. Do tego czasu Start pozostanie zablokowany.",
-      "ownKeyDesc": "Ten klucz jest przechowywany wyłącznie na tym urządzeniu, a aplikacja łączy się z dostawcą bezpośrednio stąd — nigdy nie trafia do Kizuna AI. Płacisz dostawcy za to, czego używasz.",
+      "ownKeyDesc": "Ten klucz jest przechowywany wyłącznie na tym urządzeniu, a aplikacja łączy się z dostawcą bezpośrednio stąd — nigdy nie trafia do Cloud AI. Płacisz dostawcy za to, czego używasz.",
       "guide": "Jak zdobyć ten klucz",
       "verifyEmail": "Zalogowano. Otwórz link, który wysłaliśmy Ci e-mailem, aby zweryfikować swój adres — kredyt próbny pojawi się, gdy to zrobisz.",
       "onFile": "Klucz jest już zapisany — zostaw to pole puste, aby go zachować.",
-      "offlineHardware": "Sokuji działa dobrze z GPU i wystarczającą ilością VRAM; na samym CPU jest wyraźnie wolniejsze.",
+      "offlineHardware": "namdv-trans działa dobrze z GPU i wystarczającą ilością VRAM; na samym CPU jest wyraźnie wolniejsze.",
       "openaiOneKey": "Ten jeden klucz obsługuje OpenAI Realtime, Translate i Live."
     },
     "summary": {
@@ -1456,7 +1460,7 @@
     "steps": {
       "welcome": {
         "title": "Wszystko gotowe",
-        "content": "Sokuji jest skonfigurowane pod Twój scenariusz. Oto krótki przegląd — zajmie mniej niż minutę."
+        "content": "namdv-trans jest skonfigurowane pod Twój scenariusz. Oto krótki przegląd — zajmie mniej niż minutę."
       },
       "mode-picker": {
         "title": "Tryb tłumaczenia",
@@ -1467,7 +1471,7 @@
       },
       "microphone": {
         "title": "Twój mikrofon",
-        "content": "Tutaj trafia Twoja mowa. Domyślne urządzenie systemowe jest już wybrane. Nie wybieraj wirtualnego mikrofonu Sokuji — jest on przeznaczony dla Twojej aplikacji konferencyjnej."
+        "content": "Tutaj trafia Twoja mowa. Domyślne urządzenie systemowe jest już wybrane. Nie wybieraj wirtualnego mikrofonu namdv-trans — jest on przeznaczony dla Twojej aplikacji konferencyjnej."
       },
       "monitor": {
         "title": "Usłysz swoje tłumaczenie",
@@ -1476,15 +1480,15 @@
       "output-routing": {
         "title": "Jak rozmówca Cię słyszy",
         "content": "Twój przetłumaczony głos trafia do wirtualnego mikrofonu; wybierz go jako mikrofon w swojej aplikacji konferencyjnej.",
-        "content_extension": "W Google Meet, Zoom lub Teams wybierz „Sokuji Virtual Microphone” jako swój mikrofon. Sokuji dodaje go automatycznie do obsługiwanych stron spotkań.",
-        "content_electronLinux": "Sokuji utworzyło wirtualny mikrofon w tym systemie. Wybierz go jako mikrofon w swojej aplikacji konferencyjnej.",
-        "content_electronOther": "Potrzebujesz wirtualnego kabla audio (na przykład VB-Cable). Wyślij do niego wyjście Sokuji i wybierz go jako mikrofon w swojej aplikacji konferencyjnej."
+        "content_extension": "W Google Meet, Zoom lub Teams wybierz „namdv-trans Virtual Microphone” jako swój mikrofon. namdv-trans dodaje go automatycznie do obsługiwanych stron spotkań.",
+        "content_electronLinux": "namdv-trans utworzyło wirtualny mikrofon w tym systemie. Wybierz go jako mikrofon w swojej aplikacji konferencyjnej.",
+        "content_electronOther": "Potrzebujesz wirtualnego kabla audio (na przykład VB-Cable). Wyślij do niego wyjście namdv-trans i wybierz go jako mikrofon w swojej aplikacji konferencyjnej."
       },
       "participant-source": {
         "title": "Głos rozmówcy",
-        "content": "Tutaj Sokuji nasłuchuje drugiej strony.",
+        "content": "Tutaj namdv-trans nasłuchuje drugiej strony.",
         "content_electron": "Wybierz aplikację do tłumaczenia albo cały dźwięk systemowy. Oryginalny głos rozmówcy nadal jest odtwarzany jak zwykle.",
-        "content_extension": "Sokuji tłumaczy dźwięk bieżącej karty. Oryginalny głos rozmówcy nadal jest odtwarzany jak zwykle."
+        "content_extension": "namdv-trans tłumaczy dźwięk bieżącej karty. Oryginalny głos rozmówcy nadal jest odtwarzany jak zwykle."
       },
       "subtitle": {
         "title": "Tryb napisów",
@@ -1534,7 +1538,7 @@
     "source_ended": "Źródło dźwięku zniknęło (odłączone, zamknięte lub zatrzymane).",
     "still_stopping": "Poprzednia sesja wciąż się zatrzymuje; spróbuj ponownie za chwilę.",
     "connection_restored": "Połączenie zostało przerwane i przywrócone",
-    "session_in_use": "Inne okno lub urządzenie korzysta z tego konta. Zatrzymaj tam sesję, a jeśli Sokuji właśnie nieoczekiwanie się zamknął, spróbuj ponownie za minutę.",
+    "session_in_use": "Inne okno lub urządzenie korzysta z tego konta. Zatrzymaj tam sesję, a jeśli namdv-trans właśnie nieoczekiwanie się zamknął, spróbuj ponownie za minutę.",
     "previous_session_ending": "Twoja poprzednia sesja wciąż się kończy. Spróbuj ponownie za minutę.",
     "app_capture_lost_using_system_audio": "Przechwytywanie aplikacji zostało przerwane, więc tłumaczony jest teraz cały dźwięk systemowy.",
     "app_capture_monitor_missing": "Przechwytywanie aplikacji się nie rozpoczęło, więc tłumaczony jest teraz cały dźwięk systemowy.",
@@ -1556,14 +1560,14 @@
     "translation_unavailable": "Brak modelu tłumaczenia dla tego kierunku: jego mowa jest tylko transkrybowana.",
     "local_models_missing": "Pobierz wymagane modele w Ustawieniach, aby rozpocząć.",
     "no_microphone": "Skonfiguruj urządzenia dla tego trybu, aby rozpocząć.",
-    "silent_no_permission": "Z wybranego źródła nie dotarł jeszcze żaden dźwięk. Jeśli źródło odtwarza, a nic nie jest tłumaczone, zezwól Sokuji w Ustawienia systemowe > Prywatność i ochrona > Tylko nagrywanie dźwięku systemowego (macOS), a następnie uruchom sesję ponownie.",
+    "silent_no_permission": "Z wybranego źródła nie dotarł jeszcze żaden dźwięk. Jeśli źródło odtwarza, a nic nie jest tłumaczone, zezwól namdv-trans w Ustawienia systemowe > Prywatność i ochrona > Tylko nagrywanie dźwięku systemowego (macOS), a następnie uruchom sesję ponownie.",
     "loopback_denied": "Dźwięk rozmówcy wymaga uprawnienia do nagrywania ekranu, aby przechwycić dźwięk systemowy.",
     "mic_lost_using_other": "Mikrofon „{{lost}}” został odłączony, więc zamiast niego używany jest „{{device}}”.",
     "mic_lost_waiting": "Mikrofon został odłączony. Tłumaczenie Twojej mowy zostanie wznowione po podłączeniu mikrofonu.",
     "mic_now_using": "Teraz używany jest mikrofon „{{device}}”.",
     "mic_in_use": "Mikrofon „{{device}}” jest używany przez {{apps}}. Zamknij {{apps}} i rozpocznij ponownie albo wybierz inny mikrofon.",
     "mic_unreadable": "System Windows nie mógł otworzyć mikrofonu „{{device}}”. Może go używać inna aplikacja albo jego sterownik przestał odpowiadać. Zamknij aplikacje, które go używają, lub podłącz go ponownie, a następnie rozpocznij ponownie.",
-    "mic_blocked": "System Windows nie pozwala aplikacji Sokuji używać mikrofonu. Włącz dostęp do mikrofonu dla aplikacji klasycznych w obszarze Ustawienia › Prywatność i zabezpieczenia › Mikrofon, a następnie rozpocznij ponownie.",
+    "mic_blocked": "System Windows nie pozwala aplikacji namdv-trans używać mikrofonu. Włącz dostęp do mikrofonu dla aplikacji klasycznych w obszarze Ustawienia › Prywatność i zabezpieczenia › Mikrofon, a następnie rozpocznij ponownie.",
     "speaker_tts_missing": "Tłumaczenie, które słyszy druga strona, jest tylko tekstem: brak modelu mowy (język: {{target}}).",
     "participant_tts_missing": "Tłumaczenie, które słyszę, jest tylko tekstem: brak modelu mowy (język: {{target}}).",
     "participant_tts_over_budget": "Tłumaczenie, które słyszę, jest tylko tekstem: za mało pamięci, by wczytać także model mowy drugiej strony.",
@@ -1576,11 +1580,13 @@
     "not_org_member_unnamed": "Nie należysz już do swojej organizacji.",
     "org_wallet_frozen": "Konto organizacji {{organization}} zostało wstrzymane. Skontaktuj się z jej właścicielem lub użyj własnego salda.",
     "org_wallet_frozen_unnamed": "Konto organizacji zostało wstrzymane. Skontaktuj się z jej właścicielem lub użyj własnego salda.",
-    "org_wallet_frozen_owner": "Konto organizacji {{organization}} zostało wstrzymane. Skontaktuj się z pomocą techniczną Sokuji lub użyj własnego salda.",
-    "org_wallet_frozen_owner_unnamed": "Konto organizacji zostało wstrzymane. Skontaktuj się z pomocą techniczną Sokuji lub użyj własnego salda."
+    "org_wallet_frozen_owner": "Konto organizacji {{organization}} zostało wstrzymane. Skontaktuj się z pomocą techniczną namdv-trans lub użyj własnego salda.",
+    "org_wallet_frozen_owner_unnamed": "Konto organizacji zostało wstrzymane. Skontaktuj się z pomocą techniczną namdv-trans lub użyj własnego salda.",
+    "llm_translation_unconfigured": "Aby zacząć, wpisz w Ustawieniach bazowy URL i model swojego API LLM.",
+    "translation_fallback": "Twoje API LLM działało wolno lub nie odpowiedziało, więc na razie wyświetlane jest szybkie tłumaczenie."
   },
   "viewer": {
-    "title": "Napisy Sokuji",
+    "title": "Napisy namdv-trans",
     "connecting": "Łączenie…",
     "original": "Oryginał",
     "enter": {
@@ -1638,7 +1644,7 @@
     },
     "shortcuts": "+ − rozmiar czcionki · B oba języki · F pełny ekran · End wróć do bieżących",
     "transcript": {
-      "header": "Napisy Sokuji, zapisano {{time}}"
+      "header": "Napisy namdv-trans, zapisano {{time}}"
     },
     "present": {
       "title": "Czytaj napisy na telefonie lub komputerze",
@@ -1651,7 +1657,7 @@
       "androidChrome": "Chrome na Androidzie nie otwiera strony? Zezwól w Ustawienia → Aplikacje → Chrome → Uprawnienia → Urządzenia w pobliżu.",
       "watching": "Oglądający: {{count}}",
       "fullscreen": "Pełny ekran",
-      "windowTitle": "Strona projektora Sokuji",
+      "windowTitle": "Strona projektora namdv-trans",
       "ended": "Udostępnianie zakończone"
     }
   },
@@ -1660,7 +1666,7 @@
     "buttonActive": "Udostępnianie napisów · oglądający: {{count}}",
     "intro": "Osoby w tej samej sieci mogą czytać te napisy i tłumaczenia na swoim telefonie lub komputerze.",
     "enable": "Udostępnij napisy",
-    "firewallNote": "Windows może zapytać, czy Sokuji może korzystać z sieci. Wybierz „Sieci prywatne”.",
+    "firewallNote": "Windows może zapytać, czy namdv-trans może korzystać z sieci. Wybierz „Sieci prywatne”.",
     "address": "Adres",
     "copy": "Kopiuj",
     "copied": "Skopiowano",
@@ -1683,7 +1689,7 @@
     "openPresent": "Otwórz stronę projektora",
     "stop": "Zakończ udostępnianie",
     "stopNote": "Na stronach oglądających pojawi się informacja, że udostępnianie zostało zakończone.",
-    "warnNoViewers": "Minęły dwie minuty, a żadne urządzenie się nie połączyło. Ta sieć może nie pozwalać urządzeniom łączyć się ze sobą (tak działają sieci Wi‑Fi dla gości i niektóre sieci firmowe) albo zapora blokuje Sokuji. Sprawdź, czy wszyscy są w tej samej sieci co ten komputer, zezwól Sokuji na dostęp do sieci prywatnych w Windows albo użyj hotspotu w telefonie lub własnego routera.",
+    "warnNoViewers": "Minęły dwie minuty, a żadne urządzenie się nie połączyło. Ta sieć może nie pozwalać urządzeniom łączyć się ze sobą (tak działają sieci Wi‑Fi dla gości i niektóre sieci firmowe) albo zapora blokuje namdv-trans. Sprawdź, czy wszyscy są w tej samej sieci co ten komputer, zezwól namdv-trans na dostęp do sieci prywatnych w Windows albo użyj hotspotu w telefonie lub własnego routera.",
     "warnAddressChanged": "Sieć się zmieniła. Nowy adres to {{address}}: wyślij link ponownie albo otwórz stronę projektora jeszcze raz.",
     "errorPortsBusy": "Nie udało się rozpocząć udostępniania: wszystkie porty 7788–7797 są zajęte.",
     "errorListen": "Nie udało się rozpocząć udostępniania: {{reason}}"
@@ -1703,7 +1709,7 @@
   "screenContext": {
     "picker": {
       "title": "Wybierz, co może widzieć model",
-      "privacy": "Wszystko w wybranym obszarze jest wysyłane jako obrazy do usługi Qwen firmy Alibaba Cloud w regionie tej sesji — nic innego z Twojego ekranu. Kizuna AI ich nie otrzymuje.",
+      "privacy": "Wszystko w wybranym obszarze jest wysyłane jako obrazy do usługi Qwen firmy Alibaba Cloud w regionie tej sesji — nic innego z Twojego ekranu. Cloud AI ich nie otrzymuje.",
       "windows": "Okna",
       "screens": "Ekrany",
       "portal": "Wybierz okno lub ekran…",
@@ -1711,11 +1717,11 @@
       "none": "Nie znaleziono okna ani ekranu do udostępnienia.",
       "minimizedHint": "Zminimalizowanego okna nie można udostępnić: przywróć okno, a potem Odśwież.",
       "deniedTitle": "Wymagane uprawnienie do nagrywania ekranu",
-      "deniedText": "macOS nie pozwala Sokuji widzieć ekranu. Dzieje się tak również wtedy, gdy Sokuji jest włączone w Ustawieniach systemowych, ale to uprawnienie przyznano starszej wersji.",
+      "deniedText": "macOS nie pozwala namdv-trans widzieć ekranu. Dzieje się tak również wtedy, gdy namdv-trans jest włączone w Ustawieniach systemowych, ale to uprawnienie przyznano starszej wersji.",
       "openSettings": "Otwórz Ustawienia systemowe",
       "reask": "Zapytaj macOS ponownie",
-      "askedText": "Zezwól Sokuji, gdy macOS zapyta, lub włącz je w Ustawieniach systemowych. macOS stosuje uprawnienie dopiero po ponownym uruchomieniu Sokuji.",
-      "restart": "Uruchom Sokuji ponownie",
+      "askedText": "Zezwól namdv-trans, gdy macOS zapyta, lub włącz je w Ustawieniach systemowych. macOS stosuje uprawnienie dopiero po ponownym uruchomieniu namdv-trans.",
+      "restart": "Uruchom namdv-trans ponownie",
       "refresh": "Odśwież",
       "cancel": "Rozpocznij bez kontekstu ekranu",
       "nothingVisible": "Wybrany obszar nie pokazuje teraz niczego. Wybierz inny albo rozpocznij bez kontekstu ekranu.",
@@ -1850,7 +1856,8 @@
         "keyRefused": "Klucz odrzucony",
         "keyNotVerified": "Klucz niezweryfikowany",
         "checkingKey": "Sprawdzanie klucza…",
-        "notUsed": "Tym razem nieużywane"
+        "notUsed": "Tym razem nieużywane",
+        "needsSetup": "Wymaga konfiguracji"
       },
       "speechModeHint": "Kiedy fragment mowy idzie do tłumaczenia; stałe w trakcie sesji",
       "hint": "Która usługa wykonuje każdy etap",
@@ -1874,15 +1881,40 @@
       "wordsLeftOut": "Lista słów: {{count}} wpisów ponad limit tej usługi zostaje pominiętych.",
       "wordsUnused": "Lista słów: ten model nie może z niej korzystać.",
       "wordsLeftOut_one": "Lista słów: {{count}} wpis ponad limit tej usługi zostaje pominięty.",
-      "notesKizunaPrice": "Szacunek Kizuna AI: notatki na żywo około {{live}} za godzinę, notatki po sesji około {{after}} za godzinę, płatne z salda, które płaci za Twoje sesje.",
+      "notesKizunaPrice": "Szacunek Cloud AI: notatki na żywo około {{live}} za godzinę, notatki po sesji około {{after}} za godzinę, płatne z salda, które płaci za Twoje sesje.",
       "notesNeedSignInOrKey": "Zaloguj się albo dodaj klucz OpenAI w „Konta i klucze”, aby notatki były pisane.",
       "jointCard": "{{stages}} działają przez jedno połączenie; zmieniają się razem.",
-      "notesKizunaLine": "OpenAI pisze notatki przez Kizuna AI, płatne z Twojego salda.",
+      "notesKizunaLine": "OpenAI pisze notatki przez Cloud AI, płatne z Twojego salda.",
       "notesOpenAiLine": "Pisze notatki z Twoim własnym kluczem OpenAI.",
       "notesNeedSignInOrChoose": "Zaloguj się albo wybierz tutaj OpenAI, aby notatki były pisane.",
       "notesNeedSignInOrKeyAndChoose": "Zaloguj się albo dodaj klucz OpenAI w „Konta i klucze” i wybierz tutaj OpenAI, aby notatki były pisane.",
       "speechNotUsed": "Tym razem nic nie jest czytane na głos: tłumaczenie widać tylko jako tekst.",
-      "speechHowToHear": "Aby było czytane, wybierz „słyszeć” w zdaniu powyżej."
+      "speechHowToHear": "Aby było czytane, wybierz „słyszeć” w zdaniu powyżej.",
+      "llm": {
+        "hint": "Dowolna usługa z API chat completions zgodnym z OpenAI: OpenAI, OpenRouter, Groq, DeepSeek, Ollama, LM Studio… Klucz zostaje na tym urządzeniu.",
+        "baseUrl": "Bazowy URL",
+        "invalidUrl": "Wpisz URL zaczynający się od https:// lub http://.",
+        "model": "Model",
+        "modelPlaceholder": "Model, np. gpt-4o-mini",
+        "apiKey": "Klucz API",
+        "apiKeyPlaceholder": "Klucz API (zostaw puste, jeśli usługa go nie wymaga)",
+        "test": "Testuj",
+        "save": "Zapisz",
+        "testOk": "Działa: „{{sample}}”",
+        "testFailed": "Nie zadziałało: {{detail}}",
+        "accessDenied": "Zapisano, ale przeglądarka nie zezwoliła na dostęp do {{host}}: tłumaczenia mogą być odrzucane.",
+        "quickDraft": "Najpierw szybkie tłumaczenie",
+        "quickDraftHint": "Chrome od razu tłumaczy każde zdanie na tym urządzeniu; tłumaczenie z API LLM zastępuje je, gdy nadejdzie, a szybkie zostaje, jeśli API LLM jest wolne lub zawiedzie.",
+        "draftReady": "gotowe",
+        "draftNeedsDownload": "wymaga pobrania",
+        "draftUnavailable": "niedostępne w Chrome",
+        "draftUnsupported": "Ta przeglądarka nie ma tłumacza na urządzeniu (Chrome 138 lub nowszy): zdania pominięte przez API LLM przetłumaczy Bing.",
+        "draftDownloading": "Pobieranie… {{percent}}%",
+        "draftDownload": "Pobierz pakiety językowe",
+        "thinkingBudget": "Budżet myślenia (tokeny)",
+        "thinkingBudgetPlaceholder": "Budżet myślenia (tokeny), puste = bez limitu",
+        "thinkingBudgetHint": "Ogranicza, jak długo model rozumujący myśli przed odpowiedzią (thinking_token_budget w vLLM). 64 utrzymuje jakość tłumaczenia przy ok. 1 s na zdanie; usługę, która nie zna tego pola, pytamy ponownie bez niego."
+      }
     },
     "display": {
       "surface": "Który widok",
@@ -1991,7 +2023,7 @@
     "foundInNotes": "Znaleziono w notatkach",
     "foundInTitle": "Znaleziono w tytule",
     "unavailable": "Nie udało się otworzyć historii.",
-    "unavailableNewer": "Ta historia została zapisana przez nowszą wersję Sokuji. Zaktualizuj Sokuji, aby ją otworzyć.",
+    "unavailableNewer": "Ta historia została zapisana przez nowszą wersję namdv-trans. Zaktualizuj namdv-trans, aby ją otworzyć.",
     "failed": "Nie udało się. Spróbuj ponownie.",
     "me": "Ja",
     "other": "Rozmówca",
@@ -2097,14 +2129,14 @@
       "no-answer": "Model notatek nie udzielił odpowiedzi.",
       "network": "Nie udało się połączyć z usługą notatek.",
       "refused": "Usługa odrzuciła żądanie ({{status}}).",
-      "sign-in": "Zaloguj się do Kizuna AI, aby pisać nim notatki.",
-      "unavailable": "Notatki od Kizuna AI nie są jeszcze dostępne.",
-      "no-balance": "Twoje saldo w Kizuna AI się wyczerpało.",
-      "daily-limit": "Osiągnięto dzisiejszy limit notatek od Kizuna AI. Spróbuj ponownie jutro.",
-      "wallet-frozen": "Twój portfel w Kizuna AI jest zamrożony.",
-      "not-member": "Nie jesteś już członkiem organizacji, która płaci za Kizuna AI.",
-      "too-large": "To nagranie jest za długie, by Kizuna AI mogło napisać z niego notatki.",
-      "update-required": "Zaktualizuj Sokuji, aby pisać notatki z Kizuna AI.",
+      "sign-in": "Zaloguj się do Cloud AI, aby pisać nim notatki.",
+      "unavailable": "Notatki od Cloud AI nie są jeszcze dostępne.",
+      "no-balance": "Twoje saldo w Cloud AI się wyczerpało.",
+      "daily-limit": "Osiągnięto dzisiejszy limit notatek od Cloud AI. Spróbuj ponownie jutro.",
+      "wallet-frozen": "Twój portfel w Cloud AI jest zamrożony.",
+      "not-member": "Nie jesteś już członkiem organizacji, która płaci za Cloud AI.",
+      "too-large": "To nagranie jest za długie, by Cloud AI mogło napisać z niego notatki.",
+      "update-required": "Zaktualizuj namdv-trans, aby pisać notatki z Cloud AI.",
       "other": "Usługa notatek odrzuciła żądanie."
     },
     "notesLatestFailed": "Ostatniej próby nie udało się napisać: {{reason}}",
@@ -2170,14 +2202,14 @@
       "eachSide": "Każda strona na język drugiej",
       "asked": "Język główny: {{main}} · Przetłumaczono na: {{target}}",
       "askedEachSide": "Język główny: {{main}} · Każda strona przetłumaczona na język drugiej",
-      "serviceHosted": "Transkrybuje Soniox przez Kizuna AI — płatne z Twojego salda.",
-      "serviceHostedOrg": "Transkrybuje Soniox przez Kizuna AI — płatne z salda Twojej organizacji.",
+      "serviceHosted": "Transkrybuje Soniox przez Cloud AI — płatne z Twojego salda.",
+      "serviceHostedOrg": "Transkrybuje Soniox przez Cloud AI — płatne z salda Twojej organizacji.",
       "estimate": "Około {{price}}.",
-      "blockedSignIn": "Zaloguj się do Kizuna AI, aby transkrybować nim pliki.",
-      "blockedNoBalance": "Twoje saldo w Kizuna AI nie wystarczy na tę transkrypcję.",
-      "blockedFrozen": "Twój portfel w Kizuna AI jest zamrożony.",
-      "blockedHostedTooLong": "To nagranie jest dłuższe, niż Kizuna AI transkrybuje naraz ({{hours}} godz.). Skontaktuj się z nami, a pomożemy:",
-      "blockedHostedUnavailable": "Transkrypcja plików przez Kizuna AI nie jest jeszcze dostępna.",
+      "blockedSignIn": "Zaloguj się do Cloud AI, aby transkrybować nim pliki.",
+      "blockedNoBalance": "Twoje saldo w Cloud AI nie wystarczy na tę transkrypcję.",
+      "blockedFrozen": "Twój portfel w Cloud AI jest zamrożony.",
+      "blockedHostedTooLong": "To nagranie jest dłuższe, niż Cloud AI transkrybuje naraz ({{hours}} godz.). Skontaktuj się z nami, a pomożemy:",
+      "blockedHostedUnavailable": "Transkrypcja plików przez Cloud AI nie jest jeszcze dostępna.",
       "cancelCharged": "Soniox już transkrybuje: jeśli anulujesz teraz, opłata i tak zostanie naliczona."
     },
     "transcriptStopped": "Nie udało się zachować części transkrypcji tej sesji: nie można było zapisać jej na dysku.",
@@ -2192,9 +2224,9 @@
     "keptHereNotes": "Gdy notatki są włączone, tekst transkrypcji każdej sesji jest też wysyłany do {{service}}, aby je napisać.",
     "notesModelOther": "Inny",
     "notesModelName": "Nazwa modelu",
-    "notesExplainKizuna": "Dla każdej sesji tekst jej zdań, ich numery, to, która strona i który mówca je wypowiedział, oraz pisownia z Twojej listy słów trafiają przez serwer Kizuna AI do OpenAI, które pisze notatki. Kizuna AI niczego z tego nie przechowuje. Płaci się z salda, które płaci za Twoje sesje. Nigdy dźwięk ani tłumaczenie.",
-    "liveExplainKizuna": "Podczas sesji co 20 sekund nowe zdania (ich tekst, numery oraz to, która strona i który mówca je wypowiedział), dotychczasowe notatki i pisownia z Twojej listy słów trafiają przez serwer Kizuna AI do OpenAI, które pisze notatki. Kizuna AI niczego z tego nie przechowuje. Płaci się z salda, które płaci za Twoje sesje. Nigdy dźwięk ani tłumaczenie.",
-    "notesModelKizuna": "Kizuna AI pisze notatki modelem {{model}}.",
+    "notesExplainKizuna": "Dla każdej sesji tekst jej zdań, ich numery, to, która strona i który mówca je wypowiedział, oraz pisownia z Twojej listy słów trafiają przez serwer Cloud AI do OpenAI, które pisze notatki. Cloud AI niczego z tego nie przechowuje. Płaci się z salda, które płaci za Twoje sesje. Nigdy dźwięk ani tłumaczenie.",
+    "liveExplainKizuna": "Podczas sesji co 20 sekund nowe zdania (ich tekst, numery oraz to, która strona i który mówca je wypowiedział), dotychczasowe notatki i pisownia z Twojej listy słów trafiają przez serwer Cloud AI do OpenAI, które pisze notatki. Cloud AI niczego z tego nie przechowuje. Płaci się z salda, które płaci za Twoje sesje. Nigdy dźwięk ani tłumaczenie.",
+    "notesModelKizuna": "Cloud AI pisze notatki modelem {{model}}.",
     "copyConversation": "Kopiuj rozmowę",
     "saveConversationTxt": "Zapisz rozmowę (.txt)",
     "saveConversationJson": "Zapisz rozmowę (.json)",
@@ -2230,7 +2262,7 @@
     "notInHistory": "Notatki na żywo nie są zapisywane, a tej sesji nie ma w historii.",
     "notKeptOnly": "Notatki na żywo nie są zapisywane.",
     "noBalance": "Saldo się wyczerpało; notatki na żywo zostały zatrzymane.",
-    "stoppedByService": "Kizuna AI nie może teraz pisać notatek na żywo; zostały zatrzymane.",
+    "stoppedByService": "Cloud AI nie może teraz pisać notatek na żywo; zostały zatrzymane.",
     "costSoFar": "Notatki na żywo do tej pory: około {{cost}}",
     "lowBalance": "Saldo jest niskie: zostało {{balance}}.",
     "hide": "Ukryj notatki na żywo",

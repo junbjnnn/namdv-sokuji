@@ -58,12 +58,12 @@ describe('the word list in the settings', () => {
   });
 
   it('adds pasted lines, "written" or "written = translation", into the list', async () => {
-    expect(parsePasted('Sokuji\nKizuna AI = キズナAI\n\n  = nothing')).toEqual([{ written: 'Sokuji' }, { written: 'Kizuna AI', translation: 'キズナAI' }]);
+    expect(parsePasted('namdv-trans\nKizuna AI = キズナAI\n\n  = nothing')).toEqual([{ written: 'namdv-trans' }, { written: 'Kizuna AI', translation: 'キズナAI' }]);
     render(<WordsCategory locked={false} />);
-    fireEvent.change(screen.getByLabelText(/Paste several/), { target: { value: 'Sokuji\nSoniox = ソニオックス' } });
+    fireEvent.change(screen.getByLabelText(/Paste several/), { target: { value: 'namdv-trans\nSoniox = ソニオックス' } });
     fireEvent.click(screen.getByRole('button', { name: 'Add these' }));
     await settle();
-    expect(storedEntries()).toEqual([{ written: 'Soniox', translation: 'ソニオックス' }, { written: 'Sokuji' }]);
+    expect(storedEntries()).toEqual([{ written: 'Soniox', translation: 'ソニオックス' }, { written: 'namdv-trans' }]);
   });
 
   it('saves the session background when it is left', async () => {

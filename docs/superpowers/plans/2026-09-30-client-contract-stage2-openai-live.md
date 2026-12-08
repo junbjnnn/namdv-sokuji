@@ -615,7 +615,7 @@ diff --git a/electron/main.js b/electron/main.js
  
        // Bing Translator (HTTP): inject browser-like identity so the unofficial
 @@ -1159,37 +1144,23 @@
-   console.log('[Sokuji] [Main] Combined header injection initialized');
+   console.log('[namdv-trans] [Main] Combined header injection initialized');
  }
  
 -// IPC: renderer registers headers for a host before opening a WebSocket
@@ -637,7 +637,7 @@ diff --git a/electron/main.js b/electron/main.js
 -  );
 -  wsHeaderRules.set(host, { set: headerMap, remove });
 -  const removed = remove.size > 0 ? ` (removing: ${[...remove].join(', ')})` : '';
--  console.log(`[Sokuji] [Main] WS headers registered for ${host}: ${[...headerMap.keys()].join(', ')}${removed}`);
+-  console.log(`[namdv-trans] [Main] WS headers registered for ${host}: ${[...headerMap.keys()].join(', ')}${removed}`);
 -  return { success: true };
 -});
 -
@@ -647,7 +647,7 @@ diff --git a/electron/main.js b/electron/main.js
 -    return { success: false, error: 'Invalid arguments: host required' };
 -  }
 -  wsHeaderRules.delete(host);
--  console.log(`[Sokuji] [Main] WS headers cleared for ${host}`);
+-  console.log(`[namdv-trans] [Main] WS headers cleared for ${host}`);
 -  return { success: true };
 +// IPC: renderer registers headers for a host, and optionally a path, before opening a WebSocket
 +ipcMain.handle('ws-headers-set', (event, args) => {
@@ -656,7 +656,7 @@ diff --git a/electron/main.js b/electron/main.js
 +    // Header names only, never a value: a value may be a credential.
 +    const { host, path, headers, removeHeaders } = args;
 +    const removed = Array.isArray(removeHeaders) && removeHeaders.length > 0 ? ` (removing: ${removeHeaders.join(', ')})` : '';
-+    console.log(`[Sokuji] [Main] WS headers registered for ${host}${path || ''}: ${Object.keys(headers).join(', ')}${removed}`);
++    console.log(`[namdv-trans] [Main] WS headers registered for ${host}${path || ''}: ${Object.keys(headers).join(', ')}${removed}`);
 +  }
 +  return result;
 +});
@@ -664,7 +664,7 @@ diff --git a/electron/main.js b/electron/main.js
 +// IPC: renderer clears the headers for a host, and optionally a path, after disconnecting
 +ipcMain.handle('ws-headers-clear', (event, args) => {
 +  const result = wsHeaderRules.clear(args);
-+  if (result.success) console.log(`[Sokuji] [Main] WS headers cleared for ${args.host}${args.path || ''}`);
++  if (result.success) console.log(`[namdv-trans] [Main] WS headers cleared for ${args.host}${args.path || ''}`);
 +  return result;
  });
  
@@ -1025,7 +1025,7 @@ diff --git a/extension/background/background.js b/extension/background/backgroun
 +    if (!rule) throw new Error('WS headers: no rule id is free');
 +    await chrome.declarativeNetRequest.updateDynamicRules({ removeRuleIds: [rule.id], addRules: [rule] });
 +    // The filter, never a header value.
-+    console.debug('[Sokuji] [Background] WS header rule registered:', rule.condition.urlFilter);
++    console.debug('[namdv-trans] [Background] WS header rule registered:', rule.condition.urlFilter);
 +  });
 +  // The shared chain must never stay rejected; the caller still sees the failure via `run`.
 +  dnrUpdatePromise = run.catch(() => {});
@@ -1049,7 +1049,7 @@ diff --git a/extension/background/background.js b/extension/background/backgroun
 +    if (ids.length > 0) await chrome.declarativeNetRequest.updateDynamicRules({ removeRuleIds: ids });
 +  });
 +  dnrUpdatePromise = run.catch(() => {});
-+  return run.catch((error) => console.error('[Sokuji] [Background] Failed to sweep WS header rules:', error));
++  return run.catch((error) => console.error('[namdv-trans] [Background] Failed to sweep WS header rules:', error));
 +}
 +chrome.runtime.onStartup.addListener(() => { void wsHeadersSweep(); });
 +chrome.runtime.onInstalled.addListener(() => { void wsHeadersSweep(); });
@@ -1072,7 +1072,7 @@ diff --git a/extension/background/background.js b/extension/background/backgroun
 +    (message.type === 'WS_HEADERS_SET' ? wsHeadersSet(message) : wsHeadersClear(message))
 +      .then(() => sendResponse({ success: true }))
 +      .catch((error) => {
-+        console.error('[Sokuji] [Background] Failed to update WS header rules:', error);
++        console.error('[namdv-trans] [Background] Failed to update WS header rules:', error);
 +        sendResponse({ success: false, error: error.message });
 +      });
 +    return true;

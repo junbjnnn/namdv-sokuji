@@ -50,7 +50,7 @@ export function needsLoopbackStream(deviceId: string | null | undefined): boolea
  * Whether Other's translation, read aloud on the real device, is actually
  * heard rather than recaptured and translated again as Other (1e-3b-2 ruling
  * 7, completed): on Electron, a whole-system participant capture hears the
- * real device too — Sokuji's own output included — so it is heard only off
+ * real device too — namdv-trans's own output included — so it is heard only off
  * Electron, or on Electron while the chosen source is one application. The
  * one predicate the participant-speech switch, the run's shape
  * (`appShape.ts`'s `readShapeFromStores`), the playback route (`appAudio.ts`'s

@@ -64,7 +64,7 @@ numpy
 ````markdown
 # OmniVoice ONNX re-export toolchain (offline)
 
-Produces the corrected **bidirectional** OmniVoice ONNX artifact that Sokuji hosts.
+Produces the corrected **bidirectional** OmniVoice ONNX artifact that namdv-trans hosts.
 NOT part of the runtime sidecar (torch-free). CC-BY-NC weights — do not redistribute
 outside the consented product flow.
 
@@ -598,9 +598,9 @@ git commit -m "feat(omnivoice): build orchestration + repo layout + CUDA RTF pro
 - Source: k2-fsa/OmniVoice (weights CC-BY-NC-4.0; root constraint: Emilia dataset).
 - This artifact re-exports ALL graphs from that source. The `llm_decoder` is exported with a
   **full (bidirectional) attention mask** — unlike `onnx-community/OmniVoice-Onnx`, whose genai
-  `Qwen3ForCausalLM` build is **causal** and produces noise (see sokuji#351).
+  `Qwen3ForCausalLM` build is **causal** and produces noise (see namdv-trans#351).
 - Inference: plain onnxruntime; the real decoding algorithm (CFG + special-token framing + gumbel +
-  schedule) lives in the Sokuji sidecar backend, not in this repo.
+  schedule) lives in the namdv-trans sidecar backend, not in this repo.
 - License of THIS artifact remains CC-BY-NC-4.0 (a derivative of NC weights). Non-commercial only.
 ```
 

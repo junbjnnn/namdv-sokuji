@@ -51,6 +51,7 @@ export const GROUPS: readonly CategoryGroup[] = ['session', 'providers', 'device
 
 /** Today's `navigateToSettings` targets: the category that holds each, and the element to highlight (`#<anchor>-section`). */
 const TARGETS: Record<string, { category: CategoryId; anchor: string | null }> = {
+  words: { category: 'words', anchor: null },
   languages: { category: 'lineup', anchor: 'languages' },
   'turn-detection': { category: 'lineup', anchor: 'turn-detection' },
   'turn-detection-tuning': { category: 'lineup', anchor: 'turn-detection-tuning' },
@@ -62,6 +63,8 @@ const TARGETS: Record<string, { category: CategoryId; anchor: string | null }> =
   'model-tts': { category: 'lineup', anchor: 'model-tts' },
   // Edge's voices, in the speech card when Edge speaks.
   'edge-voices': { category: 'lineup', anchor: 'edge-voices' },
+  // The user's LLM API's URL, model and key, in the translation card when it translates.
+  'llm-translation': { category: 'lineup', anchor: 'llm-translation' },
   // Each stage's models in Models and storage, where an engine slot's "Browse library…" goes (B-20).
   'models-asr': { category: 'models', anchor: 'models-asr' },
   'models-translation': { category: 'models', anchor: 'models-translation' },
@@ -117,7 +120,7 @@ export function targetToCategory(target: string): { category: CategoryId; anchor
 export function filterCategories(query: string, t: (key: string) => string, list: readonly Category[] = CATEGORIES): readonly Category[] {
   const q = query.trim().toLowerCase();
   if (!q) return list;
-  // A name matches with its spaces left out on both sides ("kizuna ai" finds "KizunaAI"); the other words as typed, so a
+  // A name matches with its spaces left out on both sides ("kizuna ai" finds "Cloud AI"); the other words as typed, so a
   // query does not run across their spaces ("sand" does not find "Accounts and keys").
   const squash = (text: string) => text.toLowerCase().replace(/\s+/g, '');
   return list.filter((c) => [t(c.titleKey), t(c.wordsKey), ...c.words].some((text) => text.toLowerCase().includes(q))

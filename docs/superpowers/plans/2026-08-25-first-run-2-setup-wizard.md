@@ -1194,7 +1194,7 @@ const SetupWizard: React.FC<SetupWizardProps> = ({ variant, onClose }) => {
     <div className={`setup-wizard setup-wizard--${variant}`} role="dialog" aria-labelledby="setup-wizard-title">
       <div className="setup-wizard__card">
         <header className="setup-wizard__header">
-          <h1 id="setup-wizard-title">{t('setup.title', 'Set up Sokuji')}</h1>
+          <h1 id="setup-wizard-title">{t('setup.title', 'Set up namdv-trans')}</h1>
           <span className="setup-wizard__progress" aria-live="polite">
             {t('setup.stepOf', 'Step {{current}} of {{total}}', { current: draft.step + 1, total: LAST_STEP + 1 })}
           </span>
@@ -1271,7 +1271,7 @@ const StepLanguage: React.FC = () => {
 
   return (
     <section className="setup-step">
-      <h2>{t('setup.steps.language.title', 'Which language should Sokuji speak to you in?')}</h2>
+      <h2>{t('setup.steps.language.title', 'Which language should namdv-trans speak to you in?')}</h2>
       <p>{t('setup.steps.language.desc', 'This is the language of menus and buttons. You choose the languages to translate between later.')}</p>
       <label className="setup-field">
         <span>{t('setup.steps.language.label', 'Interface language')}</span>
@@ -1365,7 +1365,7 @@ interface Props { draft: SetupDraft; dispatch: React.Dispatch<SetupAction> }
 const PATH_COPY: Record<ProviderPath, { title: string; desc: string; cost: string }> = {
   managed: {
     title: 'Start right away',
-    desc: 'Sokuji runs the translation for you.',
+    desc: 'namdv-trans runs the translation for you.',
     cost: 'Needs a Kizuna AI account (email) with a balance. New accounts get a trial credit.',
   },
   'own-key': {
@@ -1484,7 +1484,7 @@ const StepCredentials: React.FC<Props> = ({ draft, dispatch }) => {
       <section className="setup-step">
         <h2>{t('setup.steps.credentials.offlineTitle', 'Nothing to enter')}</h2>
         <StatusMessage variant="info">
-          {t('setup.credentials.offlineNotice', 'Models are downloaded after setup, from Settings. They take gigabytes of disk. Sokuji runs well with a GPU and enough VRAM; on CPU alone it is noticeably slower.')}
+          {t('setup.credentials.offlineNotice', 'Models are downloaded after setup, from Settings. They take gigabytes of disk. namdv-trans runs well with a GPU and enough VRAM; on CPU alone it is noticeably slower.')}
         </StatusMessage>
       </section>
     );
@@ -1986,7 +1986,7 @@ Every `t(key, default)` in Task 6/7 must have its key here with the **same** Eng
 
 ```json
   "setup": {
-    "title": "Set up Sokuji",
+    "title": "Set up namdv-trans",
     "stepOf": "Step {{current}} of {{total}}",
     "back": "Back",
     "next": "Next",
@@ -1996,7 +1996,7 @@ Every `t(key, default)` in Task 6/7 must have its key here with the **same** Eng
     "rerun": "Run setup again",
     "steps": {
       "language": {
-        "title": "Which language should Sokuji speak to you in?",
+        "title": "Which language should namdv-trans speak to you in?",
         "desc": "This is the language of menus and buttons. You choose the languages to translate between later.",
         "label": "Interface language"
       },
@@ -2024,7 +2024,7 @@ Every `t(key, default)` in Task 6/7 must have its key here with the **same** Eng
       "recommended": "Recommended",
       "pickProvider": "Which provider?",
       "offlineFlavor": "Which engine?",
-      "managed": { "title": "Start right away", "desc": "Sokuji runs the translation for you.", "cost": "Needs a Kizuna AI account (email) with a balance. New accounts get a trial credit." },
+      "managed": { "title": "Start right away", "desc": "namdv-trans runs the translation for you.", "cost": "Needs a Kizuna AI account (email) with a balance. New accounts get a trial credit." },
       "own-key": { "title": "I have my own API key", "desc": "Use OpenAI, Gemini, Soniox and others directly.", "cost": "You pay the provider for usage." },
       "offline": {
         "title": "Free, offline",
@@ -2054,7 +2054,7 @@ Every `t(key, default)` in Task 6/7 must have its key here with the **same** Eng
       "createAccount": "Create account",
       "signedIn": "Signed in. You can continue.",
       "managedDesc": "Sign in or create an account. Translation is billed from your balance; new accounts get a trial credit.",
-      "offlineNotice": "Models are downloaded after setup, from Settings. They take gigabytes of disk. Sokuji runs well with a GPU and enough VRAM; on CPU alone it is noticeably slower.",
+      "offlineNotice": "Models are downloaded after setup, from Settings. They take gigabytes of disk. namdv-trans runs well with a GPU and enough VRAM; on CPU alone it is noticeably slower.",
       "pendingKey": "You can add the key later in Settings → Provider. Start stays locked until it validates.",
       "pendingSignIn": "You can sign in later from the account button. Start stays locked until then."
     },

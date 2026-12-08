@@ -7,7 +7,7 @@
 
 ## Problem
 
-Bilingual users in meetings currently must switch input devices in the meeting app to toggle between speaking the target language directly and using Sokuji's translation. This is disruptive. They want a mode where their raw voice flows to the meeting by default, and translation only kicks in when they explicitly request it.
+Bilingual users in meetings currently must switch input devices in the meeting app to toggle between speaking the target language directly and using namdv-trans's translation. This is disruptive. They want a mode where their raw voice flows to the meeting by default, and translation only kicks in when they explicitly request it.
 
 ## Decision
 

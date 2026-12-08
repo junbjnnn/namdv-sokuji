@@ -18,7 +18,7 @@ A spike tries to prove the overlay in a meeting page with a headless `--load-ext
 - **The side panel's surface class** (`ExtensionContentScriptSubtitleSurface`):
   - reads the session only through that leaf, since `settingsStore` imports the class;
   - targets the side panel's own `?tabId=`;
-  - accepts a `sokuji-subtitle` port only from that tab and disconnects every other one;
+  - accepts a `namdv-trans-subtitle` port only from that tab and disconnects every other one;
   - on each accepted port, runs `publishSubtitles(chromePortWire(port), …)` with the side panel's i18next language (`uiLanguage`);
   - on teardown, stops the publisher before it closes the port.
 - **The overlay page** (`src/subtitle-overlay-entry.tsx`):
@@ -69,7 +69,7 @@ A spike tries to prove the overlay in a meeting page with a headless `--load-ext
 - **Diagnostics** (CLAUDE.md "Error Handling"):
   - Record a caught failure with `reportError` / `reportWarning` from `src/lib/diagnostics/report.ts`, never with `console.error` / `console.warn`.
   - The side panel's surface class reports through `report()` like the rest of the side panel.
-  - The overlay page is a separate document. There `report()` reaches only its own console, and its `logStore` has no panel. Its own failures (a missing `#root`, a port that will not open) are `reportError`: the console line is the only record, as today's `console.error` was. Whatever the side panel or the content script must know crosses the existing channels: the port (the controls) and the window message to the content script (`sokuji-subtitle:sidepanel-gone`, drag-start).
+  - The overlay page is a separate document. There `report()` reaches only its own console, and its `logStore` has no panel. Its own failures (a missing `#root`, a port that will not open) are `reportError`: the console line is the only record, as today's `console.error` was. Whatever the side panel or the content script must know crosses the existing channels: the port (the controls) and the window message to the content script (`namdv-trans-subtitle:sidepanel-gone`, drag-start).
   - The content scripts under `extension/` keep their channels and are not touched.
   - The entry's ledger row goes with its one `console.error` (Task 7). It is removed, not lowered to 0: an unlisted file is held at 0.
 - **Gates for every task:**
@@ -220,7 +220,7 @@ Already decided and not reopened (survey §5, ruling "already decided"):
 
 **Interfaces:**
 - **Produces** (`wire.ts`):
-  - `SUBTITLE_PORT = 'sokuji-subtitle'`;
+  - `SUBTITLE_PORT = 'namdv-trans-subtitle'`;
   - `ToOverlay` gains `{ type: 'subtitle:language'; language: string }`;
   - `PanelSources.language?: Readable<string>`;
   - `OverlayModel.language: string | null`;
@@ -364,7 +364,7 @@ Already decided and not reopened (survey §5, ruling "already decided"):
 
     ```ts
     /** The `chrome.runtime` port's name, on both ends: the overlay connects with it, the side panel accepts only it (plan 1e-4). */
-    export const SUBTITLE_PORT = 'sokuji-subtitle';
+    export const SUBTITLE_PORT = 'namdv-trans-subtitle';
 
     /** Side panel → overlay. */
     export type ToOverlay =
@@ -562,7 +562,7 @@ Already decided and not reopened (survey §5, ruling "already decided"):
    * too (plan 1e-4 ruling 9). A held button that goes away, or loses focus,
    * releases. After every release the button gives up focus: the overlay sits
    * inside a meeting page, and a focused button would take the page's own
-   * Space — Google Meet's push-to-unmute — as a hold of Sokuji's.
+   * Space — Google Meet's push-to-unmute — as a hold of namdv-trans's.
    */
   export function HoldToTalk({ onPress, onRelease }: { onPress: () => void; onRelease: () => void }) {
     const { t } = useTranslation();
@@ -904,7 +904,7 @@ Already decided and not reopened (survey §5, ruling "already decided"):
 - **Produces:** the class's public surface is unchanged (`enter`, `exit`, `setFullscreen`, `setAlwaysOnTop`, `CONTENT_SCRIPT_UNAVAILABLE`).
 - **Behaviour:**
   - `enter()` targets `?tabId=` (else the active tab) and knows its tab before `subtitle:enter` is sent;
-  - a `sokuji-subtitle` port is accepted from that tab only; every other one is disconnected;
+  - a `namdv-trans-subtitle` port is accepted from that tab only; every other one is disconnected;
   - each accepted port gets `publishSubtitles` over the feed plus `uiLanguage`;
   - teardown stops, then closes.
 - **Consumed by:** `settingsStore.enterSubtitleMode` / `exitSubtitleMode` (unchanged) and the overlay (Task 7).
@@ -934,7 +934,7 @@ Already decided and not reopened (survey §5, ruling "already decided"):
       return { feed, session };
     }
     /** An overlay's port as `onConnect` hands it over. `drop()` is Chrome firing this end's `onDisconnect`. */
-    function makePort(tabId: number | undefined = 7, name = 'sokuji-subtitle') {
+    function makePort(tabId: number | undefined = 7, name = 'namdv-trans-subtitle') {
       const messages = new Set<(m: unknown) => void>();
       const gone = new Set<() => void>();
       return {
@@ -1206,7 +1206,7 @@ Already decided and not reopened (survey §5, ruling "already decided"):
 
 **Interfaces:**
 - **Produces:** `SIDEPANEL_GONE`, `interface OverlayParent { postMessage(message: unknown, targetOrigin: string): void }`, and `connectOverlay(connect: (info: { name: string }) => ChromePortLike, parent: OverlayParent): OverlayReceiver | null` (`overlayPort.ts`).
-- **Consumed by:** the overlay page. The content script's `sokuji-subtitle:sidepanel-gone` handler (`subtitle-overlay-content.js:61-65`) is unchanged.
+- **Consumed by:** the overlay page. The content script's `namdv-trans-subtitle:sidepanel-gone` handler (`subtitle-overlay-content.js:61-65`) is unchanged.
 
 - [ ] **Step 1: Write the failing tests.**
   - `overlayPort.test.ts`:
@@ -1215,14 +1215,14 @@ Already decided and not reopened (survey §5, ruling "already decided"):
     - `parent = { postMessage: vi.fn() }`.
 
     Cases:
-    1. **Opens one port named `sokuji-subtitle` and listens on it before returning.**
+    1. **Opens one port named `namdv-trans-subtitle` and listens on it before returning.**
        - `connect = vi.fn(() => port)`; `const receiver = connectOverlay(connect, parent)!`.
-       - `connect` was called once with `{ name: 'sokuji-subtitle' }`, and `port.onMessage.addListener` once.
+       - `connect` was called once with `{ name: 'namdv-trans-subtitle' }`, and `port.onMessage.addListener` once.
        - `port.deliver({ type: 'subtitle:language', language: 'ja' })` → `receiver.get().language === 'ja'`.
     2. **Sends the overlay's controls down the port.** `receiver.send({ type: 'subtitle:turn-press' })` → `port.postMessage` called with it.
     3. **When the side panel goes, disposes the receiver and asks the content script to unmount it.**
        - Deliver `'ja'`, then subscribe a `listener`; `port.drop()`.
-       - `parent.postMessage` called once with `({ type: 'sokuji-subtitle:sidepanel-gone' }, '*')`.
+       - `parent.postMessage` called once with `({ type: 'namdv-trans-subtitle:sidepanel-gone' }, '*')`.
        - `port.deliver({ type: 'subtitle:language', language: 'fr' })` → the listener is not called, and `receiver.get().language` is still `'ja'`.
     4. **A parent that is gone does not throw out of the disconnect.** `parent.postMessage` throws → `expect(() => port.drop()).not.toThrow()`.
     5. **A port that will not open is reported, and the overlay asks to be unmounted.** `connect` throws → `null`, `reportError` once with `('SubtitleOverlay', expect.any(String), expect.objectContaining({ cause: expect.any(Error) }))`, and `parent.postMessage` called with the sidepanel-gone message.
@@ -1241,13 +1241,13 @@ Already decided and not reopened (survey §5, ruling "already decided"):
 
     `afterEach`: `vi.unstubAllGlobals()`. Each case imports `./subtitle-overlay-entry` after its setup.
     1. **Hydrates the overlay's own settings, then opens one port, then draws `ConnectedOverlay` over its receiver.**
-       - `await vi.waitFor(() => expect(render).toHaveBeenCalledTimes(1))`; `order` equals `['hydrate', 'connect:sokuji-subtitle']`.
+       - `await vi.waitFor(() => expect(render).toHaveBeenCalledTimes(1))`; `order` equals `['hydrate', 'connect:namdv-trans-subtitle']`.
        - `render.mock.calls[0][0].props.children.type` is the (mocked) `ConnectedOverlay` from `await import('./components/Subtitle/ConnectedOverlay')`, and its `props.receiver.send` is a function.
     2. **Draws nothing, and reports, with no `#root`.** `document.body.innerHTML = ''` → `await vi.waitFor(() => expect(reportErrorSpy).toHaveBeenCalledTimes(1))`; its first argument is `'SubtitleOverlay'`; `connect` and `render` never called.
     3. **Draws nothing when the port will not open.** `connect` throws → `await vi.waitFor(() => expect(reportErrorSpy).toHaveBeenCalledTimes(1))`, and `render` never called.
 - [ ] **Step 2: Run** `npx vitest run src/lib/subtitle/overlayPort.test.ts src/subtitle-overlay-entry.test.tsx`. What fails and why:
   - `overlayPort.test.ts` fails to load: there is no module.
-  - Entry case 1 fails on the rendered component, which is today's `SubtitleApp`. Its `order` assertion (hydrate, then one `sokuji-subtitle` connect) already holds against today's mirror.
+  - Entry case 1 fails on the rendered component, which is today's `SubtitleApp`. Its `order` assertion (hydrate, then one `namdv-trans-subtitle` connect) already holds against today's mirror.
   - Entry case 2 fails: today's `#root` failure is a `console.error`.
   - Entry case 3 fails: today the throw escapes `bootstrap` as an unhandled rejection, which vitest reports in this RED run only.
 - [ ] **Step 3: Implement.**
@@ -1267,7 +1267,7 @@ Already decided and not reopened (survey §5, ruling "already decided"):
     import { chromePortWire, receiveSubtitles, SUBTITLE_PORT, type ChromePortLike, type OverlayReceiver } from './wire';
 
     /** What the overlay asks of the content script when its side panel has gone (`extension/content/subtitle-overlay-content.js:61-65`). */
-    export const SIDEPANEL_GONE = { type: 'sokuji-subtitle:sidepanel-gone' } as const;
+    export const SIDEPANEL_GONE = { type: 'namdv-trans-subtitle:sidepanel-gone' } as const;
 
     /** The meeting page's window, from the overlay's iframe: `window.parent`. */
     export interface OverlayParent {
@@ -1340,7 +1340,7 @@ Already decided and not reopened (survey §5, ruling "already decided"):
     void bootstrap();
     ```
 
-    The mirror, `postUserExit` and the `sokuji:user-exit` window listener are gone from the page. `SubtitleView` hands the bar `onExit={controls.exit}` (`SubtitleView.tsx:116`), so the window event has no listener left. `SubtitleBar`'s fallback that dispatches it is 1e-3c's.
+    The mirror, `postUserExit` and the `namdv-trans:user-exit` window listener are gone from the page. `SubtitleView` hands the bar `onExit={controls.exit}` (`SubtitleView.tsx:116`), so the window event has no listener left. `SubtitleBar`'s fallback that dispatches it is 1e-3c's.
   - `consoleLedger.consistency.test.ts`: the row `'src/subtitle-overlay-entry.tsx': 1,` is removed, and in its place:
 
     ```ts
@@ -1377,7 +1377,7 @@ Already decided and not reopened (survey §5, ruling "already decided"):
 **Interfaces:**
 - **Produces:**
   - `interface WireCount { count: number; bytes: number; max: number; steadyMax?: number }`, `type WireTally = Record<string, WireCount>` and `tallied(wire: WirePort, tally: WireTally): WirePort` (`wireTally.ts`). `steadyMax` is the largest `subtitle:entries` message that carried the full tail (controller ruling M2);
-  - the preview's `&wire=1`, which exposes the overlay wire's tally at `window.__sokujiWire`;
+  - the preview's `&wire=1`, which exposes the overlay wire's tally at `window.__namdvTransWire`;
   - the preview's overlay frame at 140 px, publishing the side panel's language;
   - `spine-subtitle-probe.mjs`'s `wire=1` read.
 - **Consumed by:** group check A.
@@ -1451,11 +1451,11 @@ Already decided and not reopened (survey §5, ruling "already decided"):
     - At module level, beside `sealCounts`:
 
       ```ts
-      /** `&wire=1` (plan 1e-4 ruling 6): the overlay wire's traffic, read by `spine-subtitle-probe.mjs` from `window.__sokujiWire`. Page-lifetime, like `sealCounts`. */
+      /** `&wire=1` (plan 1e-4 ruling 6): the overlay wire's traffic, read by `spine-subtitle-probe.mjs` from `window.__namdvTransWire`. Page-lifetime, like `sealCounts`. */
       const wireTally: WireTally = {};
       ```
 
-    - `previewParams` gains `wire: params.get('wire') === '1'`. The page's doc comment gains: "`&wire=1` (with `&overlay=1`) tallies the overlay's wire per message type as the JSON bytes the extension's port would carry, on `window.__sokujiWire` (plan 1e-4)."
+    - `previewParams` gains `wire: params.get('wire') === '1'`. The page's doc comment gains: "`&wire=1` (with `&overlay=1`) tallies the overlay's wire per message type as the JSON bytes the extension's port would carry, on `window.__namdvTransWire` (plan 1e-4)."
     - `PreviewOverlayFrame` takes `measure: boolean`, and its publishing effect becomes:
 
       ```tsx
@@ -1463,7 +1463,7 @@ Already decided and not reopened (survey §5, ruling "already decided"):
           if (!port) return;
           const entries: Readable<readonly Entry[]> = { get: () => view.get().entries, subscribe: view.subscribe };
           const wire = messagePortWire(port);
-          if (measure) (window as unknown as { __sokujiWire?: WireTally }).__sokujiWire = wireTally;
+          if (measure) (window as unknown as { __namdvTransWire?: WireTally }).__namdvTransWire = wireTally;
           // The side panel's language rides too, as in the extension (plan 1e-4
           // ruling 5): the preview's wire carries the extension's four messages.
           return publishSubtitles(measure ? tallied(wire, wireTally) : wire, { entries, session, karaoke, language: uiLanguage }, {
@@ -1516,7 +1516,7 @@ Already decided and not reopened (survey §5, ruling "already decided"):
 
       ```js
       const measureWire = url.includes('wire=1');
-      const WIRE = 'JSON.stringify(window.__sokujiWire ?? null)';
+      const WIRE = 'JSON.stringify(window.__namdvTransWire ?? null)';
       const WIRE_WINDOW_S = 30;
       const ENTRIES_BUDGET = 64 * 1024;
       const kb = (n) => `${(n / 1024).toFixed(1)} KB`;
@@ -1629,7 +1629,7 @@ This task alone may build the extension (into a directory outside the repo) and 
 - [ ] **Step 1: The chain, one link at a time.** Each link is a go/no-go. On a no-go, try the fallback it names, then stop and report the link, the evidence (the CDP reply, the target list) and why.
   1. **A development build.**
      - `npx vite build --mode development --outDir <build dir> --emptyOutDir`, spawned by the probe with `cwd` set to the repo's `extension/`, resolved from the script's own path.
-     - `<build dir>` is `--build-dir`, default `join(tmpdir(), 'sokuji-extension-probe')`; `--no-build` reuses it.
+     - `<build dir>` is `--build-dir`, default `join(tmpdir(), 'namdv-trans-extension-probe')`; `--no-build` reuses it.
      - `--mode development` registers the fake: the extension's vite config defines `import.meta.env.DEV` from the mode, `extension/vite.config.ts:201`.
   2. **Chromium with the extension.**
      - Launch Playwright's `chromium-*/chrome-linux/chrome` (Chromium 151 here, unbranded, so `--load-extension` is honoured), found as `scripts/dev/headless.mjs` finds it.
@@ -1655,7 +1655,7 @@ This task alone may build the extension (into a directory outside the repo) and 
 
        ```html
        <!doctype html><html><head><title>Meeting stand-in</title></head><body>
-       <p>Sokuji extension overlay probe — a stand-in for a meeting page.</p>
+       <p>namdv-trans extension overlay probe — a stand-in for a meeting page.</p>
        <script>
          window.__keys = [];
          window.__pcm = 0;
@@ -1672,7 +1672,7 @@ This task alone may build the extension (into a directory outside the repo) and 
      - Seed the settings with `chrome.storage.sync.set({ 'settings.setup': {version: 1, scenario: 'be-heard', providerPath: 'offline', provider: 'local_inference', completedAt: '2026-09-25T00:00:00.000Z'}, 'settings.common.provider': 'fake', 'settings.fake.script': 'long', 'settings.common.uiMode': 'basic', 'settings.common.turnMode': 'auto' | 'push-to-talk' (--ptt) })`.
        - These are `app-panel-probe.mjs:132-148`'s keys, as the values the extension's settings service stores: the record is an object, not a JSON string.
      - Seed the language: `localStorage.setItem('i18nextLng', 'ja')`.
-     - **Seed the storage sentinel in this document only** (controller ruling I5): `localStorage.setItem('sokuji-probe-shared', '1')`.
+     - **Seed the storage sentinel in this document only** (controller ruling I5): `localStorage.setItem('namdv-trans-probe-shared', '1')`.
      - `Page.navigate` to `chrome-extension://<id>/fullpage.html?tabId=<meeting tab id>`.
 
      A side panel cannot be opened headlessly: `sidePanel.open` needs a user gesture. The same page in a tab is the same app, and `?tabId=` makes `enter()` target the meeting tab (ruling 4).
@@ -1681,7 +1681,7 @@ This task alone may build the extension (into a directory outside the repo) and 
      - **Bring the window to the front before every interaction** (controller ruling I6): `Page.bringToFront` on the side panel's session before each click there, and on the meeting page's session before each input or screenshot there.
      - Click `[data-tour="main-action"]` (`.click()`) and wait for `.status-dot.active`.
      - Click `[data-tour="subtitle-enter"]`.
-     - Within 5 s the meeting page has `#sokuji-subtitle-host`, and a `Target.attachedToTarget` with `targetInfo.type === 'iframe'` and url `chrome-extension://<id>/subtitle-overlay.html` gives the overlay's session.
+     - Within 5 s the meeting page has `#namdv-trans-subtitle-host`, and a `Target.attachedToTarget` with `targetInfo.type === 'iframe'` and url `chrome-extension://<id>/subtitle-overlay.html` gives the overlay's session.
      - Fallback if there is no frame target: `Page.getFrameTree` on the meeting page's session, the frame whose url is the overlay's, `Page.createIsolatedWorld({ frameId })`, and `Runtime.evaluate({ contextId })`. The DOM is shared, so the checks read the same.
 - [ ] **Step 2: The probe's checks**, once the chain holds, in this order. Each miss is printed; the probe exits 1 on any miss and 2 on a flag it cannot serve.
   0. **`--ptt`: a trusted hold, first** (controller ruling I3).
@@ -1701,20 +1701,20 @@ This task alone may build the extension (into a directory outside the repo) and 
        - Print `after a hold, Space reached the page: yes|no`, from `window.__keys.includes(' ')`.
        - Print whether the overlay's hold button showed `.is-held` meanwhile. It must not: the button gave up focus.
      - **Escape**, the same way.
-       - Print `after a hold, Escape reached the page: yes|no; subtitle mode exited: yes|no`. The second part is whether `#sokuji-subtitle-host` is gone within 2 s.
+       - Print `after a hold, Escape reached the page: yes|no; subtitle mode exited: yes|no`. The second part is whether `#namdv-trans-subtitle-host` is gone within 2 s.
        - If subtitle mode exited, click the side panel's `[data-tour="subtitle-enter"]` again, and wait for a new overlay target before check 4.
   4. **Whether storage is shared, and the language** (ruling 5; controller rulings I5, M11).
-     - **Storage.** Print `extension storage shared with the overlay: yes|no`, from `localStorage.getItem('sokuji-probe-shared') === '1'` in the overlay's document.
+     - **Storage.** Print `extension storage shared with the overlay: yes|no`, from `localStorage.getItem('namdv-trans-probe-shared') === '1'` in the overlay's document.
        - The sentinel was written in the side panel only, and the overlay never writes `i18nextLng` (controller ruling M11). So this answers survey G8's open question about partitioning, where a read of `i18nextLng` could not.
      - **Language.** Click the side panel's main action to Stop. Within 5 s the overlay's `.subtitle-idle__message` reads `subtitle.sessionEnded` from `src/locales/ja/translation.json`, which the probe reads from the file.
        - If storage is partitioned, the Japanese words came over the wire.
        - If storage is shared, print that this check cannot tell the wire from the overlay's own detection, which reads the same `i18nextLng`. The unit tests of Tasks 1 and 5 carry the wire's proof.
   5. **Exit from the overlay.**
      - Start again and wait for running. In the overlay session, `document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }))` → `useSubtitleChrome`'s exit.
-     - Within 3 s the meeting page has no `#sokuji-subtitle-host`, and the side panel's `[data-tour="subtitle-enter"]` no longer has `is-active`.
+     - Within 3 s the meeting page has no `#namdv-trans-subtitle-host`, and the side panel's `[data-tour="subtitle-enter"]` no longer has `is-active`.
   6. **The side panel going away.**
      - Click `[data-tour="subtitle-enter"]` again, and wait for the host.
-     - `Target.closeTarget` on the side panel's target. Within 3 s the meeting page has no `#sokuji-subtitle-host`: the overlay's `sidepanel-gone`.
+     - `Target.closeTarget` on the side panel's target. Within 3 s the meeting page has no `#namdv-trans-subtitle-host`: the overlay's `sidepanel-gone`.
   7. **`--shot <file>`:** `Page.bringToFront` on the meeting page, then `Page.captureScreenshot` of it with the overlay up, taken right after check 1. That is the overlay at 140 px in a page, for ruling 10 and the owner's report.
 
   The header, in the form of the other probes: what it drives, the flags, and "exits 1 on any miss, 2 on a flag it cannot serve". The usage line is `node scripts/dev/extension-overlay-probe.mjs [--ptt] [--shot file.png] [--no-build] [--build-dir dir]`.
@@ -1827,7 +1827,7 @@ After this plan, plan 1e-3c deletes:
 - **`SubtitleIdle.tsx`'s `blocked` branch**, its `onFix` prop, and its `MainPanel/sessionStartGate` import (`:12`). `SubtitleView` never produces `blocked`.
 - **In `SubtitleBar.tsx`:**
   - `exportProps` and the legacy `ExportButton` default import (`:14,47,85,248`);
-  - the `requestExit` fallback that dispatches `sokuji:user-exit` (`:108-117`) — `onExit` becomes required, and with it the `sokuji:user-exit` window event dies;
+  - the `requestExit` fallback that dispatches `namdv-trans:user-exit` (`:108-117`) — `onExit` becomes required, and with it the `namdv-trans:user-exit` window event dies;
   - its `useExitSubtitleMode`, which only that fallback uses.
 - **`services/providers/speechMode.ts`'s `isPushGatedMode`**: its only non-test importer is `SubtitleApp.tsx:40`. That dissolves `1e3-deletion.md` §5 step 3's blocker.
 - **`sessionStore`'s hooks that only `SubtitleApp` reads:** `useItems`, `useParticipantItems`, `useIsSessionActive`, `useSessionStartTime`, `useRequestClearConversation`, `useStartGate`, `useInitProgress`, `useRequestSessionStart` / `Stop`.
@@ -1845,9 +1845,9 @@ After this plan, plan 1e-3c deletes:
   - `ExportButton.tsx:420`.
 
 **What stays on the wire:**
-- the port name `sokuji-subtitle` (`SUBTITLE_PORT`);
+- the port name `namdv-trans-subtitle` (`SUBTITLE_PORT`);
 - `subtitle:enter` / `subtitle:exit` (tab messages);
-- `sokuji-subtitle:drag-start` and `sokuji-subtitle:sidepanel-gone` (window messages);
+- `namdv-trans-subtitle:drag-start` and `namdv-trans-subtitle:sidepanel-gone` (window messages);
 - the four `ToPanel` controls;
 - the four `ToOverlay` messages.
 
@@ -1903,7 +1903,7 @@ Everything decided is written out:
 | `SubtitleFeed` / `registerSubtitleFeed` / `currentSubtitleFeed` (Task 4) | `attach()` (Task 4) and the surface (Task 6) |
 | `ChromePortLike` (existing) | `IncomingPort` (Task 6), the entry's `chrome` declaration (Task 7) |
 | `showLanguageUncached` (Task 5, `src/locales/index.ts`) | `ConnectedOverlay` only (Task 5) |
-| `WireTally` / `tallied`, `WireCount.steadyMax` (Task 8) | `SpinePreview`, and `spine-subtitle-probe.mjs` through `window.__sokujiWire` |
+| `WireTally` / `tallied`, `WireCount.steadyMax` (Task 8) | `SpinePreview`, and `spine-subtitle-probe.mjs` through `window.__namdvTransWire` |
 
 The surface's `SubtitleFeed.sources` is a `Pick` of `PanelSources` spread with `language`, which yields a full `PanelSources`. `publishSubtitles`'s signature is unchanged apart from the optional source, so the preview's existing call compiles with or without it. The compile-time JSON check (Task 1) was run against today's `ToOverlay` / `ToPanel`: both `true`. A negative control (an optional `ReadonlyMap` in an interface in an array) fails to compile.
 

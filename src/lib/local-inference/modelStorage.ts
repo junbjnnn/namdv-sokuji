@@ -29,7 +29,7 @@ export interface ModelMetadata {
   variant?: string;
 }
 
-interface SokujiModelsDB {
+interface NamdvTransModelsDB {
   files: {
     key: string;
     value: Blob;
@@ -52,14 +52,14 @@ interface SokujiModelsDB {
 const DB_NAME = 'sokuji-models';
 const DB_VERSION = 2;
 
-let dbPromise: Promise<IDBPDatabase<SokujiModelsDB>> | null = null;
+let dbPromise: Promise<IDBPDatabase<NamdvTransModelsDB>> | null = null;
 
 /** Object stores this build reads/writes. Used to validate a newer-version DB. */
 const REQUIRED_STORES = ['files', 'metadata', 'voice_styles'] as const;
 
-async function openModelsDb(): Promise<IDBPDatabase<SokujiModelsDB>> {
+async function openModelsDb(): Promise<IDBPDatabase<NamdvTransModelsDB>> {
   try {
-    return await openDB<SokujiModelsDB>(DB_NAME, DB_VERSION, {
+    return await openDB<NamdvTransModelsDB>(DB_NAME, DB_VERSION, {
       upgrade(db, oldVersion) {
         if (!db.objectStoreNames.contains('files')) {
           db.createObjectStore('files');
@@ -84,7 +84,7 @@ async function openModelsDb(): Promise<IDBPDatabase<SokujiModelsDB>> {
     // ours — retry unversioned (opens at the existing version) and verify
     // every store we need is present.
     if ((err as DOMException)?.name !== 'VersionError') throw err;
-    const db = await openDB<SokujiModelsDB>(DB_NAME);
+    const db = await openDB<NamdvTransModelsDB>(DB_NAME);
     const missing = REQUIRED_STORES.filter(s => !db.objectStoreNames.contains(s));
     if (missing.length > 0) {
       db.close();
@@ -99,7 +99,7 @@ async function openModelsDb(): Promise<IDBPDatabase<SokujiModelsDB>> {
   }
 }
 
-export function getDb(): Promise<IDBPDatabase<SokujiModelsDB>> {
+export function getDb(): Promise<IDBPDatabase<NamdvTransModelsDB>> {
   if (!dbPromise) {
     dbPromise = openModelsDb().catch(err => {
       // Don't poison the cache: allow later calls (e.g. a Retry button) to

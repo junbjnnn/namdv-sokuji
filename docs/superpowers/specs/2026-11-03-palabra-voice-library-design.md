@@ -1,24 +1,24 @@
 # Palabra AI voice library: more voices, previews, and your own voice
 
 Date: 2026-11-03. Status: approved by the owner (2026-11-03 13:04, task #47,
-thread `#sokuji:0cdf7db3`).
+thread `#namdv-trans:0cdf7db3`).
 
 ## Why
 
-Palabra AI gives Sokuji two voices today, "Default Low" and "Default High". A
+Palabra AI gives namdv-trans two voices today, "Default Low" and "Default High". A
 user wrote in (Genzor, 2026-11-03): he had made his own voice in his Palabra
-account and could not pick it in Sokuji. Palabra's API offers much more than
+account and could not pick it in namdv-trans. Palabra's API offers much more than
 those two:
 - 116 built-in voices;
 - the account's own voices;
 - creating a voice from a recording.
 
-**Owner's rulings (2026-11-03, thread `#sokuji:0cdf7db3`):**
+**Owner's rulings (2026-11-03, thread `#namdv-trans:0cdf7db3`):**
 
 1. Both ways of signing in to Palabra must work: the platform API key and the
    older app Client ID / Client Secret.
 2. Beyond the two voices we already have, list the voices Palabra offers.
-3. Palabra has the APIs, so Sokuji does what it does for other providers:
+3. Palabra has the APIs, so namdv-trans does what it does for other providers:
    - preview (listen to a voice before choosing it);
    - upload or record audio;
    - make a custom voice.
@@ -131,12 +131,12 @@ notice (`adapter.ts`).
 - **The voice the other side hears** (`voiceId`) can be:
   - either default;
   - any of the 116 built-ins;
-  - any ready voice in the user's Palabra account, whether made in Sokuji,
+  - any ready voice in the user's Palabra account, whether made in namdv-trans,
     the Palabra web portal or the Palabra desktop app.
 - **The voice I hear** (`participantVoiceId`) can be either default or any
   built-in, the same rule Soniox applies to its second row.
 - Every built-in and every ready account voice can be previewed.
-- A user can make a voice in Sokuji by recording or uploading a file.
+- A user can make a voice in namdv-trans by recording or uploading a file.
   - While Palabra processes it, the voice is listed with its state, as Soniox
     does.
   - When it is ready, it is picked automatically, unless the user chose

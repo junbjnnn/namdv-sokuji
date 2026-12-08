@@ -11,7 +11,7 @@ import { describeCause, reportError } from '../diagnostics/report';
 import { chromePortWire, receiveSubtitles, SUBTITLE_PORT, type ChromePortLike, type OverlayReceiver } from './wire';
 
 /** What the overlay asks of the content script when its side panel has gone, or the user exits (`extension/content/subtitle-overlay-content.js:61-65`). */
-export const SIDEPANEL_GONE = { type: 'sokuji-subtitle:sidepanel-gone' } as const;
+export const SIDEPANEL_GONE = { type: 'namdv-trans-subtitle:sidepanel-gone' } as const;
 
 /** The meeting page's window, from the overlay's iframe: `window.parent`. */
 export interface OverlayParent {

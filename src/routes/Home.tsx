@@ -8,7 +8,6 @@ import { useSubtitleStore } from '../stores/subtitleStore';
 import { useConversationDisplayStore } from '../stores/conversationDisplayStore';
 import { useSetupStore } from '../stores/setupStore';
 import { SettingsInitializer } from '../components/SettingsInitializer/SettingsInitializer';
-import AuthOverlay from '../components/Auth/AuthOverlay';
 import { AppSessionRoot } from '../app/AppSessionRoot';
 import { loadSessionStores } from '../app/loadStores';
 import { watchDevices } from '../lib/audio/deviceWatch';
@@ -98,10 +97,6 @@ export function Home() {
         <AppSessionRoot />
         <SettingsInitializer />
         <MainLayout />
-        {/* Over the app, not instead of it: MainLayout and every provider above
-            it stay mounted while the user signs in, so a running translation
-            session survives the round trip. */}
-        <AuthOverlay />
       </TourProvider>
     </UserProfileProvider>
   );

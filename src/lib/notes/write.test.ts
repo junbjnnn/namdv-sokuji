@@ -73,9 +73,9 @@ describe('cutting a transcript into parts', () => {
 describe('writing the notes', () => {
   it("hands every part, the finishing call and the names step the word list's spellings, and nothing without one", async () => {
     const model = fakeChat();
-    const names = [{ written: 'Kizuna AI', heardAs: 'kizuna eye' }, { written: 'Sokuji', translation: '速记' }];
+    const names = [{ written: 'Kizuna AI', heardAs: 'kizuna eye' }, { written: 'namdv-trans', translation: '速记' }];
     await writeNotes({ sentences: withPauses(), speakerLabel: (s) => s.speaker, language: LANGUAGE, chat: model.chat, signal: new AbortController().signal, names });
-    const wire = [{ written: 'Kizuna AI', heard_as: 'kizuna eye' }, { written: 'Sokuji' }];
+    const wire = [{ written: 'Kizuna AI', heard_as: 'kizuna eye' }, { written: 'namdv-trans' }];
     expect(model.of('part').length).toBeGreaterThan(1);
     for (const kind of ['part', 'finish', 'names'] as const) for (const c of model.of(kind)) expect(c.user.names, kind).toEqual(wire);
     const plain = fakeChat();
@@ -303,8 +303,8 @@ describe('writing the notes', () => {
     const model = fakeChat({
       names: (user) => ({ items: user.sentences[0].sid !== 1 ? [] : [
         { sid: 3, heard: 'Kizuna', meant: 'Kizuna', why: 'same' },
-        { sid: 4, heard: 'Soku G', meant: 'Sokuji', why: 'the app is named later' },
-        { sid: 9, heard: 'Soku G', meant: 'Sokuji', why: 'again' },
+        { sid: 4, heard: 'Soku G', meant: 'namdv-trans', why: 'the app is named later' },
+        { sid: 9, heard: 'Soku G', meant: 'namdv-trans', why: 'again' },
         { sid: 999, heard: 'Nowhere', meant: 'Somewhere', why: 'no such sentence' },
         { sid: 5, heard: 'Tanaka-san', meant: null, why: 'unclear' },
       ] }),
@@ -315,7 +315,7 @@ describe('writing the notes', () => {
     expect(names[0].effort).toBe('medium');
     expect(names[0].user).toEqual({ sentences: everyMinute(20).map((s) => ({ sid: s.n, speaker: 'Other side 1', text: s.text })) });
     expect(result.ok && result.body.names).toEqual([
-      { written: 'Soku G', likely: 'Sokuji', sentences: [4, 9] },
+      { written: 'Soku G', likely: 'namdv-trans', sentences: [4, 9] },
       { written: 'Tanaka-san', likely: null, sentences: [5] },
     ]);
   });

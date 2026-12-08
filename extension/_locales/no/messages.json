@@ -1,15 +1,15 @@
 {
   "extensionName": {
-    "message": "Sokuji - AI-møteoversetter"
+    "message": "namdv-trans"
   },
   "extensionDescription": {
     "message": "AI-drevet øyeblikkelig taleoversettelse for alle videomøter. Bryt språkbarrierer med sanntids stemmeoversettelse."
   },
   "popupTitle": {
-    "message": "Sokuji - Støttede Nettsteder"
+    "message": "namdv-trans - Støttede Nettsteder"
   },
-  "openSokuji": {
-    "message": "Åpne Sokuji"
+  "openNamdvTrans": {
+    "message": "Åpne namdv-trans"
   },
   "chromeWebStore": {
     "message": "Chrome Nettbutikk"
@@ -17,8 +17,8 @@
   "edgeAddons": {
     "message": "Edge-tillegg"
   },
-  "sokujiAvailable": {
-    "message": "✓ Sokuji er tilgjengelig på $SITE_NAME$!",
+  "namdvTransAvailable": {
+    "message": "✓ namdv-trans er tilgjengelig på $SITE_NAME$!",
     "placeholders": {
       "site_name": {
         "content": "$1",
@@ -27,25 +27,25 @@
     }
   },
   "clickToStart": {
-    "message": "Klikk \"Åpne Sokuji\" nedenfor for å starte sanntidsoversettelse."
+    "message": "Klikk \"Åpne namdv-trans\" nedenfor for å starte sanntidsoversettelse."
   },
   "quickStart": {
     "message": "Hurtigstart:"
   },
   "quickStartInstructions": {
-    "message": "Velg \"Sokuji Virtual Microphone\" som mikrofon i møtet → Begynn å snakke!"
+    "message": "Velg \"namdv-trans Virtual Microphone\" som mikrofon i møtet → Begynn å snakke!"
   },
   "gatherTownTitle": {
-    "message": "Sokuji for Gather Town"
+    "message": "namdv-trans for Gather Town"
   },
   "gatherTownGuidance": {
-    "message": "For å bruke Sokuji, velg <strong>\"Sokuji Virtual Microphone\"</strong> i mikrofoninnstillingene dine."
+    "message": "For å bruke namdv-trans, velg <strong>\"namdv-trans Virtual Microphone\"</strong> i mikrofoninnstillingene dine."
   },
   "wherebyTitle": {
-    "message": "Sokuji for Whereby"
+    "message": "namdv-trans for Whereby"
   },
   "wherebyGuidance": {
-    "message": "For å bruke Sokuji, vennligst velg <strong>\"Sokuji Virtual Microphone\"</strong> i mikrofoninnstillingene dine og <strong>deaktiver støyreduksjon</strong> for bedre ytelse."
+    "message": "For å bruke namdv-trans, vennligst velg <strong>\"namdv-trans Virtual Microphone\"</strong> i mikrofoninnstillingene dine og <strong>deaktiver støyreduksjon</strong> for bedre ytelse."
   },
   "gotIt": {
     "message": "Forstått"
@@ -54,37 +54,37 @@
     "message": "Påminn senere"
   },
   "defaultTitle": {
-    "message": "Sokuji"
+    "message": "namdv-trans"
   },
   "defaultGuidance": {
-    "message": "To use Sokuji, please select \"Sokuji Virtual Microphone\" in your microphone settings."
+    "message": "To use namdv-trans, please select \"namdv-trans Virtual Microphone\" in your microphone settings."
   },
   "discordTitle": {
-    "message": "Sokuji for Discord"
+    "message": "namdv-trans for Discord"
   },
   "discordGuidance": {
-    "message": "To use Sokuji, please select <strong>\"Sokuji Virtual Microphone\"</strong> in your microphone settings and <strong>disable Noise Suppression</strong> in Discord's Voice settings for better performance."
+    "message": "To use namdv-trans, please select <strong>\"namdv-trans Virtual Microphone\"</strong> in your microphone settings and <strong>disable Noise Suppression</strong> in Discord's Voice settings for better performance."
   },
   "slackTitle": {
-    "message": "Sokuji for Slack"
+    "message": "namdv-trans for Slack"
   },
   "slackGuidance": {
-    "message": "To use Sokuji in Slack Huddles, please <strong>start a Huddle</strong>, then select <strong>\"Sokuji Virtual Microphone\"</strong> in your Video and Mic settings, and <strong>disable Noise Suppression</strong> in Audio & Video preferences for better performance."
+    "message": "To use namdv-trans in Slack Huddles, please <strong>start a Huddle</strong>, then select <strong>\"namdv-trans Virtual Microphone\"</strong> in your Video and Mic settings, and <strong>disable Noise Suppression</strong> in Audio & Video preferences for better performance."
   },
   "teamsTitle": {
-    "message": "Sokuji for Microsoft Teams"
+    "message": "namdv-trans for Microsoft Teams"
   },
   "teamsGuidance": {
-    "message": "Hvis du ikke ser den fullstendige lydenhetslis ten i Teams-innstillingene:<br><strong>1)</strong> Deaktiver Sokuji-utvidelsen midlertidig og oppdater siden<br><strong>2)</strong> Tillat Teams å få tilgang til mikrofonen og kameraet ditt når du blir bedt om det<br><strong>3)</strong> Aktiver Sokuji-utvidelsen på nytt og oppdater siden igjen<br><strong>4)</strong> Tillat Sokuji å få tilgang til mikrofonen din når du blir bedt om det. Nå skal du se både virkelige enheter og <strong>\"Sokuji Virtual Microphone\"</strong> i innstillingene dine."
+    "message": "Hvis du ikke ser den fullstendige lydenhetslis ten i Teams-innstillingene:<br><strong>1)</strong> Deaktiver namdv-trans-utvidelsen midlertidig og oppdater siden<br><strong>2)</strong> Tillat Teams å få tilgang til mikrofonen og kameraet ditt når du blir bedt om det<br><strong>3)</strong> Aktiver namdv-trans-utvidelsen på nytt og oppdater siden igjen<br><strong>4)</strong> Tillat namdv-trans å få tilgang til mikrofonen din når du blir bedt om det. Nå skal du se både virkelige enheter og <strong>\"namdv-trans Virtual Microphone\"</strong> i innstillingene dine."
   },
   "jitsiTitle": {
-    "message": "Sokuji for Jitsi Meet"
+    "message": "namdv-trans for Jitsi Meet"
   },
   "jitsiGuidance": {
-    "message": "For å bruke Sokuji i Jitsi Meet, åpne <strong>Settings > Devices</strong> og velg <strong>\"Sokuji Virtual Microphone\"</strong> som mikrofon. Åpne deretter <strong>Advanced audio settings</strong> og <strong>slå av Støyreduksjon, Ekkokansellering og Automatisk forsterkningskontroll</strong> for tydelig oversatt lyd."
+    "message": "For å bruke namdv-trans i Jitsi Meet, åpne <strong>Settings > Devices</strong> og velg <strong>\"namdv-trans Virtual Microphone\"</strong> som mikrofon. Åpne deretter <strong>Advanced audio settings</strong> og <strong>slå av Støyreduksjon, Ekkokansellering og Automatisk forsterkningskontroll</strong> for tydelig oversatt lyd."
   },
   "unsupportedHeadline": {
-    "message": "Sokuji er ikke tilgjengelig på $HOSTNAME$ ennå.",
+    "message": "namdv-trans er ikke tilgjengelig på $HOSTNAME$ ennå.",
     "placeholders": {
       "hostname": {
         "content": "$1",
@@ -102,7 +102,7 @@
     "message": "Last ned skrivebordsappen"
   },
   "browserSitesHeading": {
-    "message": "Foretrekker du nettleseren? Sokuji fungerer på disse sidene — klikk for å åpne:"
+    "message": "Foretrekker du nettleseren? namdv-trans fungerer på disse sidene — klikk for å åpne:"
   },
   "requestSiteLink": {
     "message": "Be om et nettsted"
@@ -114,6 +114,6 @@
     "message": "Kunne ikke oppdage denne fanen"
   },
   "detectFailBody": {
-    "message": "Oppdater siden og åpne Sokuji på nytt."
+    "message": "Oppdater siden og åpne namdv-trans på nytt."
   }
 }

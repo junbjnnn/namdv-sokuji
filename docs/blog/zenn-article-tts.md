@@ -8,7 +8,7 @@ published: false
 
 ## はじめに
 
-このシリーズでは、リアルタイム AI 翻訳アプリ **[Sokuji](https://github.com/kizuna-ai-lab/sokuji)** の開発を通じて、ブラウザ上で**完全オフラインの音声→音声（Speech-to-Speech）翻訳パイプライン**を構築してきました。
+このシリーズでは、リアルタイム AI 翻訳アプリ **[namdv-trans](https://github.com/kizuna-ai-lab/sokuji)** の開発を通じて、ブラウザ上で**完全オフラインの音声→音声（Speech-to-Speech）翻訳パイプライン**を構築してきました。
 
 1. [第1回：ASR（音声認識）](https://zenn.dev/shinonome_tk/articles/7b27eac0eb7ab6) — sherpa-onnx WASM + VAD
 2. [第2回：翻訳](https://zenn.dev/shinonome_tk/articles/1415377d126772) — Opus-MT / Qwen / TranslateGemma + Transformers.js
@@ -49,7 +49,7 @@ https://huggingface.co/spaces/jiangzhuo9357/sherpa-onnx-tts-demos
 
 ## Piper-Plus：日本語特化の TTS エンジン
 
-sherpa-onnx の TTS エンジンに加えて、Sokuji では **Piper-Plus** という独自のエンジンも搭載しています。これは [piper-plus](https://github.com/piper-plus/piper-plus) プロジェクトをベースに、ブラウザ上での日本語音声合成を大幅に改善するために開発したものです。
+sherpa-onnx の TTS エンジンに加えて、namdv-trans では **Piper-Plus** という独自のエンジンも搭載しています。これは [piper-plus](https://github.com/piper-plus/piper-plus) プロジェクトをベースに、ブラウザ上での日本語音声合成を大幅に改善するために開発したものです。
 
 ### なぜ Piper-Plus が必要なのか
 
@@ -440,7 +440,7 @@ TTS が生成した Float32Array をスピーカーから再生するまでの�
 
 ### なぜ WAV Blob + HTMLAudioElement を使うのか
 
-Web Audio API の `AudioBufferSourceNode` を使う方法もありますが、Sokuji では **WAV Blob → HTMLAudioElement** のアプローチを採用しています：
+Web Audio API の `AudioBufferSourceNode` を使う方法もありますが、namdv-trans では **WAV Blob → HTMLAudioElement** のアプローチを採用しています：
 
 | | WAV Blob + Audio | AudioBufferSourceNode |
 |---|---|---|
@@ -685,7 +685,7 @@ TTS モデルは ASR や翻訳モデルと比べて小さく（38〜145MB）、�
 
 RTF が 1.0 未満であればリアルタイムより高速です。Matcha は RTF 0.161 と高速で、Piper も十分なパフォーマンスです。Coqui は RTF 1.344 とリアルタイムを超えるため、長文の合成には注意が必要です。
 
-なお、上記は代表的なエンジンの結果です。Sokuji では 136 以上の TTS モデルを搭載しており、モデルサイズが 30MB 以下の軽量モデルではリアルタイムの **9倍以上** の速度で合成できるものもあります。
+なお、上記は代表的なエンジンの結果です。namdv-trans では 136 以上の TTS モデルを搭載しており、モデルサイズが 30MB 以下の軽量モデルではリアルタイムの **9倍以上** の速度で合成できるものもあります。
 
 :::message
 合成速度はテキストの長さとデバイスの CPU 性能に大きく依存します。文単位ストリーミングにより、体感レイテンシは最初の文の合成時間で決まります。
@@ -851,13 +851,13 @@ WebAssembly と WebGPU の進化により、かつてはサーバーサイドで
 - **コスト**: API 課金なし
 - **レイテンシ**: ネットワーク往復なし
 
-Sokuji のローカル推論モードは、この可能性を実際のプロダクトで実現した一例です。
+namdv-trans のローカル推論モードは、この可能性を実際のプロダクトで実現した一例です。
 
 ---
 
-## Sokuji を試してみる
+## namdv-trans を試してみる
 
-**Sokuji** は、本シリーズで解説した ASR → 翻訳 → TTS のパイプラインを搭載したリアルタイム AI 翻訳アプリです。Chrome 拡張機能として無料で公開しており、Google Meet や Zoom などのビデオ会議で、相手の発言をリアルタイムで翻訳・読み上げできます。
+**namdv-trans** は、本シリーズで解説した ASR → 翻訳 → TTS のパイプラインを搭載したリアルタイム AI 翻訳アプリです。Chrome 拡張機能として無料で公開しており、Google Meet や Zoom などのビデオ会議で、相手の発言をリアルタイムで翻訳・読み上げできます。
 
 ローカル推論モードを使えば、API キー不要・完全オフラインで動作します。ぜひお試しください：
 

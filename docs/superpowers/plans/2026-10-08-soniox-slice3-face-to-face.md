@@ -761,7 +761,7 @@ export const CALCULATOR_SCENARIOS: readonly CalculatorScenario[] = [
 ];
 ```
 
-In the header comment, replace "The five things a person sets Sokuji up to do" with "The seven things a person sets Sokuji up to do", "these five ids" with "these seven ids", and "the five" with "the seven"; in `shapeId`'s doc replace the sentence about `sonioxUsesSharedBothSession … ?? true` with:
+In the header comment, replace "The five things a person sets namdv-trans up to do" with "The seven things a person sets namdv-trans up to do", "these five ids" with "these seven ids", and "the five" with "the seven"; in `shapeId`'s doc replace the sentence about `sonioxUsesSharedBothSession … ?? true` with:
 
 ```ts
    * The shape this scenario runs with the box unchecked: for a two-way one,
@@ -778,7 +778,7 @@ In the header comment, replace "The five things a person sets Sokuji up to do" w
 Locales — in `web/src/locales/docs/en.ts`, change one value and add six keys beside their siblings:
 
 ```ts
-  'dashboard.wallet.pricing.calcSplitHint': 'Leave this on unless you turned the shared session on in Sokuji. Only your own speech is ever spoken aloud either way, so the second stream costs its connection and nothing more.',
+  'dashboard.wallet.pricing.calcSplitHint': 'Leave this on unless you turned the shared session on in namdv-trans. Only your own speech is ever spoken aloud either way, so the second stream costs its connection and nothing more.',
   'dashboard.wallet.pricing.scenario.face-to-face-voice.title': 'Face-to-face conversation',
   'dashboard.wallet.pricing.scenario.face-to-face-voice.desc': 'Two people at one computer, each speaking their own language; each wears one earbud and hears only the translation into their language.',
   'dashboard.wallet.pricing.scenario.face-to-face-text.title': 'Face-to-face conversation, subtitles only',
@@ -786,7 +786,7 @@ Locales — in `web/src/locales/docs/en.ts`, change one value and add six keys b
   'dashboard.wallet.pricing.shape.both-shared-face-to-face': 'Both · Other side beside me · Text Only off',
 ```
 
-Then the same six keys in the other twelve docs locales, translated. Rules: keep "Sokuji" and "LAN"; match the tone of the same file's `dashboard.wallet.pricing.scenario.two-way-*` strings; the titles must match the app's wizard titles for the same scenarios in that language (Task B14 writes those — translate both from the same English); `zh` uses Simplified Chinese.
+Then the same six keys in the other twelve docs locales, translated. Rules: keep "namdv-trans" and "LAN"; match the tone of the same file's `dashboard.wallet.pricing.scenario.two-way-*` strings; the titles must match the app's wizard titles for the same scenarios in that language (Task B14 writes those — translate both from the same English); `zh` uses Simplified Chinese.
 
 - [ ] **Step 4: Run the tests to verify they pass**
 

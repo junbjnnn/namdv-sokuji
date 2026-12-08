@@ -1,5 +1,5 @@
 /**
- * What Kizuna AI's backend charges a managed Qwen session to start, mirrored
+ * What Cloud AI's backend charges a managed Qwen session to start, mirrored
  * so the start gate can be right before the backend says so (spec
  * 2026-10-17-kizuna-managed-qwen). KEEP IN SYNC with sokuji-backend's
  * `computeQwenBudget` (`floorMicroUsd`), its Qwen list prices and its K per

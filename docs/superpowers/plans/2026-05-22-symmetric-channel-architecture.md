@@ -6,7 +6,7 @@
 
 **Architecture:** Two channels (`speaker`, `participant`) with independent start gating but shared session lifecycle. Channel composition locked at session start. UI gets a third footer icon and a reordered settings layout placing participant audio with the other input affordance.
 
-**Tech Stack:** React + TypeScript + Zustand (sessionStore, settingsStore, audioStore), Vitest, sokuji existing client/audio service layer.
+**Tech Stack:** React + TypeScript + Zustand (sessionStore, settingsStore, audioStore), Vitest, namdv-trans existing client/audio service layer.
 
 **Spec:** `docs/superpowers/specs/2026-05-22-symmetric-channel-architecture-design.md`
 
@@ -507,7 +507,7 @@ useEffect(() => {
     .getRecorder()
     .setNoiseSuppressionMode(noiseSuppressionMode)
     .catch((error: unknown) => {
-      console.error('[Sokuji] [MainPanel] Failed to set noise suppression mode:', error);
+      console.error('[namdv-trans] [MainPanel] Failed to set noise suppression mode:', error);
     });
 }, [noiseSuppressionMode, isSessionActive, speakerChannelActive]);
 ```

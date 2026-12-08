@@ -45,7 +45,6 @@ describe('the Gemini definition', () => {
       kind: 'own-key',
       platforms: ['electron', 'extension', 'web'],
       icon: GeminiIcon,
-      guideUrl: 'https://sokuji.kizuna.ai/docs/tutorials/gemini-setup',
       settings: { key: 'gemini', defaults: GEMINI_DEFAULTS, legacyKeys: GEMINI_LEGACY_KEYS, migrate: migrateGeminiSettings },
       Settings: GeminiSettingsView,
       TurnDetection: { Summary: GeminiTurnDetectionSummary, Controls: GeminiTurnDetectionControls, Help: GeminiTurnDetectionHelp },

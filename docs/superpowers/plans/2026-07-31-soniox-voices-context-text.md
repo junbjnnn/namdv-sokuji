@@ -123,8 +123,8 @@ Append inside the existing `describe('SonioxProviderConfig.buildSessionConfig', 
 
 ```typescript
   it('passes trimmed background text through as context.text', () => {
-    const cfg = build({ contextText: '  Quarterly review of the Sokuji roadmap. ' });
-    expect(cfg.context).toEqual({ text: 'Quarterly review of the Sokuji roadmap.' });
+    const cfg = build({ contextText: '  Quarterly review of the namdv-trans roadmap. ' });
+    expect(cfg.context).toEqual({ text: 'Quarterly review of the namdv-trans roadmap.' });
   });
 
   it('omits context entirely for whitespace-only background text', () => {

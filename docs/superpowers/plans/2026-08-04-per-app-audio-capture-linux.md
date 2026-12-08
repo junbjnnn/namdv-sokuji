@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Let the user choose *which application's* audio Sokuji captures as participant audio instead of always capturing the whole system, and implement that choice end-to-end on Linux/PipeWire.
+**Goal:** Let the user choose *which application's* audio namdv-trans captures as participant audio instead of always capturing the whole system, and implement that choice end-to-end on Linux/PipeWire.
 
 **Architecture:** The participant-audio source becomes a user-selectable list instead of the hardcoded `'desktop-audio-loopback'`. On Linux, selecting an application makes the main process create a null sink and `pw-link` that application's output ports to it **in parallel** with the app's existing sink (the app keeps playing to the speakers); the renderer then captures that sink's monitor as an ordinary input device via `getUserMedia`. A new `DeviceCaptureRecorder` implements the existing `IParticipantAudioRecorder` seam for the device-based path, sitting beside the untouched `LoopbackRecorder`.
 
@@ -38,8 +38,8 @@ Do not re-derive these; they were confirmed by experiment and the plan depends o
    Numeric ids are required rather than `name:port` strings because two instances of the
    same application share a `node.name` and cannot be told apart by name.
 4. Linking an app's output ports to a second sink is **additive**: after linking,
-   `pw-link -l` showed `paplay:output_FL` going to *both* `sokuji_probe_sink:playback_FL`
-   and `sokuji_capture_sink:playback_FL`. The app kept playing to its original sink.
+   `pw-link -l` showed `paplay:output_FL` going to *both* `namdv_trans_probe_sink:playback_FL`
+   and `namdv_trans_capture_sink:playback_FL`. The app kept playing to its original sink.
 5. `pactl load-module module-null-sink sink_name=X sink_properties=device.description=Y`
    prints the module id on stdout, and the sink's monitor then appears in
    `pactl list sources short` as `X.monitor` with description `Monitor of Y`.
@@ -333,7 +333,7 @@ git commit -m "feat(audio): resolve PipeWire node ports to numeric ids"
 **Interfaces:**
 - Consumes: `parseAppStreams`, `resolvePortIds`.
 - Produces:
-  - `CAPTURE_SINK_NAME = 'sokuji_app_capture'`, `CAPTURE_SINK_DESCRIPTION = 'Sokuji App Capture'`
+  - `CAPTURE_SINK_NAME = 'sokuji_app_capture'`, `CAPTURE_SINK_DESCRIPTION = 'namdv-trans App Capture'`
   - `async connectAppSource(deviceId, deps) => { success: boolean, monitorLabel?: string, error?: string }`
   - `async disconnectAppSource(deps) => { success: boolean }`
   - `async listAppSources(deps) => Array<{deviceId,label}>`
@@ -429,9 +429,9 @@ describe('listAppSources', () => {
 
   it('never lists a leaked capture sink from a previous session', async () => {
     // A crashed session can leave a sink behind whose monitor gets re-adopted as
-    // a stream; offering it would let the user capture Sokuji's own tap.
+    // a stream; offering it would let the user capture namdv-trans's own tap.
     const leaked = { id: 400, type: 'PipeWire:Interface:Node', info: { props: {
-      'media.class': 'Stream/Output/Audio', 'application.name': 'Sokuji App Capture' } } };
+      'media.class': 'Stream/Output/Audio', 'application.name': 'namdv-trans App Capture' } } };
     const sources = await listAppSources({ exec: fakeExec([], { dump: [...FULL_DUMP, leaked] }) });
     expect(sources.map(s => s.label)).toEqual(['Chromium']);
   });
@@ -458,7 +458,7 @@ const { promisify } = require('util');
 const defaultExec = promisify(nodeExec);
 
 const CAPTURE_SINK_NAME = 'sokuji_app_capture';
-const CAPTURE_SINK_DESCRIPTION = 'Sokuji App Capture';
+const CAPTURE_SINK_DESCRIPTION = 'namdv-trans App Capture';
 
 // Module id of the null sink created by connectAppSource(), so disconnect can
 // unload exactly the module we made rather than pattern-matching the graph.
@@ -474,12 +474,12 @@ async function listAppSources({ exec = defaultExec } = {}) {
   try {
     return parseAppStreams(await dumpGraph(exec))
       // Our own capture sink's monitor is not a Stream/Output/Audio node, so it
-      // cannot appear here — but a *previous* Sokuji session's leaked sink could
+      // cannot appear here — but a *previous* namdv-trans session's leaked sink could
       // still be in the graph, and offering it would create a capture loop.
       .filter((s) => s.label !== CAPTURE_SINK_DESCRIPTION)
       .map(({ deviceId, label }) => ({ deviceId, label }));
   } catch (e) {
-    console.warn('[Sokuji] [PipeWire] Failed to list application audio sources:', e.message);
+    console.warn('[namdv-trans] [PipeWire] Failed to list application audio sources:', e.message);
     return [];
   }
 }
@@ -540,7 +540,7 @@ async function disconnectAppSource({ exec = defaultExec } = {}) {
   try {
     await exec(`pactl unload-module ${captureModuleId}`);
   } catch (e) {
-    console.warn('[Sokuji] [PipeWire] Failed to unload capture sink:', e.message);
+    console.warn('[namdv-trans] [PipeWire] Failed to unload capture sink:', e.message);
   }
   captureModuleId = null;
   return { success: true };
@@ -637,7 +637,7 @@ describe('connectSystemAudioSource (Linux)', () => {
   it('taps the application and reports the monitor label', async () => {
     const r = await connectSystemAudioSource('app:205', { exec });
     expect(r.success).toBe(true);
-    expect(r.monitorLabel).toBe('Sokuji App Capture');
+    expect(r.monitorLabel).toBe('namdv-trans App Capture');
     expect(calls).toContain('pw-link 91 153');
   });
 
@@ -837,7 +837,7 @@ import { ParticipantAudioOptions } from './IParticipantAudioRecorder';
  */
 export class DeviceCaptureRecorder extends ParticipantRecorder {
   protected getLogPrefix(): string {
-    return '[Sokuji] [DeviceCaptureRecorder]';
+    return '[namdv-trans] [DeviceCaptureRecorder]';
   }
 
   /**
@@ -942,24 +942,24 @@ describe('participant source routing', () => {
   it('resolves the monitor label to a Chromium input deviceId', async () => {
     const svc = arrange([
       { kind: 'audioinput', deviceId: 'mic-1', label: 'Built-in Microphone' },
-      { kind: 'audioinput', deviceId: 'mon-9', label: 'Monitor of Sokuji App Capture' },
+      { kind: 'audioinput', deviceId: 'mon-9', label: 'Monitor of namdv-trans App Capture' },
       // Same label on an output must not win — we need an input to record from.
-      { kind: 'audiooutput', deviceId: 'spk-1', label: 'Monitor of Sokuji App Capture' },
+      { kind: 'audiooutput', deviceId: 'spk-1', label: 'Monitor of namdv-trans App Capture' },
     ]);
 
-    expect(await svc['resolveMonitorDeviceId']('Sokuji App Capture')).toBe('mon-9');
+    expect(await svc['resolveMonitorDeviceId']('namdv-trans App Capture')).toBe('mon-9');
   });
 
   it('returns null when no input device matches the label', async () => {
     const svc = arrange([{ kind: 'audioinput', deviceId: 'mic-1', label: 'Built-in Microphone' }]);
 
-    expect(await svc['resolveMonitorDeviceId']('Sokuji App Capture')).toBeNull();
+    expect(await svc['resolveMonitorDeviceId']('namdv-trans App Capture')).toBeNull();
   });
 
   it('stores the resolved monitor deviceId for an app source', async () => {
     const svc = arrange(
-      [{ kind: 'audioinput', deviceId: 'mon-9', label: 'Monitor of Sokuji App Capture' }],
-      { success: true, monitorLabel: 'Sokuji App Capture' },
+      [{ kind: 'audioinput', deviceId: 'mon-9', label: 'Monitor of namdv-trans App Capture' }],
+      { success: true, monitorLabel: 'namdv-trans App Capture' },
     );
 
     await svc.connectSystemAudioSource('app:205');
@@ -968,7 +968,7 @@ describe('participant source routing', () => {
   });
 
   it('falls back to whole-system loopback when the monitor cannot be resolved', async () => {
-    const svc = arrange([], { success: true, monitorLabel: 'Sokuji App Capture' });
+    const svc = arrange([], { success: true, monitorLabel: 'namdv-trans App Capture' });
 
     await svc.connectSystemAudioSource('app:205');
 
@@ -1048,7 +1048,7 @@ Add this private method above `connectSystemAudioSource`:
 In `connectSystemAudioSource`, replace the body of the `try` block (lines 884-892) with:
 
 ```typescript
-      console.info(`[Sokuji] [ModernBrowserAudio] Connecting system audio source: ${sourceDeviceId}`);
+      console.info(`[namdv-trans] [ModernBrowserAudio] Connecting system audio source: ${sourceDeviceId}`);
       const result = await window.electron.invoke('connect-system-audio-source', sourceDeviceId);
 
       if (result?.success === false) {
@@ -1063,7 +1063,7 @@ In `connectSystemAudioSource`, replace the body of the `try` block (lines 884-89
         this.currentMonitorDeviceId = await this.resolveMonitorDeviceId(result.monitorLabel);
         if (!this.currentMonitorDeviceId) {
           console.warn(
-            '[Sokuji] [ModernBrowserAudio] Application capture monitor not found; ' +
+            '[namdv-trans] [ModernBrowserAudio] Application capture monitor not found; ' +
             'falling back to whole-system audio'
           );
         }
@@ -1072,7 +1072,7 @@ In `connectSystemAudioSource`, replace the body of the `try` block (lines 884-89
       this.systemAudioSourceConnected = true;
       this.currentSystemAudioSinkId = sourceDeviceId;
 
-      console.info(`[Sokuji] [ModernBrowserAudio] System audio source connected: ${sourceDeviceId}`);
+      console.info(`[namdv-trans] [ModernBrowserAudio] System audio source connected: ${sourceDeviceId}`);
 ```
 
 In the same method's `catch` block, add `this.currentMonitorDeviceId = null;` beside the
@@ -1106,7 +1106,7 @@ Add this method directly after `startLoopbackRecording`:
     callback: AudioRecordingCallback
   ): Promise<void> {
     try {
-      console.info(`[Sokuji] [ModernBrowserAudio] Starting application audio capture from ${deviceId}`);
+      console.info(`[namdv-trans] [ModernBrowserAudio] Starting application audio capture from ${deviceId}`);
       this.systemAudioRecorder = new DeviceCaptureRecorder(24000);
       this.systemAudioCallback = callback;
 
@@ -1122,9 +1122,9 @@ Add this method directly after `startLoopbackRecording`:
       });
 
       this.systemAudioRecordingActive = true;
-      console.info('[Sokuji] [ModernBrowserAudio] Application audio capture started');
+      console.info('[namdv-trans] [ModernBrowserAudio] Application audio capture started');
     } catch (error) {
-      console.error('[Sokuji] [ModernBrowserAudio] Failed to start application audio capture:', error);
+      console.error('[namdv-trans] [ModernBrowserAudio] Failed to start application audio capture:', error);
       await this.stopSystemAudioRecording();
       throw error;
     }
@@ -1300,7 +1300,7 @@ and its `set(...)`, populate the participant sources too:
           try {
             get().setParticipantSources(await (service as any).getSystemAudioSources());
           } catch (e) {
-            console.warn('[Sokuji] [AudioStore] Failed to list participant sources:', e);
+            console.warn('[namdv-trans] [AudioStore] Failed to list participant sources:', e);
           }
         }
 ```
@@ -1681,7 +1681,7 @@ sudo chmod 4755 node_modules/electron/dist/chrome-sandbox
 
 ```bash
 pactl list sinks short
-pactl list sources short | grep -i sokuji || echo "no sokuji sources (expected)"
+pactl list sources short | grep -i namdv-trans || echo "no namdv-trans sources (expected)"
 ```
 
 Keep this output; Step 7 compares against it.
@@ -1692,7 +1692,7 @@ Play audio in a browser tab (this stands in for the meeting app) **and** a secon
 application — a music player or `mpv` — so there is unrelated audio to exclude. This is the
 exact scenario from issue #335.
 
-- [ ] **Step 4: Launch Sokuji and select the browser**
+- [ ] **Step 4: Launch namdv-trans and select the browser**
 
 ```bash
 npm run electron:dev
@@ -1721,11 +1721,11 @@ This is the acceptance criterion for issue #335.
 
 - [ ] **Step 7: Verify teardown leaves no trace**
 
-End the session and quit Sokuji, then:
+End the session and quit namdv-trans, then:
 
 ```bash
 pactl list sinks short          # must match the Step 2 baseline
-pactl list sources short | grep -i sokuji || echo "clean"
+pactl list sources short | grep -i namdv-trans || echo "clean"
 ```
 
 A leftover `sokuji_app_capture` sink is a release blocker — it appears in the user's system
@@ -1733,7 +1733,7 @@ sound settings as a phantom device.
 
 - [ ] **Step 8: Verify the fallback path**
 
-Select an application, then quit that application before starting a session. Sokuji must log
+Select an application, then quit that application before starting a session. namdv-trans must log
 the failure and fall back to whole-system capture with the session still starting, rather
 than erroring out.
 

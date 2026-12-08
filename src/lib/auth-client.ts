@@ -1,26 +1,50 @@
 /**
- * Better Auth client configuration
- *
- * This creates the auth client instance that connects to the Better Auth backend.
- * The client handles all authentication operations including sign in, sign up, and session management.
+ * Auth client stub for namdv-trans (login/logout disabled).
+ * Avoids initializing better-auth at module load time, which throws
+ * BetterAuthError in chrome-extension:// origins when baseURL is empty.
  */
 
-import {createAuthClient} from "better-auth/react";
-import {emailOTPClient, oneTimeTokenClient} from "better-auth/client/plugins";
-import {getBackendUrl} from "../utils/environment";
-
-export const authClient = createAuthClient({
-  baseURL: getBackendUrl(),
-  plugins: [
-    emailOTPClient(),
-    oneTimeTokenClient(),
-  ],
+const DISABLED_RESULT = async () => ({
+  data: null,
+  error: { message: 'Authentication is disabled in namdv-trans.' },
 });
 
-// Export hooks for convenience
-export const {
+const NOOP_REFETCH = async () => ({ data: null, error: null });
+
+export function useSession() {
+  return {
+    data: null,
+    isPending: false,
+    error: null,
+    refetch: NOOP_REFETCH,
+  };
+}
+
+export const signIn = {
+  email: DISABLED_RESULT,
+  social: DISABLED_RESULT,
+};
+
+export const signUp = {
+  email: DISABLED_RESULT,
+};
+
+export const signOut = DISABLED_RESULT;
+
+export const authClient: any = {
   useSession,
   signIn,
   signUp,
   signOut,
-} = authClient;
+  forgetPassword: DISABLED_RESULT,
+  resetPassword: DISABLED_RESULT,
+  emailOtp: {
+    sendVerificationOtp: DISABLED_RESULT,
+    verifyEmail: DISABLED_RESULT,
+    resetPassword: DISABLED_RESULT,
+  },
+  oneTimeToken: {
+    generate: DISABLED_RESULT,
+    verify: DISABLED_RESULT,
+  },
+};

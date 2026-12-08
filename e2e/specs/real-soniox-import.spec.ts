@@ -43,8 +43,8 @@ test('@real a Japanese file imported through Soniox is transcribed and translate
   test.skip(!KEY, 'E2E_SONIOX_KEY is not set');
   test.setTimeout(5 * 60_000);
   const file = conversation(testInfo.outputPath());
-  const sokuji = await launchApp({ seed: { storage: { ...baseStorage('soniox'), 'settings.lineup': JSON.stringify(transcriptionLineUp) } } });
-  const { page, userData } = sokuji;
+  const namdvTrans = await launchApp({ seed: { storage: { ...baseStorage('soniox'), 'settings.lineup': JSON.stringify(transcriptionLineUp) } } });
+  const { page, userData } = namdvTrans;
 
   try {
     // The key goes in the way a user puts it in: Settings, Accounts and keys, Soniox.
@@ -56,8 +56,8 @@ test('@real a Japanese file imported through Soniox is transcribed and translate
     await expect(page.locator('.soniox-key__line')).toContainText(/Key works · Belongs to /, { timeout: 60_000 });
     await page.keyboard.press('Escape');
     // Finding the key's region asks every region, and the ones the key does not belong to refuse it: those refusals are expected.
-    expect(sokuji.errors.filter((e) => !/status of 401/.test(e))).toEqual([]);
-    sokuji.errors.length = 0;
+    expect(namdvTrans.errors.filter((e) => !/status of 401/.test(e))).toEqual([]);
+    namdvTrans.errors.length = 0;
 
     await page.getByRole('button', { name: 'History', exact: true }).click();
     await page.locator('input[type="file"][accept="audio/*,video/*"]').setInputFiles(file);
@@ -83,11 +83,11 @@ test('@real a Japanese file imported through Soniox is transcribed and translate
       expect(row, `${s.file}: heard`).toBeTruthy();
       expect(row!.translated, `${s.file}: translated in its own row`).toMatch(s.said);
     }
-    expect(sokuji.errors).toEqual([]);
+    expect(namdvTrans.errors).toEqual([]);
   } finally {
     // The app keeps the key in its settings: whatever happened, it does not stay on disk. The rest of a failed run's
     // directory is left to be looked at.
-    await sokuji.kill();
+    await namdvTrans.kill();
     fs.rmSync(path.join(userData, 'Local Storage'), { recursive: true, force: true });
   }
 });

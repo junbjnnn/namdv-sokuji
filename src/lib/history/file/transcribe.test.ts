@@ -114,7 +114,7 @@ describe('transcribing a record again', () => {
   });
 
   it('asks for the translation in the service\u2019s code, and none it cannot make; the word list goes with every track', async () => {
-    const context = { terms: ['Sokuji'] };
+    const context = { terms: ['namdv-trans'] };
     const { port, asked } = fakePort({ words: { speaker: said('One.', 0), participant: said('Two.', 0) } });
     const service = { ...SERVICE, context, languageHint: (code: string) => (code === 'zh' ? 'zh-wire' : code === 'en' ? 'en' : null) };
     await transcribeRecord({ options: OPTIONS, port, recordId: ID, service, newJobId, clock: createVirtualClock(0) });
@@ -249,7 +249,7 @@ describe('transcribing a record through the Kizuna AI service', () => {
   });
 
   it('names no payer when there is none to name, and the word list goes with every track', async () => {
-    const context = { terms: ['Sokuji'] };
+    const context = { terms: ['namdv-trans'] };
     const { port, asked } = fakePort({ record: twoTracks(), words });
     await transcribeRecord({ options: OPTIONS, port, recordId: ID, service: { ...hosted(async () => 'tok'), context }, newJobId, clock: createVirtualClock(0) });
     expect(asked.map((r) => ['payer' in r, r.context])).toEqual([[false, context], [false, context]]);

@@ -56,7 +56,7 @@ Inside the existing `"mainPanel": { ... }` object, add (or merge with existing) 
   "copyFailed": "Failed to copy. Check browser permissions.",
   "speakerYou": "You",
   "speakerOther": "Other",
-  "headerTitle": "Sokuji conversation export",
+  "headerTitle": "namdv-trans conversation export",
   "headerGenerated": "Generated",
   "headerProvider": "Provider",
   "headerModels": "Models",
@@ -861,7 +861,7 @@ const ExportButton: React.FC<ExportButtonProps> = ({
   const txtI18n: TxtI18n = useMemo(() => ({
     speakerYou: t('mainPanel.export.speakerYou', 'You'),
     speakerOther: t('mainPanel.export.speakerOther', 'Other'),
-    headerTitle: t('mainPanel.export.headerTitle', 'Sokuji conversation export'),
+    headerTitle: t('mainPanel.export.headerTitle', 'namdv-trans conversation export'),
     headerGenerated: t('mainPanel.export.headerGenerated', 'Generated'),
     headerProvider: t('mainPanel.export.headerProvider', 'Provider'),
     headerModels: t('mainPanel.export.headerModels', 'Models'),
@@ -901,7 +901,7 @@ const ExportButton: React.FC<ExportButtonProps> = ({
     setIsOpen(false);
     const { messages, metadata } = buildPayload();
     const content = formatAsTxt(messages, metadata, txtI18n, { includeHeader: true });
-    const filename = `sokuji-conversation-${formatTimestampForFilename(Date.now())}.txt`;
+    const filename = `namdv-trans-conversation-${formatTimestampForFilename(Date.now())}.txt`;
     downloadFile(content, filename, 'text/plain;charset=utf-8');
   }, [buildPayload, txtI18n]);
 
@@ -909,7 +909,7 @@ const ExportButton: React.FC<ExportButtonProps> = ({
     setIsOpen(false);
     const { messages, metadata } = buildPayload();
     const content = formatAsJson(messages, metadata);
-    const filename = `sokuji-conversation-${formatTimestampForFilename(Date.now())}.json`;
+    const filename = `namdv-trans-conversation-${formatTimestampForFilename(Date.now())}.json`;
     downloadFile(content, filename, 'application/json');
   }, [buildPayload]);
 
@@ -1147,7 +1147,7 @@ Open the Export dropdown → "Copy to clipboard". Expected:
 - [ ] **Step 3: Verify Download as .txt**
 
 Open the dropdown → "Download as .txt". Expected:
-- Browser/Electron native download UI shows a file like `sokuji-conversation-20260423-143000.txt`.
+- Browser/Electron native download UI shows a file like `namdv-trans-conversation-20260423-143000.txt`.
 - Open the file. The first 5 or 6 lines are the header (title, generated, provider, [models], source/target, note), then a blank line, then messages identical to the clipboard payload.
 - For local-inference provider, the `Models:` line shows `asr=...`, `translation=...`, `tts=...`.
 - For OpenAI provider, the `Models:` line shows `translation=...`, `transcription=...`.
@@ -1156,7 +1156,7 @@ Open the dropdown → "Download as .txt". Expected:
 - [ ] **Step 4: Verify Download as .json**
 
 Open the dropdown → "Download as .json". Expected:
-- File `sokuji-conversation-20260423-143000.json` downloads.
+- File `namdv-trans-conversation-20260423-143000.json` downloads.
 - Open and pretty-print is preserved (2-space indent).
 - Top-level keys: `exportedAt`, `appVersion`, `session`, `messageCount`, `messages`.
 - `session.models` is the right shape per provider (no empty-string values).

@@ -26,7 +26,7 @@ describe('conversationExporter', () => {
   it("copies without a header and writes a file with one: when the session started and when it was exported, the run's own provider and models", () => {
     expect(exporter().text(FULL_SCOPE, false)).toBe('[10:00:05] Me\n  今日は天気がいいですね。\n  → 今天天气很好。\n');
     expect(exporter().text(FULL_SCOPE, true)).toBe([
-      'Sokuji conversation export',
+      'namdv-trans conversation export',
       'Session started: 2026-09-24 10:00:00',
       'Exported: 2026-09-24 10:01:00',
       'Provider: fake',
@@ -60,7 +60,7 @@ describe('conversationExporter', () => {
     const parsed = JSON.parse(written);
     expect(Object.keys(parsed)).toEqual(['format', 'sessionStartedAt', 'exportedAt', 'appVersion', 'provider', 'models', 'languages', 'groups', 'notices']);
     expect(parsed).toMatchObject({
-      format: 'sokuji-conversation/2',
+      format: 'namdv-trans-conversation/2',
       sessionStartedAt: new Date(started).toISOString(),
       exportedAt: new Date(exported).toISOString(),
       appVersion: '9.9.9',
@@ -113,7 +113,7 @@ describe('rowsExporter', () => {
   it('writes each row at its clock time with its speaker, and its sentences as one line', () => {
     expect(rowsOut().text(FULL_SCOPE, false)).toBe('[10:00:05] Speaker 1\n  Welcome. Let us start.\n\n[10:01:05] Speaker 2\n  好的。开始吧。\n');
     expect(rowsOut().text(FULL_SCOPE, true).split('\n').slice(0, 5)).toEqual([
-      'Sokuji conversation export', 'Session started: 2026-09-24 10:00:00', 'Exported: 2026-09-24 10:01:00', 'Provider: soniox', '',
+      'namdv-trans conversation export', 'Session started: 2026-09-24 10:00:00', 'Exported: 2026-09-24 10:01:00', 'Provider: soniox', '',
     ]);
   });
 
@@ -127,7 +127,7 @@ describe('rowsExporter', () => {
 
   it('writes the JSON with the metadata and one group per row', () => {
     const json = JSON.parse(rowsOut().json(FULL_SCOPE));
-    expect(json.format).toBe('sokuji-transcript/1');
+    expect(json.format).toBe('namdv-trans-transcript/1');
     expect(json.sessionStartedAt).toBe(new Date(start).toISOString());
     expect(json.exportedAt).toBe(new Date(exported).toISOString());
     expect(json.provider).toBe('soniox');

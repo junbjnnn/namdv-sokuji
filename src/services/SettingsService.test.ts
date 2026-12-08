@@ -168,12 +168,12 @@ describe('SettingsService in the extension, for the word list', () => {
     });
     (globalThis as Record<string, unknown>).chrome = { storage: { sync: area('sync'), local: area('local') }, runtime: { lastError: undefined } };
     const service = new SettingsService();
-    await service.setSetting('settings.words', { version: 1, entries: [{ written: 'Sokuji' }] });
+    await service.setSetting('settings.words', { version: 1, entries: [{ written: 'namdv-trans' }] });
     await service.setSetting('settings.sessionBackground', 'x'.repeat(20_000));
     await service.setSetting('settings.common.textOnly', true);
     expect(Object.keys(areas.local).sort()).toEqual(['settings.sessionBackground', 'settings.words']);
     expect(Object.keys(areas.sync)).toEqual(['settings.common.textOnly']);
-    expect(await service.getSetting('settings.words', null)).toEqual({ version: 1, entries: [{ written: 'Sokuji' }] });
+    expect(await service.getSetting('settings.words', null)).toEqual({ version: 1, entries: [{ written: 'namdv-trans' }] });
     expect(await service.getSetting('settings.sessionBackground', '')).toHaveLength(20_000);
   });
 });

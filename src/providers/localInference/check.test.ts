@@ -45,8 +45,14 @@ vi.mock('../../stores/modelStore', () => ({
   },
 }));
 
-let mockStages: { translation: 'bing' | 'local'; speech: 'edge' | 'local' } | null = null;
+let mockStages: { translation: 'bing' | 'llm' | 'local'; speech: 'edge' | 'local' } | null = null;
 vi.mock('../../stores/lineUpStore', () => ({ storedLocalStages: () => mockStages }));
+let mockLlm = { baseUrl: '', model: '', apiKey: '' };
+const mockLlmOff = vi.fn();
+vi.mock('../../stores/llmTranslationStore', () => ({
+  currentLlmConnection: async () => mockLlm,
+  useLlmTranslationStore: { subscribe: () => mockLlmOff },
+}));
 import { checkLocalInference, watchLocalInferenceReadiness } from './check';
 import { LOCAL_INFERENCE_DEFAULTS } from './settings';
 
@@ -178,7 +184,8 @@ describe('watchLocalInferenceReadiness', () => {
     expect(selector({ modelStatuses: { a: 'downloaded' } })).toEqual({ a: 'downloaded' });
     listener();
     expect(onChange).toHaveBeenCalledTimes(1);
-    expect(off).toBe(mockOff);
+    off();
+    expect(mockOff).toHaveBeenCalledTimes(1);
   });
 });
 
@@ -188,6 +195,26 @@ describe('the stored line-up in the readiness check', () => {
     resolved({ 'ja>en': { asr: 'a', translation: 't', tts: null } });
     await checkLocalInference(defaults, { pair: { source: 'ja', target: 'en' }, legs: ['speaker'] });
     expect(mockResolve).toHaveBeenCalledWith('ja', 'en', expect.anything(), { translation: 'local', speech: 'edge' });
+    mockStages = null;
+  });
+});
+
+describe("the user's LLM API in the readiness check", () => {
+  it('refuses a start while the line-up gives it translation and its URL or model is missing', async () => {
+    mockStages = { translation: 'llm', speech: 'local' };
+    mockLlm = { baseUrl: 'https://api.example.com/v1', model: '', apiKey: 'k' };
+    resolved({ 'ja>en': { asr: 'a', translation: 'llm-api-translator', tts: null } });
+    const answer = await checkLocalInference(defaults, { pair: { source: 'ja', target: 'en' }, legs: ['speaker'] });
+    expect(answer).toMatchObject({ ok: false, code: 'llm_translation_unconfigured' });
+    mockStages = null;
+  });
+
+  it('is ready once both are set, the key being optional', async () => {
+    mockStages = { translation: 'llm', speech: 'local' };
+    mockLlm = { baseUrl: 'http://localhost:11434/v1', model: 'qwen3:8b', apiKey: '' };
+    resolved({ 'ja>en': { asr: 'a', translation: 'llm-api-translator', tts: null } });
+    const answer = await checkLocalInference(defaults, { pair: { source: 'ja', target: 'en' }, legs: ['speaker'] });
+    expect(answer).toEqual({ ok: true });
     mockStages = null;
   });
 });

@@ -498,7 +498,7 @@ npx tsc --noEmit 2>&1 | grep -c "error TS"    # 319
 
 - [ ] **Step 2: Render the section and look at it**
 
-Per `sokuji-ui-decisions-by-rendering`: build and drive it with headless chromium over CDP, and capture the five states — off with no files, the confirmation, downloading, failed, ready — plus one narrow locale (de or ru) to check the status line does not wrap badly. Fix what looks wrong before writing the note.
+Per `namdv-trans-ui-decisions-by-rendering`: build and drive it with headless chromium over CDP, and capture the five states — off with no files, the confirmation, downloading, failed, ready — plus one narrow locale (de or ru) to check the status line does not wrap badly. Fix what looks wrong before writing the note.
 
 - [ ] **Step 3: Write the carry-forward note**
 

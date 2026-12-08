@@ -284,7 +284,7 @@ to it.
 
 Linux builds on 24.04, not 22.04: `glslc` is only packaged from 24.04 on, and
 `sidecar-bundles.yml` already builds the Linux sidecar on 24.04 runners — so the glibc
-2.39 floor the `manylinux_2_39_*` tags declare is the floor Sokuji users already have.
+2.39 floor the `manylinux_2_39_*` tags declare is the floor namdv-trans users already have.
 
 `native-build.yml` runs on `native-v*` tags: build, strip, run CTest, run the parity
 suite on CPU, assemble five wheels + `contract.json`, publish as release assets. Linux

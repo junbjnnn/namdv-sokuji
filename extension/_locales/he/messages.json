@@ -1,15 +1,15 @@
 {
   "extensionName": {
-    "message": "Sokuji - מתרגם פגישות AI"
+    "message": "namdv-trans"
   },
   "extensionDescription": {
     "message": "תרגום דיבור מיידי מבוסס בינה מלאכותית לכל פגישות הווידאו. שבירת מחסומי השפה עם תרגום קולי בזמן אמת."
   },
   "popupTitle": {
-    "message": "Sokuji - אתרים נתמכים"
+    "message": "namdv-trans - אתרים נתמכים"
   },
-  "openSokuji": {
-    "message": "פתח Sokuji"
+  "openNamdvTrans": {
+    "message": "פתח namdv-trans"
   },
   "chromeWebStore": {
     "message": "חנות האינטרנט של Chrome"
@@ -17,8 +17,8 @@
   "edgeAddons": {
     "message": "תוספות Edge"
   },
-  "sokujiAvailable": {
-    "message": "✓ Sokuji זמין ב-$SITE_NAME$!",
+  "namdvTransAvailable": {
+    "message": "✓ namdv-trans זמין ב-$SITE_NAME$!",
     "placeholders": {
       "site_name": {
         "content": "$1",
@@ -27,25 +27,25 @@
     }
   },
   "clickToStart": {
-    "message": "לחץ על \"פתח Sokuji\" למטה כדי להתחיל תרגום בזמן אמת."
+    "message": "לחץ על \"פתח namdv-trans\" למטה כדי להתחיל תרגום בזמן אמת."
   },
   "quickStart": {
     "message": "התחלה מהירה:"
   },
   "quickStartInstructions": {
-    "message": "בפגישה, בחר \"Sokuji Virtual Microphone\" כמיקרופון ← התחל לדבר!"
+    "message": "בפגישה, בחר \"namdv-trans Virtual Microphone\" כמיקרופון ← התחל לדבר!"
   },
   "gatherTownTitle": {
-    "message": "Sokuji for Gather Town"
+    "message": "namdv-trans for Gather Town"
   },
   "gatherTownGuidance": {
-    "message": "כדי להשתמש ב-Sokuji, בחר <strong>\"Sokuji Virtual Microphone\"</strong> בהגדרות המיקרופון שלך."
+    "message": "כדי להשתמש ב-namdv-trans, בחר <strong>\"namdv-trans Virtual Microphone\"</strong> בהגדרות המיקרופון שלך."
   },
   "wherebyTitle": {
-    "message": "Sokuji for Whereby"
+    "message": "namdv-trans for Whereby"
   },
   "wherebyGuidance": {
-    "message": "כדי להשתמש ב-Sokuji, אנא בחר <strong>\"Sokuji Virtual Microphone\"</strong> בהגדרות המיקרופון ו<strong>השבת את הפחתת הרעש</strong> לביצועים טובים יותר."
+    "message": "כדי להשתמש ב-namdv-trans, אנא בחר <strong>\"namdv-trans Virtual Microphone\"</strong> בהגדרות המיקרופון ו<strong>השבת את הפחתת הרעש</strong> לביצועים טובים יותר."
   },
   "gotIt": {
     "message": "הבנתי"
@@ -54,37 +54,37 @@
     "message": "הזכר לי מאוחר יותר"
   },
   "defaultTitle": {
-    "message": "Sokuji"
+    "message": "namdv-trans"
   },
   "defaultGuidance": {
-    "message": "כדי להשתמש ב-Sokuji, אנא בחר \"Sokuji Virtual Microphone\" בהגדרות המיקרופון שלך."
+    "message": "כדי להשתמש ב-namdv-trans, אנא בחר \"namdv-trans Virtual Microphone\" בהגדרות המיקרופון שלך."
   },
   "discordTitle": {
-    "message": "Sokuji for Discord"
+    "message": "namdv-trans for Discord"
   },
   "discordGuidance": {
-    "message": "כדי להשתמש ב-Sokuji, אנא בחר <strong>\"Sokuji Virtual Microphone\"</strong> בהגדרות המיקרופון שלך ו<strong>השבת את דיכוי הרעש</strong> בהגדרות הקול של Discord לביצועים טובים יותר."
+    "message": "כדי להשתמש ב-namdv-trans, אנא בחר <strong>\"namdv-trans Virtual Microphone\"</strong> בהגדרות המיקרופון שלך ו<strong>השבת את דיכוי הרעש</strong> בהגדרות הקול של Discord לביצועים טובים יותר."
   },
   "slackTitle": {
-    "message": "Sokuji for Slack"
+    "message": "namdv-trans for Slack"
   },
   "slackGuidance": {
-    "message": "To use Sokuji in Slack Huddles, please <strong>start a Huddle</strong>, then select <strong>\"Sokuji Virtual Microphone\"</strong> in your Video and Mic settings, and <strong>disable Noise Suppression</strong> in Audio & Video preferences for better performance."
+    "message": "To use namdv-trans in Slack Huddles, please <strong>start a Huddle</strong>, then select <strong>\"namdv-trans Virtual Microphone\"</strong> in your Video and Mic settings, and <strong>disable Noise Suppression</strong> in Audio & Video preferences for better performance."
   },
   "teamsTitle": {
-    "message": "Sokuji עבור Microsoft Teams"
+    "message": "namdv-trans עבור Microsoft Teams"
   },
   "teamsGuidance": {
-    "message": "אם אינך רואה את רשימת מכשירי השמע המלאה בהגדרות Teams:<br><strong>1)</strong> השבת זמנית את התוסף Sokuji ורענן את הדף<br><strong>2)</strong> אפשר ל-Teams גישה למיקרופון ולמצלמה שלך כשתתבקש<br><strong>3)</strong> הפעל מחדש את התוסף Sokuji ורענן את הדף שוב<br><strong>4)</strong> אפשר ל-Sokuji גישה למיקרופון שלך כשתתבקש. כעת אתה אמור לראות גם מכשירים אמיתיים וגם <strong>\"Sokuji Virtual Microphone\"</strong> בהגדרות שלך."
+    "message": "אם אינך רואה את רשימת מכשירי השמע המלאה בהגדרות Teams:<br><strong>1)</strong> השבת זמנית את התוסף namdv-trans ורענן את הדף<br><strong>2)</strong> אפשר ל-Teams גישה למיקרופון ולמצלמה שלך כשתתבקש<br><strong>3)</strong> הפעל מחדש את התוסף namdv-trans ורענן את הדף שוב<br><strong>4)</strong> אפשר ל-namdv-trans גישה למיקרופון שלך כשתתבקש. כעת אתה אמור לראות גם מכשירים אמיתיים וגם <strong>\"namdv-trans Virtual Microphone\"</strong> בהגדרות שלך."
   },
   "jitsiTitle": {
-    "message": "Sokuji for Jitsi Meet"
+    "message": "namdv-trans for Jitsi Meet"
   },
   "jitsiGuidance": {
-    "message": "כדי להשתמש ב-Sokuji ב-Jitsi Meet, פתח את <strong>Settings > Devices</strong> ובחר <strong>\"Sokuji Virtual Microphone\"</strong> כמיקרופון שלך. לאחר מכן פתח את <strong>Advanced audio settings</strong> ו<strong>השבת את הפחתת הרעש, ביטול ההד ובקרת ההגבר האוטומטית</strong> לקבלת אודיו מתורגם ברור."
+    "message": "כדי להשתמש ב-namdv-trans ב-Jitsi Meet, פתח את <strong>Settings > Devices</strong> ובחר <strong>\"namdv-trans Virtual Microphone\"</strong> כמיקרופון שלך. לאחר מכן פתח את <strong>Advanced audio settings</strong> ו<strong>השבת את הפחתת הרעש, ביטול ההד ובקרת ההגבר האוטומטית</strong> לקבלת אודיו מתורגם ברור."
   },
   "unsupportedHeadline": {
-    "message": "Sokuji אינו זמין עדיין ב-$HOSTNAME$.",
+    "message": "namdv-trans אינו זמין עדיין ב-$HOSTNAME$.",
     "placeholders": {
       "hostname": {
         "content": "$1",
@@ -102,7 +102,7 @@
     "message": "הורד את אפליקציית שולחן העבודה"
   },
   "browserSitesHeading": {
-    "message": "מעדיפ/ה את הדפדפן? Sokuji עובד באתרים האלו — לחץ/י לפתיחה:"
+    "message": "מעדיפ/ה את הדפדפן? namdv-trans עובד באתרים האלו — לחץ/י לפתיחה:"
   },
   "requestSiteLink": {
     "message": "בקש/י אתר"
@@ -114,6 +114,6 @@
     "message": "לא ניתן לזהות כרטיסייה זו"
   },
   "detectFailBody": {
-    "message": "רענן/י את הדף ופתח/י מחדש את Sokuji."
+    "message": "רענן/י את הדף ופתח/י מחדש את namdv-trans."
   }
 }

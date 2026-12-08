@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Add a new feature page at `/docs/features/subtitle-mode` to the sokuji-backend documentation site, documenting the floating Subtitle Mode shipped in Sokuji v0.26.0.
+**Goal:** Add a new feature page at `/docs/features/subtitle-mode` to the sokuji-backend documentation site, documenting the floating Subtitle Mode shipped in namdv-trans v0.26.0.
 
 **Architecture:** Single React functional component (`SubtitleMode.tsx`) modeled on the existing `ParticipantAudio.tsx`. Reads translations from the `useI18n()` hook, embeds eight screenshots via `<img>` + `Lightbox` (matching the tutorial pages). Route registered in `App.tsx`; sidebar entry in `DocsLayout.tsx`; home card in `DocsHome.tsx`. No new dependencies, no tests added (sokuji-backend's `web/` app has no test framework configured).
 
@@ -43,7 +43,7 @@ Write the file `web/public/features/subtitle-mode/README.md` with the following 
 
 This directory holds the eight screenshots referenced by `web/src/pages/docs/SubtitleMode.tsx`.
 
-All files: PNG, dark-theme Sokuji UI, target <500 KB each. 2× display capture is fine.
+All files: PNG, dark-theme namdv-trans UI, target <500 KB each. 2× display capture is fine.
 
 | Filename | Purpose | Suggested dimensions | Notes |
 |---|---|---|---|
@@ -92,7 +92,7 @@ EOF
 
 - [ ] **Step 1: Append the new key block before the closing `};` in `en.ts`**
 
-Open `web/src/locales/docs/en.ts`. Find the last existing entry (`'uninstall.copyright': '© {year} Sokuji. All rights reserved.',`) on line 676, and the `};` on line 677. Insert the following block between the last entry and the closing `};`:
+Open `web/src/locales/docs/en.ts`. Find the last existing entry (`'uninstall.copyright': '© {year} namdv-trans. All rights reserved.',`) on line 676, and the `};` on line 677. Insert the following block between the last entry and the closing `};`:
 
 ```ts
   // Subtitle Mode Feature
@@ -102,9 +102,9 @@ Open `web/src/locales/docs/en.ts`. Find the last existing entry (`'uninstall.cop
 
   // Overview
   'subtitleMode.overview.title': 'Overview',
-  'subtitleMode.overview.desc': 'Subtitle Mode shrinks Sokuji into a slim, always-on-top bar pinned to the bottom of your screen. It shows the live bilingual translation stream while you continue working in another app, joining a video call, or watching a video. The main window does not need to stay in the foreground.',
+  'subtitleMode.overview.desc': 'Subtitle Mode shrinks namdv-trans into a slim, always-on-top bar pinned to the bottom of your screen. It shows the live bilingual translation stream while you continue working in another app, joining a video call, or watching a video. The main window does not need to stay in the foreground.',
   'subtitleMode.overview.prereq': 'You can enter Subtitle Mode after starting a translation session. Subtitle Mode does not control session lifecycle — start and stop sessions from the main window.',
-  'subtitleMode.overview.extensionNote': 'Subtitle Mode is available in the Sokuji desktop app (v0.26.0+) only. Browser extension support is planned for a later release.',
+  'subtitleMode.overview.extensionNote': 'Subtitle Mode is available in the namdv-trans desktop app (v0.26.0+) only. Browser extension support is planned for a later release.',
 
   // How to enter and exit
   'subtitleMode.howTo.title': 'How to Enter and Exit',
@@ -118,7 +118,7 @@ Open `web/src/locales/docs/en.ts`. Find the last existing entry (`'uninstall.cop
   'subtitleMode.barLayout.table.segment': 'Segment',
   'subtitleMode.barLayout.table.contents': 'Contents',
   'subtitleMode.barLayout.table.left': 'Left',
-  'subtitleMode.barLayout.table.leftContents': 'Sokuji logo and a reserved quota slot for future use.',
+  'subtitleMode.barLayout.table.leftContents': 'namdv-trans logo and a reserved quota slot for future use.',
   'subtitleMode.barLayout.table.center': 'Center',
   'subtitleMode.barLayout.table.centerContents': 'Session timer (HH:MM:SS) and the active language pair (e.g., ZH → EN). Read-only.',
   'subtitleMode.barLayout.table.right': 'Right',
@@ -176,7 +176,7 @@ Open `web/src/locales/docs/en.ts`. Find the last existing entry (`'uninstall.cop
   'subtitleMode.faq.q1.question': 'Why is the Subtitle Mode button disabled?',
   'subtitleMode.faq.q1.answer': 'The button is enabled only when a translation session is active. Start a session in the main window first, then click the subtitle icon.',
   'subtitleMode.faq.q2.question': 'Does it work in the browser extension?',
-  'subtitleMode.faq.q2.answer': 'No — Subtitle Mode is available in the Sokuji desktop application only (v0.26.0 and later). Browser extension support is planned for a later release.',
+  'subtitleMode.faq.q2.answer': 'No — Subtitle Mode is available in the namdv-trans desktop application only (v0.26.0 and later). Browser extension support is planned for a later release.',
   'subtitleMode.faq.q3.question': 'Can I show only the translation, or only the source language?',
   'subtitleMode.faq.q3.answer': 'Yes. The Display Mode buttons in the right cluster of the bar are the same controls as in the main window — toggle each side between source-only, translation-only, or both.',
   'subtitleMode.faq.q4.question': 'How do I exit Subtitle Mode?',
@@ -227,9 +227,9 @@ Open `web/src/locales/docs/ja.ts`. Insert the following block immediately before
 
   // Overview
   'subtitleMode.overview.title': '概要',
-  'subtitleMode.overview.desc': '字幕モードは、Sokujiを画面下部に固定される細いオーバーレイバーに変形させます。他のアプリで作業したり、ビデオ通話に参加したり、動画を視聴している間も、バイリンガル翻訳ストリームをライブで表示し続けます。メインウィンドウを前面に出しておく必要はありません。',
+  'subtitleMode.overview.desc': '字幕モードは、namdv-transを画面下部に固定される細いオーバーレイバーに変形させます。他のアプリで作業したり、ビデオ通話に参加したり、動画を視聴している間も、バイリンガル翻訳ストリームをライブで表示し続けます。メインウィンドウを前面に出しておく必要はありません。',
   'subtitleMode.overview.prereq': '翻訳セッションを開始した後に字幕モードへ入ることができます。字幕モードはセッションの開始・停止を制御しません — セッションの開始・停止はメインウィンドウから行ってください。',
-  'subtitleMode.overview.extensionNote': '字幕モードは Sokuji デスクトップアプリ（v0.26.0 以降）のみで利用できます。ブラウザ拡張機能でのサポートは今後のリリースで予定しています。',
+  'subtitleMode.overview.extensionNote': '字幕モードは namdv-trans デスクトップアプリ（v0.26.0 以降）のみで利用できます。ブラウザ拡張機能でのサポートは今後のリリースで予定しています。',
 
   // How to enter and exit
   'subtitleMode.howTo.title': '入る・抜ける',
@@ -243,7 +243,7 @@ Open `web/src/locales/docs/ja.ts`. Insert the following block immediately before
   'subtitleMode.barLayout.table.segment': 'セグメント',
   'subtitleMode.barLayout.table.contents': '内容',
   'subtitleMode.barLayout.table.left': '左',
-  'subtitleMode.barLayout.table.leftContents': 'Sokujiのロゴと、将来用に予約されているクォータスロット。',
+  'subtitleMode.barLayout.table.leftContents': 'namdv-transのロゴと、将来用に予約されているクォータスロット。',
   'subtitleMode.barLayout.table.center': '中央',
   'subtitleMode.barLayout.table.centerContents': 'セッションタイマー（HH:MM:SS）と、アクティブな言語ペア（例: ZH → EN）。読み取り専用です。',
   'subtitleMode.barLayout.table.right': '右',
@@ -301,7 +301,7 @@ Open `web/src/locales/docs/ja.ts`. Insert the following block immediately before
   'subtitleMode.faq.q1.question': '字幕モードのボタンが無効になっているのはなぜですか？',
   'subtitleMode.faq.q1.answer': 'ボタンは翻訳セッションがアクティブなときにのみ有効になります。先にメインウィンドウでセッションを開始してから、字幕アイコンをクリックしてください。',
   'subtitleMode.faq.q2.question': 'ブラウザ拡張機能でも動作しますか？',
-  'subtitleMode.faq.q2.answer': 'いいえ — 字幕モードは Sokuji デスクトップアプリ（v0.26.0 以降）でのみ利用可能です。ブラウザ拡張機能でのサポートは今後のリリースで予定しています。',
+  'subtitleMode.faq.q2.answer': 'いいえ — 字幕モードは namdv-trans デスクトップアプリ（v0.26.0 以降）でのみ利用可能です。ブラウザ拡張機能でのサポートは今後のリリースで予定しています。',
   'subtitleMode.faq.q3.question': '翻訳だけ、またはソース言語だけを表示できますか？',
   'subtitleMode.faq.q3.answer': 'はい。バー右側にある表示モードボタンはメインウィンドウと同じコントロールで、両側それぞれをソースのみ・翻訳のみ・両方の表示に切り替えられます。',
   'subtitleMode.faq.q4.question': '字幕モードを抜けるにはどうすればよいですか？',
@@ -352,9 +352,9 @@ Open `web/src/locales/docs/zh.ts`. Insert the following block immediately before
 
   // Overview
   'subtitleMode.overview.title': '概述',
-  'subtitleMode.overview.desc': '字幕模式将 Sokuji 缩小为一条始终置顶、停靠在屏幕底部的窄条。当你在其他应用中工作、参加视频通话或观看视频时，它会持续显示实时双语翻译流。主窗口无需保持在最前面。',
+  'subtitleMode.overview.desc': '字幕模式将 namdv-trans 缩小为一条始终置顶、停靠在屏幕底部的窄条。当你在其他应用中工作、参加视频通话或观看视频时，它会持续显示实时双语翻译流。主窗口无需保持在最前面。',
   'subtitleMode.overview.prereq': '需要先开始翻译会话，才能进入字幕模式。字幕模式不控制会话生命周期 — 会话的开始和停止请在主窗口中操作。',
-  'subtitleMode.overview.extensionNote': '字幕模式仅在 Sokuji 桌面应用（v0.26.0 及以上版本）中可用。浏览器扩展支持将在后续版本中提供。',
+  'subtitleMode.overview.extensionNote': '字幕模式仅在 namdv-trans 桌面应用（v0.26.0 及以上版本）中可用。浏览器扩展支持将在后续版本中提供。',
 
   // How to enter and exit
   'subtitleMode.howTo.title': '进入与退出',
@@ -368,7 +368,7 @@ Open `web/src/locales/docs/zh.ts`. Insert the following block immediately before
   'subtitleMode.barLayout.table.segment': '区段',
   'subtitleMode.barLayout.table.contents': '内容',
   'subtitleMode.barLayout.table.left': '左侧',
-  'subtitleMode.barLayout.table.leftContents': 'Sokuji 标志，以及保留用于将来显示配额的占位区。',
+  'subtitleMode.barLayout.table.leftContents': 'namdv-trans 标志，以及保留用于将来显示配额的占位区。',
   'subtitleMode.barLayout.table.center': '中间',
   'subtitleMode.barLayout.table.centerContents': '会话计时器（HH:MM:SS）和当前语言对（如 ZH → EN）。仅供显示。',
   'subtitleMode.barLayout.table.right': '右侧',
@@ -426,7 +426,7 @@ Open `web/src/locales/docs/zh.ts`. Insert the following block immediately before
   'subtitleMode.faq.q1.question': '为什么字幕模式按钮是禁用的？',
   'subtitleMode.faq.q1.answer': '只有当翻译会话激活时按钮才会启用。请先在主窗口中开始一个会话，然后点击字幕图标。',
   'subtitleMode.faq.q2.question': '浏览器扩展支持字幕模式吗？',
-  'subtitleMode.faq.q2.answer': '暂不支持 — 字幕模式仅在 Sokuji 桌面应用（v0.26.0 及以上版本）中可用。浏览器扩展支持将在后续版本中提供。',
+  'subtitleMode.faq.q2.answer': '暂不支持 — 字幕模式仅在 namdv-trans 桌面应用（v0.26.0 及以上版本）中可用。浏览器扩展支持将在后续版本中提供。',
   'subtitleMode.faq.q3.question': '可以只显示译文，或者只显示源语言吗？',
   'subtitleMode.faq.q3.answer': '可以。字幕条右侧的显示模式按钮与主窗口中的控件一致，可以分别将两侧切换为仅显示源语言、仅显示译文，或两者都显示。',
   'subtitleMode.faq.q4.question': '如何退出字幕模式？',

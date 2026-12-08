@@ -51,7 +51,7 @@ window.addEventListener(
 );
 
 api.registerPlugin({
-  name: 'sokuji',
+  name: 'namdvTrans',
   hooks: {
     // No editor is wired to the dev server; claim the request so nothing leaves the machine.
     onOpenFile: () => true,

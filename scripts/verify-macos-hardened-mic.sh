@@ -94,7 +94,7 @@ EOF
   <key>CFBundleShortVersionString</key><string>1.0</string>
   <key>CFBundleVersion</key><string>1</string>
   <key>CFBundleInfoDictionaryVersion</key><string>6.0</string>
-  <key>NSMicrophoneUsageDescription</key><string>Sokuji #458 hardened-runtime A/B ($arm).</string>
+  <key>NSMicrophoneUsageDescription</key><string>namdv-trans #458 hardened-runtime A/B ($arm).</string>
   <key>LSMinimumSystemVersion</key><string>11.0</string>
 </dict></plist>
 EOF

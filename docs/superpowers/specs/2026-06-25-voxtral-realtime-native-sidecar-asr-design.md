@@ -31,7 +31,7 @@ A real load + transcription was run on the actual hardware (sidecar venv, transf
   FlashInfer's ninja JIT kernel build fails on this CUDA toolchain out-of-box; only loads on 12 GB
   when crippled to `max-model-len 512` (0.82 GiB KV, 1.37× concurrency — no batching headroom); and
   it's a separate server process. Its real advantages (batched throughput, production `/v1/realtime`
-  WS) need ≥16 GB and don't fit sokuji's local single-user model. **Runtime decision = transformers
+  WS) need ≥16 GB and don't fit namdv-trans's local single-user model. **Runtime decision = transformers
   native (§4.1), now on evidence.**
 
 ## 1. Goal
@@ -52,7 +52,7 @@ streaming recognizer, which the current sidecar engine does not have. So this wo
   incremental transcripts at the configured delay — the actual reason to pick the realtime variant.
 
 Pure ASR only: Voxtral's built-in speech-*translation* (audio → text in another language) is noted
-as a future possibility (§9) but out of scope — sokuji keeps ASR and translation as separate stages.
+as a future possibility (§9) but out of scope — namdv-trans keeps ASR and translation as separate stages.
 
 ## 2. Context: what we already have
 

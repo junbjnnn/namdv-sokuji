@@ -1,15 +1,15 @@
 {
   "extensionName": {
-    "message": "Sokuji - AI Meeting Translator"
+    "message": "namdv-trans"
   },
   "extensionDescription": {
     "message": "AI-powered instant speech translation for all video meetings. Break language barriers with real-time voice translation."
   },
   "popupTitle": {
-    "message": "Sokuji - Supported Sites"
+    "message": "namdv-trans - Supported Sites"
   },
-  "openSokuji": {
-    "message": "Open Sokuji"
+  "openNamdvTrans": {
+    "message": "Open namdv-trans"
   },
   "chromeWebStore": {
     "message": "Chrome Web Store"
@@ -17,8 +17,8 @@
   "edgeAddons": {
     "message": "Edge ተጨማሪዎች"
   },
-  "sokujiAvailable": {
-    "message": "✓ Sokuji is available on $SITE_NAME$!",
+  "namdvTransAvailable": {
+    "message": "✓ namdv-trans is available on $SITE_NAME$!",
     "placeholders": {
       "site_name": {
         "content": "$1",
@@ -27,25 +27,25 @@
     }
   },
   "clickToStart": {
-    "message": "Click \"Open Sokuji\" below to start real-time translation."
+    "message": "Click \"Open namdv-trans\" below to start real-time translation."
   },
   "quickStart": {
     "message": "Quick Start:"
   },
   "quickStartInstructions": {
-    "message": "In your meeting, choose \"Sokuji Virtual Microphone\" as the microphone → Start speaking!"
+    "message": "In your meeting, choose \"namdv-trans Virtual Microphone\" as the microphone → Start speaking!"
   },
   "gatherTownTitle": {
-    "message": "Sokuji for Gather Town"
+    "message": "namdv-trans for Gather Town"
   },
   "gatherTownGuidance": {
-    "message": "ሶኩጂ ለመጠቀም፣ በማይክሮፎን ቅንብሮችዎ ውስጥ <strong>\"Sokuji Virtual Microphone\"</strong> ይምረጡ።"
+    "message": "ሶኩጂ ለመጠቀም፣ በማይክሮፎን ቅንብሮችዎ ውስጥ <strong>\"namdv-trans Virtual Microphone\"</strong> ይምረጡ።"
   },
   "wherebyTitle": {
-    "message": "Sokuji for Whereby"
+    "message": "namdv-trans for Whereby"
   },
   "wherebyGuidance": {
-    "message": "Sokuji ን ለመጠቀም፣ እባክዎ በማይክሮፎን ቅንብሮችዎ ውስጥ <strong>\"Sokuji Virtual Microphone\"</strong> ን ይምረጡ እና ለተሻለ አፈጻጸም <strong>ድምፅ መቀነስን ያሰናክሉ</strong>።"
+    "message": "namdv-trans ን ለመጠቀም፣ እባክዎ በማይክሮፎን ቅንብሮችዎ ውስጥ <strong>\"namdv-trans Virtual Microphone\"</strong> ን ይምረጡ እና ለተሻለ አፈጻጸም <strong>ድምፅ መቀነስን ያሰናክሉ</strong>።"
   },
   "gotIt": {
     "message": "ተረድቻለሁ"
@@ -54,37 +54,37 @@
     "message": "በኋላ አስታውስ"
   },
   "defaultTitle": {
-    "message": "Sokuji"
+    "message": "namdv-trans"
   },
   "defaultGuidance": {
-    "message": "To use Sokuji, please select \"Sokuji Virtual Microphone\" in your microphone settings."
+    "message": "To use namdv-trans, please select \"namdv-trans Virtual Microphone\" in your microphone settings."
   },
   "discordTitle": {
-    "message": "Sokuji for Discord"
+    "message": "namdv-trans for Discord"
   },
   "discordGuidance": {
-    "message": "To use Sokuji, please select <strong>\"Sokuji Virtual Microphone\"</strong> in your microphone settings and <strong>disable Noise Suppression</strong> in Discord's Voice settings for better performance."
+    "message": "To use namdv-trans, please select <strong>\"namdv-trans Virtual Microphone\"</strong> in your microphone settings and <strong>disable Noise Suppression</strong> in Discord's Voice settings for better performance."
   },
   "slackTitle": {
-    "message": "Sokuji for Slack"
+    "message": "namdv-trans for Slack"
   },
   "slackGuidance": {
-    "message": "To use Sokuji in Slack Huddles, please <strong>start a Huddle</strong>, then select <strong>\"Sokuji Virtual Microphone\"</strong> in your Video and Mic settings, and <strong>disable Noise Suppression</strong> in Audio & Video preferences for better performance."
+    "message": "To use namdv-trans in Slack Huddles, please <strong>start a Huddle</strong>, then select <strong>\"namdv-trans Virtual Microphone\"</strong> in your Video and Mic settings, and <strong>disable Noise Suppression</strong> in Audio & Video preferences for better performance."
   },
   "teamsTitle": {
-    "message": "ለMicrosoft Teams Sokuji"
+    "message": "ለMicrosoft Teams namdv-trans"
   },
   "teamsGuidance": {
-    "message": "በTeams ቅንብሮች ውስጥ ሙሉውን የድምጽ መሣሪያ ዝርዝር ካላዩ፡<br><strong>1)</strong> የSokuji ቅጥያውን ለጊዜው ያሰናክሉ እና ገጹን ያድሱ<br><strong>2)</strong> ሲጠየቁ Teams ማይክሮፎንዎን እና ካሜራዎን እንዲደርስ ይፍቀዱ<br><strong>3)</strong> የSokuji ቅጥያውን እንደገና ያነቁ እና ገጹን እንደገና ያድሱ<br><strong>4)</strong> ሲጠየቁ Sokuji ማይክሮፎንዎን እንዲደርስ ይፍቀዱ። አሁን በቅንብሮችዎ ውስጥ ሁለቱንም እውነተኛ መሣሪያዎችን እና <strong>\"Sokuji Virtual Microphone\"</strong>ን ማየት ይችላሉ።"
+    "message": "በTeams ቅንብሮች ውስጥ ሙሉውን የድምጽ መሣሪያ ዝርዝር ካላዩ፡<br><strong>1)</strong> የnamdv-trans ቅጥያውን ለጊዜው ያሰናክሉ እና ገጹን ያድሱ<br><strong>2)</strong> ሲጠየቁ Teams ማይክሮፎንዎን እና ካሜራዎን እንዲደርስ ይፍቀዱ<br><strong>3)</strong> የnamdv-trans ቅጥያውን እንደገና ያነቁ እና ገጹን እንደገና ያድሱ<br><strong>4)</strong> ሲጠየቁ namdv-trans ማይክሮፎንዎን እንዲደርስ ይፍቀዱ። አሁን በቅንብሮችዎ ውስጥ ሁለቱንም እውነተኛ መሣሪያዎችን እና <strong>\"namdv-trans Virtual Microphone\"</strong>ን ማየት ይችላሉ።"
   },
   "jitsiTitle": {
-    "message": "Sokuji for Jitsi Meet"
+    "message": "namdv-trans for Jitsi Meet"
   },
   "jitsiGuidance": {
-    "message": "ሶኩጂ ን በJitsi Meet ለመጠቀም፣ <strong>Settings > Devices</strong>ን ክፈቱ እና <strong>\"Sokuji Virtual Microphone\"</strong>ን እንደ ማይክሮፎንዎ ይምረጡ። ከዚያ <strong>Advanced audio settings</strong>ን ክፈቱ እና ለጥሩ የተተረጎመ ድምፅ <strong>ድምፅ መቀነስን፣ ድምፅ ማስተጋባት ቁጥጥርን እና ራስ-ሰር ትርፍ ቁጥጥርን ያሰናክሉ</strong>።"
+    "message": "ሶኩጂ ን በJitsi Meet ለመጠቀም፣ <strong>Settings > Devices</strong>ን ክፈቱ እና <strong>\"namdv-trans Virtual Microphone\"</strong>ን እንደ ማይክሮፎንዎ ይምረጡ። ከዚያ <strong>Advanced audio settings</strong>ን ክፈቱ እና ለጥሩ የተተረጎመ ድምፅ <strong>ድምፅ መቀነስን፣ ድምፅ ማስተጋባት ቁጥጥርን እና ራስ-ሰር ትርፍ ቁጥጥርን ያሰናክሉ</strong>።"
   },
   "unsupportedHeadline": {
-    "message": "Sokuji በ$HOSTNAME$ ላይ እስካሁን አይገኝም።",
+    "message": "namdv-trans በ$HOSTNAME$ ላይ እስካሁን አይገኝም።",
     "placeholders": {
       "hostname": {
         "content": "$1",
@@ -102,7 +102,7 @@
     "message": "የዴስክቶፕ መተግበሪያ ያውርዱ"
   },
   "browserSitesHeading": {
-    "message": "አሳሽ ይመርጣሉ? Sokuji ከዚህ በታች ባሉ ጣቢያዎች ይሠራል — ለመክፈት ይጫኑ፦"
+    "message": "አሳሽ ይመርጣሉ? namdv-trans ከዚህ በታች ባሉ ጣቢያዎች ይሠራል — ለመክፈት ይጫኑ፦"
   },
   "requestSiteLink": {
     "message": "ጣቢያ ይጠይቁ"
@@ -114,6 +114,6 @@
     "message": "ይህን ትር ማስተዋወቅ አልተቻለም"
   },
   "detectFailBody": {
-    "message": "ገጹን ያድሱ እና Sokujiን እንደገና ይክፈቱ።"
+    "message": "ገጹን ያድሱ እና namdv-transን እንደገና ይክፈቱ።"
   }
 }

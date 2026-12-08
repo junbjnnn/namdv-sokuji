@@ -244,7 +244,7 @@ describe('SonioxSttStream', () => {
     const { ws } = await openStream({
       ...CONFIG,
       context: {
-        terms: ['Sokuji'],
+        terms: ['namdv-trans'],
         translation_terms: [{ source: 'Kizuna AI', target: '絆愛' }],
         text: 'Quarterly sync',
       },
@@ -254,7 +254,7 @@ describe('SonioxSttStream', () => {
     });
     const first = JSON.parse(ws.sent[0] as string);
     expect(first.context).toEqual({
-      terms: ['Sokuji'],
+      terms: ['namdv-trans'],
       translation_terms: [{ source: 'Kizuna AI', target: '絆愛' }],
       text: 'Quarterly sync',
     });

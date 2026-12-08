@@ -53,7 +53,7 @@ describe('subtitle-overlay-entry', () => {
     await import('./subtitle-overlay-entry');
 
     await vi.waitFor(() => expect(render).toHaveBeenCalledTimes(1));
-    expect(order).toEqual(['hydrate', 'connect:sokuji-subtitle']);
+    expect(order).toEqual(['hydrate', 'connect:namdv-trans-subtitle']);
 
     const { ConnectedOverlay } = await import('./components/Subtitle/ConnectedOverlay');
     const element = render.mock.calls[0][0];

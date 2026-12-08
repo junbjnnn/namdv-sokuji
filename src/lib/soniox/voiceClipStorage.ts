@@ -103,7 +103,7 @@ function readBlobAsArrayBuffer(blob: Blob): Promise<ArrayBuffer> {
  *  the exact bug the `accountId` field exists to prevent. */
 export async function saveVoiceClip(accountId: string, blob: Blob): Promise<void> {
   if (!accountId) {
-    throw new Error('[Sokuji] [voiceClipStorage] Refusing to store a reference clip with no owning account');
+    throw new Error('[namdv-trans] [voiceClipStorage] Refusing to store a reference clip with no owning account');
   }
   const db = await getDb();
   const record: StoredClip = {

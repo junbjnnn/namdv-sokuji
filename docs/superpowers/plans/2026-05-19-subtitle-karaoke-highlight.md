@@ -1789,7 +1789,7 @@ describe('ExtensionContentScriptSubtitleSurface — playback forwarding', () => 
   });
 
   const makePort = () => ({
-    name: 'sokuji-subtitle',
+    name: 'namdv-trans-subtitle',
     onMessage: { addListener: vi.fn() },
     onDisconnect: { addListener: vi.fn() },
     postMessage: vi.fn(),
@@ -2016,7 +2016,7 @@ describe('sessionPortMirror — playback inbound', () => {
     } as any);
 
     connectedPort = {
-      name: 'sokuji-subtitle',
+      name: 'namdv-trans-subtitle',
       onMessage: { addListener: vi.fn(), removeListener: vi.fn() },
       onDisconnect: { addListener: vi.fn(), removeListener: vi.fn() },
       postMessage: vi.fn(),
@@ -2295,7 +2295,7 @@ Run: `cd extension && npm install && npm run build`
 
 - Load the unpacked extension in Chrome → `chrome://extensions/` → Developer mode → "Load unpacked" → select `extension/dist`.
 - Join `https://meet.google.com/<test-room>`.
-- Click the Sokuji icon → enter subtitle mode on the meeting tab.
+- Click the namdv-trans icon → enter subtitle mode on the meeting tab.
 - Speak into the mic; confirm the overlay subtitle bar shows karaoke highlight on the assistant translation.
 
 - [ ] **Step 17.4: Bandwidth verification (Extension)**
@@ -2306,11 +2306,11 @@ Temporarily instrument `ExtensionContentScriptSubtitleSurface.installStoreSubscr
 // inside subscribePlaybackForPort callback (TEMP — remove before merge):
 const encoded = { type: 'playback', ...e };
 const bytes = new TextEncoder().encode(JSON.stringify(encoded)).length;
-console.info('[Sokuji bandwidth]', bytes, 'B');
+console.info('[namdv-trans bandwidth]', bytes, 'B');
 this.port?.postMessage(encoded);
 ```
 
-- Open the side-panel DevTools (`chrome://extensions/` → Sokuji → "Inspect views: service worker" / side panel).
+- Open the side-panel DevTools (`chrome://extensions/` → namdv-trans → "Inspect views: service worker" / side panel).
 - Generate a continuous assistant message ~30 s long.
 - Sum the per-message bytes from the console; divide by elapsed seconds.
 - Confirm the average is under 1 KB/s. Record the number for the PR description.

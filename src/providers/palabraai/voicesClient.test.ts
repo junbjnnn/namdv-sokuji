@@ -21,7 +21,7 @@ const builtin = (id: string, over: Record<string, unknown> = {}) => ({
 });
 /** An account voice as `GET /saas/voice` returns it, trimmed. */
 const mine = (id: string, status: string, over: Record<string, unknown> = {}) => ({
-  voice_id: id, voice_type: 'instantly_cloned', name: 'Sokuji test zh', processing_status: status,
+  voice_id: id, voice_type: 'instantly_cloned', name: 'namdv-trans test zh', processing_status: status,
   processing_result: { warnings: [], errors: [] }, labels: null, tts_sample: null, tts_samples: [], ...over,
 });
 const page = (items: unknown[], next: string | null = null) => json({ ok: true, data: { items, page_size: 100, count: items.length, next } });
@@ -69,7 +69,7 @@ describe('PalabraVoicesClient', () => {
     const fetch = vi.fn(async () => page([mine('a', 'created'), mine('b', 'pending'), mine('c', 'failed'), mine('d', 'ready')]));
     const voices = await client(fetch).listMine();
     expect(voices.map((v) => v.status)).toEqual(['processing', 'processing', 'failed', 'ready']);
-    expect(voices[0]).toMatchObject({ name: 'Sokuji test zh', facets: {}, sample: null, language: null });
+    expect(voices[0]).toMatchObject({ name: 'namdv-trans test zh', facets: {}, sample: null, language: null });
   });
 
   it('sample falls back to tts_samples[0], else null', async () => {

@@ -400,7 +400,7 @@ import { serializePlatformsForVanilla } from './platforms';
 
 // add to the plugins array (after viteStaticCopy)
 {
-  name: 'sokuji-emit-platforms',
+  name: 'namdv-trans-emit-platforms',
   generateBundle() {
     this.emitFile({ type: 'asset', fileName: 'platforms.generated.js', source: serializePlatformsForVanilla() });
   },

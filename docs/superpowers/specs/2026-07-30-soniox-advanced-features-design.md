@@ -14,7 +14,7 @@ All three shipped features are additive and default-neutral: with default settin
 
 | #342 item | This round | Rationale |
 |---|---|---|
-| 1. `context` — terms + translation_terms | **Ship** | Only feature that improves translation quality (core product value); first in-app-editable glossary in Sokuji (AST2's is console-ID-based) |
+| 1. `context` — terms + translation_terms | **Ship** | Only feature that improves translation quality (core product value); first in-app-editable glossary in namdv-trans (AST2's is console-ID-based) |
 | 2. `endpoint_sensitivity` / `endpoint_latency_adjustment_level` | **Ship** (user decision; assistant recommended deferring) | Advanced knobs, no demand signal yet, but landing cost is two controls on an existing hardcoded config site |
 | 3. TTS `speed` | **Ship** | Cheapest certain win; slider component and locale keys already exist |
 | 4. `enable_speaker_diarization` | **Spike only** | Real-time diarization has documented accuracy caveats and an adverse interaction with endpoint detection; speaker→side mapping is unsolved for our mixed mono stream |
@@ -120,5 +120,5 @@ Items 1–3 land as **one branch / one PR** (they share every touchpoint: `Sonio
 
 - All settings are connect-time only (protocol has no mid-session reconfigure); changes apply from the next session.
 - `translation_terms` entries are directional; `two_way` users must add explicit reverse entries — and the reverse direction only exists at all in Both/`two_way` sessions (one_way sessions translate a single way, so a reverse entry has nowhere to apply).
-- `translation_terms` are a soft bias, not a hard replacement (live-verified 2026-07-31): pairs whose target matches an established rendering win (`Kizuna AI→绊爱` en→zh, `Sokuji→ソクジ` en→ja), while a novel rendering that fights the target language's conventions can lose (`Sokuji→索烛` loses to Chinese's verbatim-Latin-brand-name convention), and common words usually keep the model's own wording (`app`, `realtime` pairs ignored). Wire delivery of every entry was verified — the variance is the model's, matching the docs' advisory phrasing.
+- `translation_terms` are a soft bias, not a hard replacement (live-verified 2026-07-31): pairs whose target matches an established rendering win (`Kizuna AI→绊爱` en→zh, `namdv-trans→ソクジ` en→ja), while a novel rendering that fights the target language's conventions can lose (`namdv-trans→索烛` loses to Chinese's verbatim-Latin-brand-name convention), and common words usually keep the model's own wording (`app`, `realtime` pairs ignored). Wire delivery of every entry was verified — the variance is the model's, matching the docs' advisory phrasing.
 - `max_endpoint_delay_ms` stays hardcoded at 500 this round; if endpoint tuning proves insufficient, exposing it is a one-line follow-up on the same config site.

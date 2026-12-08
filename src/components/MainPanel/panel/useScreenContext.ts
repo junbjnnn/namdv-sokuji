@@ -130,9 +130,9 @@ export function useScreenContext(session: Pick<AppSession, 'setBridges'>): Scree
   /** An ask is out: a second click would reset again, and could clear a grant given a moment ago. */
   const reasking = useRef(false);
   /**
-   * macOS refused: Sokuji's entry reset and the prompt raised (the main process's `reask-screen-recording`), one at a
+   * macOS refused: namdv-trans's entry reset and the prompt raised (the main process's `reask-screen-recording`), one at a
    * time. A permission that then reads granted is listed at once; one that still reads denied, as a new grant does
-   * until Sokuji restarts, leaves the restart, even when the reset or the listing failed (both said in the logs), since
+   * until namdv-trans restarts, leaves the restart, even when the reset or the listing failed (both said in the logs), since
    * the prompt may be up. An ask the main process never ran keeps Ask: a restart would change nothing. The pick keeps
    * waiting throughout.
    */
@@ -147,7 +147,7 @@ export function useScreenContext(session: Pick<AppSession, 'setBridges'>): Scree
     void reaskScreenRecording(invoke).then(
       (answered) => {
         if (answered.resetError) {
-          reportWarning('ScreenContext', `Sokuji's Screen Recording entry could not be reset; macOS was asked anyway: ${answered.resetError}`);
+          reportWarning('ScreenContext', `namdv-trans's Screen Recording entry could not be reset; macOS was asked anyway: ${answered.resetError}`);
         }
         if (answered.requestError) {
           reportWarning('ScreenContext', `The listing that raises macOS's Screen Recording prompt failed: ${answered.requestError}`);
@@ -176,7 +176,7 @@ export function useScreenContext(session: Pick<AppSession, 'setBridges'>): Scree
     restarting.current = true;
     setRestartAsked(true);
     invoke('relaunch-app').catch((error: unknown) => {
-      reportWarning('ScreenContext', `Sokuji could not restart itself: ${describeCause(error)}`, { cause: error });
+      reportWarning('ScreenContext', `namdv-trans could not restart itself: ${describeCause(error)}`, { cause: error });
       // Nothing restarted: the button is the user's again.
       restarting.current = false;
       setRestartAsked(false);

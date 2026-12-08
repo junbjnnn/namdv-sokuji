@@ -6,7 +6,7 @@
 
 **Architecture:** The lease block in `connectConversation` (wiring resolution → token → `ManagedSonioxSession.acquire()` → per-leg options → budget → end()) becomes an optional descriptor method on the kizuna twin; MainPanel holds one provider-agnostic `sessionResourcesRef`, applies leg options generically, releases from `afterBothLegs` at both teardown sites, and drives the countdown off `resources.budget` (a data condition). A Start re-entry guard plus a live abort path make `ports.signal` real.
 
-**Tech Stack:** TypeScript/React (sokuji), vitest, existing descriptor registry.
+**Tech Stack:** TypeScript/React (namdv-trans), vitest, existing descriptor registry.
 
 **Spec:** `docs/superpowers/specs/2026-08-13-mainpanel-provider-seams-design.md` §`acquireSessionResources` (L210-251). Landed-reality corrections discovered during planning are listed in Task 7 and get recorded in the spec the same way S4/S5 did.
 
@@ -522,7 +522,7 @@ const prepareAbortRef = useRef<AbortController | null>(null);
 
 ```ts
 if (connectInProgressRef.current) {
-  console.info('[Sokuji] [MainPanel] connectConversation re-entry blocked (already in progress)');
+  console.info('[namdv-trans] [MainPanel] connectConversation re-entry blocked (already in progress)');
   return;
 }
 connectInProgressRef.current = true;

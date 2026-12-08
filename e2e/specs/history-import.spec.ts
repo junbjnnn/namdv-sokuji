@@ -10,19 +10,19 @@ import { addTranscriptionKey, fakeTranscription, transcriptionLineUp } from '../
 const FIXTURES = path.join(REPO, 'e2e/fixtures/audio');
 /** The word list a session sends with its words; a file's transcription sends it too. */
 const WORDS = {
-  'settings.words': JSON.stringify({ version: 1, entries: [{ written: 'Sokuji' }, { written: 'Kizuna', translation: '絆' }] }),
+  'settings.words': JSON.stringify({ version: 1, entries: [{ written: 'namdv-trans' }, { written: 'Kizuna', translation: '絆' }] }),
   'settings.sessionBackground': 'A weekly team meeting.',
 };
 /** The app with the transcription service faked, its key put in, and History open. */
 async function readyToImport(launchApp: Parameters<Parameters<typeof test>[2]>[0]['launchApp']) {
-  const sokuji = await launchApp({
+  const namdvTrans = await launchApp({
     fakeServices: true,
     seed: { storage: { ...baseStorage('soniox'), 'settings.lineup': JSON.stringify(transcriptionLineUp), ...WORDS } },
   });
-  const transcription = await fakeTranscription(sokuji);
-  await addTranscriptionKey(sokuji);
-  await sokuji.page.getByRole('button', { name: 'History', exact: true }).click();
-  return { sokuji, transcription };
+  const transcription = await fakeTranscription(namdvTrans);
+  await addTranscriptionKey(namdvTrans);
+  await namdvTrans.page.getByRole('button', { name: 'History', exact: true }).click();
+  return { namdvTrans, transcription };
 }
 
 /** Every text the import's progress line shows, in order, as it changes. */
@@ -65,8 +65,8 @@ const PHASES = [
 // either, and it exports with its translations. The service is asked for exactly the languages and the translation
 // chosen, with the word list, and keeps nothing of it afterwards.
 test('a file imports through every step and becomes a record that plays, is found and exports', async ({ launchApp }) => {
-  const { sokuji, transcription } = await readyToImport(launchApp);
-  const { page, userData, app } = sokuji;
+  const { namdvTrans, transcription } = await readyToImport(launchApp);
+  const { page, userData, app } = namdvTrans;
   await watchProgress(page);
   // Held at "transcribing" until seen there, so that the step is not over between two looks at the service.
   await transcription.answerWith({ hold: true });
@@ -76,7 +76,7 @@ test('a file imports through every step and becomes a record that plays, is foun
   await expect(page.locator('.history-file__line')).toHaveCount(0, { timeout: 30_000 });
   expect(await transcription.options()).toEqual({
     languages: ['en', 'ja'], translateTo: 'zh',
-    words: { terms: ['Sokuji', 'Kizuna'], translations: [['Kizuna', '絆']], background: 'A weekly team meeting.' },
+    words: { terms: ['namdv-trans', 'Kizuna'], translations: [['Kizuna', '絆']], background: 'A weekly team meeting.' },
   });
 
   // Each step shown in its place, none out of order; the waits at the service are long enough to be seen for sure.
@@ -122,8 +122,8 @@ test('a file imports through every step and becomes a record that plays, is foun
 
   expect(await transcription.kept()).toBe(0);
   expect(await transcription.refused()).toEqual([]);
-  expect(sokuji.errors).toEqual([]);
-  await sokuji.close();
+  expect(namdvTrans.errors).toEqual([]);
+  await namdvTrans.close();
   const [record] = readHistory(userData);
   expect(record.state).toBe('closed');
   expect(record.sentences).toBe(2);
@@ -164,8 +164,8 @@ const FORMATS = [
 // second), and playing from its start. (ALAC and AC-3: see the test after this one.)
 test('the common audio and video formats import, each as long as its file, and play from the start', async ({ launchApp }) => {
   test.setTimeout(8 * 60_000);
-  const { sokuji, transcription } = await readyToImport(launchApp);
-  const { page, userData } = sokuji;
+  const { namdvTrans, transcription } = await readyToImport(launchApp);
+  const { page, userData } = namdvTrans;
   const player = page.getByRole('group', { name: 'Recording' });
   for (const { file } of FORMATS) {
     await importFile(page, file);
@@ -183,8 +183,8 @@ test('the common audio and video formats import, each as long as its file, and p
   }
   expect(await transcription.kept()).toBe(0);
   expect(await transcription.refused()).toEqual([]);
-  expect(sokuji.errors).toEqual([]);
-  await sokuji.close();
+  expect(namdvTrans.errors).toEqual([]);
+  await namdvTrans.close();
   const records = storedRecords(userData);
   expect(records).toHaveLength(FORMATS.length);
   records.forEach((record, i) => {
@@ -198,8 +198,8 @@ test('the common audio and video formats import, each as long as its file, and p
 // to, leaves no record or folder, and nothing is sent to the service. (Should either codec be supported one day, it
 // moves to the list above.)
 test('a file whose sound the app cannot decode is refused, says what to convert it to, and leaves nothing', async ({ launchApp }) => {
-  const { sokuji, transcription } = await readyToImport(launchApp);
-  const { page, userData } = sokuji;
+  const { namdvTrans, transcription } = await readyToImport(launchApp);
+  const { page, userData } = namdvTrans;
   const failure = page.locator('.history-file__line[role="alert"]');
   for (const file of ['sample-alac.m4a', 'sample-ac3-5.1.mp4']) {
     await importFile(page, file);
@@ -209,16 +209,16 @@ test('a file whose sound the app cannot decode is refused, says what to convert 
     await expect(page.locator('.history-list [data-record]'), file).toHaveCount(0);
   }
   expect(await transcription.asked()).toEqual([]);
-  expect(sokuji.errors).toEqual([]);
-  await sokuji.close();
+  expect(namdvTrans.errors).toEqual([]);
+  await namdvTrans.close();
   expect(recordFolders(userData)).toEqual([]);
 });
 
 // An import goes on while the user is elsewhere in the app; back in History its progress is still shown, and it ends
 // there: the list shows the record transcribed without History being opened again.
 test('an import goes on away from History, and its progress shows on coming back', async ({ launchApp }) => {
-  const { sokuji, transcription } = await readyToImport(launchApp);
-  const { page } = sokuji;
+  const { namdvTrans, transcription } = await readyToImport(launchApp);
+  const { page } = namdvTrans;
   await transcription.answerWith({ hold: true });
   await importFile(page, 'sample.wav');
   const transcribing = page.getByText(/^Importing “sample\.wav”: Soniox is transcribing$/);
@@ -236,14 +236,14 @@ test('an import goes on away from History, and its progress shows on coming back
   await expect(page.locator('.history-list [data-record]').first().locator('.history-tag', { hasText: 'Transcript' })).toBeVisible();
   await page.locator('.history-list [data-record]').first().locator('.history-row__open').click();
   await expect(page.locator('.record-page__transcript').getByText('This is the first sentence of the imported file.')).toBeVisible();
-  expect(sokuji.errors).toEqual([]);
+  expect(namdvTrans.errors).toEqual([]);
 });
 
 // A record transcribed again keeps its earlier transcript: the new one is shown, the old one can be chosen, and a
 // speaker renamed in the old one is not renamed in the new one.
 test('a record transcribed again shows the new transcript, keeps the old one, and carries no name across', async ({ launchApp }) => {
-  const { sokuji, transcription } = await readyToImport(launchApp);
-  const { page } = sokuji;
+  const { namdvTrans, transcription } = await readyToImport(launchApp);
+  const { page } = namdvTrans;
   await importFile(page, 'sample.wav', { translateTo: 'zh' });
   await importEnded(page);
   await page.locator('.history-list [data-record]').first().locator('.history-row__open').click();
@@ -278,7 +278,7 @@ test('a record transcribed again shows the new transcript, keeps the old one, an
   await expect(transcript.getByText('This is the first sentence of the imported file.')).toBeVisible();
   await expect(transcript.locator('.record-row__speaker').first()).toHaveText('Mina');
   expect(await transcription.kept()).toBe(0);
-  expect(sokuji.errors).toEqual([]);
+  expect(namdvTrans.errors).toEqual([]);
 });
 
 /** A WAV long enough that reading and saving it take a while: a tone, so that it is not silence. */
@@ -301,8 +301,8 @@ function longWav(dir: string, minutes: number) {
 // nothing, and History's folders and records match.
 test('a cancelled or failed import leaves nothing behind but a recording it says it kept', async ({ launchApp }, testInfo) => {
   test.setTimeout(4 * 60_000);
-  const { sokuji, transcription } = await readyToImport(launchApp);
-  const { page, userData } = sokuji;
+  const { namdvTrans, transcription } = await readyToImport(launchApp);
+  const { page, userData } = namdvTrans;
   const cancel = page.locator('.history-file__line[role="status"]').getByRole('button', { name: 'Cancel' });
   const failure = page.locator('.history-file__line[role="alert"]');
 
@@ -334,7 +334,7 @@ test('a cancelled or failed import leaves nothing behind but a recording it says
 
   await expect.poll(() => transcription.kept(), { timeout: 30_000 }).toBe(0);
   expect(await transcription.refused()).toEqual([]);
-  await sokuji.close();
+  await namdvTrans.close();
   const records = storedRecords(userData);
   expect(records.map((r) => [r.title, r.transcripts])).toEqual([['sample', 0], ['sample', 0]]);
   for (const r of records) expect(r.recordingMs).toBeGreaterThan(2_000);
@@ -344,12 +344,12 @@ test('a cancelled or failed import leaves nothing behind but a recording it says
 // Only a transcription service that transcribes files can import one: with any other, the import says so and
 // cannot start. (When another service gains file transcription, this is where it shows.)
 test('with a transcription service that does not transcribe files, an import cannot start and says why', async ({ launchApp }) => {
-  const sokuji = await launchApp({ seed: { storage: baseStorage('fake') } });
-  const { page } = sokuji;
+  const namdvTrans = await launchApp({ seed: { storage: baseStorage('fake') } });
+  const { page } = namdvTrans;
   await page.getByRole('button', { name: 'History', exact: true }).click();
   await page.locator('input[type="file"][accept="audio/*,video/*"]').setInputFiles(path.join(FIXTURES, 'sample.wav'));
   const panel = page.getByRole('dialog', { name: 'Import “sample.wav”' });
   await expect(panel).toContainText('Files are transcribed only by Soniox. Choose it for transcription in the line-up.');
   await expect(panel.getByRole('button', { name: 'Start' })).toBeDisabled();
-  expect(sokuji.errors).toEqual([]);
+  expect(namdvTrans.errors).toEqual([]);
 });

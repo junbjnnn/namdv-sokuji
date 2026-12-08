@@ -1656,9 +1656,9 @@ Before (lines 1669-1680, in `disconnectConversation`):
           await participantClient.disconnect();
           participantClient.reset();
           participantClientRef.current = null;
-          console.info('[Sokuji] [MainPanel] Disconnected participant client');
+          console.info('[namdv-trans] [MainPanel] Disconnected participant client');
         } catch (error) {
-          console.warn('[Sokuji] [MainPanel] Error disconnecting participant client:', error);
+          console.warn('[namdv-trans] [MainPanel] Error disconnecting participant client:', error);
         }
       }
 ```
@@ -1671,9 +1671,9 @@ After (append the new block directly beneath it):
           await participantClient.disconnect();
           participantClient.reset();
           participantClientRef.current = null;
-          console.info('[Sokuji] [MainPanel] Disconnected participant client');
+          console.info('[namdv-trans] [MainPanel] Disconnected participant client');
         } catch (error) {
-          console.warn('[Sokuji] [MainPanel] Error disconnecting participant client:', error);
+          console.warn('[namdv-trans] [MainPanel] Error disconnecting participant client:', error);
         }
       }
 
@@ -3332,11 +3332,11 @@ Find lines 2215–2242:
             // Create and connect with participant session config
             const participantSessionConfig = createParticipantSessionConfig();
             if (!participantSessionConfig) {
-              console.info('[Sokuji] [MainPanel] Participant skipped — no suitable models');
+              console.info('[namdv-trans] [MainPanel] Participant skipped — no suitable models');
               participantClientRef.current = null;
             } else {
               await participantClient.connect(participantSessionConfig);
-              console.info(`[Sokuji] [MainPanel] Participant audio client connected (${captureMode}, text-only, swapped languages, semantic VAD)`);
+              console.info(`[namdv-trans] [MainPanel] Participant audio client connected (${captureMode}, text-only, swapped languages, semantic VAD)`);
 ```
 
 and replace with:
@@ -3381,7 +3381,7 @@ and replace with:
               // lease is never waiting on it and releases on the speaker alone.
               // Its minted key is simply abandoned — single_use with a short
               // start window, so it lapses on its own.
-              console.info('[Sokuji] [MainPanel] Participant skipped — no suitable models');
+              console.info('[namdv-trans] [MainPanel] Participant skipped — no suitable models');
               participantClientRef.current = null;
             } else {
               const startedRole = managedWiring?.participantRole ?? null;
@@ -3395,7 +3395,7 @@ and replace with:
                   ? () => managedSonioxSessionRef.current?.markStarted(startedRole)
                   : undefined,
               });
-              console.info(`[Sokuji] [MainPanel] Participant audio client connected (${captureMode}, text-only, swapped languages, semantic VAD)`);
+              console.info(`[namdv-trans] [MainPanel] Participant audio client connected (${captureMode}, text-only, swapped languages, semantic VAD)`);
 ```
 
 Then add the same "never connects" note to the other two non-fatal paths, whose behaviour is
@@ -3473,9 +3473,9 @@ Find lines 1646–1680 in `disconnectConversation`:
           await participantClient.disconnect();
           participantClient.reset();
           participantClientRef.current = null;
-          console.info('[Sokuji] [MainPanel] Disconnected participant client');
+          console.info('[namdv-trans] [MainPanel] Disconnected participant client');
         } catch (error) {
-          console.warn('[Sokuji] [MainPanel] Error disconnecting participant client:', error);
+          console.warn('[namdv-trans] [MainPanel] Error disconnecting participant client:', error);
         }
       }
 ```
@@ -3518,9 +3518,9 @@ and replace with:
             await participantClient.disconnect();
             participantClient.reset();
             participantClientRef.current = null;
-            console.info('[Sokuji] [MainPanel] Disconnected participant client');
+            console.info('[namdv-trans] [MainPanel] Disconnected participant client');
           } catch (error) {
-            console.warn('[Sokuji] [MainPanel] Error disconnecting participant client:', error);
+            console.warn('[namdv-trans] [MainPanel] Error disconnecting participant client:', error);
           }
         },
         afterBothLegs: () => {
@@ -6542,7 +6542,7 @@ export function buildChannelTelemetryHandlers(
   return {
     onError: (event: ClientErrorEvent) => {
       const message = clientErrorMessage(event);
-      console.error(`[Sokuji] [MainPanel] [${channel}]`, event);
+      console.error(`[namdv-trans] [MainPanel] [${channel}]`, event);
       ports.addRealtimeEvent(
         { type: 'session.error', data: { message, event } },
         'client',
@@ -6556,7 +6556,7 @@ export function buildChannelTelemetryHandlers(
     },
 
     onReconnecting: () => {
-      console.info(`[Sokuji] [MainPanel] [${channel}] session reconnecting...`);
+      console.info(`[namdv-trans] [MainPanel] [${channel}] session reconnecting...`);
       apply(channelReconnecting(ports.readReconnecting(), channel));
       ports.addRealtimeEvent(
         { type: 'session.reconnecting', data: { timestamp: Date.now() } },
@@ -6567,7 +6567,7 @@ export function buildChannelTelemetryHandlers(
     },
 
     onReconnected: () => {
-      console.info(`[Sokuji] [MainPanel] [${channel}] session reconnected successfully`);
+      console.info(`[namdv-trans] [MainPanel] [${channel}] session reconnected successfully`);
       apply(channelReconnected(ports.readReconnecting(), channel));
       ports.addRealtimeEvent(
         { type: 'session.reconnected', data: { timestamp: Date.now() } },
@@ -6670,7 +6670,7 @@ with:
 
 ```ts
       onError: (event: any) => {
-        console.error('[Sokuji] [MainPanel]', event);
+        console.error('[namdv-trans] [MainPanel]', event);
 
         // Surface error to LogsPanel so users can see it
         const errorMessage = event.message || event.error || 'Unknown error';
@@ -6698,7 +6698,7 @@ with:
         trackEvent('api_error', buildApiErrorProps(event, provider || Provider.OPENAI));
       },
       onReconnecting: () => {
-        console.info('[Sokuji] [MainPanel] Session reconnecting...');
+        console.info('[namdv-trans] [MainPanel] Session reconnecting...');
         setIsReconnecting(true);
         addRealtimeEvent(
           { type: 'session.reconnecting', data: { timestamp: Date.now() } },
@@ -6707,7 +6707,7 @@ with:
         );
       },
       onReconnected: () => {
-        console.info('[Sokuji] [MainPanel] Session reconnected successfully');
+        console.info('[namdv-trans] [MainPanel] Session reconnected successfully');
         setIsReconnecting(false);
         addRealtimeEvent(
           { type: 'session.reconnected', data: { timestamp: Date.now() } },

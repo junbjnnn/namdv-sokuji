@@ -280,7 +280,7 @@ PCS-47 lowercases its input, so its cased and lowercased columns are the same ru
 
 ## Production language mix and model selection
 
-**Source.** PostHog (project `sokuji`), production only, 2026-06-01 → 2026-09-14.
+**Source.** PostHog (project `namdv-trans`), production only, 2026-06-01 → 2026-09-14.
 - **Languages and channels:** from `translation_session_start`. `channels` was recorded from
   2026-05-23 and fills essentially every session from June on.
 - **Minutes:** from `translation_session_end.duration`, joined on `session_id` and capped at 180

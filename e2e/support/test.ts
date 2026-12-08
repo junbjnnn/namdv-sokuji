@@ -1,5 +1,5 @@
 import { test as base } from '@playwright/test';
-import { launch, removeUserData, type Sokuji } from './app';
+import { launch, removeUserData, type NamdvTrans } from './app';
 
 type Launch = typeof launch;
 
@@ -10,14 +10,14 @@ type Launch = typeof launch;
  */
 export const test = base.extend<{ launchApp: Launch }>({
   launchApp: async ({}, use, testInfo) => {
-    const started: Sokuji[] = [];
+    const started: NamdvTrans[] = [];
     await use(async (options) => {
-      const sokuji = await launch(options);
-      started.push(sokuji);
-      return sokuji;
+      const namdvTrans = await launch(options);
+      started.push(namdvTrans);
+      return namdvTrans;
     });
-    for (const sokuji of started) await sokuji.kill();
-    if (testInfo.status === testInfo.expectedStatus) for (const sokuji of started) removeUserData(sokuji.userData);
+    for (const namdvTrans of started) await namdvTrans.kill();
+    if (testInfo.status === testInfo.expectedStatus) for (const namdvTrans of started) removeUserData(namdvTrans.userData);
   },
 });
 

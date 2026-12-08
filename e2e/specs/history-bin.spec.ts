@@ -27,8 +27,8 @@ const rows = (page: Page) => page.locator('.history-list [data-record]');
 // Records go to the bin from Select, come back from it, and are deleted for good from it; a session still running
 // cannot be selected; the bin says how long it keeps records, and deleting for good says it cannot be undone.
 test('records go to the bin and back, are deleted for good, and a running session cannot be binned', async ({ launchApp }) => {
-  const sokuji = await launchApp({ seed: { storage: baseStorage('fake') } });
-  const { page, userData } = sokuji;
+  const namdvTrans = await launchApp({ seed: { storage: baseStorage('fake') } });
+  const { page, userData } = namdvTrans;
   await recordASession(page);
   await recordASession(page);
   // A third session, still running while History is open.
@@ -85,8 +85,8 @@ test('records go to the bin and back, are deleted for good, and a running sessio
   await page.getByRole('button', { name: 'Back to the session' }).click();
   await mainAction(page).click();
   await expect(mainAction(page)).toBeEnabled({ timeout: 30_000 });
-  expect(sokuji.errors).toEqual([]);
-  await sokuji.close();
+  expect(namdvTrans.errors).toEqual([]);
+  await namdvTrans.close();
   const stored = readHistory(userData);
   expect(stored).toHaveLength(1);
   expect(stored[0].state).toBe('closed');

@@ -14,7 +14,7 @@ import { create, type StoreApi, type UseBoundStore } from 'zustand';
 import type { CaptureSourceInfo } from '../lib/screen/desktopFrames';
 import type { Sampler, SamplerState } from '../lib/screen/sampler';
 
-/** What the picker answers: a window or screen from Sokuji's list, or the portal's button (the desktop's own chooser decides at Start). */
+/** What the picker answers: a window or screen from namdv-trans's list, or the portal's button (the desktop's own chooser decides at Start). */
 export type PickedSource = { kind: 'desktop'; source: CaptureSourceInfo } | { kind: 'portal' };
 /** Why the picker is shown at Start: the area picked yielded no frame, or the window held is gone (its capture would not open). */
 export type PickReason = 'nothingVisible' | 'gone';

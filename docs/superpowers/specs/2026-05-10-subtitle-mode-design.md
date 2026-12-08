@@ -6,7 +6,7 @@
 
 ## Context
 
-Discussion #118 asks for a "subtitle mode" similar to the floating subtitle bar in iFlytek Tingjian — a compact, always-on-top translucent window that shows the live bilingual translation while the user is on a video call or watching a video. Today Sokuji renders translations only in the main window; if the user wants the translation visible while doing something else, they have to keep the whole 1200×800 main window in the foreground.
+Discussion #118 asks for a "subtitle mode" similar to the floating subtitle bar in iFlytek Tingjian — a compact, always-on-top translucent window that shows the live bilingual translation while the user is on a video call or watching a video. Today namdv-trans renders translations only in the main window; if the user wants the translation visible while doing something else, they have to keep the whole 1200×800 main window in the foreground.
 
 The intended outcome is a dedicated subtitle surface that:
 
@@ -42,13 +42,13 @@ Three-segment bar across the top of the window. The whole bar is a drag region; 
 ```
 ┌── -webkit-app-region: drag ────────────────────────────────────────────────┐
 │ Left              │ Center                  │ Right                        │
-│ [S] sokuji  ___   │  00:00:08   ZH → EN     │ [Spk DM][Ptp DM][A-][A+]     │
+│ [S] namdv-trans  ___   │  00:00:08   ZH → EN     │ [Spk DM][Ptp DM][A-][A+]     │
 │ logo  quota slot  │  timer      lang pair   │ [compact][Export][Clear]     │
 │                   │                         │ │ ⚙ 📌 🔒 ✕                  │
 └────────────────────────────────────────────────────────────────────────────┘
 ```
 
-- **Left**: small Sokuji logo (14–16 px). Quota slot is a stable empty `<div className="subtitle-bar__quota">` — content rendered when the backend exposes a quota signal.
+- **Left**: small namdv-trans logo (14–16 px). Quota slot is a stable empty `<div className="subtitle-bar__quota">` — content rendered when the backend exposes a quota signal.
 - **Center**: session timer (monospace `HH:MM:SS`, derived from `sessionStore` start time) and the language pair as ISO short codes (`ZH → EN`). Read-only.
 - **Right**: in left-to-right order:
   - `DisplayModeButton scope="speaker"` (always shown when toolbar shown)
@@ -78,7 +78,7 @@ The subtitle area renders the same `combinedItems` from `sessionStore` that the 
 
 ### Settings popover (⚙)
 
-Floating UI popover anchored to the ⚙ button (reuses Sokuji's existing `Tooltip` patterns built on `@floating-ui/react`).
+Floating UI popover anchored to the ⚙ button (reuses namdv-trans's existing `Tooltip` patterns built on `@floating-ui/react`).
 
 | Field | Control | Persisted key |
 |---|---|---|
@@ -337,7 +337,7 @@ A `manual-test.md` next to this design lists ~30 cases across entering, interact
 
 ### Out of scope for v1
 
-- Spectron / `@vscode/test-electron` integration tests — Sokuji has no Electron e2e baseline; not worth adding for one feature.
+- Spectron / `@vscode/test-electron` integration tests — namdv-trans has no Electron e2e baseline; not worth adding for one feature.
 - Visual regression — too platform-dependent for screenshot diffs to be useful here.
 
 ## Critical Files

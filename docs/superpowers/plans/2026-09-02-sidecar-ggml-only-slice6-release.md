@@ -46,7 +46,7 @@ hollow-bundle finding, version plumbing, blockers) + the memory decisions of 202
   `prerelease: true` — electron-updater's "latest" is never affected.
 - Worktree Bash guard: runner scripts under `/home/jiangzhuo/.claude/jobs/387091ff/tmp/`;
   explicit-pathspec commits; never `git stash`; never push from a task.
-- Fleet (memory `sokuji-test-fleet`): GB10 local (Vulkan, glibc 2.39); Ubuntu 22.04 at
+- Fleet (memory `namdv-trans-test-fleet`): GB10 local (Vulkan, glibc 2.39); Ubuntu 22.04 at
   `jiangzhuo@192.168.1.13` (dual-boot — ask jiangzhuo to boot the right OS); Windows at
   `jiang@192.168.1.13`; Mac mini M4 at `192.168.1.15`.
 

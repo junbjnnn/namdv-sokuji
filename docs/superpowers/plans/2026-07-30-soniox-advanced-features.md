@@ -55,8 +55,8 @@ import { SonioxSessionConfig } from '../interfaces/IClient';
 
 describe('parseVocabularyTerms', () => {
   it('splits lines, trims, drops empties and dedupes', () => {
-    expect(parseVocabularyTerms('  Kizuna AI \n\nSokuji\r\nSokuji\n   \nPipeWire'))
-      .toEqual(['Kizuna AI', 'Sokuji', 'PipeWire']);
+    expect(parseVocabularyTerms('  Kizuna AI \n\nnamdv-trans\r\nnamdv-trans\n   \nPipeWire'))
+      .toEqual(['Kizuna AI', 'namdv-trans', 'PipeWire']);
   });
 
   it('returns [] for empty input', () => {
@@ -99,17 +99,17 @@ describe('SonioxProviderConfig.buildSessionConfig', () => {
 
   it('parses vocabulary strings into a structured context', () => {
     const cfg = build({
-      vocabularyTerms: 'Sokuji\nKizuna AI',
+      vocabularyTerms: 'namdv-trans\nKizuna AI',
       vocabularyTranslations: 'Kizuna AI=絆愛',
     });
     expect(cfg.context).toEqual({
-      terms: ['Sokuji', 'Kizuna AI'],
+      terms: ['namdv-trans', 'Kizuna AI'],
       translationTerms: [{ source: 'Kizuna AI', target: '絆愛' }],
     });
   });
 
   it('omits the empty half of the context', () => {
-    expect(build({ vocabularyTerms: 'Sokuji' }).context).toEqual({ terms: ['Sokuji'] });
+    expect(build({ vocabularyTerms: 'namdv-trans' }).context).toEqual({ terms: ['namdv-trans'] });
     expect(build({ vocabularyTranslations: 'a=b' }).context)
       .toEqual({ translationTerms: [{ source: 'a', target: 'b' }] });
   });
@@ -332,7 +332,7 @@ Append inside the existing `describe('SonioxSttStream', ...)` block in `src/serv
     const { ws } = await openStream({
       ...CONFIG,
       context: {
-        terms: ['Sokuji'],
+        terms: ['namdv-trans'],
         translation_terms: [{ source: 'Kizuna AI', target: '絆愛' }],
       },
       endpointSensitivity: -0.5,
@@ -340,7 +340,7 @@ Append inside the existing `describe('SonioxSttStream', ...)` block in `src/serv
     });
     const first = JSON.parse(ws.sent[0] as string);
     expect(first.context).toEqual({
-      terms: ['Sokuji'],
+      terms: ['namdv-trans'],
       translation_terms: [{ source: 'Kizuna AI', target: '絆愛' }],
     });
     expect(first.endpoint_sensitivity).toBe(-0.5);
@@ -521,7 +521,7 @@ describe('SonioxClient advanced-feature passthrough (#342)', () => {
   it('maps session-config context to the wire shape and forwards endpoint tuning', async () => {
     const { stt } = await connectedClient({
       context: {
-        terms: ['Sokuji'],
+        terms: ['namdv-trans'],
         translationTerms: [{ source: 'Kizuna AI', target: '絆愛' }],
       },
       endpointSensitivity: 0.5,
@@ -529,7 +529,7 @@ describe('SonioxClient advanced-feature passthrough (#342)', () => {
     });
     expect(stt.config).toMatchObject({
       context: {
-        terms: ['Sokuji'],
+        terms: ['namdv-trans'],
         translation_terms: [{ source: 'Kizuna AI', target: '絆愛' }],
       },
       endpointSensitivity: 0.5,
@@ -710,8 +710,8 @@ describe('ProviderSpecificSettings — Soniox advanced settings wiring (#342)', 
     const { container } = mount();
     const el = container.querySelector('#soniox-vocabulary-terms') as HTMLTextAreaElement;
     expect(el.getAttribute('maxlength')).toBe('4000');
-    fireEvent.change(el, { target: { value: 'Sokuji\nKizuna AI' } });
-    expect(useSettingsStore.getState().soniox.vocabularyTerms).toBe('Sokuji\nKizuna AI');
+    fireEvent.change(el, { target: { value: 'namdv-trans\nKizuna AI' } });
+    expect(useSettingsStore.getState().soniox.vocabularyTerms).toBe('namdv-trans\nKizuna AI');
   });
 
   it('writes the translations textarea to soniox.vocabularyTranslations and caps it at 4000 chars', () => {

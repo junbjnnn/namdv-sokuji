@@ -17,6 +17,12 @@ describe('manifest stays consistent with the platform registry', () => {
     expect([...war!.matches].sort()).toEqual(deriveSubtitleWebAccessibleMatches().sort());
   });
 
+  it("CSP and optional hosts let the translation reach the user's own LLM API (any https host, a local server)", () => {
+    const origins = manifest.content_security_policy.extension_pages.split(/[ ;]+/);
+    expect(origins).toEqual(expect.arrayContaining(['https:', 'http://localhost:*', 'http://127.0.0.1:*']));
+    expect((manifest as any).optional_host_permissions).toEqual(expect.arrayContaining(['https://*/*', 'http://*/*']));
+  });
+
   it('CSP connect-src allows the Soniox TTS REST host', () => {
     // Without this the preview call is blocked in the extension while working
     // fine in Electron — a silent, platform-specific failure that local

@@ -47,7 +47,6 @@ describe('the OpenAI Translate definition', () => {
       kind: 'own-key',
       platforms: ['electron', 'extension', 'web'],
       icon: OpenAIIcon,
-      guideUrl: 'https://sokuji.kizuna.ai/docs/tutorials/openai-setup',
       settings: { key: 'openaiTranslate', defaults: TRANSLATE_DEFAULTS, migrate: migrateTranslateSettings },
       Settings: TranslateSettingsView,
       credentials: translateCredentials,

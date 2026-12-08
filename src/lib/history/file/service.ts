@@ -2,7 +2,7 @@
 //
 // Which service transcribes a file: the line-up's recognition stage (owner, 2026-11-16), through what its provider
 // declares it needs (`Provider.fileRecognition`): the service that runs the job, the user's own key, its region; or,
-// for Kizuna AI's Soniox, the Kizuna AI service, reached with the sign-in.
+// for Cloud AI's Soniox, the Cloud AI service, reached with the sign-in.
 import type { FileRecognitionSpec } from '../../provider/types';
 import { getProvider } from '../../../providers/registry';
 import { currentAuth } from '../../../app/currentAuth';
@@ -26,7 +26,7 @@ export interface HostedAccess {
 }
 
 /**
- * A provider's file recognition, with how to reach it: with the user's own key, nothing more; through Kizuna AI's
+ * A provider's file recognition, with how to reach it: with the user's own key, nothing more; through Cloud AI's
  * service (`hosted`), always with its `access`.
  */
 export type FileRecognitionService =
@@ -45,7 +45,7 @@ export async function fileRecognitionFromStores(): Promise<FileRecognitionServic
   if (!useProviderStore.getState().entries[id]) await useProviderStore.getState().load(provider);
   const entry = useProviderStore.getState().entries[id];
   if (!entry) {
-    // Kizuna AI's twin holds no key: its settings not there is a lookup that failed (the page says the service could
+    // Cloud AI's twin holds no key: its settings not there is a lookup that failed (the page says the service could
     // not be checked), never a key not filled in.
     if (provider.kind === 'managed') throw new Error(`The settings of ${id} could not be loaded`);
     return { missing: 'no-key' };
@@ -56,7 +56,7 @@ export async function fileRecognitionFromStores(): Promise<FileRecognitionServic
   const words: SessionWords = { entries, background };
   const spec = (provider.fileRecognition as (s: unknown, k: unknown, w: SessionWords) => FileRecognitionSpec | { missing: 'no-key' })(entry.settings, entry.credentials, words);
   if ('missing' in spec || !('hosted' in spec)) return spec;
-  // Kizuna AI's service takes the sign-in for a key, and charges the payer hosted notes name.
+  // Cloud AI's service takes the sign-in for a key, and charges the payer hosted notes name.
   const auth = currentAuth();
   if (auth?.signedIn !== true) return { missing: 'sign-in' };
   // The payer is this account's. Another account signed in before a later track would send its own token with this

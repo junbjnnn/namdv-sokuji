@@ -34,7 +34,7 @@ function keptNotes(userData: string): string[] {
 // Live notes are written during a session and are not kept: after Stop the panel still shows them, says they are not
 // kept and offers the record in History; the record, on its page and in what History keeps, has no trace of them.
 test('live notes are shown during a session and not kept: after Stop the record has no trace of them', async ({ launchApp }) => {
-  const sokuji = await launchApp({
+  const namdvTrans = await launchApp({
     seed: {
       storage: {
         ...baseStorage('fake'),
@@ -44,8 +44,8 @@ test('live notes are shown during a session and not kept: after Stop the record 
       },
     },
   });
-  const { page, userData } = sokuji;
-  const openai = await fakeOpenAi(sokuji);
+  const { page, userData } = namdvTrans;
+  const openai = await fakeOpenAi(namdvTrans);
   openai.answerChat(liveAnswer);
 
   await expect(mainAction(page)).toBeEnabled({ timeout: 30_000 });
@@ -71,7 +71,7 @@ test('live notes are shown during a session and not kept: after Stop the record 
   await expect(record.getByText('There is too little in this record to write notes from.')).toBeVisible();
   for (const word of ['Live notes title', 'Live topic', 'Live point']) await expect(record.getByText(word)).toHaveCount(0);
   expect(openai.failures).toEqual([]);
-  expect(sokuji.errors).toEqual([]);
-  await sokuji.close();
+  expect(namdvTrans.errors).toEqual([]);
+  await namdvTrans.close();
   expect(keptNotes(userData)).toEqual([]);
 });

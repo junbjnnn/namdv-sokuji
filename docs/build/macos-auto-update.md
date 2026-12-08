@@ -1,4 +1,4 @@
-# macOS Auto-Update for Sokuji: Feasibility Research
+# macOS Auto-Update for namdv-trans: Feasibility Research
 
 Research date: 2026-08-24, against `v0.38.0` (`9d81aeca`). All claims below are
 sourced from primary sources (official docs, first-party source code, or this
@@ -71,12 +71,12 @@ What the money does and does not buy:
 
 | Piece | State |
 |---|---|
-| macOS artifact | `Sokuji-<v>-arm64.pkg` / `-x64.pkg` only (~132–139 MB each) |
+| macOS artifact | `namdv-trans-<v>-arm64.pkg` / `-x64.pkg` only (~132–139 MB each) |
 | Signing | ad-hoc only — `scripts/electron-builder-fuses.js` runs `codesign --force --deep --sign -`; `package.json` sets `mac.identity: null`; CI sets `CSC_IDENTITY_AUTO_DISCOVERY: false` |
 | Notarization | none |
 | `latest-mac.yml` | hand-generated in CI (the PKG target does not emit one) and lists the two PKGs |
 | Update path | `electron/update-manager.js:99-113` sets `supportsAutoUpdate: false` on darwin and hands the renderer a `pkgUrl`; `:194-196` refuses `update-download` outright |
-| User steps per release | download in browser → `sudo xattr -d com.apple.quarantine ~/Downloads/Sokuji-*.pkg` → run installer → probably re-grant microphone permission (failure mode 13) |
+| User steps per release | download in browser → `sudo xattr -d com.apple.quarantine ~/Downloads/namdv-trans-*.pkg` → run installer → probably re-grant microphone permission (failure mode 13) |
 
 Linux AppImage already does true in-app auto-update and Windows already downloads
 the installer in-app and launches it. macOS is the only platform left fully manual.
@@ -167,7 +167,7 @@ Electron binary — not overridable from JS:
 - Consequences by signing state:
   - **Unsigned app**: `SecCodeCopyDesignatedRequirement` fails → updater
     disabled/throws at startup.
-  - **Ad-hoc-signed app** (what Sokuji CI produces today): init succeeds, but
+  - **Ad-hoc-signed app** (what namdv-trans CI produces today): init succeeds, but
     the update can never verify — see §5.1.
   - **Developer ID-signed app**: works, because Apple's policy engine
     deliberately makes new versions of the same signed program satisfy the old
@@ -182,7 +182,7 @@ Electron binary — not overridable from JS:
   `removexattr(path, "com.apple.quarantine", XATTR_NOFOLLOW)`).
   — https://github.com/Squirrel/Squirrel.Mac/blob/master/Squirrel/SQRLInstaller.m
 
-### 1.4 `electron-updater`'s `MacUpdater` (the stack Sokuji already ships)
+### 1.4 `electron-updater`'s `MacUpdater` (the stack namdv-trans already ships)
 
 From the installed source
 (`node_modules/electron-updater/out/MacUpdater.js`, v6.8.3; upstream:
@@ -190,9 +190,9 @@ https://github.com/electron-userland/electron-builder/blob/master/packages/elect
 
 - It selects the **ZIP** asset from the update info:
   `findFile(files, "zip", ["pkg", "dmg"])`; if none exists it throws
-  `ERR_UPDATER_ZIP_FILE_NOT_FOUND` ("ZIP file not provided"). **Sokuji's
+  `ERR_UPDATER_ZIP_FILE_NOT_FOUND` ("ZIP file not provided"). **namdv-trans's
   current mac releases publish only `.pkg` files (v0.38.0 assets:
-  `latest-mac.yml`, `Sokuji-0.38.0-{arm64,x64}.pkg`), so even a signed build
+  `latest-mac.yml`, `namdv-trans-0.38.0-{arm64,x64}.pkg`), so even a signed build
   would fail here until a zip target is added.**
 - It downloads the ZIP itself (supports **differential download** against a
   cached `update.zip` from the previous update), then spins up an
@@ -226,7 +226,7 @@ https://github.com/electron-userland/electron-builder/blob/master/packages/elect
   `latest-mac.yml` + assets from public release URLs
   (https://github.com/electron-userland/electron-builder/blob/master/packages/electron-updater/src/providers/GitHubProvider.ts;
   confirmed in local `out/providers/GitHubProvider.js`). A token (`GH_TOKEN`)
-  is only needed for private repos. Sokuji's update *check* already works this
+  is only needed for private repos. namdv-trans's update *check* already works this
   way today on all platforms.
 
 ---
@@ -276,7 +276,7 @@ https://github.com/electron-userland/electron-builder/blob/master/packages/elect
   (electron-builder's `mac.notarize: true` automates sign → notarize → staple;
   see §4.)
 
-### 2.3 Hardened Runtime and entitlements Sokuji needs
+### 2.3 Hardened Runtime and entitlements namdv-trans needs
 
 - "To upload a macOS app to be notarized, you must enable the Hardened Runtime
   capability." — https://developer.apple.com/documentation/security/hardened-runtime
@@ -304,13 +304,13 @@ https://github.com/electron-userland/electron-builder/blob/master/packages/elect
   audio-input entitlement (verified on the release zip: `flags=0x10000(runtime)`,
   three entitlements), and from Finder the microphone was denied with no prompt
   at all — #458. From a terminal it worked, because TCC attributes the request
-  to the already-granted Terminal. Sokuji now ships
+  to the already-granted Terminal. namdv-trans now ships
   `electron/entitlements.mac.plist` (the three template entitlements plus
   `device.audio-input`) for app and helpers alike, pinned by
   `electron/macos-entitlements.consistency.test.js` and verified on the signed
   artifact in `build.yml`.
 - TCC prompt text: microphone access also needs `NSMicrophoneUsageDescription`
-  in `Info.plist`. Sokuji's Forge/electron-builder configs do not set one
+  in `Info.plist`. namdv-trans's Forge/electron-builder configs do not set one
   (`grep NSMicrophoneUsageDescription` finds nothing in `forge.config.js` /
   `package.json`), so it currently rides on Electron's default plist strings —
   worth setting an app-specific string via `extendInfo` when touching signing.
@@ -328,7 +328,7 @@ https://github.com/electron-userland/electron-builder/blob/master/packages/elect
   Boolean value indicating whether the files this app creates are quarantined
   by default."
   — https://developer.apple.com/documentation/bundleresources/information-property-list/lsfilequarantineenabled
-- The dialogs users see today for Sokuji's unsigned/ad-hoc PKG and app are
+- The dialogs users see today for namdv-trans's unsigned/ad-hoc PKG and app are
   documented by Apple: the "app developer cannot be verified" alert ("in macOS
   Catalina and later — the app hasn't been notarized by Apple, macOS can't
   verify that the app is free of malware"), and the "damaged" alert when
@@ -347,7 +347,7 @@ https://github.com/electron-userland/electron-builder/blob/master/packages/elect
   Security guide phrases it as "When necessary, Gatekeeper opens apps from
   randomized, read-only locations." A translocated app cannot update itself in
   place (its bundle path is a read-only mount). Mitigation per TN2206: ship an
-  installer or have users drag the app to `/Applications`. Sokuji's PKG
+  installer or have users drag the app to `/Applications`. namdv-trans's PKG
   installs to `/Applications` with `isRelocatable: false` (package.json →
   `build.pkg`), which avoids translocation; a future DMG flow must tell users
   to drag to Applications. There is no entitlement that controls translocation
@@ -475,7 +475,7 @@ inference (failure mode 13).
 
 - Apple's guidance says **"Do not ship apps signed by self-signed
   certificates."** The stated reason is that it proves nothing about authorship
-  to the user — which costs Sokuji nothing here, because without notarization
+  to the user — which costs namdv-trans nothing here, because without notarization
   the app already proves nothing to Gatekeeper either. This is a real
   "against Apple's advice" call, made with eyes open, not a loophole: nothing
   is hidden from the user and Gatekeeper still behaves exactly as before.
@@ -518,14 +518,14 @@ nothing and silently skip signing. Two ways round it:
   interaction was possible"). Trust does not change the DR. **Verified with the
   real project certificate on 2026-08-28**: an electron-builder-shaped temp
   keychain showed "0 valid identities found" before the trust step and
-  `92E86A47B9D0179E060C7E7CEA61B8F9D4F3C350 "Sokuji Code Signing"` after it.
+  `92E86A47B9D0179E060C7E7CEA61B8F9D4F3C350 "namdv-trans Code Signing"` after it.
   `scripts/../verify-trust.sh` (kept out of the repo; it takes the private key's
   password) reproduces this.
 
   **Pin `mac.identity` by name.** Without a qualifier, `_findIdentity`'s
   "find non-Apple certificate" fallback takes *any* non-Apple certificate in the
   keychain — the verification machine already had an unrelated
-  "Sokuji Development Certificate" that it would have picked. That build would
+  "namdv-trans Development Certificate" that it would have picked. That build would
   carry a different designated requirement and break the update chain with
   nothing looking wrong.
 - Or sign in the `afterPack` hook, which is what
@@ -568,7 +568,7 @@ password?)", and the misleading message costs an hour. Export with
 | Apple Developer Program (required; only path to Developer ID + notarization) | **USD 99 / year** | https://developer.apple.com/support/compare-memberships/ |
 | Developer ID Application certificate | included in membership (max 5, Account Holder creates) | https://developer.apple.com/help/account/certificates/create-developer-id-certificates/ |
 | Notarization service (`notarytool` submissions) | no per-submission fee documented; included in Developer ID workflow | https://developer.apple.com/documentation/security/notarizing-macos-software-before-distribution |
-| CI macOS runners | already in use and **free**: "Use of the standard GitHub-hosted runners is free and unlimited on public repositories." Sokuji already builds on `macos-26` (arm64) and `macos-15-intel` (x64) — see `.github/workflows/build.yml` | https://docs.github.com/en/actions/reference/runners/github-hosted-runners |
+| CI macOS runners | already in use and **free**: "Use of the standard GitHub-hosted runners is free and unlimited on public repositories." namdv-trans already builds on `macos-26` (arm64) and `macos-15-intel` (x64) — see `.github/workflows/build.yml` | https://docs.github.com/en/actions/reference/runners/github-hosted-runners |
 | Engineering (estimate, not a sourced fact) | ~1–2 days for Option A below: CI secrets + zip target + updater branch change + a release dry-run | — |
 
 Notes on enrollment friction (not a monetary cost): enrolling as an
@@ -716,7 +716,7 @@ Forge's ZIP maker can even emit a Squirrel.Mac `RELEASES.json` manifest for
 static storage via `macUpdateManifestBaseUrl`
 (https://www.electronforge.io/config/makers/zip).
 
-Honest assessment for Sokuji: this replaces a working custom UpdateManager
+Honest assessment for namdv-trans: this replaces a working custom UpdateManager
 (with its per-platform UX, progress events, release notes) with a service that
 still requires exactly the same Apple certificate. It's the right default for
 a fresh app; for this repo it's more churn for no reduction in the actual
@@ -725,7 +725,7 @@ blocker. Rank below Option A.
 ### Option C (no Apple account needed): semi-automatic PKG update — the zero-cost interim
 
 Mirror the existing Windows flow (`_downloadUpdate()` + `shell.openPath()`)
-on darwin: download `Sokuji-<v>-<arch>.pkg` with Node `https` in-app, then
+on darwin: download `namdv-trans-<v>-<arch>.pkg` with Node `https` in-app, then
 launch Installer.app and quit. The user clicks through the installer
 (admin auth). This is *not* silent auto-update, but it removes the
 browser-download step, and — because quarantine on app-created files is
@@ -827,7 +827,7 @@ the browser and Terminal from the update loop without any certificate at all.
    https://github.com/apple-oss-distributions/Security/blob/main/OSX/libsecurity_codesigning/lib/StaticCode.cpp).
    The cdhash changes with every build, so version N+1 can never satisfy the
    DR captured from running version N — Squirrel's verify (§1.3) always fails.
-   Sokuji CI ad-hoc signs today (`scripts/electron-builder-fuses.js`,
+   namdv-trans CI ad-hoc signs today (`scripts/electron-builder-fuses.js`,
    `codesign --sign -`), which is why the in-code comment in
    `electron/update-manager.js` correctly rules auto-update out.
 
@@ -874,7 +874,7 @@ the browser and Terminal from the update loop without any certificate at all.
    names or at minimum keep "arm64" in the arm64 zip name.
 10. **GitHub provider quirks**: version discovery parses the public
     `releases.atom` feed (§1.4) — a draft release is invisible (good), but a
-    pre-release tag can be picked up by `allowPrerelease` logic; Sokuji's
+    pre-release tag can be picked up by `allowPrerelease` logic; namdv-trans's
     single-channel `vX.Y.Z` tagging is compatible as-is.
 11. **Sequoia first-install policy** (§2.4) is a distribution problem
     signing+notarization fixes and nothing else does; it also makes Option C's
@@ -920,14 +920,14 @@ the browser and Terminal from the update loop without any certificate at all.
     that way.
 
     Not a problem: Ventura's App Management protection applies to *notarized*
-    apps, which Sokuji is not, and `NSUpdateSecurityPolicy` exists precisely to
+    apps, which namdv-trans is not, and `NSUpdateSecurityPolicy` exists precisely to
     let same-developer updaters modify a bundle.
 13. **TCC permission thrash — the cost nobody logged.** Apple's guidance is
     explicit: "If your code is unsigned or signed ad hoc […] the system can't
     tell that version N+1 of your code is the same as version N, and thus you'll
     encounter excessive prompts"
     (https://developer.apple.com/forums/thread/730043). With no stable signing
-    identity TCC keys on the code directory hash, and every Sokuji build
+    identity TCC keys on the code directory hash, and every namdv-trans build
     produces a new one — so macOS users re-grant microphone and
     system-audio-recording permission on *every* update today. **Confirmed on
     hardware** (§2.5c): the ad-hoc control arm was prompted again after a
@@ -966,7 +966,7 @@ it has since been run. Two scripts reproduce it:
 | 2 | Can a write-disabled bundle in `/Applications` be renamed? | **PASS** — yes, so `rename(2)`'s CONFORMANCE clause does not bite on APFS here. The root-owned variant still needs a passworded sudo; see the caveat below |
 | 3 | Is the self-signed DR stable, and does build N+1 satisfy build N's DR? | **PASS** — identical DR, `-R` check rc=0, ad-hoc control correctly fails |
 | 4 | Does a non-LaunchServices download carry quarantine? | **PASS** — `Sokuji.app` does not declare `LSFileQuarantineEnabled`; a curl-fetched file has no `com.apple.quarantine` |
-| 5 | Is the self-signed cert usable for signing? | **PASS** — `codesign` signs with it untrusted; and trusting it makes it discoverable, verified with the real project certificate: `find-identity -v` went 0 → 1 (`92E86A47… "Sokuji Code Signing"`) across `security add-trusted-cert`. See §2.5e(a) |
+| 5 | Is the self-signed cert usable for signing? | **PASS** — `codesign` signs with it untrusted; and trusting it makes it discoverable, verified with the real project certificate: `find-identity -v` went 0 → 1 (`92E86A47… "namdv-trans Code Signing"`) across `security add-trusted-cert`. See §2.5e(a) |
 | 6 | Does an unsigned nested driver break strict validation? | **PASS** — it does not (see §2.5e(b)) |
 
 Confirmed in passing: the installed app really is
@@ -1025,7 +1025,7 @@ not ship together.
   fix is `tccutil reset Microphone ai.kizunaai.sokuji` or toggling the checkbox.
   Worth a line in that release's notes.
 - **The keychain prompt after every update has the same cause — and the same
-  fix.** Users report that Sokuji asks for keychain access after installing an
+  fix.** Users report that namdv-trans asks for keychain access after installing an
   update. That is not the app reading user credentials; it is Chromium reading
   its own cookie-database encryption key. `EnableCookieEncryption` is on
   (`forge.config.js:127`, `scripts/electron-builder-fuses.js:34`), which
@@ -1037,8 +1037,8 @@ not ship together.
   KeychainPassword::GetServiceName() = app_name + " Safe Storage";
   ```
 
-  Confirmed present on a real install: `svce="sokuji Safe Storage"`,
-  `acct="sokuji Key"`. The keychain binds that item's ACL to the creating app's
+  Confirmed present on a real install: `svce="namdv-trans Safe Storage"`,
+  `acct="namdv-trans Key"`. The keychain binds that item's ACL to the creating app's
   code identity, so an ad-hoc rebuild reads as a *different program* asking for
   the key — hence the dialog. TN2206 names the keychain explicitly as a
   DR-based subsystem and says "self-signed identities and homemade certificate
@@ -1171,7 +1171,7 @@ zhuo (48ST7Q3ACJ)**, its pkg with **Developer ID Installer: jiang zhuo
   - *Updating from a release older than v0.46.4:* the update downloads but fails
     the signature check. Installing the new pkg by hand once fixes it.
   - *After the switch:* macOS may ask once more for the microphone (TCC stored
-    the self-signed requirement) and once for the "Sokuji Safe Storage" keychain
+    the self-signed requirement) and once for the "namdv-trans Safe Storage" keychain
     item, whose access list names the old requirement. Answer "Always Allow".
     This is to be confirmed on hardware with the first Developer ID build.
 
@@ -1240,13 +1240,13 @@ Audio MIDI Setup reads the firmware version on a normal user path. Upstream
 PR #901 guards it and is **still unmerged**. Our exposure is probably lower
 than upstream's own — the crash likely arises because upstream's default
 `kPlugIn_BundleID` does not match its `PRODUCT_BUNDLE_IDENTIFIER`, whereas our
-build script sets both to `com.sokuji.virtualaudio` — but "probably" is not a
+build script sets both to `com.namdv-trans.virtualaudio` — but "probably" is not a
 reason to take on an unfixed `coreaudiod` crash.
 
 **The one gain is available without bumping.** `kSampleRates` is
 `#ifndef`-guarded in the pinned revision too, so 24 kHz can be added through
 the existing `GCC_PREPROCESSOR_DEFINITIONS` in `scripts/build-sokuji-driver.sh`.
-That is worth doing on its own merits: Sokuji's entire audio pipeline runs at
+That is worth doing on its own merits: namdv-trans's entire audio pipeline runs at
 24000 Hz (`ModernAudioPlayer.js:18`, which even errors on a sample-rate
 mismatch at `:253`), while the 0.6.1 device advertises 8000/16000/44100/48000
 and up — so the output leg into the virtual device is being resampled for no
@@ -1258,7 +1258,7 @@ since the UID is assembled at runtime from `kDriver_Name` + channel count.
 
 One non-technical note: upstream added a trademark clarification to `LICENSE`
 (commit `fd5190ca`) asking third-party builds not to use the BlackHole name or
-branding. Sokuji already complies by rebranding wholesale. The GPLv3
+branding. namdv-trans already complies by rebranding wholesale. The GPLv3
 source-offer obligation for the shipped driver binary is unchanged either way.
 
 ## 8. Open questions

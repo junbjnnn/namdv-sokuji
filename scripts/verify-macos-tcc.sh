@@ -25,7 +25,7 @@ esac
 APP="/Applications/$APPNAME.app"
 KC="$WORK/tcc.keychain"
 KCP="tcc-test-pass"
-CN="Sokuji TCC Test Cert"
+CN="namdv-trans TCC Test Cert"
 # Populated only while the search list is mutated, so the trap can restore it.
 # Capture success is tracked separately from the contents: an empty capture is
 # a real state that still needs restoring, while never having captured means
@@ -45,7 +45,7 @@ ensure_cert() {
 
   "$openssl" req -x509 -newkey rsa:2048 -sha256 -days 7300 -nodes \
     -keyout "$WORK/key.pem" -out "$WORK/cert.pem" \
-    -subj "/CN=$CN/O=Sokuji TCC Verify" \
+    -subj "/CN=$CN/O=namdv-trans TCC Verify" \
     -addext "basicConstraints=critical,CA:false" \
     -addext "keyUsage=critical,digitalSignature" \
     -addext "extendedKeyUsage=critical,codeSigning" >/dev/null 2>&1 \
@@ -177,7 +177,7 @@ EOF
   <key>CFBundleShortVersionString</key><string>1.0</string>
   <key>CFBundleVersion</key><string>1</string>
   <key>CFBundleInfoDictionaryVersion</key><string>6.0</string>
-  <key>NSMicrophoneUsageDescription</key><string>Sokuji TCC persistence test.</string>
+  <key>NSMicrophoneUsageDescription</key><string>namdv-trans TCC persistence test.</string>
   <key>LSMinimumSystemVersion</key><string>11.0</string>
 </dict></plist>
 EOF

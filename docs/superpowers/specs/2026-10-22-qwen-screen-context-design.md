@@ -7,7 +7,7 @@
 
 Qwen LiveTranslate (`qwen3.8-livetranslate-flash-realtime`) accepts video frames beside the audio. Alibaba
 documents this as 视觉增强: what is on screen — names, product terms, on-screen text — becomes context for
-recognition and translation. Sokuji today sends audio only, on both Qwen providers: the user's own key
+recognition and translation. namdv-trans today sends audio only, on both Qwen providers: the user's own key
 (`qwen_livetranslate`) and the managed `kizunaai_qwen`.
 
 A measured A/B on 2026-10-22 (the figures below are the record; the probe scripts and raw outputs live in
@@ -17,7 +17,7 @@ proper nouns, translated to English, text only.
 | arm | frames | proper nouns right in the transcript | translation |
 |---|---|---|---|
 | audio only | 0 | 15/18 | "Banai Technology", "Jishiyi", "Queen" |
-| relevant slides (title + agenda carrying the terms) | 2 to 117, any cadence | 18/18 | adopted the slide's own renderings: "Kizuna AI Lab", "Sokuji", "Soniox and Qwen" |
+| relevant slides (title + agenda carrying the terms) | 2 to 117, any cadence | 18/18 | adopted the slide's own renderings: "Kizuna AI Lab", "namdv-trans", "Soniox and Qwen" |
 | irrelevant slides (weather, canteen menu) | 59 | 10/18 | worse than audio alone |
 
 Every arm was run three times (two for the cadence arms) and each arm's runs were byte-identical. So: the
@@ -82,10 +82,10 @@ face-to-face mode (not available with Qwen at all).
 - The **source** is one capture area chosen through the picker the platform provides (owner's ruling, §7).
   One API serves every desktop platform, `desktopCapturer.getSources`; what it does differs:
   - On Windows, macOS and Linux on X11 it returns every window and screen with a live thumbnail, and
-    Sokuji draws the picker from that list (window title, app icon, thumbnail), windows first, whole
+    namdv-trans draws the picker from that list (window title, app icon, thumbnail), windows first, whole
     screens after them.
   - On Linux on Wayland it goes through PipeWire and the desktop portal: the OS shows its own dialog, the
-    user picks there, and the call returns that single source (Electron documents this). Sokuji shows no
+    user picks there, and the call returns that single source (Electron documents this). namdv-trans shows no
     list on Wayland — only the privacy line and the button that opens the portal — and the portal decides
     what is offered (windows, whole screens).
   - The extension captures the meeting tab (what `activeTab` grants), see §4.
@@ -159,7 +159,7 @@ face-to-face mode (not available with Qwen at all).
   captures the meeting tab and has nothing to choose again).
 - The chip is the required cue. The operating system's own cue — Windows' yellow capture border, Chrome's
   tab icon or sharing strip, macOS's menu-bar recording icon — appears where the platform draws it and is
-  not redrawn by Sokuji; a border window that follows another app's window is out of this version.
+  not redrawn by namdv-trans; a border window that follows another app's window is out of this version.
 - No chip when screen context is off or no source was chosen (there is nothing to say).
 
 ### 3.5 Billing
@@ -213,7 +213,7 @@ face-to-face mode (not available with Qwen at all).
   code hash (an ad-hoc or development build), which System Settings shows switched on while it never counts
   (found on the test Mac after v0.46.0, 2026-10-23). The denied state therefore offers **Ask macOS again**:
   `tccutil reset ScreenCapture ai.kizunaai.sokuji` (no admin rights needed), then one listing, which raises the
-  macOS prompt, then **Restart Sokuji**, since macOS applies a new grant only after a restart. The new grant is
+  macOS prompt, then **Restart namdv-trans**, since macOS applies a new grant only after a restart. The new grant is
   recorded against the signing identity and survives updates. It runs only on the user's click: the reset also
   clears a refusal they made on purpose.
 - **Capture, extension:** the meeting tab's existing `tabCapture` stream gains a video track (a speaker-only
@@ -241,7 +241,7 @@ face-to-face mode (not available with Qwen at all).
 - Measure first-word latency with and without video on the same clip (the A/B measured accuracy only). If
   video costs latency, the switch's tooltip and the docs say so.
 - Live tests: Windows (yellow border, VB-CABLE present), macOS 15 (system picker and the Screen Recording
-  permission flow), Linux on Wayland (portal) and X11 (Sokuji's list), the extension with a shared screen
+  permission flow), Linux on Wayland (portal) and X11 (namdv-trans's list), the extension with a shared screen
   and with nobody sharing (faces and a grid were never measured; if they degrade recognition, the rule in §4
   for the extension is revisited).
 - The feature ships behind nothing: it is a switch, off by default, on two providers that are themselves
@@ -253,7 +253,7 @@ face-to-face mode (not available with Qwen at all).
   and the blank-frame test (flat: variance ≈ 0 on the 64×36 grey thumb (black is flat); a dark slide with a
   bright title is not blank).
 - The exact chip and card styling within the settings-control dialect (28 px rows, the secondary text), in the theme's tokens in both schemes.
-- How Sokuji's own picker lists sources (title + app icon + thumbnail; windows before screens; Sokuji's own
+- How namdv-trans's own picker lists sources (title + app icon + thumbnail; windows before screens; namdv-trans's own
   windows filtered out).
 - Test fixtures: a fake `FrameSource` for the adapter's conformance and session-side tests; a recorded
   probe usage row with `video_tokens` for the budget arithmetic.
@@ -261,8 +261,8 @@ face-to-face mode (not available with Qwen at all).
 ## 7. Owner's rulings after the builder check (2026-10-22)
 
 1. **Linux is in scope, through the platform's picker.** Electron's capture works on all three OSes; where
-   the OS supplies a picker (Wayland's portal, macOS 15+), the user picks there and Sokuji offers whatever
-   that picker offers — windows or whole screens; where it does not, Sokuji's own list. The "no whole
+   the OS supplies a picker (Wayland's portal, macOS 15+), the user picks there and namdv-trans offers whatever
+   that picker offers — windows or whole screens; where it does not, namdv-trans's own list. The "no whole
    screen" rule from the first draft is replaced by the privacy line and the user's own choice.
 2. **The extension sends frames whenever the switch is on**, in any run shape, not only while a screen
    share is detected. The risk that a camera grid degrades recognition is accepted for now and measured in

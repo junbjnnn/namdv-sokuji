@@ -74,8 +74,8 @@ function expectEvenButtons(layout: Awaited<ReturnType<typeof head>>) {
 // stay whole and clickable, and the title alone gives way: on one line, cut short, clear of the buttons.
 for (const language of ['ta', 'de']) {
   test(`the record page's buttons stay whole and even, and a long title gives way, in a narrow window (${language})`, async ({ launchApp }) => {
-    const sokuji = await launchApp({ userData: twoRecords(), seed: { storage: storage(language) } });
-    const { page, app } = sokuji;
+    const namdvTrans = await launchApp({ userData: twoRecords(), seed: { storage: storage(language) } });
+    const { page, app } = namdvTrans;
     expect(await page.evaluate(() => document.documentElement.lang)).toBe(language);
     await widthTo(app, page, 1200);
     await openHistory(page);
@@ -100,15 +100,15 @@ for (const language of ['ta', 'de']) {
     await page.locator('.record-page__more > button').click();
     await expect(page.locator('.record-page__menu')).toBeVisible();
     await page.keyboard.press('Escape');
-    expect(sokuji.errors).toEqual([]);
+    expect(namdvTrans.errors).toEqual([]);
   });
 }
 
 // A row lights up as a whole: over its empty space, over its text, and reached with the keyboard; the button inside
 // adds no change of its own.
 test('a History row lights up as a whole, under the pointer and from the keyboard', async ({ launchApp }) => {
-  const sokuji = await launchApp({ userData: twoRecords(), seed: { storage: storage() } });
-  const { page } = sokuji;
+  const namdvTrans = await launchApp({ userData: twoRecords(), seed: { storage: storage() } });
+  const { page } = namdvTrans;
   await openHistory(page);
   const row = rows(page).first();
   const open = row.locator('.history-row__open');
@@ -138,7 +138,7 @@ test('a History row lights up as a whole, under the pointer and from the keyboar
   const focused = await looks();
   expect(focused.outline).toBe('solid');
   expect(focused.button).toBe('rgba(0, 0, 0, 0)');
-  expect(sokuji.errors).toEqual([]);
+  expect(namdvTrans.errors).toEqual([]);
 });
 
 // The edit panel (named "Edit" since #792) is open at first; closed, it stays closed for the next record and after a

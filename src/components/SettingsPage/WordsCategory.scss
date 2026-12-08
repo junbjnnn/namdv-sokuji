@@ -1,10 +1,80 @@
 @use '../Settings/shared/variables' as vars;
 
-// The word list: one table, a paste box, the session background, and which services use what.
+// Per-meeting glossary & context manager.
 .words-category {
   display: flex;
   flex-direction: column;
   gap: vars.$space-3;
+
+  &__profiles {
+    display: flex;
+    flex-direction: column;
+    gap: vars.$space-2;
+    padding: vars.$space-3;
+    border: 1px solid vars.$border-default;
+    border-radius: 6px;
+    background: vars.$bg-surface;
+  }
+
+  &__profiles-head {
+    display: flex;
+    align-items: center;
+    gap: vars.$space-2;
+    flex-wrap: wrap;
+  }
+
+  &__profiles-label {
+    font-weight: 600;
+    color: vars.$text-primary;
+    white-space: nowrap;
+  }
+
+  &__profile-select {
+    flex: 1 1 180px;
+    min-width: 140px;
+    padding: vars.$space-1 vars.$space-2;
+    border: 1px solid vars.$border-default;
+    border-radius: 4px;
+    background: vars.$bg-elevated;
+    color: vars.$text-primary;
+    font-size: inherit;
+  }
+
+  &__profile-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: vars.$space-1;
+
+    button {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+  }
+
+  &__profile-editor {
+    display: flex;
+    align-items: center;
+    gap: vars.$space-1;
+    margin-top: vars.$space-1;
+
+    input {
+      flex: 1;
+    }
+
+    button {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+  }
+
+  &__status {
+    font-size: vars.$font-caption;
+    &--ok { color: vars.$text-secondary; }
+    &--err { color: #ef4444; }
+  }
 
   &__hint, &__others { color: vars.$text-secondary; font-size: vars.$font-caption; }
 
@@ -16,9 +86,7 @@
   }
   &__table td:last-child { width: 1%; white-space: nowrap; }
   &__usage {
-    // Lined up with the cells under it.
     caption { text-align: left; color: vars.$text-secondary; padding: 0 vars.$space-2 vars.$space-1; }
-    // A column's heading over the middle of its column, as its marks are.
     td, thead th:not(:first-child) { text-align: center; }
   }
 
@@ -29,7 +97,6 @@
     flex-direction: column;
     gap: vars.$space-1;
     small { color: vars.$text-secondary; font-size: vars.$font-caption; }
-    // The border and padding inside the width: the boxes end where the table does.
     textarea { box-sizing: border-box; width: 100%; resize: vertical; border: 1px solid vars.$border-default; border-radius: 4px; padding: vars.$space-2; background: vars.$bg-surface; color: vars.$text-primary; }
     button { align-self: flex-start; }
   }

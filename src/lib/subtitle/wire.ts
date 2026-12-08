@@ -23,7 +23,7 @@ export interface WirePort {
 }
 
 /** The `chrome.runtime` port's name, on both ends: the overlay connects with it, the side panel accepts only it (plan 1e-4). */
-export const SUBTITLE_PORT = 'sokuji-subtitle';
+export const SUBTITLE_PORT = 'namdv-trans-subtitle';
 
 /** Side panel → overlay. */
 export type ToOverlay =

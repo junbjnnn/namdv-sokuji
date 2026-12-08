@@ -1,11 +1,11 @@
-# Output context sinks: echo cancellation that hears Sokuji
+# Output context sinks: echo cancellation that hears namdv-trans
 
-Date: 2026-10-31. Status: design, direction approved by the owner (2026-10-30, thread `#sokuji:41eff143`).
+Date: 2026-10-31. Status: design, direction approved by the owner (2026-10-30, thread `#namdv-trans:41eff143`).
 
 ## Why
 
-Echo cancellation in "Sokuji only" mode (`echoCancellation: true`) does not remove
-Sokuji's own translated speech. On Linux, where Chromium has no `'all'`, nothing
+Echo cancellation in "namdv-trans only" mode (`echoCancellation: true`) does not remove
+namdv-trans's own translated speech. On Linux, where Chromium has no `'all'`, nothing
 removes it. The owner saw this on Windows and on LittleBlack.
 
 The cause is the playback path. Chromium's canceller takes output from an
@@ -60,7 +60,7 @@ outside the repo, with the agent that ran them.
 
 ## Goals
 
-1. With `echoCancellation: true`, Sokuji's own speech leaves the microphone on Windows,
+1. With `echoCancellation: true`, namdv-trans's own speech leaves the microphone on Windows,
    macOS and Linux, on the same Electron the app ships.
 2. `'all'` removes it as well as it does today.
 3. The user's own voice never enters the canceller's reference.
@@ -166,7 +166,7 @@ thread is therefore dropped.
   the canceller sees.
 - `CLAUDE.md`, the outlets line: the outlets leave through sink contexts, the virtual
   bus through an element.
-- The tooltip stays. "Sokuji only — Removes Sokuji's translated speech" was false and
+- The tooltip stays. "namdv-trans only — Removes namdv-trans's translated speech" was false and
   becomes true, so the 30 catalogs need no change. This replaces the rewrite proposed in
   the thread.
 
@@ -175,7 +175,7 @@ thread is therefore dropped.
 - The echo monitor reads the tap in the first context against the post-AEC microphone.
   Output latency falls, which moves its lags down inside the 20–600 ms band of `tts-echo`.
   The 0–40 ms `routing-loop` band demands rho ≥ 0.9, which acoustic bleed does not reach.
-  No change needed. `tts-echo` notices in "Sokuji only" mode should become rarer, which
+  No change needed. `tts-echo` notices in "namdv-trans only" mode should become rarer, which
   is right.
 - The extension shares `appAudio.ts`, so it gets the same outputs and the same fix.
   `minimum_chrome_version` 116 is above `AudioContext.setSinkId` (110).
@@ -198,7 +198,7 @@ Unit, with fakes in the style of `graph.test.ts`:
 On real machines, before the PR is called ready. Windows is BigBlack, macOS LittleSilver,
 Linux LittleBlack, on a build of the branch:
 
-1. "Sokuji only" (Linux: the only mode), speakers and a real microphone, speech playing:
+1. "namdv-trans only" (Linux: the only mode), speakers and a real microphone, speech playing:
    the translation does not come back into the transcript. This is the owner's original
    report, and the owner is the judge of it.
 2. "All sounds" on Windows and macOS: as good as today.

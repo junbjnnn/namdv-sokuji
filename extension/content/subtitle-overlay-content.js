@@ -1,6 +1,6 @@
 /* global chrome */
 /*
- * Sokuji subtitle overlay — content-script side.
+ * namdv-trans subtitle overlay — content-script side.
  *
  * Responsibilities:
  *   1. Listen for subtitle:enter / subtitle:exit messages from the
@@ -25,10 +25,10 @@
  */
 
 (function () {
-  if (window.__sokujiSubtitleOverlayLoaded__) return;
-  window.__sokujiSubtitleOverlayLoaded__ = true;
+  if (window.__namdvTransSubtitleOverlayLoaded__) return;
+  window.__namdvTransSubtitleOverlayLoaded__ = true;
 
-  const HOST_ID = 'sokuji-subtitle-host';
+  const HOST_ID = 'namdv-trans-subtitle-host';
   const MIN_W = 320;
   const MIN_H = 60;
   const CURSORS = {
@@ -56,9 +56,9 @@
     if (!iframeEl || event.source !== iframeEl.contentWindow) return;
     const data = event.data;
     if (!data || typeof data !== 'object') return;
-    if (data.type === 'sokuji-subtitle:drag-start') {
+    if (data.type === 'namdv-trans-subtitle:drag-start') {
       startDrag(data.kind, data.iframeX, data.iframeY);
-    } else if (data.type === 'sokuji-subtitle:sidepanel-gone') {
+    } else if (data.type === 'namdv-trans-subtitle:sidepanel-gone') {
       // Side panel closed; the iframe lost its port and is now an orphan
       // with no working dismiss button. Tear the host down.
       unmountHost();

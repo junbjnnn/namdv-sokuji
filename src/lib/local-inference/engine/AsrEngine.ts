@@ -19,6 +19,7 @@ import {
 } from '../modelManifest';
 import { ModelManager } from '../ModelManager';
 import { WorkerSession } from './WorkerSession';
+import { runSerializedModelInit } from './modelInitLock';
 
 export interface AsrResult extends Partial<SegmentEnd> {
   text: string;
@@ -38,6 +39,7 @@ export class AsrEngine {
   /** Set by `dispose()`: an `init()` still awaiting its model files stops
    *  before it creates a worker (a load aborted mid-way). */
   private disposed = false;
+  private disposeListeners = new Set<() => void>();
 
   onResult: ResultCallback | null = null;
   onPartialResult: PartialResultCallback | null = null;
@@ -74,17 +76,6 @@ export class AsrEngine {
     // A dispose() from here on cancels this load before its worker exists.
     this.disposed = false;
 
-    // Load model file blob URLs from IndexedDB
-    const manager = ModelManager.getInstance();
-    if (!await manager.isModelReady(modelId)) {
-      throw new Error(`ASR model "${modelId}" is not downloaded. Download it first via Model Management.`);
-    }
-    if (this.disposed) throw new Error('disposed');
-    const { dtype } = await manager.getModelVariantInfo(modelId);
-    if (this.disposed) throw new Error('disposed');
-    const fileUrls = await manager.getModelBlobUrls(modelId);
-    if (this.disposed) { manager.revokeBlobUrls(fileUrls); throw new Error('disposed'); }
-
     const workerType = model.asrWorkerType || 'sherpa-onnx';
 
     // Cohere Transcribe requires an explicit source language
@@ -92,160 +83,179 @@ export class AsrEngine {
       throw new Error('Cohere Transcribe requires a source language');
     }
 
-    // sherpa-onnx: extract metadata and pass .data blob URL. This runs BEFORE
-    // `new WorkerSession(...)` (below) so the metadata fetch — which can fail
-    // or overlap with a worker error — completes before the session's
-    // resolve/reject handlers exist; those are only bound inside
-    // `session.start()`. If the worker were constructed first and this fetch
-    // awaited afterward, a worker onerror/pre-ready 'error' firing during the
-    // fetch would settle the session with no reject handler attached yet,
-    // and the eventual `session.start(...)` call would hang forever.
-    let dataFileUrls: Record<string, string> | undefined;
-    let dataPackageMetadata: Record<string, unknown> | undefined;
-    if (workerType === 'sherpa-onnx') {
-      const metadataBlobUrl = fileUrls['package-metadata.json'];
-      if (!metadataBlobUrl) {
-        manager.revokeBlobUrls(fileUrls);
-        throw new Error(`Missing package-metadata.json for ASR model "${modelId}"`);
+    return runSerializedModelInit(async () => {
+      // Load model file blob URLs from IndexedDB
+      const manager = ModelManager.getInstance();
+      if (!await manager.isModelReady(modelId)) {
+        throw new Error(`ASR model "${modelId}" is not downloaded. Download it first via Model Management.`);
       }
-
-      try {
-        const response = await fetch(metadataBlobUrl);
-        dataPackageMetadata = await response.json();
-      } catch (err: any) {
-        manager.revokeBlobUrls(fileUrls);
-        throw new Error(`Failed to read package metadata: ${err.message}`);
-      }
+      if (this.disposed) throw new Error('disposed');
+      const { dtype } = await manager.getModelVariantInfo(modelId);
+      if (this.disposed) throw new Error('disposed');
+      const fileUrls = await manager.getModelBlobUrls(modelId);
       if (this.disposed) { manager.revokeBlobUrls(fileUrls); throw new Error('disposed'); }
 
-      dataFileUrls = {};
-      for (const [name, url] of Object.entries(fileUrls)) {
-        if (name !== 'package-metadata.json') {
-          dataFileUrls[name] = url;
+      // sherpa-onnx: extract metadata and pass .data blob URL. This runs BEFORE
+      // `new WorkerSession(...)` (below) so the metadata fetch — which can fail
+      // or overlap with a worker error — completes before the session's
+      // resolve/reject handlers exist; those are only bound inside
+      // `session.start()`. If the worker were constructed first and this fetch
+      // awaited afterward, a worker onerror/pre-ready 'error' firing during the
+      // fetch would settle the session with no reject handler attached yet,
+      // and the eventual `session.start(...)` call would hang forever.
+      let dataFileUrls: Record<string, string> | undefined;
+      let dataPackageMetadata: Record<string, unknown> | undefined;
+      if (workerType === 'sherpa-onnx') {
+        const metadataBlobUrl = fileUrls['package-metadata.json'];
+        if (!metadataBlobUrl) {
+          manager.revokeBlobUrls(fileUrls);
+          throw new Error(`Missing package-metadata.json for ASR model "${modelId}"`);
+        }
+
+        try {
+          const response = await fetch(metadataBlobUrl);
+          dataPackageMetadata = await response.json();
+        } catch (err: any) {
+          manager.revokeBlobUrls(fileUrls);
+          throw new Error(`Failed to read package metadata: ${err.message}`);
+        }
+        if (this.disposed) { manager.revokeBlobUrls(fileUrls); throw new Error('disposed'); }
+
+        dataFileUrls = {};
+        for (const [name, url] of Object.entries(fileUrls)) {
+          if (name !== 'package-metadata.json') {
+            dataFileUrls[name] = url;
+          }
         }
       }
-    }
 
-    // Create worker based on type
-    const makeWorker = (): Worker => {
-      switch (workerType) {
-        case 'whisper-webgpu':
-          return new Worker(
-            new URL('../workers/whisper-webgpu.worker.ts', import.meta.url),
-            { type: 'module' },
-          );
-        case 'cohere-transcribe-webgpu':
-          return new Worker(
-            new URL('../workers/cohere-transcribe-webgpu.worker.ts', import.meta.url),
-            { type: 'module' },
-          );
-        case 'voxtral-3b-webgpu':
-          return new Worker(
-            new URL('../workers/voxtral-3b-webgpu.worker.ts', import.meta.url),
-            { type: 'module' },
-          );
-        case 'granite-speech-webgpu':
-          return new Worker(
-            new URL('../workers/granite-speech-webgpu.worker.ts', import.meta.url),
-            { type: 'module' },
-          );
-        case 'qwen3-asr-webgpu':
-          return new Worker(
-            new URL('../workers/qwen3-asr-webgpu.worker.ts', import.meta.url),
-            { type: 'module' },
-          );
-        default: // sherpa-onnx
-          return new Worker('./workers/sherpa-onnx-asr.worker.js');
-      }
-    };
-
-    // Cohere and Voxtral 3B workers emit StreamingAsrWorkerOutMessage
-    // (includes 'partial'); other workers emit AsrWorkerOutMessage. Handle the union.
-    const session = new WorkerSession({
-      makeWorker,
-      revokeBlobs: () => manager.revokeBlobUrls(fileUrls),
-      onFatalError: (message) => (this.onFatal ?? this.onError)?.(message),
-      onMessage: (msg: AsrWorkerOutMessage | StreamingAsrWorkerOutMessage) => {
-        switch (msg.type) {
-          case 'status':
-            this.onStatus?.(msg.message);
-            break;
-
-          case 'speech_start':
-            this.onSpeechStart?.();
-            break;
-
-          case 'partial':
-            this.onPartialResult?.(msg.text);
-            break;
-
-          case 'result':
-            this.onResult?.({
-              text: msg.text,
-              startSample: 'startSample' in msg ? msg.startSample : undefined,
-              durationMs: msg.durationMs,
-              recognitionTimeMs: msg.recognitionTimeMs,
-              ...('endedBy' in msg && msg.endedBy ? { endedBy: msg.endedBy } : {}),
-              ...('smartTurnProbability' in msg && msg.smartTurnProbability !== undefined
-                ? { smartTurnProbability: msg.smartTurnProbability }
-                : {}),
-            });
-            break;
-
-          case 'error':
-            // Post-ready error; pre-ready 'error' is handled by WorkerSession.
-            this.onError?.(msg.error);
-            break;
+      // Create worker based on type
+      const makeWorker = (): Worker => {
+        switch (workerType) {
+          case 'whisper-webgpu':
+            return new Worker(
+              new URL('../workers/whisper-webgpu.worker.ts', import.meta.url),
+              { type: 'module' },
+            );
+          case 'cohere-transcribe-webgpu':
+            return new Worker(
+              new URL('../workers/cohere-transcribe-webgpu.worker.ts', import.meta.url),
+              { type: 'module' },
+            );
+          case 'voxtral-3b-webgpu':
+            return new Worker(
+              new URL('../workers/voxtral-3b-webgpu.worker.ts', import.meta.url),
+              { type: 'module' },
+            );
+          case 'granite-speech-webgpu':
+            return new Worker(
+              new URL('../workers/granite-speech-webgpu.worker.ts', import.meta.url),
+              { type: 'module' },
+            );
+          case 'qwen3-asr-webgpu':
+            return new Worker(
+              new URL('../workers/qwen3-asr-webgpu.worker.ts', import.meta.url),
+              { type: 'module' },
+            );
+          default: // sherpa-onnx
+            return new Worker('./workers/sherpa-onnx-asr.worker.js');
         }
+      };
+
+      // Cohere and Voxtral 3B workers emit StreamingAsrWorkerOutMessage
+      // (includes 'partial'); other workers emit AsrWorkerOutMessage. Handle the union.
+      const session = new WorkerSession({
+        makeWorker,
+        revokeBlobs: () => manager.revokeBlobUrls(fileUrls),
+        onFatalError: (message) => (this.onFatal ?? this.onError)?.(message),
+        onMessage: (msg: AsrWorkerOutMessage | StreamingAsrWorkerOutMessage) => {
+          switch (msg.type) {
+            case 'status':
+              this.onStatus?.(msg.message);
+              break;
+
+            case 'speech_start':
+              this.onSpeechStart?.();
+              break;
+
+            case 'partial':
+              this.onPartialResult?.(msg.text);
+              break;
+
+            case 'result':
+              this.onResult?.({
+                text: msg.text,
+                startSample: 'startSample' in msg ? msg.startSample : undefined,
+                durationMs: msg.durationMs,
+                recognitionTimeMs: msg.recognitionTimeMs,
+                ...('endedBy' in msg && msg.endedBy ? { endedBy: msg.endedBy } : {}),
+                ...('smartTurnProbability' in msg && msg.smartTurnProbability !== undefined
+                  ? { smartTurnProbability: msg.smartTurnProbability }
+                  : {}),
+              });
+              break;
+
+            case 'error':
+              // Post-ready error; pre-ready 'error' is handled by WorkerSession.
+              this.onError?.(msg.error);
+              break;
+          }
+        },
+      });
+      this.session = session;
+
+      // Send init message — format depends on worker type. No `await` sits
+      // between `new WorkerSession(...)` above and any `session.start(...)`
+      // call below, on any path.
+      let ready: { loadTimeMs: number };
+      if (workerType === 'whisper-webgpu' || workerType === 'cohere-transcribe-webgpu' || workerType === 'voxtral-3b-webgpu' || workerType === 'qwen3-asr-webgpu') {
+        ready = await session.start({
+          type: 'init',
+          fileUrls,
+          hfModelId: model.hfModelId,
+          language,
+          vadConfig,
+          dtype,
+          ortWasmBaseUrl: new URL('./wasm/ort/', window.location.href).href,
+          vadModelUrl: new URL('./wasm/vad/silero_vad_v5.onnx', window.location.href).href,
+          turnPort,
+        }, turnPort ? [turnPort] : undefined);
+      } else if (workerType === 'granite-speech-webgpu') {
+        ready = await session.start({
+          type: 'init',
+          fileUrls,
+          hfModelId: model.hfModelId,
+          language,
+          vadConfig,
+          task: taskConfig?.task ?? 'transcribe',
+          targetLanguage: taskConfig?.targetLanguage,
+          dtype,
+          ortWasmBaseUrl: new URL('./wasm/ort/', window.location.href).href,
+          vadModelUrl: new URL('./wasm/vad/silero_vad_v5.onnx', window.location.href).href,
+          turnPort,
+        }, turnPort ? [turnPort] : undefined);
+      } else {
+        // sherpa-onnx: dataFileUrls/dataPackageMetadata were loaded above,
+        // before the WorkerSession was constructed.
+        ready = await session.start({
+          type: 'init',
+          fileUrls: dataFileUrls,
+          asrEngine: model.asrEngine,
+          vadConfig,
+          runtimeBaseUrl: new URL(ASR_BUNDLED_RUNTIME_PATH, window.location.href).href,
+          dataPackageMetadata,
+        });
+      }
+
+      this.currentModel = model;
+      return { loadTimeMs: ready.loadTimeMs };
+    }, {
+      isCancelled: () => this.disposed,
+      onCancel: (fn) => {
+        this.disposeListeners.add(fn);
+        return () => { this.disposeListeners.delete(fn); };
       },
     });
-    this.session = session;
-
-    // Send init message — format depends on worker type. No `await` sits
-    // between `new WorkerSession(...)` above and any `session.start(...)`
-    // call below, on any path.
-    let ready: { loadTimeMs: number };
-    if (workerType === 'whisper-webgpu' || workerType === 'cohere-transcribe-webgpu' || workerType === 'voxtral-3b-webgpu' || workerType === 'qwen3-asr-webgpu') {
-      ready = await session.start({
-        type: 'init',
-        fileUrls,
-        hfModelId: model.hfModelId,
-        language,
-        vadConfig,
-        dtype,
-        ortWasmBaseUrl: new URL('./wasm/ort/', window.location.href).href,
-        vadModelUrl: new URL('./wasm/vad/silero_vad_v5.onnx', window.location.href).href,
-        turnPort,
-      }, turnPort ? [turnPort] : undefined);
-    } else if (workerType === 'granite-speech-webgpu') {
-      ready = await session.start({
-        type: 'init',
-        fileUrls,
-        hfModelId: model.hfModelId,
-        language,
-        vadConfig,
-        task: taskConfig?.task ?? 'transcribe',
-        targetLanguage: taskConfig?.targetLanguage,
-        dtype,
-        ortWasmBaseUrl: new URL('./wasm/ort/', window.location.href).href,
-        vadModelUrl: new URL('./wasm/vad/silero_vad_v5.onnx', window.location.href).href,
-        turnPort,
-      }, turnPort ? [turnPort] : undefined);
-    } else {
-      // sherpa-onnx: dataFileUrls/dataPackageMetadata were loaded above,
-      // before the WorkerSession was constructed.
-      ready = await session.start({
-        type: 'init',
-        fileUrls: dataFileUrls,
-        asrEngine: model.asrEngine,
-        vadConfig,
-        runtimeBaseUrl: new URL(ASR_BUNDLED_RUNTIME_PATH, window.location.href).href,
-        dataPackageMetadata,
-      });
-    }
-
-    this.currentModel = model;
-    return { loadTimeMs: ready.loadTimeMs };
   }
 
   /**
@@ -292,6 +302,8 @@ export class AsrEngine {
 
   dispose(): void {
     this.disposed = true;
+    for (const fn of this.disposeListeners) fn();
+    this.disposeListeners.clear();
     this.session?.dispose();
     this.session = null;
     this.currentModel = null;

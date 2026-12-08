@@ -23,7 +23,8 @@ const asrOk = (m: ModelManifestEntry, src: string) => Boolean(m.multilingual) ||
 const ttsOk = (m: ModelManifestEntry, tgt: string) => Boolean(m.multilingual) || m.languages.includes(tgt);
 
 export function wasmCandidates(ctx: WasmCandidateCtx): CandidateSource {
-  const listed = (m: ModelManifestEntry) => ctx.withCloud !== false || !m.isCloudModel;
+  // A line-up-only entry (the user's LLM API) is never a candidate: the line-up places it (resolveWithStages).
+  const listed = (m: ModelManifestEntry) => !m.lineUpOnly && (ctx.withCloud !== false || !m.isCloudModel);
   // modelUsable() is `downloaded && deviceReady`. The resolver needs the two
   // apart so a note can say WHICH one failed, and deviceReady is already
   // exported (modelManifest.ts:3285) — so call the halves directly rather than

@@ -3,7 +3,7 @@
 > **Note**: This document was created during the Clerk to Better Auth migration. Many tasks have been completed with Better Auth implementation. This is kept for historical reference and to track remaining UI/UX improvements.
 
 ## Overview
-This document outlines the remaining tasks needed to complete the authentication and quota management integration for the Sokuji AI translation service (now using Better Auth).
+This document outlines the remaining tasks needed to complete the authentication and quota management integration for the namdv-trans AI translation service (now using Better Auth).
 
 ## ✅ Completed Components
 - [x] Backend API (Cloudflare Workers)

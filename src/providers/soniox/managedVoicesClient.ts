@@ -1,5 +1,5 @@
 /**
- * ManagedVoicesClient — the managed (Kizuna AI) counterpart to
+ * ManagedVoicesClient — the managed (Cloud AI) counterpart to
  * SonioxVoicesClient. Where the BYOK client talks to Soniox's /v1/voices with
  * the user's permanent project key, this one talks to our own backend with a
  * Better Auth session token, because managing voices needs a permanent Soniox

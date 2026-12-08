@@ -32,7 +32,7 @@ Goals
 Non-goals
 
 - Gemini and OpenAI live keep their own reconnects for now (they already have them); Palabra, Volcengine and local models are later deliveries.
-- Mobile (sokuji-mobile) is not in this delivery. It imports only Soniox's low-level pieces from this repository (`vendor/sokuji`: the socket, the STT stream, speech, utterances) and runs its own session code, so it does not get this behaviour by itself. What it can reuse afterwards: the backend's reissue endpoints (§7) and the reconnect policy (§5), which is written so that it imports cleanly there. Its own wiring, status and device tests are a follow-up issue.
+- Mobile (namdv-trans-mobile) is not in this delivery. It imports only Soniox's low-level pieces from this repository (`vendor/sokuji`: the socket, the STT stream, speech, utterances) and runs its own session code, so it does not get this behaviour by itself. What it can reuse afterwards: the backend's reissue endpoints (§7) and the reconnect policy (§5), which is written so that it imports cleanly there. Its own wiring, status and device tests are a follow-up issue.
 - Buffering and resending gap audio; resuming the provider's server-side context (Soniox and Qwen have no resumption: a reconnect is a new connection).
 
 Anti-goals

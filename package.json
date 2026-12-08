@@ -1,6 +1,6 @@
 {
-  "name": "sokuji",
-  "productName": "Sokuji",
+  "name": "namdv-trans",
+  "productName": "namdv-trans",
   "version": "0.51.0",
   "sidecarVersion": "0.4.0",
   "private": true,
@@ -8,12 +8,11 @@
   "homepage": "./",
   "description": "AI-powered live speech translation application",
   "author": {
-    "name": "Kizuna AI Lab",
-    "email": "contact@kizuna.ai"
+    "name": "namdv-trans"
   },
   "build": {
-    "appId": "ai.kizunaai.sokuji",
-    "productName": "Sokuji",
+    "appId": "com.namdv.trans",
+    "productName": "namdv-trans",
     "asar": true,
     "electronLanguages": [
       "en",
@@ -88,7 +87,7 @@
       "entitlements": "electron/entitlements.mac.plist",
       "entitlementsInherit": "electron/entitlements.mac.plist",
       "extendInfo": {
-        "NSDownloadsFolderUsageDescription": "Sokuji saves conversation transcripts to your Downloads folder when auto-save is on."
+        "NSDownloadsFolderUsageDescription": "namdv-trans saves conversation transcripts to your Downloads folder when auto-save is on."
       },
       "notarize": true
     },
@@ -112,11 +111,7 @@
         "--ozone-platform=x11"
       ]
     },
-    "publish": {
-      "provider": "github",
-      "owner": "kizuna-ai-lab",
-      "repo": "sokuji"
-    },
+    "publish": [],
     "afterPack": "./scripts/electron-builder-fuses.js"
   },
   "dependencies": {

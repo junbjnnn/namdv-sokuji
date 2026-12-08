@@ -60,7 +60,7 @@ describe('kizunaSonioxProvider', () => {
   });
 
   it('transcribes a file through the Kizuna AI service, in the region its settings name, with the sign-in and no key', () => {
-    const words = { entries: [{ written: 'Sokuji' }, { written: 'Kizuna', translation: '絆' }], background: 'A weekly meeting.' };
+    const words = { entries: [{ written: 'namdv-trans' }, { written: 'Kizuna', translation: '絆' }], background: 'A weekly meeting.' };
     const settings = { ...SONIOX_DEFAULTS, region: 'jp' as const };
     const spec = kizunaSonioxProvider.fileRecognition!(settings, {} as never, words);
     const own = sonioxProvider.fileRecognition!(settings, { apiKeyJp: 'sk-jp' } as never, words);
@@ -70,7 +70,7 @@ describe('kizunaSonioxProvider', () => {
       service: 'kizunaai_soniox', hosted: true, region: 'jp', languageHint: own.languageHint, languages: own.languages, context: own.context,
     });
     expect(spec).not.toHaveProperty('apiKey');
-    expect(spec.context).toEqual({ terms: ['Sokuji', 'Kizuna'], translation_terms: [{ source: 'Kizuna', target: '絆' }], text: 'A weekly meeting.' });
+    expect(spec.context).toEqual({ terms: ['namdv-trans', 'Kizuna'], translation_terms: [{ source: 'Kizuna', target: '絆' }], text: 'A weekly meeting.' });
     // The app's codes as Soniox writes them, as with the user's own key.
     expect(spec.languageHint?.('fil')).toBe('tl');
     expect(spec.languageHint?.('auto')).toBeNull();

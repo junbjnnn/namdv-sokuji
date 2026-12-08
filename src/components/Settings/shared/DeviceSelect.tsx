@@ -2,7 +2,7 @@
 //
 // A device choice as one select (the settings mock's audio page): "Off" first
 // when the device can be turned off, then the devices. The rules of the list it
-// replaces stay: Sokuji's own virtual microphones are refused with a warning; a
+// replaces stay: namdv-trans's own virtual microphones are refused with a warning; a
 // loopback-style input is taken, with one.
 import React from 'react';
 import { useTranslation } from 'react-i18next';
@@ -25,7 +25,7 @@ export interface DeviceSelectProps {
    * is announced, and takes no choice.
    */
   disabled?: boolean;
-  /** Mark and route Sokuji's virtual microphones and loopback inputs (the microphone; not the other side's sources). */
+  /** Mark and route namdv-trans's virtual microphones and loopback inputs (the microphone; not the other side's sources). */
   showVirtualIndicators?: boolean;
   onVirtualDeviceClick?: (device: AudioDevice) => void;
   ariaDescribedBy?: string;

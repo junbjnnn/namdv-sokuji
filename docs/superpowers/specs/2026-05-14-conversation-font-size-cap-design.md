@@ -6,7 +6,7 @@
 
 ## Problem
 
-Reported by **Ray Chow**, who runs Sokuji in a Youth Night School English learning group projected onto a large classroom screen. At the current maximum, students sitting farther from the screen cannot read the original speech and the translation.
+Reported by **Ray Chow**, who runs namdv-trans in a Youth Night School English learning group projected onto a large classroom screen. At the current maximum, students sitting farther from the screen cannot read the original speech and the translation.
 
 ## Existing state
 

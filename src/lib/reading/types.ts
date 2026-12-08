@@ -1,4 +1,4 @@
-/** A language Sokuji shows readings for (spec 2026-10-15 §1). */
+/** A language namdv-trans shows readings for (spec 2026-10-15 §1). */
 export type ReadingLanguage = 'zh' | 'ja' | 'ko' | 'ru' | 'uk';
 
 /** How a reading is written. */

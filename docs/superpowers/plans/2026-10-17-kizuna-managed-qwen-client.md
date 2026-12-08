@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Sokuji offers `kizunaai_qwen`, a flagged managed twin of Qwen LiveTranslate that runs on a token lent by sokuji-backend and reports each session's ids so the backend can attribute and bill it.
+**Goal:** namdv-trans offers `kizunaai_qwen`, a flagged managed twin of Qwen LiveTranslate that runs on a token lent by sokuji-backend and reports each session's ids so the backend can attribute and bill it.
 
 **Architecture:** `managed(qwenLiveTranslateProvider, …)` keeps the own-key adapter and settings and swaps the key for the sign-in and a lease. The lease calls `/api/qwen/session-key`, hands every leg the token, the grant's endpoint and a port; on `session.created` the adapter calls the port with the session id and the handshake's `x-request-id`, which the header seam reads where it sets the upgrade's headers (Electron's main process, the extension's background).
 

@@ -1,5 +1,5 @@
 import type { Page } from '@playwright/test';
-import { baseStorage, newUserData, type Sokuji } from '../support/app';
+import { baseStorage, newUserData, type NamdvTrans } from '../support/app';
 import { fakeOpenAi } from '../support/openai';
 import { meeting, seedHistory } from '../support/seed';
 import { expect, test } from '../support/test';
@@ -20,19 +20,19 @@ const openTheRecord = async (page: Page) => {
 };
 
 /** The window's close button, as the user presses it: the window is asked to close and the app decides. */
-const closeTheWindow = (sokuji: Sokuji) => sokuji.app.evaluate(({ BrowserWindow }) => { BrowserWindow.getAllWindows()[0]?.close(); });
+const closeTheWindow = (namdvTrans: NamdvTrans) => namdvTrans.app.evaluate(({ BrowserWindow }) => { BrowserWindow.getAllWindows()[0]?.close(); });
 
 /** Quitting the app itself (⌘Q on macOS, the Quit menu item elsewhere): closing the last window does not end the app on
  *  macOS, so the quit is asked of the app. It asks the same question first. */
-const quitTheApp = (sokuji: Sokuji) => sokuji.app.evaluate(({ app }) => { app.quit(); });
+const quitTheApp = (namdvTrans: NamdvTrans) => namdvTrans.app.evaluate(({ app }) => { app.quit(); });
 
 test('closing the app while notes are being written asks first: Stay keeps writing, Quit stops that version', async ({ launchApp }) => {
   const { userData, seed } = withARecord();
-  const sokuji = await launchApp({ userData, seed });
-  const openai = await fakeOpenAi(sokuji);
+  const namdvTrans = await launchApp({ userData, seed });
+  const openai = await fakeOpenAi(namdvTrans);
   // OpenAI never answers: the notes stay in the middle of being written.
   openai.answerChat(() => ({ hang: true }));
-  const { page } = sokuji;
+  const { page } = namdvTrans;
   await openTheRecord(page);
   await page.getByRole('button', { name: 'Write notes' }).click();
   await page.getByRole('group', { name: 'Before notes are written' }).getByRole('button', { name: 'Write notes' }).click();
@@ -41,7 +41,7 @@ test('closing the app while notes are being written asks first: Stay keeps writi
   await expect.poll(() => openai.requests.length).toBeGreaterThan(0);
 
   // Closing asks, naming the record the notes are for: this one has no title of its own, so by when it started.
-  await closeTheWindow(sokuji);
+  await closeTheWindow(namdvTrans);
   const question = page.getByRole('alertdialog');
   const when = new Intl.DateTimeFormat('en', { dateStyle: 'medium', timeStyle: 'short' }).format(STARTED);
   await expect(question).toHaveText(new RegExp(`^Notes are being written for “${when}”\\. Quit anyway\\? They will be marked cancelled\\.`));
@@ -50,12 +50,12 @@ test('closing the app while notes are being written asks first: Stay keeps writi
   await question.getByRole('button', { name: 'Stay' }).click();
   await expect(question).toBeHidden();
   await expect(notes.getByRole('status')).toContainText('Writing notes');
-  expect(sokuji.app.process().exitCode).toBeNull();
+  expect(namdvTrans.app.process().exitCode).toBeNull();
 
   // Quitting the app asks the same question; Quit: the app ends.
-  const child = sokuji.app.process();
+  const child = namdvTrans.app.process();
   const ended = new Promise<void>((resolve) => child.once('exit', () => resolve()));
-  await quitTheApp(sokuji);
+  await quitTheApp(namdvTrans);
   await expect(question).toBeVisible();
   await question.getByRole('button', { name: 'Quit' }).click();
   await ended;
@@ -66,6 +66,6 @@ test('closing the app while notes are being written asks first: Stay keeps writi
   const reopened = again.page.getByRole('region', { name: 'Notes' });
   await expect(reopened.getByText('Writing these notes was stopped.')).toBeVisible();
   await expect(reopened.getByRole('button', { name: 'Write notes' })).toBeVisible();
-  expect(sokuji.errors).toEqual([]);
+  expect(namdvTrans.errors).toEqual([]);
   expect(again.errors).toEqual([]);
 });

@@ -48,8 +48,8 @@ test('a recording plays as sound, faster at 1.5×, and from the beginning again 
   // The recording keeps what is sent to be transcribed, after noise suppression; at its default ("enhanced") level it
   // now and then takes the test microphone's steady tone for noise and removes seconds of it. This test is about the
   // recording and its playback, so suppression is off.
-  const sokuji = await launchApp({ seed: { storage: { ...baseStorage('fake'), 'audio.noiseSuppressionMode': 'off' } } });
-  const { page, userData } = sokuji;
+  const namdvTrans = await launchApp({ seed: { storage: { ...baseStorage('fake'), 'audio.noiseSuppressionMode': 'off' } } });
+  const { page, userData } = namdvTrans;
   await recordASession(page);
 
   // The kept file: the microphone's bursts (1.4 s of sound, 0.6 s of pause), so about seven windows in ten are loud.
@@ -89,5 +89,5 @@ test('a recording plays as sound, faster at 1.5×, and from the beginning again 
   await expect(player.getByRole('button', { name: 'Pause' })).toBeVisible();
   await expect.poll(async () => Number(await player.getByLabel('Position').inputValue()), { timeout: 3_000 }).toBeLessThan(1_500);
   expect((await audio(page)).at).toBeLessThan(1.5);
-  expect(sokuji.errors).toEqual([]);
+  expect(namdvTrans.errors).toEqual([]);
 });

@@ -271,7 +271,7 @@ const useAudioStore = create<AudioStore>()(
         }
       }
 
-      // The pid changed - the app restarted, or so did Sokuji - so re-find it
+      // The pid changed - the app restarted, or so did namdv-trans - so re-find it
       // by its stable key. Without this the selection silently reverted to
       // whole-system capture on every launch, which on macOS then demanded
       // Screen Recording for a feature that does not need it.
@@ -280,7 +280,7 @@ const useAudioStore = create<AudioStore>()(
       if (wantedKey) {
         const byKey = sources.find((s) => s.appKey && s.appKey === wantedKey);
         if (byKey) {
-          console.info(`[Sokuji] [AudioStore] Re-matched participant source by key: ${byKey.label} (${byKey.deviceId})`);
+          console.info(`[namdv-trans] [AudioStore] Re-matched participant source by key: ${byKey.label} (${byKey.deviceId})`);
           return { participantSources: sources, selectedParticipantSource: byKey };
         }
       }
@@ -290,7 +290,7 @@ const useAudioStore = create<AudioStore>()(
     }),
 
     selectParticipantSource: (source) => {
-      console.info(`[Sokuji] [AudioStore] Selected participant source: ${source.label} (${source.deviceId})`);
+      console.info(`[namdv-trans] [AudioStore] Selected participant source: ${source.label} (${source.deviceId})`);
       // Mirror the key in memory too, so a refresh right after selecting does
       // not fall back to a stale value loaded at startup.
       set({ selectedParticipantSource: source, persistedParticipantAppKey: source.appKey ?? null });
@@ -298,7 +298,7 @@ const useAudioStore = create<AudioStore>()(
       void persistSetting(STORAGE_KEYS.SELECTED_PARTICIPANT_APP_KEY, source.appKey ?? '');
     },
     selectInputDevice: (device) => {
-      console.info(`[Sokuji] [AudioStore] Selected input device: ${device.label} (${device.deviceId})`);
+      console.info(`[namdv-trans] [AudioStore] Selected input device: ${device.label} (${device.deviceId})`);
       set({
         selectedInputDevice: device,
         savedInputDeviceId: device.deviceId,
@@ -310,7 +310,7 @@ const useAudioStore = create<AudioStore>()(
       void persistSetting(STORAGE_KEYS.SELECTED_INPUT_DEVICE_ID, device.deviceId);
     },
     selectMonitorDevice: (device) => {
-      console.info(`[Sokuji] [AudioStore] Selected monitor device: ${device.label} (${device.deviceId})`);
+      console.info(`[namdv-trans] [AudioStore] Selected monitor device: ${device.label} (${device.deviceId})`);
       set({ selectedMonitorDevice: device, savedMonitorDeviceId: device.deviceId });
 
       // Persist the selected device ID
@@ -321,7 +321,7 @@ const useAudioStore = create<AudioStore>()(
     toggleRealVoicePassthrough: () => {
       set((state) => {
         const newState = !state.isRealVoicePassthroughEnabled;
-        console.info('[Sokuji] [AudioStore] Toggling real voice passthrough:', newState);
+        console.info('[namdv-trans] [AudioStore] Toggling real voice passthrough:', newState);
         void persistSetting(STORAGE_KEYS.IS_REAL_VOICE_PASSTHROUGH_ENABLED, newState);
         return { isRealVoicePassthroughEnabled: newState };
       });
@@ -330,13 +330,13 @@ const useAudioStore = create<AudioStore>()(
     setRealVoicePassthroughVolume: (volume) => {
       // Clamp volume between 0 and 0.6 (60%)
       const clampedVolume = Math.max(0, Math.min(0.6, volume));
-      console.info('[Sokuji] [AudioStore] Setting real voice passthrough volume:', clampedVolume);
+      console.info('[namdv-trans] [AudioStore] Setting real voice passthrough volume:', clampedVolume);
       set({ realVoicePassthroughVolume: clampedVolume });
       void persistSetting(STORAGE_KEYS.REAL_VOICE_PASSTHROUGH_VOLUME, clampedVolume);
     },
 
     setNoiseSuppressionMode: (mode) => {
-      console.info('[Sokuji] [AudioStore] Setting noise suppression mode:', mode);
+      console.info('[namdv-trans] [AudioStore] Setting noise suppression mode:', mode);
       set({ noiseSuppressionMode: mode });
       void persistSetting(STORAGE_KEYS.NOISE_SUPPRESSION_MODE, mode);
     },
@@ -393,7 +393,7 @@ const useAudioStore = create<AudioStore>()(
         // this action beyond the mode change itself.
 
         // Auto-pick first device for channels newly in scope without a selection.
-        // Prefer non-virtual devices so we don't accidentally pick a Sokuji
+        // Prefer non-virtual devices so we don't accidentally pick a namdv-trans
         // loopback as the user's mic. Persist the selection so it survives
         // restart (otherwise setting would only live in memory until the user
         // explicitly picks a device via the popover or settings).
@@ -489,14 +489,14 @@ const useAudioStore = create<AudioStore>()(
         // Restore noise suppression mode (with migration from old boolean)
         const savedMode = await settingsService.getSetting<string | null>(STORAGE_KEYS.NOISE_SUPPRESSION_MODE, null);
         if (savedMode !== null && (savedMode === 'off' || savedMode === 'standard' || savedMode === 'enhanced')) {
-          console.info('[Sokuji] [AudioStore] Restored noise suppression mode:', savedMode);
+          console.info('[namdv-trans] [AudioStore] Restored noise suppression mode:', savedMode);
           set({ noiseSuppressionMode: savedMode as NoiseSuppressionMode });
         } else {
           // Migrate from old boolean setting
           const oldEnabled = await settingsService.getSetting<boolean | null>(STORAGE_KEYS.IS_NOISE_SUPPRESS_ENABLED, null);
           if (oldEnabled !== null) {
             const migratedMode: NoiseSuppressionMode = oldEnabled ? 'standard' : 'off';
-            console.info('[Sokuji] [AudioStore] Migrated noise suppression:', oldEnabled, '→', migratedMode);
+            console.info('[namdv-trans] [AudioStore] Migrated noise suppression:', oldEnabled, '→', migratedMode);
             set({ noiseSuppressionMode: migratedMode });
             void persistSetting(STORAGE_KEYS.NOISE_SUPPRESSION_MODE, migratedMode, { silent: true });
           }
@@ -504,13 +504,13 @@ const useAudioStore = create<AudioStore>()(
 
         // Restore real voice passthrough state if saved
         if (savedPassthroughEnabled !== null) {
-          console.info('[Sokuji] [AudioStore] Restored real voice passthrough state:', savedPassthroughEnabled);
+          console.info('[namdv-trans] [AudioStore] Restored real voice passthrough state:', savedPassthroughEnabled);
           set({ isRealVoicePassthroughEnabled: savedPassthroughEnabled });
         }
 
         // Restore real voice passthrough volume if saved
         if (savedPassthroughVolume !== null) {
-          console.info('[Sokuji] [AudioStore] Restored real voice passthrough volume:', savedPassthroughVolume);
+          console.info('[namdv-trans] [AudioStore] Restored real voice passthrough volume:', savedPassthroughVolume);
           set({ realVoicePassthroughVolume: savedPassthroughVolume });
         }
 
@@ -599,7 +599,7 @@ const useAudioStore = create<AudioStore>()(
         } else {
           // No real microphone available — either no input devices were
           // enumerated at all, or the only ones present are virtual/loopback
-          // (e.g. Sokuji's own "Sokuji_Virtual_Mic"). Clear the selection
+          // (e.g. namdv-trans's own "Sokuji_Virtual_Mic"). Clear the selection
           // AND mute: canStartSession (MainPanel.tsx) gates purely on
           // !!selectedInputDevice — by design "mute state does not block
           // start" — so leaving a stale device object in place would let
@@ -630,7 +630,7 @@ const useAudioStore = create<AudioStore>()(
         // instead. Removed rather than migrated to report(): a diagnostic on
         // a dead path reads as if the path is live.
         if (devices.outputs.some(device => device.isVirtual)) {
-          console.info('[Sokuji] [AudioStore] Virtual audio device detected');
+          console.info('[namdv-trans] [AudioStore] Virtual audio device detected');
         }
 
         return { defaultInputDevice: null, defaultMonitorDevice };

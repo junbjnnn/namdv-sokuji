@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED: Use superpowers:subagent-driven-development (if subagents available) or superpowers:executing-plans to implement this plan. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Add auto-update to the Sokuji Electron app — version check via `electron-updater` + GitHub Releases, manual download/install via Squirrel, with banner + dialog UI.
+**Goal:** Add auto-update to the namdv-trans Electron app — version check via `electron-updater` + GitHub Releases, manual download/install via Squirrel, with banner + dialog UI.
 
 **Architecture:** UpdateManager (main process) wraps `electron-updater` for version checking and handles download/install manually due to Squirrel incompatibility. Renderer communicates via IPC through existing `window.electron` bridge. Zustand `updateStore` drives UpdateBanner and UpdateDialog components.
 
@@ -145,7 +145,7 @@ class UpdateManager {
     autoUpdater.setFeedURL({
       provider: 'github',
       owner: 'kizuna-ai-lab',
-      repo: 'sokuji',
+      repo: 'namdv-trans',
     });
 
     this._setupAutoUpdaterEvents();
@@ -253,7 +253,7 @@ class UpdateManager {
     return new Promise((resolve, reject) => {
       const version = this._updateInfo.version;
       // Find the .exe asset URL from the release info
-      const exeFileName = `Sokuji-${version}-Setup.exe`;
+      const exeFileName = `namdv-trans-${version}-Setup.exe`;
       const downloadUrl = `https://github.com/kizuna-ai-lab/sokuji/releases/download/v${version}/${exeFileName}`;
 
       const tempDir = app.getPath('temp');
@@ -390,7 +390,7 @@ const { UpdateManager } = require('./update-manager');
 
 In `createApplicationMenu()`, find the Help menu submenu (around line 178). Add a "Check for Updates..." item. The Help menu structure differs per platform:
 
-On **Windows/Linux** (non-macOS), the Help menu has "About Sokuji" first. Add after it:
+On **Windows/Linux** (non-macOS), the Help menu has "About namdv-trans" first. Add after it:
 
 ```javascript
 {

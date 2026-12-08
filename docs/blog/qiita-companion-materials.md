@@ -9,7 +9,7 @@
 - **X 日本タイムゾーンの最適投稿時刻**：土 8:00–10:00 / 日 10:00–12:00 / 月 7:30–9:00（通勤帯）
 - **HN の最適時刻**：投稿日の **米西 7:00 AM（= 日本 23:00 / 24:00）** が経験則の peak。第 1 篇のみ
 - **YouTube Short**：各篇 publish と同時 upload、X からも引用埋め込み
-- **ハッシュタグ運用**：`#OpenAI` `#リアルタイム翻訳` `#同時通訳` `#Qiita` `#Sokuji` を場面に応じ 2–3 個
+- **ハッシュタグ運用**：`#OpenAI` `#リアルタイム翻訳` `#同時通訳` `#Qiita` `#namdv-trans` を場面に応じ 2–3 個
 
 ---
 
@@ -18,7 +18,7 @@
 ### Tweet 1/5（フック + リンク + 動画）
 
 ```
-OpenAI が出した翻訳専用モデル gpt-realtime-translate を Sokuji（OSS）に組み込んだ。
+OpenAI が出した翻訳専用モデル gpt-realtime-translate を namdv-trans（OSS）に組み込んだ。
 
 公式 cookbook に載ってない実装の罠を 4 つ全部書いた👇
 
@@ -71,7 +71,7 @@ translate は GA only。エラー文言は
 
 [Qiita リンク]
 
-実装は全部 OSS（Sokuji v0.25+）：
+実装は全部 OSS（namdv-trans v0.25+）：
 github.com/kizuna-ai-lab/sokuji
 
 Chrome 拡張 / Electron どちらでも Zoom・Meet・Teams で同時通訳できます。
@@ -103,7 +103,7 @@ Scale AI Labs の AudioMC ベンチマークで:
 5 段階の使い分け（実用ガイド）:
 
 minimal → 配信通訳・ゲーム実況（即時性最優先）
-low → 会議翻訳のスイートスポット（Sokuji default）
+low → 会議翻訳のスイートスポット（namdv-trans default）
 medium → 商談・面接（敬語の選択が安定）
 high → 技術プレゼン・論文（専門用語の整合）
 xhigh → 契約交渉・医療通訳（最高品質）
@@ -211,7 +211,7 @@ gpt-realtime-2: prompt 次第で任意（精度は学習量依存）
 ```
 両方を 1 click で切り替えながら使うアプリが欲しい方へ:
 
-Sokuji（OSS）でこの記事の構成をそのまま実装してます。
+namdv-trans（OSS）でこの記事の構成をそのまま実装してます。
 Chrome 拡張 / Electron どちらでも動作します。
 
 → github.com/kizuna-ai-lab/sokuji
@@ -234,8 +234,8 @@ Chrome 拡張 / Electron どちらでも動作します。
             「OpenAI が出した翻訳専用モデル」
             「gpt-realtime-translate」
 
-0:02–0:08   Sokuji 画面録画：UI を見せて provider 選択
-            上字幕：「Sokuji v0.25 から対応」
+0:02–0:08   namdv-trans 画面録画：UI を見せて provider 選択
+            上字幕：「namdv-trans v0.25 から対応」
 
 0:08–0:18   実演：日本語で「会議の音声を外部 API に流したくない」
             ↓ ほぼ即時に英訳音声が流れる
@@ -246,14 +246,14 @@ Chrome 拡張 / Electron どちらでも動作します。
             上字幕：「実装の罠 4 つを Qiita で公開」
 
 0:25–0:30   エンドカード
-            Sokuji ロゴ
+            namdv-trans ロゴ
             「Qiita で『gpt-realtime-translate 4 つの罠』検索」
             「github.com/kizuna-ai-lab/sokuji」
 ```
 
 ### 撮影 / 編集メモ
 
-- 撮影：Sokuji を画面録画 + マイク入力
+- 撮影：namdv-trans を画面録画 + マイク入力
 - 編集：CapCut or Davinci Resolve で 9:16 トリム
 - 字幕：日本語、白文字 + 黒縁取り、画面下 1/3
 - BGM：軽めの instrumental（YouTube Audio Library 内検索）
@@ -292,14 +292,14 @@ Chrome 拡張 / Electron どちらでも動作します。
             「+10.84pt、Gemini 2.5 Pro 超え」
 
 0:38–0:43   エンドカード
-            Sokuji ロゴ
+            namdv-trans ロゴ
             「5 段階全部 UI から選べる」
             「github.com/kizuna-ai-lab/sokuji」
 ```
 
 ### 撮影メモ
 
-- effort 切替実演：Sokuji の Settings から手動で 5 回切り替え、それぞれ録画後に編集で結合
+- effort 切替実演：namdv-trans の Settings から手動で 5 回切り替え、それぞれ録画後に編集で結合
 - latency 表示は手動で焼き込み（実測値）
 - ベンチマーク表は静止画 1 枚を 6 秒見せる
 
@@ -332,11 +332,11 @@ Chrome 拡張 / Electron どちらでも動作します。
             - 雑談 → translate
 
 0:30–0:35   結論
-            「Sokuji なら両方 1 click で切替」
+            「namdv-trans なら両方 1 click で切替」
             UI 切り替え動画（実装で）
 
 0:35–0:40   エンドカード
-            Sokuji ロゴ + URL
+            namdv-trans ロゴ + URL
             「Qiita で『翻訳 比較ガイド』検索」
 ```
 
@@ -366,7 +366,7 @@ Chrome 拡張 / Electron どちらでも動作します。
 ```
 OpenAI quietly shipped gpt-realtime-translate, a Realtime API model specialized for speech-to-speech translation. It has its own endpoint, its own event namespace, and very little in common with the regular gpt-realtime-* family beyond the protocol shape. The official cookbook covers the happy path but not the things that actually break in production.
 
-While integrating it into Sokuji (an open-source real-time translation app I work on), I hit four traps worth writing down:
+While integrating it into namdv-trans (an open-source real-time translation app I work on), I hit four traps worth writing down:
 
 1. WebSocket subprotocol must NOT include `openai-beta.realtime-v1`. translate is GA-only; the rejection message ("Translation sessions are only available on the GA API") is hard to map back to the offending subprotocol tag.
 
@@ -378,7 +378,7 @@ While integrating it into Sokuji (an open-source real-time translation app I wor
 
 Full write-up with working code (Japanese, code is universal): [Qiita link]
 
-Sokuji is AGPL-3.0 licensed: https://github.com/kizuna-ai-lab/sokuji — implementation lives in `OpenAITranslateGAClient.ts` and `OpenAITranslateWebRTCClient.ts` under `src/services/clients/`.
+namdv-trans is AGPL-3.0 licensed: https://github.com/kizuna-ai-lab/sokuji — implementation lives in `OpenAITranslateGAClient.ts` and `OpenAITranslateWebRTCClient.ts` under `src/services/clients/`.
 
 Happy to answer questions about the implementation or real-time voice agent patterns generally.
 ```
@@ -386,11 +386,11 @@ Happy to answer questions about the implementation or real-time voice agent patt
 ### Notes
 
 - **`Show HN:` プレフィックスは付けない**（過去に複数回 Show HN 済み、今回は技術記事ポジション）
-- Title はファクト中心、プロダクト名（Sokuji）はタイトルから外す → Body 内で 1 回だけ自然に登場させる
+- Title はファクト中心、プロダクト名（namdv-trans）はタイトルから外す → Body 内で 1 回だけ自然に登場させる
 - Body は 1500 字以内が読まれる目安、本案は約 1450 字
 - 自分でアップボートしない / 仲間に頼まない（HN は厳しい）
 - コメントへの返信は素早く（最初の 2 時間が命）
-- ヒットしたら Sokuji のサイト直リンクではなく **GitHub 直リンクを優先**（HN コミュニティは商用ぽい URL より OSS リポジトリを好む）
+- ヒットしたら namdv-trans のサイト直リンクではなく **GitHub 直リンクを優先**（HN コミュニティは商用ぽい URL より OSS リポジトリを好む）
 
 ---
 
@@ -426,7 +426,7 @@ gpt-realtime-2's reasoning.effort levels benchmarked: xHigh adds +10.84pt vs no 
 - [ ] X スレッド投稿（5 ツイート）
 - [ ] YouTube Short A upload + X から引用
 - [ ] HN 投稿（夜 23:00 JST）
-- [ ] Sokuji README に篇 1 リンク追加
+- [ ] namdv-trans README に篇 1 リンク追加
 - [ ] 篇 1 Qiita URL を篇 2 / 篇 3 ドラフトのリンクに反映
 
 ### 篇 2 公開日（日 AM）
@@ -446,11 +446,11 @@ gpt-realtime-2's reasoning.effort levels benchmarked: xHigh adds +10.84pt vs no 
 - [ ] YouTube Short C upload
 - [ ] r/MachineLearning 投稿（PM）
 - [ ] 篇 1 / 篇 2 投稿の参考リンクを更新（Qiita 編集）
-- [ ] Sokuji 公式サイト / blog があれば 3 篇まとめ記事リンク追加
+- [ ] namdv-trans 公式サイト / blog があれば 3 篇まとめ記事リンク追加
 
 ### 1 週間後
 
-- [ ] 3 篇のアクセス数 / LGTM 数 / Sokuji への流入を PostHog で確認
+- [ ] 3 篇のアクセス数 / LGTM 数 / namdv-trans への流入を PostHog で確認
 - [ ] 各篇のコメントへの返信完了確認
 - [ ] Zenn book として 3 篇まとめ公開（収益なし、SEO のため）
 

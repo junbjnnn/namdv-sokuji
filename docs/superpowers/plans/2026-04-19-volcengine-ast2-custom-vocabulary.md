@@ -724,9 +724,9 @@ Requires a Volcengine account with the Doubao AST 2.0 service activated plus at 
 
 1. Start dev server: `npm run dev`.
 2. Configure Doubao AST 2.0 with valid App Key + Access Token.
-3. Create a glossary library in the Volcengine console with at least one term pair (e.g. `Sokuji → そくじ`), save, copy the library ID.
+3. Create a glossary library in the Volcengine console with at least one term pair (e.g. `namdv-trans → そくじ`), save, copy the library ID.
 4. Paste the ID into the Glossary Library ID input.
-5. Start a session with source=zh target=ja (or whatever matches the library), speak the Chinese term for Sokuji, and confirm the translation uses the mapped Japanese output.
+5. Start a session with source=zh target=ja (or whatever matches the library), speak the Chinese term for namdv-trans, and confirm the translation uses the mapped Japanese output.
 6. Repeat with intentionally-wrong IDs in any field → confirm a clear error surfaces in the logs panel and/or as an error conversation item.
 
 - [ ] **Step 5: Manual regression test — all-empty path**

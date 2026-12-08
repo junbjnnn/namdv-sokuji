@@ -34,7 +34,6 @@ export const geminiProvider: Provider<GeminiSettings, GeminiCredentials, GeminiC
   platforms: ['electron', 'extension', 'web'],
   icon: GeminiIcon,
   // Today's TUTORIAL_URLS value, as a literal (no import from src/services).
-  guideUrl: 'https://sokuji.kizuna.ai/docs/tutorials/gemini-setup',
 
   settings: { key: 'gemini', defaults: GEMINI_DEFAULTS, legacyKeys: GEMINI_LEGACY_KEYS, migrate: migrateGeminiSettings },
   Settings: GeminiSettingsView,

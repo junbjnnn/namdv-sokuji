@@ -2,7 +2,7 @@
 //
 // The app's one notes runner (desktop): the session starts a version when a record closes, the record page starts and
 // cancels them. The notes service is the line-up's notes stage: OpenAI with the user's own key, called from the page
-// with the model named in History and notes; or Kizuna AI, through our relay with the user's sign-in, paid by the
+// with the model named in History and notes; or Cloud AI, through our relay with the user's sign-in, paid by the
 // payer the app has chosen, with the one model the relay writes notes with.
 import { KIZUNA_NOTES, notesDefaultsNow, notesServiceOf } from './notesService';
 import { useWordList } from '../words/list';
@@ -29,7 +29,7 @@ export { KIZUNA_NOTES } from './notesService';
 
 /**
  * The notes service the line-up chose, for the meeting `sessionRef` (a record id); null when it chose none, the key is
- * missing, or Kizuna AI was chosen while signed out.
+ * missing, or Cloud AI was chosen while signed out.
  */
 export async function notesChatFromStores(
   sessionRef?: string,
@@ -37,7 +37,7 @@ export async function notesChatFromStores(
 ): Promise<{ chat: ChatPort; model: string } | null> {
   const lineUp = useLineUpStore.getState().lineUp;
   // With no service chosen the default may depend on whether OpenAI has a key: read it first, loaded if it is not yet,
-  // but only then (review): where Kizuna AI can write the notes it is the default whatever the key holds, and a failed
+  // but only then (review): where Cloud AI can write the notes it is the default whatever the key holds, and a failed
   // read of OpenAI's settings must not keep its notes from being written.
   const defaults = notesDefaultsNow();
   const keyMatters = !lineUp?.summarisation && !(defaults.hostedOffered && defaults.signedIn);

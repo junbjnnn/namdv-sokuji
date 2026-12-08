@@ -6,7 +6,7 @@ import { StreamingAsrEngine } from '../../lib/local-inference/engine/StreamingAs
 import { TranslationEngine } from '../../lib/local-inference/engine/TranslationEngine';
 import { TtsEngine } from '../../lib/local-inference/engine/TtsEngine';
 import * as voiceStorage from '../../lib/local-inference/voiceStorage';
-import { defaultEngines, type AsrLike } from './engines';
+import { defaultEngines, createSharedTranslationPair, createSharedTtsPair, type AsrLike, type TranslationLike, type TtsLike } from './engines';
 
 const vad = { threshold: 0.3, minSilenceDuration: 1.4, minSpeechDuration: 0.4, maxSpeechDuration: 30 };
 
@@ -148,5 +148,101 @@ describe('defaultEngines over the real engine classes', () => {
     expect(call[1]).toEqual([port1]);
     port1.close();
     port2.close();
+  });
+});
+
+describe('shared engine pairs for Both mode', () => {
+  it('createSharedTranslationPair initializes once, passes per-leg direction, serializes translate(), fans out onError, and ref-counts dispose()', async () => {
+    let initCalls = 0;
+    let disposeCalls = 0;
+    const activeDirections: Array<{ source: string; target: string } | undefined> = [];
+    const resolvers: Array<(v: any) => void> = [];
+
+    const base: TranslationLike = {
+      onError: null,
+      init: vi.fn(async () => { initCalls += 1; return { loadTimeMs: 5, device: 'webgpu' }; }),
+      translate: vi.fn((text: string, _sys: string, _wrap: boolean, dir?: { source: string; target: string }) => {
+        activeDirections.push(dir);
+        return new Promise<{ sourceText: string; translatedText: string; inferenceTimeMs: number }>((resolve) => {
+          resolvers.push((translatedText: string) => resolve({ sourceText: text, translatedText, inferenceTimeMs: 1 }));
+        });
+      }),
+      dispose: vi.fn(() => { disposeCalls += 1; }),
+    };
+
+    const [speaker, participant] = createSharedTranslationPair(base);
+    await Promise.all([
+      speaker.init('vi', 'ja', 'hy-mt15-1.8b-translation'),
+      participant.init('ja', 'vi', 'hy-mt15-1.8b-translation'),
+    ]);
+    expect(initCalls).toBe(1);
+
+    const p1 = speaker.translate('Xin chào', 'sys1', true);
+    const p2 = participant.translate('こんにちは', 'sys2', true);
+    // Serialized: second translate has not started yet while first is in flight.
+    await vi.waitFor(() => expect(resolvers.length).toBe(1));
+    expect(activeDirections).toEqual([{ source: 'vi', target: 'ja' }]);
+
+    resolvers[0]('こんにちは');
+    await expect(p1).resolves.toMatchObject({ translatedText: 'こんにちは' });
+    await vi.waitFor(() => expect(resolvers.length).toBe(2));
+    expect(activeDirections).toEqual([{ source: 'vi', target: 'ja' }, { source: 'ja', target: 'vi' }]);
+    resolvers[1]('Xin chào');
+    await expect(p2).resolves.toMatchObject({ translatedText: 'Xin chào' });
+
+    const errors: string[] = [];
+    speaker.onError = (e) => errors.push(`s:${e}`);
+    participant.onError = (e) => errors.push(`p:${e}`);
+    base.onError?.('gpu lost');
+    expect(errors).toEqual(['s:gpu lost', 'p:gpu lost']);
+
+    speaker.dispose();
+    expect(disposeCalls).toBe(0);
+    participant.dispose();
+    expect(disposeCalls).toBe(1);
+  });
+
+  it('createSharedTtsPair initializes once, serializes generate(), and ref-counts dispose()', async () => {
+    let initCalls = 0;
+    let disposeCalls = 0;
+    let inFlight = 0;
+    let maxInFlight = 0;
+    const resolvers: Array<() => void> = [];
+
+    const base: TtsLike = {
+      onFatal: null,
+      init: vi.fn(async () => { initCalls += 1; return { sampleRate: 24000, voices: [{ sid: 0 }] }; }),
+      generate: vi.fn(() => {
+        inFlight += 1;
+        maxInFlight = Math.max(maxInFlight, inFlight);
+        return new Promise<{ samples: Float32Array; sampleRate: number; generationTimeMs: number }>((resolve) => {
+          resolvers.push(() => {
+            inFlight -= 1;
+            resolve({ samples: new Float32Array([0.1]), sampleRate: 24000, generationTimeMs: 1 });
+          });
+        });
+      }),
+      generateStream: vi.fn(async () => ({ generationTimeMs: 1 })),
+      dispose: vi.fn(() => { disposeCalls += 1; }),
+    };
+
+    const [speaker, participant] = createSharedTtsPair(base);
+    await Promise.all([speaker.init('supertonic-3'), participant.init('supertonic-3')]);
+    expect(initCalls).toBe(1);
+
+    const g1 = speaker.generate('hi', 0, 1.0, 'ja');
+    const g2 = participant.generate('xin chao', 1, 1.0, 'vi');
+    await vi.waitFor(() => expect(resolvers.length).toBe(1));
+    resolvers[0]();
+    await g1;
+    await vi.waitFor(() => expect(resolvers.length).toBe(2));
+    resolvers[1]();
+    await g2;
+    expect(maxInFlight).toBe(1);
+
+    speaker.dispose();
+    expect(disposeCalls).toBe(0);
+    participant.dispose();
+    expect(disposeCalls).toBe(1);
   });
 });

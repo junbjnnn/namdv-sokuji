@@ -91,7 +91,7 @@ const AudioDeviceSection: React.FC<AudioDeviceSectionProps> = ({
   };
 
   const handleInputVirtualDeviceClick = (device: AudioDevice) => {
-    // DeviceSelect routes two kinds of risky input picks here: Sokuji's own
+    // DeviceSelect routes two kinds of risky input picks here: namdv-trans's own
     // virtual devices (selection blocked) and OS loopback-style inputs
     // (selection goes through, warned). Each gets its own explanation.
     setWarningType(isVirtualMic(device) ? 'virtual-mic' : 'loopback-mic');

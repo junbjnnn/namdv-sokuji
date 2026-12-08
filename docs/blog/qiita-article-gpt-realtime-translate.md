@@ -18,7 +18,7 @@ ignorePublish: false
 
 OpenAI が 2026 年に公開した **gpt-realtime-translate** は、Speech-to-Speech 翻訳に特化した Realtime モデルです。通常の `gpt-realtime` 系（`-mini` / `-1.5` / `-2`）と同じ Realtime API ファミリですが、エンドポイントもイベント体系も別物で、**翻訳タスクに振り切った設計**になっています。
 
-本記事では、リアルタイム AI 翻訳アプリ **[Sokuji](https://github.com/kizuna-ai-lab/sokuji)**（v0.25 から対応）に gpt-realtime-translate を組み込む過程で踏んだ実装上の罠を 4 つ、コードと一緒に共有します。
+本記事では、リアルタイム AI 翻訳アプリ **[namdv-trans](https://github.com/kizuna-ai-lab/sokuji)**（v0.25 から対応）に gpt-realtime-translate を組み込む過程で踏んだ実装上の罠を 4 つ、コードと一緒に共有します。
 
 OpenAI の公式 cookbook には載っていない、実装してはじめてわかる挙動を中心にまとめました。
 
@@ -235,7 +235,7 @@ const itemId = this.currentAssistantItemId ?? this.ensureAssistantItem();
 
 つまり「user が話し終わった = assistant も終わり」とは限らないので、**1 つの silence timer で pair を管理すると壊れる**。
 
-Sokuji では user 側と assistant 側で完全に独立した state machine と timer を持たせています：
+namdv-trans では user 側と assistant 側で完全に独立した state machine と timer を持たせています：
 
 ```ts
 class OpenAITranslateGAClient {
@@ -278,7 +278,7 @@ class OpenAITranslateGAClient {
 - ユーザーが次の発話を始めた瞬間 → 1 つ前の user item を確定（assistant はまだ翻訳中でも OK）
 - 翻訳音声が鳴り終わった瞬間 → assistant item を確定（次の user item は既に始まっていても OK）
 
-という挙動が自然に実現できます。Sokuji ではデフォルト 1500 ms、UI から 100–3000 ms の範囲で調整できるようにしています。
+という挙動が自然に実現できます。namdv-trans ではデフォルト 1500 ms、UI から 100–3000 ms の範囲で調整できるようにしています。
 
 ## 罠 ④：WebRTC 版のエンドポイントとレスポンス形状が違う
 
@@ -296,7 +296,7 @@ POST /v1/realtime/translations/client_secrets
 // レスポンス（flat）: { value: 'ek_...', expires_at: ..., session: {...} }
 ```
 
-形が違うので、token を取り出すコードはこの両方をハンドルする必要があります。Sokuji では flat 形状を first-try、見つからなければ nested にフォールバックする実装にしています：
+形が違うので、token を取り出すコードはこの両方をハンドルする必要があります。namdv-trans では flat 形状を first-try、見つからなければ nested にフォールバックする実装にしています：
 
 ```ts
 const data = await response.json();
@@ -318,7 +318,7 @@ URL 1 文字違いでセッションがそもそも開けないので、この�
 
 ## パフォーマンスメモ
 
-参考までに Sokuji v0.25 の実測値：
+参考までに namdv-trans v0.25 の実測値：
 
 | 指標 | 値 |
 |------|------|
@@ -339,9 +339,9 @@ WebRTC のほうが接続コストは高いですが、ストリーミングの 
 3. user / assistant で独立した silence timer が必要
 4. WebRTC ではエンドポイントとレスポンス形状が通常 Realtime と違う
 
-これらは公式 cookbook には載っていない挙動で、すべて [Sokuji](https://github.com/kizuna-ai-lab/sokuji) の実装で実際にハマったポイントです。OSS なので、ピンポイントで実装を見たい方は [`OpenAITranslateGAClient.ts`](https://github.com/kizuna-ai-lab/sokuji/blob/main/src/services/clients/OpenAITranslateGAClient.ts) と [`OpenAITranslateWebRTCClient.ts`](https://github.com/kizuna-ai-lab/sokuji/blob/main/src/services/clients/OpenAITranslateWebRTCClient.ts) を直接読んでください。
+これらは公式 cookbook には載っていない挙動で、すべて [namdv-trans](https://github.com/kizuna-ai-lab/sokuji) の実装で実際にハマったポイントです。OSS なので、ピンポイントで実装を見たい方は [`OpenAITranslateGAClient.ts`](https://github.com/kizuna-ai-lab/sokuji/blob/main/src/services/clients/OpenAITranslateGAClient.ts) と [`OpenAITranslateWebRTCClient.ts`](https://github.com/kizuna-ai-lab/sokuji/blob/main/src/services/clients/OpenAITranslateWebRTCClient.ts) を直接読んでください。
 
-Sokuji は Chrome 拡張 / Electron どちらでも動きます。**Zoom、Google Meet、Microsoft Teams で同時通訳が必要な方**は試してみてください：
+namdv-trans は Chrome 拡張 / Electron どちらでも動きます。**Zoom、Google Meet、Microsoft Teams で同時通訳が必要な方**は試してみてください：
 
 - GitHub: https://github.com/kizuna-ai-lab/sokuji
 - Web サイト: https://sokuji.kizuna.ai

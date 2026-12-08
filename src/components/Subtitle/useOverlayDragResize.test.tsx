@@ -66,7 +66,7 @@ describe('useOverlayDragResize (move drag handler)', () => {
     fireEvent.mouseDown(getByTestId('bar-plain'), { clientX: 10, clientY: 5 });
     expect(postMessage).toHaveBeenCalledTimes(1);
     expect(postMessage.mock.calls[0][0]).toMatchObject({
-      type: 'sokuji-subtitle:drag-start',
+      type: 'namdv-trans-subtitle:drag-start',
       kind: 'move',
     });
   });

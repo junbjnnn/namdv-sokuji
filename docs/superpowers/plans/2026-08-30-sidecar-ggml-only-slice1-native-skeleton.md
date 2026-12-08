@@ -1220,7 +1220,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "sokuji-native"
 version = "0.1.0"
-description = "One native library for the Sokuji sidecar: transcribe.cpp, llama.cpp and audio.cpp on one ggml, behind one C ABI"
+description = "One native library for the namdv-trans sidecar: transcribe.cpp, llama.cpp and audio.cpp on one ggml, behind one C ABI"
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "Apache-2.0" }
@@ -1833,7 +1833,7 @@ git commit -m "ci(native): build scripts and native-build workflow for five plat
 ```markdown
 # sokuji-native
 
-One native library for the Sokuji sidecar: **transcribe.cpp** (ASR), **llama.cpp**
+One native library for the namdv-trans sidecar: **transcribe.cpp** (ASR), **llama.cpp**
 (translation) and **audio.cpp** (TTS + VAD, six families) linked into `libsokuji_native`
 behind the `sk_*` C ABI in `include/sokuji_native.h`, on top of one pristine upstream ggml
 with dynamically loaded backends (CPU per-ISA modules, Vulkan on Linux/Windows, Metal on

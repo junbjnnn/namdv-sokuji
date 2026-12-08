@@ -63,8 +63,8 @@ const DeviceList: React.FC<DeviceListProps> = ({
     }
 
     // OS loopback-style inputs ("Stereo Mix", sink monitors, VoiceMeeter)
-    // re-capture what the machine is playing — Sokuji's own TTS included.
-    // Warn, but unlike Sokuji's own virtual devices do NOT block: loopback
+    // re-capture what the machine is playing — namdv-trans's own TTS included.
+    // Warn, but unlike namdv-trans's own virtual devices do NOT block: loopback
     // routing can be a deliberate setup, so the selection falls through.
     if (showVirtualIndicators && isLoopbackInput(device) && onVirtualDeviceClick) {
       onVirtualDeviceClick(device);

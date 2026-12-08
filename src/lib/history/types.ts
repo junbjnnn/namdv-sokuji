@@ -144,17 +144,17 @@ export type FileRecognitionContext = object;
 
 /**
  * A kept track sent to file recognition: the service, its key and region, the languages to expect, the job's id.
- * Through Kizuna AI's service (`kizunaai_soniox`) no key: the service's address, the sign-in's token, who pays, and the
+ * Through Cloud AI's service (`kizunaai_soniox`) no key: the service's address, the sign-in's token, who pays, and the
  * length of the record's tracks still to come after this one.
  */
 export interface HistoryRecognizeRequest {
   recordId: string;
   service: string;
   source: HistoryTrackSource;
-  /** The user's own key; absent through Kizuna AI's service. */
+  /** The user's own key; absent through Cloud AI's service. */
   apiKey?: string;
   region?: string;
-  /** Kizuna AI's service address (`getApiUrl()`), its file jobs under `/soniox/file-jobs`. */
+  /** Cloud AI's service address (`getApiUrl()`), its file jobs under `/soniox/file-jobs`. */
   apiUrl?: string;
   /** The sign-in's token, for this job's calls only. */
   token?: string;

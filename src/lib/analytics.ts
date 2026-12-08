@@ -6,7 +6,7 @@ import { reportWarning } from './diagnostics/report';
 import { describeCause } from './diagnostics/describeCause';
 import type { ReconnectAnalyticsEvents } from './session/reconnectEvents';
 
-// Analytics event types - Comprehensive product metrics for Sokuji
+// Analytics event types - Comprehensive product metrics for namdv-trans
 export interface AnalyticsEvents extends ReconnectAnalyticsEvents {
   // Application lifecycle
   // Version and platform are Super Properties; the device profile is not --

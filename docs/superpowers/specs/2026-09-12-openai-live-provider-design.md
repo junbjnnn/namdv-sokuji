@@ -47,7 +47,7 @@ upgrade headers), visible to every user, no Kizuna relay twin.
   (a raw upgrade with it returns `401 missing_authorization`, identical to sending nothing;
   `Authorization: Bearer` returns `401 invalid_api_key` for a bogus key; the same subprotocol
   against `/v1/realtime` returns `101`). A real `Authorization` header on the handshake is
-  required. Sokuji already injects upgrade headers for Volcengine and Edge TTS on both
+  required. namdv-trans already injects upgrade headers for Volcengine and Edge TTS on both
   platforms: Electron via the `ws-headers-set` / `ws-headers-clear` IPC into
   `session.defaultSession.webRequest.onBeforeSendHeaders` (`electron/main.js`, one-shot per
   host), the extension via `declarativeNetRequest` `modifyHeaders` rules on
@@ -66,8 +66,8 @@ upgrade headers), visible to every user, no Kizuna relay twin.
 Method: known-text clips synthesized with `gpt-4o-mini-tts` (zh/en/ja, 7–33 s), paced into
 each session at real time in 100 ms PCM16 chunks, followed by 9–25 s of silence; output audio
 classified by per-chunk RMS (Live streams zero-amplitude frames continuously, like the
-translate API's heartbeat). Controls used Sokuji's default `server_vad` settings
-(threshold 0.49, prefix 500 ms, silence 500 ms, `interrupt_response: false`) and Sokuji's
+translate API's heartbeat). Controls used namdv-trans's default `server_vad` settings
+(threshold 0.49, prefix 500 ms, silence 500 ms, `interrupt_response: false`) and namdv-trans's
 default interpreter template.
 
 | Measure | `gpt-live-1` | `gpt-realtime-2.1-mini` |
@@ -81,7 +81,7 @@ default interpreter template.
 | Input transcript | included, full sentences with punctuation | separate transcription model, $0.003/min extra |
 | Failures | 1 session stalled: transcripts and `usage.seconds` froze at 10 s, socket closed with code 1006 ~20 s later, no `error`, no `session.closed`; rerun succeeded | none |
 
-Also verified: `alloy` (Sokuji's default) is accepted as a voice; the Sokuji template and
+Also verified: `alloy` (namdv-trans's default) is accepted as a voice; the namdv-trans template and
 OpenAI's own interpreter template both work; a Chinese target streams mid-speech on a long
 clip (the "waits for the end" pattern seen on short clips was the model waiting for a pause
 that happened to be the end).

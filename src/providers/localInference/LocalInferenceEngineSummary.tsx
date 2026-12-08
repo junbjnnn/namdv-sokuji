@@ -8,6 +8,7 @@ import { shortenModelName } from '../../lib/local-inference/modelName';
 import { useModelStore } from '../../stores/modelStore';
 import { directionKey, emptyDirection, type DirectionResult, type Selections, type ResolutionNote } from '../../lib/local-inference/selection/types';
 import { FALLBACK_PAIR, modeOfLegs } from './engineLegs';
+import { canShareTranslationModel, canShareTtsModel } from './config';
 import type { LocalInferenceSettings } from './settings';
 
 /**
@@ -50,8 +51,24 @@ export function LocalInferenceEngineSummary({
       return id && !getManifestEntry(id)?.isCloudModel ? id : undefined;
     };
     const mainIds = [speakerResolved.asr?.modelId, speakerResolved.translation?.modelId, localTts(speakerResolved)];
+    const participantTrId = participantResolved.translation?.modelId;
+    const sharedTr = Boolean(
+      participantTrId &&
+      participantTrId === speakerResolved.translation?.modelId &&
+      canShareTranslationModel(participantTrId),
+    );
+    const participantTtsId = participantTts ? localTts(participantResolved) : undefined;
+    const sharedTts = Boolean(
+      participantTtsId &&
+      participantTtsId === localTts(speakerResolved) &&
+      canShareTtsModel(participantTtsId),
+    );
     const participantIds = isParticipantChannelInScope
-      ? [participantResolved.asr?.modelId, participantResolved.translation?.modelId, ...(participantTts ? [localTts(participantResolved)] : [])]
+      ? [
+          participantResolved.asr?.modelId,
+          ...(sharedTr ? [] : [participantTrId]),
+          ...(participantTts && !sharedTts ? [participantTtsId] : []),
+        ]
       : [];
     return estimateModelMemoryByDevice([...mainIds, ...participantIds], deviceFeatures);
   }, [deviceFeatures, isParticipantChannelInScope, participantTts, participantResolved, speakerResolved]);

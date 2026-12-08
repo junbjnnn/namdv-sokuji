@@ -1,5 +1,5 @@
 // The device choice as the settings mock draws it: one select, "Off" first,
-// with the device list's rules kept — Sokuji's own virtual microphones are
+// with the device list's rules kept — namdv-trans's own virtual microphones are
 // refused with a warning, a loopback-style input is taken with one.
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import { render, screen, fireEvent, cleanup } from '@testing-library/react';

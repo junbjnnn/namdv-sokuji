@@ -30,8 +30,8 @@ describe('the file recognition service', () => {
   });
 
   it('carries the app\u2019s word list, as the service sends it', async () => {
-    useWordList.setState({ entries: [{ written: 'Sokuji' }], background: 'A weekly meeting.', loaded: true });
-    expect(await fileRecognitionFromStores()).toMatchObject({ context: { terms: ['Sokuji'], text: 'A weekly meeting.' } });
+    useWordList.setState({ entries: [{ written: 'namdv-trans' }], background: 'A weekly meeting.', loaded: true });
+    expect(await fileRecognitionFromStores()).toMatchObject({ context: { terms: ['namdv-trans'], text: 'A weekly meeting.' } });
   });
 
   it('is missing when the recognition service cannot transcribe files, or the region has no key', async () => {
@@ -84,10 +84,10 @@ describe('the file recognition service', () => {
 
     it('signed in, is the Kizuna AI service in the saved region, reached at the app’s service address', async () => {
       registerAuth(() => ({ signedIn: true, getToken: async () => 'tok' }));
-      useWordList.setState({ entries: [{ written: 'Sokuji' }], background: '', loaded: true });
+      useWordList.setState({ entries: [{ written: 'namdv-trans' }], background: '', loaded: true });
       const service = await fileRecognitionFromStores();
       if ('missing' in service || !('hosted' in service)) throw new Error('not hosted');
-      expect(service).toMatchObject({ service: 'kizunaai_soniox', hosted: true, region: 'jp', context: { terms: ['Sokuji'] } });
+      expect(service).toMatchObject({ service: 'kizunaai_soniox', hosted: true, region: 'jp', context: { terms: ['namdv-trans'] } });
       expect(service).not.toHaveProperty('apiKey');
       expect(service.access.apiUrl).toBe(getApiUrl());
       // A non-member has no payer to name.

@@ -560,12 +560,12 @@ the GitHub API)
 
 ---
 
-## 8. What this means for Sokuji (code as of `c2970261`, main, 2026-09-12)
+## 8. What this means for namdv-trans (code as of `c2970261`, main, 2026-09-12)
 
 Verified against the checkout; file paths are relative to the repo root.
 
-### Nothing in Sokuji is affected by the launch itself
-- Sokuji's OpenAI voice-agent provider (`src/services/providers/OpenAIProviderConfig.ts`)
+### Nothing in namdv-trans is affected by the launch itself
+- namdv-trans's OpenAI voice-agent provider (`src/services/providers/OpenAIProviderConfig.ts`)
   defaults to `gpt-realtime-2.1-mini` and lists `gpt-realtime-2.1` / `-2.1-mini`. Neither is
   deprecated (§2), and `gpt-live-1` is not accepted by `/v1/realtime` (§1), so there is no
   model to swap in and no session that breaks.
@@ -591,10 +591,10 @@ Verified against the checkout; file paths are relative to the repo root.
   `migrateLegacyTranslateTranscriptModel` (`settingsStore.ts`) plus a default change is the
   eventual fix; five months of runway, not urgent for this note.
 
-### What GPT-Live-1 would take in Sokuji: a sibling of the Translate clients, not a from-scratch client
+### What GPT-Live-1 would take in namdv-trans: a sibling of the Translate clients, not a from-scratch client
 
 The first draft of this section said "a new `IClient` + descriptor". Read against the Live
-reference and Sokuji's own code, the client half of that is wrong in an important way: the
+reference and namdv-trans's own code, the client half of that is wrong in an important way: the
 closest existing code is not `OpenAIGAClient` (turn-based Realtime) but
 `OpenAITranslateGAClient` / `OpenAITranslateWebRTCClient`, which already speak a continuous,
 no-turn-loop protocol whose event names are nearly Live's.
@@ -654,7 +654,7 @@ client's.
   `Origin`; `101` from `/v1/realtime` with the same `Origin`). So the Live endpoint ignores the browser subprotocol trick and
   needs a real `Authorization` header on the handshake.
 
-That header is not a blocker: Sokuji already injects headers into WebSocket upgrades on
+That header is not a blocker: namdv-trans already injects headers into WebSocket upgrades on
 both platforms for Volcengine and Edge TTS — Electron via the `ws-headers-set` /
 `ws-headers-clear` IPC into `session.defaultSession.webRequest.onBeforeSendHeaders`
 (`electron/main.js`, one-shot per host; callers `VolcengineAST2Client.ts`,
@@ -671,7 +671,7 @@ What Live needs, and which descriptor has it today:
 
 | Need | `openai` (voice agent) | `openai_translate` |
 | --- | --- | --- |
-| Instructions carrying the language pair | yes — `templateSystemInstructions`, and Sokuji's default "You are a simultaneous interpreter… Output ONLY the {{TARGET_LANGUAGE}} translation" is the same shape as OpenAI's own Live interpreter prompt (§5) | no (`audio.output.language` only; "translate doesn't accept instructions") |
+| Instructions carrying the language pair | yes — `templateSystemInstructions`, and namdv-trans's default "You are a simultaneous interpreter… Output ONLY the {{TARGET_LANGUAGE}} translation" is the same shape as OpenAI's own Live interpreter prompt (§5) | no (`audio.output.language` only; "translate doesn't accept instructions") |
 | Voice picker, model dropdown | yes | no (`hasVoiceSettings: false`, fixed model) |
 | Continuous client, no `response.create` | no (turn loop) | yes |
 | No turn detection, `textOnlyCapability: 'never'`, client-side silence sliders | no (`hasTurnDetection`, `'optional'`) | yes |

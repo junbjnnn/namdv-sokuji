@@ -1,4 +1,4 @@
-# Sokuji Audio Stack — Current-State Map
+# namdv-trans Audio Stack — Current-State Map
 
 Research note for the client-contract Stage 1 plans 1c-2 (playback) and 1c-3 (capture), taken
 on branch `worktree-client-contract-refactor` at `f6ece6df` (2026-09-24). Paths are relative to the
@@ -230,11 +230,11 @@ Platform-neutral driver for a native helper binary (Windows + macOS only; locate
 onEvent, deps?)`, `stopCapture()`, `ensureUnityGain(deviceName, deps?)`
 (`audio-host.js:64,147,217,248`, `module.exports` at line 285).
 - `listAppSources()` spawns `<helper> --list`, parses one JSON array of `{id, label, exe, windows}`
-  rows from stdout, filters out Sokuji's own process (`own-app-source.js`'s `isOwnAppSource`) and
+  rows from stdout, filters out namdv-trans's own process (`own-app-source.js`'s `isOwnAppSource`) and
   maps each to `{ deviceId: 'app:'+id, label: '<name> (<pid>)', appKey, windowTitles }`.
 - `startCapture(deviceId, onPcm, onEvent)` spawns `<helper> --target <pid|system>` (translates the
   renderer's `'desktop-audio-loopback'` sentinel to the helper's `'system'` keyword, line 164);
-  on macOS also passes `--exclude-pids <own pids>` so a whole-system tap never sees Sokuji's own
+  on macOS also passes `--exclude-pids <own pids>` so a whole-system tap never sees namdv-trans's own
   process as "an app that's rendering" (avoids the #492 false-positive silent-permission warning).
   `onPcm`/`onEvent` fire only while the child is still `current` (guards against a killed-but-not-
   yet-closed helper's late events reaching a *new* capture after a fast source switch, comment at
@@ -455,7 +455,7 @@ page-injected `extension/content/virtual-microphone.js` (`window.addEventListene
 line 618) is what actually implements the fake mic:
 - Uses `MediaStreamTrackGenerator({kind:'audio'})` + `WritableStreamDefaultWriter` (line 66-67),
   registered with a page-level "device emulator" library (`navigator.mediaDevices.
-  addEmulatedDevice`) as an `audioinput` device with fixed id `'sokuji-virtual-microphone'`.
+  addEmulatedDevice`) as an `audioinput` device with fixed id `'namdv-trans-virtual-microphone'`.
 - Expects **Int16 PCM at 24 kHz mono** (`SAMPLE_RATE = 24000`, `CHANNEL_COUNT = 1`, lines 24-25),
   converts to Float32 in `[-1,1]` before feeding `AudioData` (`format: 'f32'`, lines 561-568).
 - Two independent queues — `playbackQueue` (regular) and `immediateQueue` (`trackId === 'immediate'
@@ -912,7 +912,7 @@ file that needs these APIs stubs them **locally**, ad hoc:
   `process`, no IPC round-trip (`preload.js:114-129`).
 
 Audio-relevant `invoke` channels, restated from §2/§1: `check-audio-system`,
-`create-virtual-speaker`, `check-vbcable`, `install-vbcable`, `check-sokuji-audio`,
+`create-virtual-speaker`, `check-vbcable`, `install-vbcable`, `check-namdv-trans-audio`,
 `supports-system-audio-capture`, `list-system-audio-sources`, `connect-system-audio-source`,
 `disconnect-system-audio-source`, `start-app-audio-capture`, `stop-app-audio-capture`,
 `open-privacy-settings`, `get-tcc-display-name`, `check-screen-recording-permission`,

@@ -78,8 +78,8 @@ const EXCHANGES = [
 // .json is the conversation export's own format with the same sentences at the same times, the two subtitle files
 // hold the same cues on the record's clock, and the recording is saved where the Save dialog says and plays.
 test('a record exports the same conversation as text, JSON and subtitles, and saves its recording', async ({ launchApp }, testInfo) => {
-  const sokuji = await launchApp({ seed: { storage: baseStorage('fake') } });
-  const { page, app, userData } = sokuji;
+  const namdvTrans = await launchApp({ seed: { storage: baseStorage('fake') } });
+  const { page, app, userData } = namdvTrans;
   const dir = testInfo.outputPath('saved');
   fs.mkdirSync(dir, { recursive: true });
   await saveDownloadsTo(app, dir);
@@ -119,14 +119,14 @@ test('a record exports the same conversation as text, JSON and subtitles, and sa
   // .txt: a header naming the service, then exactly what was copied.
   await exportButton.click();
   const txt = await download(app, dir, () => item('Save the conversation (.txt)').click());
-  expect(txt.name).toMatch(/^sokuji-conversation-\d{8}-\d{6}\.txt$/);
+  expect(txt.name).toMatch(/^namdv-trans-conversation-\d{8}-\d{6}\.txt$/);
   expect(txt.text).toContain('Provider: fake');
   // When the session started, and when the file was saved: the one is the file's name, the other is now.
   const header = txt.text.split('\n');
   expect(header[1]).toMatch(/^Session started: \d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/);
   expect(header[2]).toMatch(/^Exported: \d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/);
   const stamp = (line: string) => line.slice(line.indexOf(': ') + 2).replace(/[-: ]/g, '');
-  expect(txt.name).toBe(`sokuji-conversation-${stamp(header[1]).slice(0, 8)}-${stamp(header[1]).slice(8)}.txt`);
+  expect(txt.name).toBe(`namdv-trans-conversation-${stamp(header[1]).slice(0, 8)}-${stamp(header[1]).slice(8)}.txt`);
   expect(txt.text.endsWith(`\n\n${copied}`)).toBe(true);
 
   // .json: the conversation export's format, the same sentences, at the times the text shows.
@@ -138,7 +138,7 @@ test('a record exports the same conversation as text, JSON and subtitles, and sa
     groups: { t: number; source: { text: string }; translation: { text: string } }[];
   };
   expect(Object.keys(data)).toEqual(['format', 'sessionStartedAt', 'exportedAt', 'appVersion', 'provider', 'models', 'languages', 'groups', 'notices']);
-  expect(data.format).toBe('sokuji-conversation/2');
+  expect(data.format).toBe('namdv-trans-conversation/2');
   expect(data.provider).toBe('fake');
   expect(data.groups.map((g) => [g.source.text, g.translation.text]))
     .toEqual(EXCHANGES.map((e) => [e.source, e.translation]));
@@ -180,7 +180,7 @@ test('a record exports the same conversation as text, JSON and subtitles, and sa
   await expect.poll(() => fs.existsSync(opus) && fs.statSync(opus).size, { timeout: 10_000 }).toBeGreaterThan(0);
   const [asked] = await saveAsked(app);
   expect(asked.title).toBe('Save the recording');
-  expect(path.basename(asked.defaultPath ?? '')).toMatch(/^sokuji-recording-\d{8}-\d{6}-me\.opus$/);
+  expect(path.basename(asked.defaultPath ?? '')).toMatch(/^namdv-trans-recording-\d{8}-\d{6}-me\.opus$/);
   await expect(page.getByText('The recording could not be saved.')).toHaveCount(0);
   const bytes = fs.readFileSync(opus);
   expect(bytes.subarray(0, 4).toString('latin1')).toBe('OggS');
@@ -190,8 +190,8 @@ test('a record exports the same conversation as text, JSON and subtitles, and sa
   const seconds = await decodedSeconds(page, opus);
   expect(seconds).toBeGreaterThan(2);
 
-  expect(sokuji.errors).toEqual([]);
-  await sokuji.close();
+  expect(namdvTrans.errors).toEqual([]);
+  await namdvTrans.close();
   // The saved file is the kept recording, whole.
   const [record] = readHistory(userData);
   expect(record.tracks).toHaveLength(1);

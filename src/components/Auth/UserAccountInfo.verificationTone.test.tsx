@@ -8,7 +8,7 @@ import { UserAccountInfo } from './UserAccountInfo';
 // error styling. This suite renders the message in Chinese for exactly that
 // reason: it cannot pass by accident of vocabulary.
 const zh: Record<string, string> = {
-  'auth.checkYourEmail': '验证邮件已发送。请在邮箱中完成验证后回到 Sokuji，状态会自动更新。',
+  'auth.checkYourEmail': '验证邮件已发送。请在邮箱中完成验证后回到 namdv-trans，状态会自动更新。',
 };
 // One `t` for every render, as react-i18next gives while the language holds.
 // A fresh `t` per call re-ran the "just signed up" effect (it depends on `t`

@@ -142,7 +142,12 @@ export interface ModelManifestEntry {
   sourceLang?: string;
   targetLang?: string;
   /** Which translation worker to use. Defaults to 'opus-mt' if omitted. */
-  translationWorkerType?: 'opus-mt' | 'qwen' | 'qwen35' | 'translategemma' | 'bing' | 'hy-mt';
+  translationWorkerType?: 'opus-mt' | 'qwen' | 'qwen35' | 'translategemma' | 'bing' | 'hy-mt' | 'llm-api';
+  /**
+   * Reached only through a stored line-up that names it (the user's LLM API): never an automatic pick, never in the
+   * engine's model slots, whatever line-up is stored.
+   */
+  lineUpOnly?: true;
 }
 
 // ─── Variant Selection ──────────────────────────────────────────────────────
@@ -3263,6 +3268,24 @@ export const MODEL_MANIFEST: ModelManifestEntry[] = [
     translationWorkerType: 'bing',
     isCloudModel: true,
     sortOrder: 2,
+    variants: {},
+  },
+
+  // ── The user's own LLM API (BYOK) ────────────────────────────────────────
+  // Any OpenAI-compatible `POST /chat/completions` service, set in the line-up's
+  // translation card (`llmTranslationStore`). `languages: []` with `multilingual`
+  // keeps it out of every language match (`isTranslationModelCompatible`
+  // answers false), and `lineUpOnly` out of the candidate pools: only a stored
+  // line-up choosing `llm_api` reaches it (`resolveWithStages`).
+  {
+    id: 'llm-api-translator',
+    type: 'translation',
+    name: 'LLM API (your key)',
+    languages: [],
+    multilingual: true,
+    translationWorkerType: 'llm-api',
+    isCloudModel: true,
+    lineUpOnly: true,
     variants: {},
   },
 

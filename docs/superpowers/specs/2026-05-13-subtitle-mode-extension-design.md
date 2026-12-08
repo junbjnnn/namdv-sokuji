@@ -9,7 +9,7 @@
 
 `v0.26.0` shipped subtitle mode for the Electron desktop app: a translucent, always-on-top floating bar that streams the live bilingual translation while the user is on a video call or watching a video. The v1 design explicitly scoped the work to Electron because the implementation reshapes the single `BrowserWindow` and relies on `setBounds`, `setAlwaysOnTop`, `frame: false`, `transparent: true`, and a `subtitle:*` IPC channel — none of which exist for the browser extension.
 
-This v2 brings an equivalent experience to the Chrome / Edge extension. The extension's surface is the side panel, which is locked to the browser window and is taller than wide. Users running Sokuji over Google Meet / Teams / Zoom either eat horizontal screen space with the panel or lose the live-translation view entirely when the call goes fullscreen. The goal of v2 is to give those users the same compact, bottom-of-screen bilingual stream as Electron users.
+This v2 brings an equivalent experience to the Chrome / Edge extension. The extension's surface is the side panel, which is locked to the browser window and is taller than wide. Users running namdv-trans over Google Meet / Teams / Zoom either eat horizontal screen space with the panel or lose the live-translation view entirely when the call goes fullscreen. The goal of v2 is to give those users the same compact, bottom-of-screen bilingual stream as Electron users.
 
 The v1 React components (`SubtitleApp`, `SubtitleBar`, `SubtitleStream`, `SubtitleSettingsPopover`, `SubtitleSessionEnded`) are platform-agnostic and reused verbatim: rendered in the Electron main window today, and on v2 also rendered inside an iframe injected into the active meeting tab. The v1 subtitle-related settings, currently a `subtitle: SubtitleSettings` slice on the global `settingsStore.ts`, are extracted in v2 into a dedicated `subtitleStore.ts` — see [State (subtitleStore)](#state-subtitlestore). This refactor makes `SubtitleApp` truly self-contained for its modifiable state and removes the need for cross-context settings synchronisation between the side panel and the overlay iframe.
 
@@ -29,7 +29,7 @@ v2 ships **a content-script in-tab overlay** that mounts the existing React `Sub
 
 Why this is the right answer for issue #226's users:
 
-- **Zero new windows, zero PiP-slot competition.** Meet's own auto-PiP, which fires when the Meet tab is inactive, never conflicts with Sokuji's surface — they are different mechanisms (DOM vs. Chrome window). User on Meet → Sokuji overlay visible inside Meet UI. User switches away → Meet's PiP appears naturally; Sokuji overlay is invisible (in the now-inactive Meet tab). User switches back → Meet's PiP closes, Sokuji overlay is visible again. The desired UX falls out of the architecture without any tab-gating code.
+- **Zero new windows, zero PiP-slot competition.** Meet's own auto-PiP, which fires when the Meet tab is inactive, never conflicts with namdv-trans's surface — they are different mechanisms (DOM vs. Chrome window). User on Meet → namdv-trans overlay visible inside Meet UI. User switches away → Meet's PiP appears naturally; namdv-trans overlay is invisible (in the now-inactive Meet tab). User switches back → Meet's PiP closes, namdv-trans overlay is visible again. The desired UX falls out of the architecture without any tab-gating code.
 - **Maximum code reuse.** `SubtitleApp` and its children render unchanged. The iframe is a separate JS context but mounts the same React components. No vanilla DOM duplicate of the subtitle UI.
 - **Single click activation.** Side-panel click → message → content script mounts iframe → iframe boots, opens port, renders. No second user gesture required.
 - **Clean CSS isolation.** Shadow DOM around the iframe element prevents the host page from killing the iframe element with `iframe { display: none !important; }` style; the iframe's own document is naturally isolated from the host's stylesheets.
@@ -50,8 +50,8 @@ Why this is the right answer for issue #226's users:
 - No additional active-tab eligibility check is needed in the extension: the existing `extension/background/background.js` already calls `chrome.sidePanel.setOptions({ enabled: true/false })` per tab so the side panel only appears at all on the nine supported meeting sites. If the user can see the side panel, they are on a supported site.
 - Click → the side panel calls `getSubtitleSurface().enter()`. For the extension surface, that:
   1. Sends a `subtitle:enter` message to the content script in the active meeting tab.
-  2. The content script creates a hidden host `<div id="sokuji-subtitle-host">` at the end of `<body>`, attaches a closed Shadow root, and appends an `<iframe src="chrome-extension://<id>/subtitle-overlay.html">` into the shadow root.
-  3. The iframe loads, runs its React bootstrap, opens a long-lived port (`chrome.runtime.connect({ name: 'sokuji-subtitle' })`) back to the side panel.
+  2. The content script creates a hidden host `<div id="namdv-trans-subtitle-host">` at the end of `<body>`, attaches a closed Shadow root, and appends an `<iframe src="chrome-extension://<id>/subtitle-overlay.html">` into the shadow root.
+  3. The iframe loads, runs its React bootstrap, opens a long-lived port (`chrome.runtime.connect({ name: 'namdv-trans-subtitle' })`) back to the side panel.
   4. The side panel pushes the initial state (current `subtitle.*` settings, current language pair, recent `combinedItems`) over the port.
   5. Side panel state changes are mirrored to the iframe via the port for the rest of the session.
 - Exit pathways:
@@ -77,9 +77,9 @@ The `bottom: 80px` offset clears Meet's bottom toolbar (~64 px) with a small saf
 **User-driven move and resize**, parity with v1 Electron (drag the bar, drag the corners), but ephemeral:
 
 - The overlay's "drag handle" is the left-half of `SubtitleBar` (logo + quota slot area), same area that `-webkit-app-region: drag` covers in Electron.
-- A `mousedown` on the drag handle in the iframe captures pointer events. `mousemove` accumulates `event.movementX` / `movementY` into a local `targetX` / `targetY` running total. On each frame, the iframe posts a `{ type: 'sokuji-subtitle:move', x, y }` message to its parent window via `window.parent.postMessage(..., '*')`.
+- A `mousedown` on the drag handle in the iframe captures pointer events. `mousemove` accumulates `event.movementX` / `movementY` into a local `targetX` / `targetY` running total. On each frame, the iframe posts a `{ type: 'namdv-trans-subtitle:move', x, y }` message to its parent window via `window.parent.postMessage(..., '*')`.
 - The content script (in the meeting page's isolated world) listens for `'message'` events from the iframe's `contentWindow`, verifies the source, clamps `x` / `y` to the current viewport so the bar can't leave the visible area, and updates `iframe.style.left` / `iframe.style.top` (after clearing the centering `transform` on first move).
-- Resize is implemented the same way: four invisible 8-px corner handles inside the iframe send `{ type: 'sokuji-subtitle:resize', width, height }` messages; content script clamps and applies. Minimum size 320×60, maximum size full viewport.
+- Resize is implemented the same way: four invisible 8-px corner handles inside the iframe send `{ type: 'namdv-trans-subtitle:resize', width, height }` messages; content script clamps and applies. Minimum size 320×60, maximum size full viewport.
 - `mouseup` ends the operation. **No persistence**: the content script does not write to `chrome.storage`, the iframe does not call a store action. The applied position lives on the iframe element's inline style for as long as that iframe is mounted; the next `subtitle:enter` cycle creates a fresh iframe at the default position.
 - **`window.postMessage` (not `chrome.runtime`)** for movement / resize updates: lower latency for high-frequency pointer events, no service-worker round-trip; suitable because both ends share the meeting page context.
 
@@ -108,8 +108,8 @@ Identical to v1. When the side panel sees `sessionStore.isActive` flip to `false
 
 ```text
 [Side panel — fullpage.html]                       [Meet tab — content.js → iframe]
- React, sessionStore, settingsStore, audio          ┌── injected sokuji-subtitle-host ────────┐
- ExtensionContentScriptSubtitleSurface              │  <div id="sokuji-subtitle-host">         │
+ React, sessionStore, settingsStore, audio          ┌── injected namdv-trans-subtitle-host ────────┐
+ ExtensionContentScriptSubtitleSurface              │  <div id="namdv-trans-subtitle-host">         │
    owns: subtitleModeActive (sidepanel lifecycle)   │    #shadow-root (closed)                 │
    does NOT own subtitleStore                       │      <iframe                             │
                                                     │        src=chrome-extension://<id>/      │
@@ -119,7 +119,7 @@ Identical to v1. When the side panel sees `sessionStore.isActive` flip to `false
        { type:'subtitle:enter' }) ─────────────────►│  ─────────────────────────────────────   │
                                                     │  iframe page loaded                      │
    ◄─── chrome.runtime.onConnect ──────────────────────  React + AppProviders + <SubtitleApp   │
-        (port.name === 'sokuji-subtitle')                surface="extension-overlay">          │
+        (port.name === 'namdv-trans-subtitle')                surface="extension-overlay">          │
                                                     │  subtitleStore (hydrated via             │
                                                     │    SettingsService) — read/write LOCAL,  │
    port.postMessage({initial session snapshot}) ──► │    persist via SettingsService           │
@@ -238,7 +238,7 @@ export async function exit(): Promise<void> {
 }
 
 function handleConnect(p: chrome.runtime.Port) {
-  if (p.name !== 'sokuji-subtitle') return;
+  if (p.name !== 'namdv-trans-subtitle') return;
   port = p;
   p.onMessage.addListener(handlePortMessage);
   p.onDisconnect.addListener(() => {
@@ -292,7 +292,7 @@ function tearDown() {
 A new module loaded by the existing `content.js` (or added to the `js: ["content.js", "subtitle-overlay.js"]` array in the manifest). Listens for the two top-level messages and does only the mount / unmount of the iframe host.
 
 ```js
-const HOST_ID = 'sokuji-subtitle-host';
+const HOST_ID = 'namdv-trans-subtitle-host';
 let host = null;
 
 chrome.runtime.onMessage.addListener((msg) => {
@@ -341,7 +341,7 @@ function unmountHost() {
 <html>
   <head>
     <meta charset="utf-8" />
-    <title>Sokuji subtitle</title>
+    <title>namdv-trans subtitle</title>
     <style> html, body { margin: 0; height: 100%; background: transparent; } </style>
   </head>
   <body>
@@ -371,7 +371,7 @@ createRoot(document.getElementById('root')!).render(
 
 `installSessionPortMirror`:
 
-- Opens `chrome.runtime.connect({ name: 'sokuji-subtitle' })`.
+- Opens `chrome.runtime.connect({ name: 'namdv-trans-subtitle' })`.
 - Inbound messages carry **session-only** state — items, language pair, `isSessionActive`, `sessionStartTime`, provider/locale-derived bits. The handler calls `useSessionStore.setState(...)` on the iframe-side `sessionStore` mirror to keep `SubtitleApp`'s reads identical to the Electron path.
 - Outbound: `subtitle:user-exit` when `SubtitleApp` requests exit (✕ click or ESC), and `subtitle:request-clear` when the user clicks the Clear button. The iframe's `sessionStore` mirror exposes `requestClearConversation()` as a thin wrapper that sends this message; the side panel's real store does the work and the cleared `items` flow back through the normal port push.
 - The iframe never touches `subtitleStore` over the port — that store reads/writes via `SettingsService` directly inside the iframe context.
@@ -403,7 +403,7 @@ createRoot(document.getElementById('root')!).render(
 ]
 ```
 
-The `matches` array intentionally mirrors `content_scripts.matches`. Restricting where the iframe URL can be loaded from prevents arbitrary websites from probing for Sokuji's installed status by attempting to load the URL.
+The `matches` array intentionally mirrors `content_scripts.matches`. Restricting where the iframe URL can be loaded from prevents arbitrary websites from probing for namdv-trans's installed status by attempting to load the URL.
 
 The existing `web_accessible_resources` block (currently `matches: ["<all_urls>"]` for worklets and other shared assets) stays. The subtitle entry is added as a second entry with tighter matches.
 
@@ -428,7 +428,7 @@ rollupOptions: {
 
 ## State (subtitleStore) {#state-subtitlestore}
 
-v1 kept subtitle settings as a `subtitle: SubtitleSettings` slice on the global `settingsStore`. v2 **extracts them into a dedicated `subtitleStore`** owned by the Subtitle feature. This decouples the subtitle UI's modifiable state from the rest of Sokuji's settings and lets the iframe load just the subtitle store without pulling in the full settings tree.
+v1 kept subtitle settings as a `subtitle: SubtitleSettings` slice on the global `settingsStore`. v2 **extracts them into a dedicated `subtitleStore`** owned by the Subtitle feature. This decouples the subtitle UI's modifiable state from the rest of namdv-trans's settings and lets the iframe load just the subtitle store without pulling in the full settings tree.
 
 ### Why a separate store
 
@@ -497,9 +497,9 @@ export interface SubtitleState {
 
 ### Persistence
 
-`subtitleStore` writes through the **same** `ServiceFactory.getSettingsService()` API that every other Sokuji setting uses today. That single service (`src/services/SettingsService.ts`) is the only piece of code in the project that touches `chrome.storage` or `localStorage`; the store layer never branches on platform itself. Behaviour:
+`subtitleStore` writes through the **same** `ServiceFactory.getSettingsService()` API that every other namdv-trans setting uses today. That single service (`src/services/SettingsService.ts`) is the only piece of code in the project that touches `chrome.storage` or `localStorage`; the store layer never branches on platform itself. Behaviour:
 
-- **Extension**: `SettingsService` delegates to `chrome.storage.sync` (consistent with the rest of Sokuji's settings — small fields, sync-friendly, cross-device coverage). Both the side-panel and the iframe contexts go through the same `SettingsService` instance pattern; only the iframe ever writes subtitle keys.
+- **Extension**: `SettingsService` delegates to `chrome.storage.sync` (consistent with the rest of namdv-trans's settings — small fields, sync-friendly, cross-device coverage). Both the side-panel and the iframe contexts go through the same `SettingsService` instance pattern; only the iframe ever writes subtitle keys.
 - **Electron / non-extension**: `SettingsService` delegates to `localStorage`. Same store API, same key namespace.
 
 The key prefix stays compatible with v1: existing `settings.common.subtitle.*` values continue to read correctly. New fields added by v2 (`speakerDisplayMode`, `participantDisplayMode`) get fresh keys at `settings.common.subtitle.speakerDisplayMode` etc. with default values on first read.

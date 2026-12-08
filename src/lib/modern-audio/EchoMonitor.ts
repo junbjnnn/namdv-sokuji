@@ -10,8 +10,8 @@ import { EchoDetector } from './echoDetector';
  *       → 'meeting-echo'  the meeting app's audio left the speakers and hit the mic
  *   M2  probe=participant  ref: TTS @0-5000ms (decoys 8-15s)
  *       → 'self-capture'  (lag < 600ms)  the participant source is capturing
- *                          Sokuji's own playback electrically (whole-system
- *                          loopback, macOS global tap, Sokuji picked as source)
+ *                          namdv-trans's own playback electrically (whole-system
+ *                          loopback, macOS global tap, namdv-trans picked as source)
  *       → 'far-end-echo'  (lag ≥ 600ms) our translation went to the meeting,
  *                          a remote device played and re-captured it, and it
  *                          came back inside the remote stream
@@ -69,7 +69,7 @@ export class EchoMonitor {
 
   /** M1: acoustic echo into the microphone, attributed TTS vs meeting audio. */
   private readonly micAcoustic: EchoDetector;
-  /** M2: Sokuji's own audio inside the participant stream (electrical or returned). */
+  /** M2: namdv-trans's own audio inside the participant stream (electrical or returned). */
   private readonly participantVsTts: EchoDetector;
   /** M3: near-zero-lag electrical loop into the microphone. */
   private readonly micLoop: EchoDetector;

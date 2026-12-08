@@ -74,7 +74,7 @@ export function useOverlayDragResize({ surface }: UseOverlayDragResizeArgs) {
       e.preventDefault();
       window.parent.postMessage(
         {
-          type: 'sokuji-subtitle:drag-start',
+          type: 'namdv-trans-subtitle:drag-start',
           kind,
           iframeX: e.clientX,
           iframeY: e.clientY,

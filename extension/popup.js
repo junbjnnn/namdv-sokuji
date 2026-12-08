@@ -26,7 +26,7 @@ function initializePostHog() {
 
   // Skip initialization if no key configured (fork projects without PostHog)
   if (!isAnalyticsEnabled()) {
-    console.debug('[Sokuji] [Popup] PostHog analytics disabled (POSTHOG_KEY not set)');
+    console.debug('[namdv-trans] [Popup] PostHog analytics disabled (POSTHOG_KEY not set)');
     return;
   }
 
@@ -51,12 +51,12 @@ function initializePostHog() {
     // In development, opt out by default
     if (isDevelopment()) {
       posthogInstance.optOut();
-      console.debug('[Sokuji] [Popup] PostHog initialized in development mode - capturing is opt-out by default');
+      console.debug('[namdv-trans] [Popup] PostHog initialized in development mode - capturing is opt-out by default');
     }
     
-    console.debug('[Sokuji] [Popup] PostHog initialized');
+    console.debug('[namdv-trans] [Popup] PostHog initialized');
   } catch (error) {
-    console.error('[Sokuji] [Popup] Error initializing PostHog:', error);
+    console.error('[namdv-trans] [Popup] Error initializing PostHog:', error);
   }
 }
 
@@ -72,10 +72,10 @@ function trackEvent(eventName, properties = {}) {
       // Sanitize properties by removing sensitive data
       const sanitizedProperties = sanitizeProperties(properties);
       posthogInstance.capture(eventName, sanitizedProperties);
-      console.debug('[Sokuji] [Popup] Event tracked:', eventName, sanitizedProperties);
+      console.debug('[namdv-trans] [Popup] Event tracked:', eventName, sanitizedProperties);
     }
   } catch (error) {
-    console.error('[Sokuji] [Popup] Error tracking event:', error);
+    console.error('[namdv-trans] [Popup] Error tracking event:', error);
   }
 }
 
@@ -98,14 +98,6 @@ function sanitizeProperties(properties) {
 // (extension/platforms.ts) so this file, background.js, and the subtitle
 // surface never fall out of sync.
 const ENABLED_SITES = deriveEnabledSites();
-
-// Destinations for the desktop-first unsupported/error states
-const DOWNLOAD_URL = 'https://sokuji.kizuna.ai/';
-const WEBSITE_URL = 'https://sokuji.kizuna.ai/docs';
-// Opens the dedicated "Site Support Request" issue form. Blank issues are
-// disabled in the repo, so this MUST use ?template= (not a bare new-issue URL).
-const REQUEST_SITE_URL =
-  'https://github.com/kizuna-ai-lab/sokuji/issues/new?template=site_request.yml';
 
 // Site information with display names and icons
 const SITE_INFO = deriveSiteInfo();
@@ -136,23 +128,6 @@ function detectBrowser() {
   return 'chrome';
 }
 
-// Get appropriate store information based on browser
-function getStoreInfo() {
-  const browser = detectBrowser();
-  
-  if (browser === 'edge') {
-    return {
-      url: 'https://microsoftedge.microsoft.com/addons/detail/sokuji-aipowered-live-/dcmmcdkeibkalgdjlahlembodjhijhkm',
-      textKey: 'edgeAddons'
-    };
-  } else {
-    return {
-      url: 'https://chromewebstore.google.com/detail/ppmihnhelgfpjomhjhpecobloelicnak',
-      textKey: 'chromeWebStore'
-    };
-  }
-}
-
 // Helper function to generate icon style attribute
 function getIconStyle(info) {
   return info.iconBg ? `style="background-color: ${info.iconBg}; border-radius: 8px; padding: 4px;"` : '';
@@ -170,7 +145,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     // Initialize popup
     await initializePopup();
   } catch (error) {
-    console.error('[Sokuji] [Popup] Error initializing popup:', error);
+    console.error('[namdv-trans] [Popup] Error initializing popup:', error);
     showErrorState();
   }
 });
@@ -186,14 +161,6 @@ function initializeLocalization() {
     const key = element.getAttribute('data-i18n');
     element.textContent = getMessage(key);
   });
-  
-  // Update store link with appropriate text and URL
-  const storeLink = document.getElementById('storeLink');
-  if (storeLink) {
-    const storeInfo = getStoreInfo();
-    storeLink.href = storeInfo.url;
-    storeLink.textContent = getMessage(storeInfo.textKey);
-  }
 }
 
 async function initializePopup() {
@@ -251,7 +218,7 @@ function showSupportedState(hostname) {
   
   content.innerHTML = `
     <div class="status-message status-supported">
-      <strong>${getMessage('sokujiAvailable', [siteInfo.name])}</strong><br>
+      <strong>${getMessage('namdvTransAvailable', [siteInfo.name])}</strong><br>
       ${getMessage('clickToStart')}
     </div>
     
@@ -271,64 +238,20 @@ function renderUnsupportedFirstHtml(headlineHtml) {
       ${headlineHtml}
     </div>
 
-    <div class="cta-card">
-      <div class="cta-card-title">${getMessage('desktopCtaTitle')}</div>
-      <p class="cta-card-body">${getMessage('desktopCtaBody')}</p>
-      <button id="downloadDesktop" class="primary-button cta-card-button">${getMessage('desktopCtaButton')}</button>
-    </div>
-
     <div class="supported-sites">
       <p class="browser-sites-heading">${getMessage('browserSitesHeading')}</p>
       <ul class="sites-list" id="sitesList">
         ${generateSitesList()}
       </ul>
     </div>
-
-    <div class="popup-footer-links">
-      <a id="requestSiteLink" href="${REQUEST_SITE_URL}" target="_blank" rel="noopener">${getMessage('requestSiteLink')}</a>
-      <a id="learnMoreLink" href="${WEBSITE_URL}" target="_blank" rel="noopener">${getMessage('learnMore')}</a>
-    </div>
   `;
 }
 
-// Wire the CTA buttons/links plus the (reused) supported-sites grid.
-// `source` is 'unsupported' | 'error'; `hostname` may be null in the error state.
+// Wire the supported-sites grid.
 function setupUnsupportedHandlers(source, hostname) {
-  const trackingHostname = hostname || 'unknown';
-
-  // These states stand on their own (the headline already says "Sokuji" and they
-  // carry their own in-content footer links), so hide the global header and the
-  // store-link footer here. Both remain for the supported state.
-  const header = document.querySelector('.header');
-  if (header) {
-    header.style.display = 'none';
-  }
   const storeFooter = document.querySelector('.footer');
   if (storeFooter) {
     storeFooter.style.display = 'none';
-  }
-
-  const downloadBtn = document.getElementById('downloadDesktop');
-  if (downloadBtn) {
-    downloadBtn.addEventListener('click', () => {
-      trackEvent('popup_desktop_download_clicked', { source, hostname: trackingHostname });
-      chrome.tabs.create({ url: DOWNLOAD_URL });
-      window.close();
-    });
-  }
-
-  const learnMoreLink = document.getElementById('learnMoreLink');
-  if (learnMoreLink) {
-    learnMoreLink.addEventListener('click', () => {
-      trackEvent('popup_website_clicked', { source, hostname: trackingHostname });
-    });
-  }
-
-  const requestSiteLink = document.getElementById('requestSiteLink');
-  if (requestSiteLink) {
-    requestSiteLink.addEventListener('click', () => {
-      trackEvent('popup_request_site_clicked', { source, hostname: trackingHostname });
-    });
   }
 
   // Reuse the existing grid navigation + extension_site_navigated tracking.
@@ -346,14 +269,6 @@ function showUnsupportedState(hostname) {
 
   const headline = `<strong>${getMessage('unsupportedHeadline', [`<code>${hostname}</code>`])}</strong>`;
   content.innerHTML = renderUnsupportedFirstHtml(headline);
-
-  // Prefill the site-request form's title + "Site URL" field with the current host
-  const requestLink = document.getElementById('requestSiteLink');
-  if (requestLink) {
-    requestLink.href = REQUEST_SITE_URL
-      + '&title=' + encodeURIComponent('[Site]: ' + hostname)
-      + '&site-url=' + encodeURIComponent(hostname);
-  }
 
   setupUnsupportedHandlers('unsupported', hostname);
 }
@@ -434,7 +349,7 @@ function setupEventListeners(tabId, isSupported, currentHostname) {
         // Close the popup
         window.close();
       } catch (error) {
-        console.error('[Sokuji] [Popup] Error opening side panel:', error);
+        console.error('[namdv-trans] [Popup] Error opening side panel:', error);
         
         // Track side panel open error
         trackEvent('sidepanel_open_error', {
@@ -458,7 +373,7 @@ function setupEventListeners(tabId, isSupported, currentHostname) {
           
           window.close();
         } catch (fallbackError) {
-          console.error('[Sokuji] [Popup] Fallback failed:', fallbackError);
+          console.error('[namdv-trans] [Popup] Fallback failed:', fallbackError);
           
           // Track fallback error
           trackEvent('sidepanel_open_error', {
@@ -467,26 +382,9 @@ function setupEventListeners(tabId, isSupported, currentHostname) {
             error_message: fallbackError.message
           });
           
-          alert('Unable to open Sokuji. Please try refreshing the page.');
+          alert('Unable to open namdv-trans. Please try refreshing the page.');
         }
       }
-    });
-  }
-
-  // Handle store link clicks
-  const storeLink = document.getElementById('storeLink');
-  if (storeLink) {
-    storeLink.addEventListener('click', () => {
-      const storeInfo = getStoreInfo();
-      const browser = detectBrowser();
-      
-      // Track store link clicked
-      trackEvent('popup_store_link_clicked', {
-        browser_type: browser,
-        store_type: browser === 'edge' ? 'edge_addons' : 'chrome_webstore',
-        store_url: storeInfo.url,
-        is_supported_site: isSupported
-      });
     });
   }
 }

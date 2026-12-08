@@ -1,4 +1,4 @@
-// Single source of truth for meeting platforms supported by the Sokuji browser extension.
+// Single source of truth for meeting platforms supported by the namdv-trans browser extension.
 //
 // This registry drives every platform-list surface:
 //   - src/components/Subtitle/surfaces/ExtensionContentScriptSubtitleSurface.ts SUPPORTED_HOSTS (bundled import)

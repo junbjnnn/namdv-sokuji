@@ -66,7 +66,7 @@ const response = (id: string, o: { outOfBand?: boolean; request?: string; status
 });
 export const USAGE = { total_tokens: 1_200, input_tokens: 1_000, output_tokens: 200, input_token_details: { cached_tokens: 800, text_tokens: 900, audio_tokens: 100 } };
 
-/** The server's events, by name, as the GA endpoint sends them: JSON text frames. Item ids are the server's (`item_…`), or ours (`sokuji_text_…`). */
+/** The server's events, by name, as the GA endpoint sends them: JSON text frames. Item ids are the server's (`item_…`), or ours (`namdv_trans_text_…`). */
 export const SERVER = {
   created: () => event({ type: 'session.created', session: SESSION }),
   updated: () => event({ type: 'session.updated', session: { ...SESSION, reasoning: { effort: 'low' }, audio: { ...SESSION.audio, input: { ...SESSION.audio.input, transcription: { model: 'gpt-4o-mini-transcribe', language: 'ja' } } } } }),

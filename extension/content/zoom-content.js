@@ -17,11 +17,11 @@ function getExtensionURL(path) {
     }
     // Fallback for other browsers or testing environments
     else {
-      console.warn('[Sokuji] [Zoom] Browser extension API not available, using relative path');
+      console.warn('[namdv-trans] [Zoom] Browser extension API not available, using relative path');
       url = path;
     }
   } catch (error) {
-    console.error('[Sokuji] [Zoom] Error getting extension URL:', error);
+    console.error('[namdv-trans] [Zoom] Error getting extension URL:', error);
     url = path;
   }
   return url;
@@ -30,11 +30,11 @@ function getExtensionURL(path) {
 // Determine if we're in the webclient iframe
 const isWebclientIframe = window !== window.top && window.self.frameElement && window.self.frameElement.id === 'webclient';
 
-console.info(`[Sokuji] [Zoom] Initializing: isWebclientIframe=${isWebclientIframe}`);
+console.info(`[namdv-trans] [Zoom] Initializing: isWebclientIframe=${isWebclientIframe}`);
 
 // Only proceed if we're in the webclient iframe
 if (!isWebclientIframe) {
-  console.info('[Sokuji] [Zoom] Not in webclient iframe, exiting');
+  console.info('[namdv-trans] [Zoom] Not in webclient iframe, exiting');
   // Exit early if not in webclient iframe
 } else {
   // Inject the device emulator script first
@@ -46,7 +46,7 @@ if (!isWebclientIframe) {
     const script = document.createElement('script');
     script.src = scriptURL;
     script.async = false; // Ensure it's loaded synchronously
-    script.id = 'sokuji-device-emulator-script';
+    script.id = 'namdv-trans-device-emulator-script';
     
     // Inject directly into the webclient iframe
     if (document.head) {
@@ -56,7 +56,7 @@ if (!isWebclientIframe) {
     } else {
       document.appendChild(script);
     }
-    console.info('[Sokuji] [Zoom] Device emulator script injected into Zoom webclient iframe');
+    console.info('[namdv-trans] [Zoom] Device emulator script injected into Zoom webclient iframe');
   }
 
   // Inject the virtual microphone script as early as possible
@@ -68,7 +68,7 @@ if (!isWebclientIframe) {
     const script = document.createElement('script');
     script.src = scriptURL;
     script.async = false; // Ensure it's loaded synchronously
-    script.id = 'sokuji-virtual-microphone-script';
+    script.id = 'namdv-trans-virtual-microphone-script';
     
     // Inject directly into the webclient iframe
     if (document.head) {
@@ -78,10 +78,10 @@ if (!isWebclientIframe) {
     } else {
       document.appendChild(script);
     }
-    console.info('[Sokuji] [Zoom] Virtual microphone script injected into Zoom webclient iframe');
+    console.info('[namdv-trans] [Zoom] Virtual microphone script injected into Zoom webclient iframe');
   }
 
-  // Function to monitor and auto-select Sokuji Virtual Microphone
+  // Function to monitor and auto-select namdv-trans Virtual Microphone
   function monitorMicrophoneSelection() {
     // Function to check and update microphone selection
     function checkAndUpdateMicSelection() {
@@ -116,14 +116,14 @@ if (!isWebclientIframe) {
         item.classList.contains('audio-option-menu__pop-menu--checked')
       );
 
-      // Find our Sokuji Virtual Microphone item
-      const sokujiMicItem = microphoneItems.find(item => 
-        item.textContent.includes('Sokuji Virtual Microphone')
+      // Find our namdv-trans Virtual Microphone item
+      const namdvTransMicItem = microphoneItems.find(item => 
+        item.textContent.includes('namdv-trans Virtual Microphone')
       );
 
-      if (!hasSelectedMicrophone && sokujiMicItem) {
+      if (!hasSelectedMicrophone && namdvTransMicItem) {
         // No microphone is selected, auto-select our virtual microphone
-        console.info('[Sokuji] [Zoom] No microphone selected, auto-selecting Sokuji Virtual Microphone');
+        console.info('[namdv-trans] [Zoom] No microphone selected, auto-selecting namdv-trans Virtual Microphone');
         
         // Remove checked class from all microphone items (just in case)
         microphoneItems.forEach(item => {
@@ -133,25 +133,25 @@ if (!isWebclientIframe) {
         });
 
         // Add checked class to our virtual microphone
-        sokujiMicItem.classList.add('audio-option-menu__pop-menu--checked');
-        sokujiMicItem.setAttribute('aria-selected', 'true');
-        sokujiMicItem.setAttribute('aria-label', 
-          sokujiMicItem.getAttribute('aria-label')?.replace(' unselect', ' selected') || ''
+        namdvTransMicItem.classList.add('audio-option-menu__pop-menu--checked');
+        namdvTransMicItem.setAttribute('aria-selected', 'true');
+        namdvTransMicItem.setAttribute('aria-label', 
+          namdvTransMicItem.getAttribute('aria-label')?.replace(' unselect', ' selected') || ''
         );
-      } else if (hasSelectedMicrophone && sokujiMicItem) {
+      } else if (hasSelectedMicrophone && namdvTransMicItem) {
         // Another microphone is selected, ensure our virtual microphone is not checked
-        const isSokujiSelected = sokujiMicItem.classList.contains('audio-option-menu__pop-menu--checked');
+        const isNamdvTransSelected = namdvTransMicItem.classList.contains('audio-option-menu__pop-menu--checked');
         const otherMicSelected = microphoneItems.some(item => 
-          item !== sokujiMicItem && item.classList.contains('audio-option-menu__pop-menu--checked')
+          item !== namdvTransMicItem && item.classList.contains('audio-option-menu__pop-menu--checked')
         );
 
-        if (isSokujiSelected && otherMicSelected) {
+        if (isNamdvTransSelected && otherMicSelected) {
           // Both our mic and another mic are selected, uncheck ours
-          console.info('[Sokuji] [Zoom] Another microphone is selected, unchecking Sokuji Virtual Microphone');
-          sokujiMicItem.classList.remove('audio-option-menu__pop-menu--checked');
-          sokujiMicItem.setAttribute('aria-selected', 'false');
-          sokujiMicItem.setAttribute('aria-label', 
-            sokujiMicItem.getAttribute('aria-label')?.replace(' selected', ' unselect') || ''
+          console.info('[namdv-trans] [Zoom] Another microphone is selected, unchecking namdv-trans Virtual Microphone');
+          namdvTransMicItem.classList.remove('audio-option-menu__pop-menu--checked');
+          namdvTransMicItem.setAttribute('aria-selected', 'false');
+          namdvTransMicItem.setAttribute('aria-label', 
+            namdvTransMicItem.getAttribute('aria-label')?.replace(' selected', ' unselect') || ''
           );
         }
       }
@@ -192,13 +192,13 @@ if (!isWebclientIframe) {
     // Also run a periodic check as backup
     setInterval(checkAndUpdateMicSelection, 2000);
 
-    console.info('[Sokuji] [Zoom] Microphone selection monitor initialized');
+    console.info('[namdv-trans] [Zoom] Microphone selection monitor initialized');
   }
 
   // Function to inject permission iframe
   function injectPermissionIframe() {
     // Check if an iframe with this ID already exists
-    const existingIframe = document.getElementById('sokujiPermissionsIFrame');
+    const existingIframe = document.getElementById('namdvTransPermissionsIFrame');
     if (existingIframe) {
       // Remove it if it exists
       existingIframe.remove();
@@ -207,7 +207,7 @@ if (!isWebclientIframe) {
     // Create a hidden iframe to request permission
     const iframe = document.createElement('iframe');
     iframe.hidden = true;
-    iframe.id = 'sokujiPermissionsIFrame';
+    iframe.id = 'namdvTransPermissionsIFrame';
     iframe.allow = 'microphone';
     iframe.src = getExtensionURL('permission.html');
     
@@ -224,24 +224,24 @@ if (!isWebclientIframe) {
     } else if (document.documentElement) {
       document.documentElement.appendChild(iframe);
     } else {
-      console.error('[Sokuji] [Zoom] Cannot inject permission iframe - no suitable parent element found');
+      console.error('[namdv-trans] [Zoom] Cannot inject permission iframe - no suitable parent element found');
       return; // Exit the function if we can't inject the iframe
     }
     
-    console.info('[Sokuji] [Zoom] Permission iframe injected into page');
+    console.info('[namdv-trans] [Zoom] Permission iframe injected into page');
   }
 
   // Function to show Audio Profile settings notification
   function showAudioProfileNotification() {
     // Check if notification already exists
-    const existingNotification = document.getElementById('sokuji-zoom-audio-profile-notification');
+    const existingNotification = document.getElementById('namdv-trans-zoom-audio-profile-notification');
     if (existingNotification) {
       return; // Notification already shown
     }
 
     // Create notification element
     const notification = document.createElement('div');
-    notification.id = 'sokuji-zoom-audio-profile-notification';
+    notification.id = 'namdv-trans-zoom-audio-profile-notification';
     notification.style.cssText = `
       position: fixed;
       top: 20px;
@@ -270,13 +270,13 @@ if (!isWebclientIframe) {
         </div>
         <div style="flex: 1;">
           <div style="font-weight: 600; margin-bottom: 8px; color: #fff;">
-            Sokuji Audio Settings Recommendation
+            namdv-trans Audio Settings Recommendation
           </div>
           <div style="margin-bottom: 12px; color: rgba(255, 255, 255, 0.9);">
             For optimal audio quality, please set <strong>Background noise suppression</strong> to <strong>"Browser built-in noise suppression"</strong> in your Audio Profile settings. This prevents audio stuttering and ensures smooth transmission.
           </div>
           <div style="display: flex; gap: 8px; align-items: center;">
-            <button id="sokuji-zoom-audio-profile-dismiss" style="
+            <button id="namdv-trans-zoom-audio-profile-dismiss" style="
               background: rgba(255, 255, 255, 0.2);
               border: 1px solid rgba(255, 255, 255, 0.3);
               color: white;
@@ -288,7 +288,7 @@ if (!isWebclientIframe) {
             ">
               Got it
             </button>
-            <button id="sokuji-zoom-audio-profile-remind-later" style="
+            <button id="namdv-trans-zoom-audio-profile-remind-later" style="
               background: transparent;
               border: none;
               color: rgba(255, 255, 255, 0.7);
@@ -306,8 +306,8 @@ if (!isWebclientIframe) {
     `;
 
     // Add event listeners for buttons
-    const dismissBtn = notification.querySelector('#sokuji-zoom-audio-profile-dismiss');
-    const remindLaterBtn = notification.querySelector('#sokuji-zoom-audio-profile-remind-later');
+    const dismissBtn = notification.querySelector('#namdv-trans-zoom-audio-profile-dismiss');
+    const remindLaterBtn = notification.querySelector('#namdv-trans-zoom-audio-profile-remind-later');
 
     if (dismissBtn) {
       dismissBtn.addEventListener('click', () => {
@@ -316,7 +316,7 @@ if (!isWebclientIframe) {
         try {
           localStorage.setItem('sokuji-zoom-audio-profile-dismissed', 'true');
         } catch (e) {
-          console.warn('[Sokuji] [Zoom] Could not store dismissal state:', e);
+          console.warn('[namdv-trans] [Zoom] Could not store dismissal state:', e);
         }
       });
 
@@ -365,11 +365,11 @@ if (!isWebclientIframe) {
     } else if (document.documentElement) {
       document.documentElement.appendChild(notification);
     } else {
-      console.error('[Sokuji] [Zoom] Cannot show audio profile notification - no suitable parent element found');
+      console.error('[namdv-trans] [Zoom] Cannot show audio profile notification - no suitable parent element found');
       return;
     }
 
-    console.info('[Sokuji] [Zoom] Audio profile notification shown');
+    console.info('[namdv-trans] [Zoom] Audio profile notification shown');
   }
 
   // Run script injections immediately (before DOMContentLoaded)
@@ -422,7 +422,7 @@ if (!isWebclientIframe) {
   chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     // Handle new PCM_DATA message
     if (message.type === 'PCM_DATA') {
-      console.debug(`[Sokuji] [Zoom] Received PCM data from side panel script: chunk ${message.chunkIndex + 1}/${message.totalChunks}`);
+      console.debug(`[namdv-trans] [Zoom] Received PCM data from side panel script: chunk ${message.chunkIndex + 1}/${message.totalChunks}`);
       
       // Post message directly to this window (webclient iframe)
       window.postMessage(message, '*');
@@ -438,19 +438,19 @@ if (!isWebclientIframe) {
   });
 
   // Content script loaded
-  console.info('[Sokuji] [Zoom] Zoom-specific content script loaded and ready for audio bridging');
+  console.info('[namdv-trans] [Zoom] Zoom-specific content script loaded and ready for audio bridging');
 
   // Expose API for debugging
-  window.sokujiZoomContent = {
+  window.namdvTransZoomContent = {
     version: '1.0.0',
     getStatus: () => ({
       initialized: true,
       isWebclientIframe,
-      hasVirtualMic: !!window.sokujiVirtualMic,
+      hasVirtualMic: !!window.namdvTransVirtualMic,
       canInjectAudio: true,
       microphoneMonitorActive: true,
-      deviceEmulatorScriptInjected: !!document.getElementById('sokuji-device-emulator-script'),
-      virtualMicScriptInjected: !!document.getElementById('sokuji-virtual-microphone-script'),
+      deviceEmulatorScriptInjected: !!document.getElementById('namdv-trans-device-emulator-script'),
+      virtualMicScriptInjected: !!document.getElementById('namdv-trans-virtual-microphone-script'),
       audioProfileNotificationDismissed: (() => {
         try {
           return localStorage.getItem('sokuji-zoom-audio-profile-dismissed') === 'true';
@@ -492,7 +492,7 @@ if (!isWebclientIframe) {
         status: 'success',
         microphoneItems,
         hasSelectedMicrophone: microphoneItems.some(item => item.selected),
-        sokujiMicPresent: microphoneItems.some(item => item.text.includes('Sokuji Virtual Microphone'))
+        namdvTransMicPresent: microphoneItems.some(item => item.text.includes('namdv-trans Virtual Microphone'))
       };
     },
     // Helper function to manually show audio profile notification

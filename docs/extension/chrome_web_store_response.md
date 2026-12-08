@@ -2,7 +2,7 @@ Subject: Response to Manifest V3 Remote Hosted Code Violation - Item ID: ppmihnh
 
 Dear Chrome Web Store Developer Support Team,
 
-Thank you for reviewing our extension "Sokuji - AI-powered Live Speech Translation for Online Meetings" (Item ID: ppmihnhelgfpjomhjhpecobloelicnak, version 0.5.6).
+Thank you for reviewing our extension "namdv-trans - AI-powered Live Speech Translation for Online Meetings" (Item ID: ppmihnhelgfpjomhjhpecobloelicnak, version 0.5.6).
 
 I would like to respectfully address the violation regarding "Including remotely hosted code resources in a manifest V3 item" and provide clarification on our PostHog analytics implementation.
 
@@ -87,7 +87,7 @@ If you need any additional information or clarification, please don't hesitate t
 Thank you for your time and consideration.
 
 Best regards,
-Sokuji Development Team
+namdv-trans Development Team
 
 ---
 **Open Source Repository**: https://github.com/kizuna-ai-lab/sokuji/  

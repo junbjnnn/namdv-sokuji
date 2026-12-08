@@ -25,9 +25,9 @@ describe('a word added from the notes takes effect in the next session', () => {
   it('carries the word list and background of the moment of Start, and the added name in the next one', async () => {
     const first = readShapeFromStores(auth)!;
     expect(first.shared.words).toEqual({ entries: [{ written: 'Kizuna AI' }], background: 'Weekly sync.' });
-    await addWord({ written: 'Sokuji', heardAs: 'Soku G' });
+    await addWord({ written: 'namdv-trans', heardAs: 'Soku G' });
     // The first session's shape is frozen; the next Start reads the list again.
     expect(first.shared.words!.entries).toEqual([{ written: 'Kizuna AI' }]);
-    expect(readShapeFromStores(auth)!.shared.words!.entries).toEqual([{ written: 'Kizuna AI' }, { written: 'Sokuji', heardAs: 'Soku G' }]);
+    expect(readShapeFromStores(auth)!.shared.words!.entries).toEqual([{ written: 'Kizuna AI' }, { written: 'namdv-trans', heardAs: 'Soku G' }]);
   });
 });

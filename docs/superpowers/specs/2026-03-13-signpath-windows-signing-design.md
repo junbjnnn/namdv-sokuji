@@ -20,7 +20,7 @@ Use [SignPath](https://signpath.io) (approved OSS plan) for Windows code signing
 
 ```
 Build job (existing, windows-latest)
-  → electron-forge make → unsigned SokujiSetup.exe
+  → electron-forge make → unsigned NamdvTransSetup.exe
   → upload-artifact (windows-unsigned) — Setup.exe only
         ↓
 Sign job (new, ubuntu-latest) — tag pushes only
@@ -71,12 +71,12 @@ This restores the pre-signing behavior (unsigned releases).
 Electron Forge Squirrel output:
 ```
 out/make/squirrel.windows/x64/
-  ├── SokujiSetup.exe           # Squirrel installer (embeds nupkg inside)
-  ├── Sokuji-x.y.z-full.nupkg   # NuGet update package (not uploaded for signing)
+  ├── NamdvTransSetup.exe           # Squirrel installer (embeds nupkg inside)
+  ├── namdv-trans-x.y.z-full.nupkg   # NuGet update package (not uploaded for signing)
   └── RELEASES                   # Squirrel update manifest (not uploaded for signing)
 ```
 
-Only `SokujiSetup.exe` is uploaded for signing. The artifact configuration:
+Only `NamdvTransSetup.exe` is uploaded for signing. The artifact configuration:
 
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
@@ -241,12 +241,12 @@ These steps must be completed in external systems before the CI pipeline will wo
 ### SignPath Dashboard (https://app.signpath.io)
 
 1. **Create project**
-   - Project slug: `sokuji`
+   - Project slug: `namdv-trans`
    - Repository URL: `https://github.com/kizuna-ai-lab/sokuji`
 
 2. **Link trusted build system**
    - Select the predefined "GitHub.com" trusted build system
-   - Link it to the `sokuji` project
+   - Link it to the `namdv-trans` project
 
 3. **Create artifact configuration**
    - Name/slug: `default`
@@ -265,14 +265,14 @@ These steps must be completed in external systems before the CI pipeline will wo
 
 1. **Add secret**: `SIGNPATH_API_TOKEN`
    - Generate in SignPath dashboard: User menu → API Tokens
-   - Token must have **submitter** role on the `sokuji` project
+   - Token must have **submitter** role on the `namdv-trans` project
 
 2. **Add variables** (Settings → Secrets and variables → Actions → Variables tab):
 
    | Variable | Value | Notes |
    |----------|-------|-------|
    | `SIGNPATH_ORGANIZATION_ID` | *(from SignPath dashboard → Organization settings)* | Organization identifier |
-   | `SIGNPATH_PROJECT_SLUG` | `sokuji` | Project slug in SignPath |
+   | `SIGNPATH_PROJECT_SLUG` | `namdv-trans` | Project slug in SignPath |
    | `SIGNPATH_SIGNING_POLICY_SLUG` | `test-signing` | Change to `release-signing` for Phase 2 |
 
 ### Test Certificate (Phase 1 validation)
@@ -287,8 +287,8 @@ The `.cer` file from SignPath's test-signing certificate can be installed on a W
 
 1. **Pipeline validation**: Push a test tag (e.g., `v0.0.0-signing-test`), confirm sign job runs and completes with `test-signing`
 2. **Artifact inspection**: Download signed artifacts, verify Authenticode signatures:
-   - PowerShell: `Get-AuthenticodeSignature .\SokujiSetup.exe`
-   - Or: `signtool verify /pa SokujiSetup.exe`
+   - PowerShell: `Get-AuthenticodeSignature .\NamdvTransSetup.exe`
+   - Or: `signtool verify /pa NamdvTransSetup.exe`
 3. **Clean install test**: Run signed installer on a Windows test machine (with test cert installed)
 4. **Full release test**: Create a test tag, verify the complete build → sign → release flow
 

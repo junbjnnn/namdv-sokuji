@@ -12,7 +12,7 @@ const BODY: NotesBody = {
     { topic: 0, text: 'Send the tracking number', sentences: [3], kinds: ['todo'], owner: 'My side', due: 'Tuesday' },
     { topic: 1, text: 'The boxes were redone', sentences: [6], kinds: [], was: ['todo'], owner: 'Other side', due: 'Monday' },
   ],
-  names: [{ written: 'Soku G', likely: 'Sokuji', sentences: [4] }],
+  names: [{ written: 'Soku G', likely: 'namdv-trans', sentences: [4] }],
 };
 const WORDS = { decision: 'Decision', todo: 'To do', risk: 'Risk', mySide: 'My side', otherSide: 'The other side' };
 

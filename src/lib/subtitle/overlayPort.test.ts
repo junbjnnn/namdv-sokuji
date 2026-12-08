@@ -37,7 +37,7 @@ function stubParent() {
 }
 
 describe('connectOverlay', () => {
-  it('opens one port named sokuji-subtitle and listens on it before returning', () => {
+  it('opens one port named namdv-trans-subtitle and listens on it before returning', () => {
     const port = chromePort();
     const connect = vi.fn(() => port);
     const parent = stubParent();
@@ -45,7 +45,7 @@ describe('connectOverlay', () => {
     const receiver = connectOverlay(connect, parent)!;
 
     expect(connect).toHaveBeenCalledTimes(1);
-    expect(connect).toHaveBeenCalledWith({ name: 'sokuji-subtitle' });
+    expect(connect).toHaveBeenCalledWith({ name: 'namdv-trans-subtitle' });
     expect(port.onMessage.addListener).toHaveBeenCalledTimes(1);
 
     port.deliver({ type: 'subtitle:language', language: 'ja' });

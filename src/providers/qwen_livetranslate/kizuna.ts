@@ -7,7 +7,7 @@ import { KizunaQwenSettingsView, QwenVoiceSummary } from './QwenSettings';
 import { ALL_STAGES, SP, TR, TR_TL } from '../../lib/lineup/types';
 
 /**
- * Kizuna AI's managed Qwen LiveTranslate (spec 2026-10-17-kizuna-managed-qwen):
+ * Cloud AI's managed Qwen LiveTranslate (spec 2026-10-17-kizuna-managed-qwen):
  * Qwen's languages, builder and adapter under its own id and slice; the
  * sign-in in place of a key; the lease that buys the run's token and ends
  * the run with its grant; the balance floor. Unflagged by the owner on
@@ -19,13 +19,12 @@ export const kizunaQwenProvider = managed(qwenLiveTranslateProvider, {
   // Qwen's colour mark is transparent, so the Kizuna mark's white strokes show
   // through it; on a white plate it would twin Kizuna Soniox's badge.
   icon: kizunaHostedIcon(QwenMonoIcon, { plate: QWEN_PLATE, inset: 0.82, color: '#fff' }),
-  guideUrl: 'https://sokuji.kizuna.ai/docs/kizuna-ai/quick-start',
   settingsKey: 'kizunaQwen',
   // The shared view under a Region dropdown: the region is the managed session's, an own key has none.
   Settings: KizunaQwenSettingsView,
   // The region on every stage, then the shared view's (mock v19).
   optionStages: [ALL_STAGES, TR, SP, TR_TL],
   VoiceSummary: QwenVoiceSummary,
-  signedOut: 'Sign in to use Kizuna AI Qwen.',
+  signedOut: 'Sign in to use Cloud AI Qwen.',
   session: { acquire: createQwenLease(), minimumBalance: kizunaQwenMinimumBalance },
 });

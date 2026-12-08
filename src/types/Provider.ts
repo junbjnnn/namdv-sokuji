@@ -23,7 +23,7 @@ export enum Provider {
  */
 export type ProviderType = Provider.OPENAI | Provider.GEMINI | Provider.PALABRA_AI | Provider.KIZUNA_AI_SONIOX | Provider.OPENAI_TRANSLATE | Provider.OPENAI_LIVE | Provider.VOLCENGINE_AST2 | Provider.LOCAL_INFERENCE | Provider.LOCAL_NATIVE | Provider.SONIOX;
 
-/** The backend-managed provider: Kizuna AI's own service running on a
+/** The backend-managed provider: Cloud AI's own service running on a
  *  third-party engine. Keep in lockstep with isKizunaManagedProvider below. */
 export type KizunaManagedProvider = Provider.KIZUNA_AI_SONIOX;
 

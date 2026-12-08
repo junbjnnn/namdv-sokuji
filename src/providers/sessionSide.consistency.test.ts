@@ -372,7 +372,7 @@ describe('a provider session side', () => {
   }, 30_000);
 
   it("the kit rule holds a provider's fixtures to tests (a fixture tree, never the real one)", () => {
-    const root = mkdtempSync(join(tmpdir(), 'sokuji-kit-rule-'));
+    const root = mkdtempSync(join(tmpdir(), 'namdv-trans-kit-rule-'));
     try {
       mkdirSync(join(root, 'src/providers/gemini'), { recursive: true });
       // The real fixtures, copied alone: their own imports resolve to nothing here, so they import no kit module.
@@ -397,7 +397,7 @@ describe('a provider session side', () => {
   });
 
   it('the rules catch a violating provider (a fixture tree, never the real one)', () => {
-    const root = mkdtempSync(join(tmpdir(), 'sokuji-session-side-'));
+    const root = mkdtempSync(join(tmpdir(), 'namdv-trans-session-side-'));
     mkdirSync(join(root, 'src/providers/probe'), { recursive: true });
     writeFileSync(join(root, 'src/providers/probe/adapter.ts'), "import { keepAlive } from './proto';\nimport type { T } from './types';\nexport const run = (t: T) => keepAlive(t);\n");
     writeFileSync(join(root, 'src/providers/probe/proto.ts'), "import { useProviderStore } from '../../stores/providerStore';\nexport function keepAlive(t: number) { setInterval(() => useProviderStore.getState(), t); return Date.now(); }\n");

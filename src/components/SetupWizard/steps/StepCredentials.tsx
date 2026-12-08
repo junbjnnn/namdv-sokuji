@@ -45,7 +45,7 @@ const StepCredentials: React.FC<Props> = ({ draft, dispatch }) => {
         <h2>{t('setup.steps.credentials.offlineTitle', 'Nothing to enter')}</h2>
         <StatusMessage variant="info">
           <span className="setup-notice-line">{t('setup.credentials.offlineNotice', 'The recognition model is downloaded after setup, from Settings → Models and storage. Translation uses Bing and speech uses Edge: nothing to download and no account; the text to translate and the translation to speak are sent to Microsoft.')}</span>
-          <span className="setup-notice-line">{t('setup.credentials.offlineHardware', 'Sokuji runs well with a GPU and enough VRAM; on CPU alone it is noticeably slower.')}</span>
+          <span className="setup-notice-line">{t('setup.credentials.offlineHardware', 'namdv-trans runs well with a GPU and enough VRAM; on CPU alone it is noticeably slower.')}</span>
         </StatusMessage>
       </section>
     );
@@ -58,7 +58,7 @@ const StepCredentials: React.FC<Props> = ({ draft, dispatch }) => {
     const verified = user?.emailVerified !== false;
     return (
       <section className="setup-step">
-        <h2>{t('setup.steps.credentials.managedTitle', 'Your Kizuna AI account')}</h2>
+        <h2>{t('setup.steps.credentials.managedTitle', 'Your Cloud AI account')}</h2>
         {isSignedIn ? (
           verified
             ? <StatusMessage variant="success">{t('setup.credentials.signedIn', 'Signed in. You can continue.')}</StatusMessage>
@@ -145,7 +145,7 @@ const OwnKeyCredentials: React.FC<Props & { skipButton(keepExisting: boolean): R
   return (
     <section className="setup-step">
       <h2>{t('setup.steps.credentials.ownKeyTitle', 'Your API key')}</h2>
-      <p>{t('setup.credentials.ownKeyDesc', 'This key is stored on this device only, and the app calls the provider straight from here — it never reaches Kizuna AI. You pay the provider for what you use.')}</p>
+      <p>{t('setup.credentials.ownKeyDesc', 'This key is stored on this device only, and the app calls the provider straight from here — it never reaches Cloud AI. You pay the provider for what you use.')}</p>
       <CredentialPrefill draft={draft} dispatch={dispatch} slice={saved} fieldKeys={fields.map((f) => f.key)} />
       {choice && chosen !== undefined && (
         <div className="credential-choice-group">

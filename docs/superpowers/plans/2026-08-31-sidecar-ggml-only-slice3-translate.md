@@ -163,7 +163,7 @@ Add the contract block to `sokuji_native.h`; add `src/sk_translate.cpp` to `targ
 ```bash
 cmake -S native -B native/build/cpu -DSOKUJI_GPU=none
 cmake --build native/build/cpu -j
-cmake --install native/build/cpu --prefix native/build/cpu/stage --component sokuji
+cmake --install native/build/cpu --prefix native/build/cpu/stage --component namdv-trans
 ```
 Then a runner script with `SK_TEST_TRANSLATE_GGUF` (+ the two ASR ggufs) running `ctest --test-dir native/build/cpu --output-on-failure`.
 Expected: all tests pass, `test_translate` prints a French-ish chat line with no `<think>`.

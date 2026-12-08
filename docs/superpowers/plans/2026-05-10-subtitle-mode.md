@@ -792,14 +792,14 @@ const TitleBar: React.FC = () => {
     // We just render a thin draggable area with the title.
     return (
       <div className="title-bar platform-darwin" role="banner">
-        <span className="title-bar__title">Sokuji</span>
+        <span className="title-bar__title">namdv-trans</span>
       </div>
     );
   }
 
   return (
     <div className="title-bar platform-other" role="banner">
-      <span className="title-bar__title">Sokuji</span>
+      <span className="title-bar__title">namdv-trans</span>
       <div className="title-bar__buttons">
         <button
           type="button"
@@ -906,7 +906,7 @@ Change the constructor at `electron/main.js:248` from:
   mainWindow = new BrowserWindow({
     width: 1200,
     height: 800,
-    title: 'Sokuji',
+    title: 'namdv-trans',
     icon: iconPath,
     webPreferences: { ... },
   });
@@ -918,7 +918,7 @@ to:
   mainWindow = new BrowserWindow({
     width: 1200,
     height: 800,
-    title: 'Sokuji',
+    title: 'namdv-trans',
     icon: iconPath,
     frame: false,
     transparent: true,
@@ -1919,7 +1919,7 @@ const SubtitleBar: React.FC<Props> = ({
   return (
     <div className={`subtitle-bar ${subtitle.positionLocked ? 'locked' : ''}`} role="toolbar">
       <div className="subtitle-bar__left">
-        <span className="subtitle-bar__logo">Sokuji</span>
+        <span className="subtitle-bar__logo">namdv-trans</span>
         <span className="subtitle-bar__quota" />
       </div>
 

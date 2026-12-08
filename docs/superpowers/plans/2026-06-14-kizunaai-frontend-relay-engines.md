@@ -161,7 +161,7 @@ import { describe, it, expect, vi } from "vitest";
 import { OpenAITranslateGAClient } from "./OpenAITranslateGAClient";
 
 describe("OpenAITranslateGAClient relay mode", () => {
-  it("connects to the relay URL with a sokuji-auth subprotocol", async () => {
+  it("connects to the relay URL with a namdv-trans-auth subprotocol", async () => {
     const captured: { url?: string; protocols?: string[] } = {};
     const FakeWS: any = vi.fn(function (this: any, url: string, protocols: string[]) {
       captured.url = url; captured.protocols = protocols;
@@ -211,7 +211,7 @@ In `connect()` (around line 487), replace the URL + WS construction:
 
 ```bash
 git add src/services/clients/OpenAITranslateGAClient.ts src/services/clients/OpenAITranslateGAClient.test.ts
-git commit -m "feat(translate-client): add relay mode (relay URL + sokuji-auth subprotocol)"
+git commit -m "feat(translate-client): add relay mode (relay URL + namdv-trans-auth subprotocol)"
 ```
 
 ---
@@ -229,7 +229,7 @@ import { describe, it, expect, vi } from "vitest";
 import { VolcengineAST2Client } from "./VolcengineAST2Client";
 
 describe("VolcengineAST2Client relay mode", () => {
-  it("connects to the relay URL with sokuji-auth and no header injection", async () => {
+  it("connects to the relay URL with namdv-trans-auth and no header injection", async () => {
     const captured: { url?: string; protocols?: any } = {};
     const FakeWS: any = vi.fn(function (this: any, url: string, protocols?: any) {
       captured.url = url; captured.protocols = protocols;
@@ -285,7 +285,7 @@ Read the existing `connectViaBrowserWebSocket` and extract its socket-wiring (on
 
 ```bash
 git add src/services/clients/VolcengineAST2Client.ts src/services/clients/VolcengineAST2Client.test.ts
-git commit -m "feat(volcengine-client): add relay mode (relay URL + sokuji-auth, no header injection)"
+git commit -m "feat(volcengine-client): add relay mode (relay URL + namdv-trans-auth, no header injection)"
 ```
 
 ---

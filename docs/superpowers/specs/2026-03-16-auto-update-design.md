@@ -2,7 +2,7 @@
 
 ## Summary
 
-Implement auto-update for the Sokuji Electron desktop app (Windows primary, Linux future notification support, macOS not planned). Uses `electron-updater` with GitHub Releases as the distribution channel. CI builds create Draft releases; updates go live only when manually published.
+Implement auto-update for the namdv-trans Electron desktop app (Windows primary, Linux future notification support, macOS not planned). Uses `electron-updater` with GitHub Releases as the distribution channel. CI builds create Draft releases; updates go live only when manually published.
 
 ## Requirements
 
@@ -36,7 +36,7 @@ Implement auto-update for the Sokuji Electron desktop app (Windows primary, Linu
 │                            │ IPC                     │
 │  ┌─────────────────────────┼──────────────────────┐ │
 │  │              Help Menu                          │ │
-│  │  - About Sokuji                                 │ │
+│  │  - About namdv-trans                                 │ │
 │  │  - Check for Updates...  ←── triggers IPC check │ │
 │  └─────────────────────────┼──────────────────────┘ │
 ├────────────────────────────┼─────────────────────────┤
@@ -200,7 +200,7 @@ cleanupListeners: () => {
 #### Help Menu Item (main process)
 
 - "Check for Updates..." menu item in Help menu
-- On Windows/Linux: placed below the "About Sokuji" item with a separator
+- On Windows/Linux: placed below the "About namdv-trans" item with a separator
 - On macOS: placed at the top of the Help submenu (since "About" is in the app menu, not Help menu). Only triggers a version check notification — no auto-download/install since macOS is not a target platform
 - Triggers `autoUpdater.checkForUpdates()` and sends result to renderer via IPC
 
@@ -225,10 +225,10 @@ Change release creation from `draft: false` to `draft: true`. Workflow:
 ```yaml
 version: 0.16.0
 files:
-  - url: Sokuji-0.16.0-Setup.exe
+  - url: namdv-trans-0.16.0-Setup.exe
     sha512: <sha512-hash>
     size: <file-size>
-path: Sokuji-0.16.0-Setup.exe
+path: namdv-trans-0.16.0-Setup.exe
 sha512: <sha512-hash>
 releaseDate: '2026-03-16T00:00:00.000Z'
 ```

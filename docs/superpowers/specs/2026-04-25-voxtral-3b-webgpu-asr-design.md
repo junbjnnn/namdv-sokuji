@@ -7,7 +7,7 @@
 
 ## Summary
 
-Integrate `onnx-community/Voxtral-Mini-3B-2507-ONNX` as a `type: 'asr'` (batch/offline) model that flows through `AsrEngine` — **not** `StreamingAsrEngine` as the original issue's Task #3 suggested. The 3B model is decoded on complete VAD-gated utterances, which matches the existing Whisper-WebGPU and Cohere-Transcribe pattern. Its distinguishing feature over the 4B Realtime model is a language hint injected into the chat template (`lang:XX [TRANSCRIBE]`), which meaningfully improves accuracy because Sokuji always knows the source language.
+Integrate `onnx-community/Voxtral-Mini-3B-2507-ONNX` as a `type: 'asr'` (batch/offline) model that flows through `AsrEngine` — **not** `StreamingAsrEngine` as the original issue's Task #3 suggested. The 3B model is decoded on complete VAD-gated utterances, which matches the existing Whisper-WebGPU and Cohere-Transcribe pattern. Its distinguishing feature over the 4B Realtime model is a language hint injected into the chat template (`lang:XX [TRANSCRIBE]`), which meaningfully improves accuracy because namdv-trans always knows the source language.
 
 ## Motivation
 

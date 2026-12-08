@@ -7,6 +7,7 @@
 import type { ComponentType } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 import type { AnyProvider } from '../../lib/provider/types';
+import { Sparkles } from 'lucide-react';
 import { BingIcon, EdgeIcon } from '../Icons/ProviderIcons';
 
 export interface ProviderOptionModel {
@@ -15,7 +16,7 @@ export interface ProviderOptionModel {
   name: string;
   /** The engine credited for a hosted provider ("Powered by Soniox"). */
   vendor?: string;
-  /** The vendor joins the name where only text can be drawn: the two hosted providers are both named "KizunaAI". */
+  /** The vendor joins the name where only text can be drawn: the two hosted providers are both named "Cloud AI". */
   vendorInText?: boolean;
   /** A short note where there is no vendor (`providers.<id>.note`). */
   note?: string;
@@ -26,10 +27,11 @@ export interface ProviderOptionModel {
   recommended?: boolean;
 }
 
-/** The two providers that are not in the registry: they run inside the local provider (Plan 4). */
+/** The providers that are not in the registry: they run inside the local provider (Plan 4). */
 const EXTRA: Record<string, { icon: ComponentType<{ size?: string | number }>; name: string; note: string }> = {
   bing: { icon: BingIcon, name: 'Bing', note: 'Free · online, a Microsoft service' },
   edge: { icon: EdgeIcon, name: 'Edge', note: 'Free · online, a Microsoft service' },
+  llm_api: { icon: Sparkles, name: 'LLM API', note: 'Your own key · any OpenAI-compatible service' },
 };
 
 export function useOptionModel(): (id: string, provider?: AnyProvider) => ProviderOptionModel {
@@ -40,7 +42,7 @@ export function useOptionModel(): (id: string, provider?: AnyProvider) => Provid
       // Their one line is their description (owner, 2026-11-15): it says what they are, it credits no engine.
       return { id, icon: extra.icon, name: t(`providers.${id}.name`, extra.name), description: t(`providers.${id}.note`, extra.note) };
     }
-    // Only the local provider has a note of its own (Bing and Edge above).
+    // Only the local provider has a note of its own (Bing, Edge and the LLM API above).
     const note = id === 'local_inference' ? t('providers.local_inference.note', 'Free · offline') : undefined;
     return {
       id,
@@ -54,7 +56,7 @@ export function useOptionModel(): (id: string, provider?: AnyProvider) => Provid
   };
 }
 
-/** The option's text where only text can be drawn: the hosted providers carry their engine, since both are named "KizunaAI". */
+/** The option's text where only text can be drawn: the hosted providers carry their engine, since both are named "Cloud AI". */
 export function optionText(m: ProviderOptionModel, recommend: (name: string) => string = (name) => name): string {
   const base = m.vendor && m.vendorInText ? `${m.name} (${m.vendor})` : m.name;
   const named = m.recommended ? recommend(base) : base;

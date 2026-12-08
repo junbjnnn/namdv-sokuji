@@ -22,7 +22,7 @@ describe("Qwen LiveTranslate's builder (spec §5)", () => {
   });
 
   it("sends the word list's translations as phrases for both legs, and none without a word list (no migration of the old hotwords)", () => {
-    const words = { entries: [{ written: '实时翻译', translation: 'LiveTranslate' }, { written: 'Sokuji' }, { written: 'URL', translation: 'a=b' }], background: 'Weekly.' };
+    const words = { entries: [{ written: '实时翻译', translation: 'LiveTranslate' }, { written: 'namdv-trans' }, { written: 'URL', translation: 'a=b' }], background: 'Weekly.' };
     const phrases = { '实时翻译': 'LiveTranslate', URL: 'a=b' };
     expect(buildQwen(ctx('zh', 'en'), QWEN_DEFAULTS, { ...SHARED, words })).toMatchObject({ phrases });
     expect(buildQwen(ctx('en', 'zh'), QWEN_DEFAULTS, { ...SHARED, words })).toMatchObject({ phrases });

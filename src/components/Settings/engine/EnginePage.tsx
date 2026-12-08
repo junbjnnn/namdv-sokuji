@@ -136,7 +136,7 @@ export const EnginePage: React.FC<{
                     // async); surface it instead of leaving an unhandled
                     // rejection with no recovery path.
                     Promise.resolve(adapter.select(slot, picked)).catch((err) => {
-                      console.error('[Sokuji] [EnginePage] selection write failed:', err);
+                      console.error('[namdv-trans] [EnginePage] selection write failed:', err);
                     });
                   }}
                 >

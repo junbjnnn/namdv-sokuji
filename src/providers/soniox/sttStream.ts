@@ -2,7 +2,7 @@
  * Soniox real-time STT+translation WebSocket wire component.
  *
  * Protocol-only: this class knows the Soniox STT wire protocol and nothing
- * about IClient or Sokuji conversation semantics (that is `adapter.ts`'s job).
+ * about IClient or namdv-trans conversation semantics (that is `adapter.ts`'s job).
  *
  * Live-verified protocol facts (2026-07-18):
  * - The first frame after open MUST be a JSON config message.

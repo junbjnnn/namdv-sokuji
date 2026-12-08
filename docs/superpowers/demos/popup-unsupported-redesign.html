@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sokuji popup — Variant A button styles</title>
+<title>namdv-trans popup — Variant A button styles</title>
 <style>
   :root{ --ink:#1a1a1a; --slate:#475569; --muted:#64748b; --line:#e2e8f0; --tile:#f8fafc; }
   *{box-sizing:border-box}
@@ -50,7 +50,7 @@
 </head>
 <body>
   <h1>Variant A · "Download desktop app" button styles</h1>
-  <p class="sub">All four frames are Variant A (no header, neutral card, inline footer). Only the <b>Download</b> button differs. The <b>"Learn more →"</b> accent is tied to the same color so the popup stays coherent. Sokuji's design system lists <b>green #10a37f</b> as the primary action color — option 1 matches it. Open <b>http://127.0.0.1:8777/popup-unsupported-redesign.html</b> to inspect.</p>
+  <p class="sub">All four frames are Variant A (no header, neutral card, inline footer). Only the <b>Download</b> button differs. The <b>"Learn more →"</b> accent is tied to the same color so the popup stays coherent. namdv-trans's design system lists <b>green #10a37f</b> as the primary action color — option 1 matches it. Open <b>http://127.0.0.1:8777/popup-unsupported-redesign.html</b> to inspect.</p>
   <div class="row" id="row"></div>
 
 <script>
@@ -65,7 +65,7 @@ const bodyShort="A system-wide virtual mic for OBS, YouTube, Twitch and any desk
 
 function frame(cls,accent){
   return `<div class="frame ${cls}" style="--accent:${accent}"><div class="body">
-    <p class="headline">Sokuji isn't available on <code>example.com</code> yet.</p>
+    <p class="headline">namdv-trans isn't available on <code>example.com</code> yet.</p>
     <div class="cta"><div class="t">💻 Translate in any app</div><p class="b">${bodyShort}</p><button class="btn">Download desktop app</button></div>
     <p class="sites-h">Prefer the browser? Works on these — click to open:</p>
     ${tiles()}
@@ -74,7 +74,7 @@ function frame(cls,accent){
 }
 
 const cols=[
- {tag:'1 · Brand green (solid)',rec:true,sw:'#10a37f — Sokuji primary action color (recommended)',cls:'b-green',accent:'#10a37f'},
+ {tag:'1 · Brand green (solid)',rec:true,sw:'#10a37f — namdv-trans primary action color (recommended)',cls:'b-green',accent:'#10a37f'},
  {tag:'2 · Brand green (gradient)',rec:false,sw:'#13b58c → #0d8a68',cls:'b-greeng',accent:'#0d8a68'},
  {tag:'3 · Purple (flat)',rec:false,sw:'#667eea — flat, keeps the popup\'s existing hue but drops the gradient',cls:'b-purpflat',accent:'#667eea'},
  {tag:'4 · Purple gradient (current)',rec:false,sw:'#667eea → #764ba2 — what\'s on the branch now',cls:'b-purpgrad',accent:'#667eea'},

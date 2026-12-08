@@ -65,7 +65,7 @@ Refusals are JSON `{ error, code, … }`:
 - The app is safe against a service that does not have the feature: no `fileTranscription` in `/pricing`, or a 404, reads as "not available yet", never a broken Start.
 - The sign-in token is used for the calls of one job only. No message, error, log line or thrown text repeats it. The main process sends it only to an `http:` or `https:` URL.
 - Kept tracks are Ogg/Opus at 48 kbit/s (`OPUS_CONFIG` in `src/lib/history/recording/opusEncoder.ts`); do not change the bitrate (the upload-size rule assumes at most 64 kbit/s).
-- Every new or changed text exists in all 30 locale catalogs, really translated (`locales.coverage.test.ts` and `newScreens.translated.test.ts` reject English left in place). Product names stay as they are: Kizuna AI, Soniox, Sokuji.
+- Every new or changed text exists in all 30 locale catalogs, really translated (`locales.coverage.test.ts` and `newScreens.translated.test.ts` reject English left in place). Product names stay as they are: Kizuna AI, Soniox, namdv-trans.
 - No user data, internal identifiers, machine or people's names in code, tests, comments or commit messages. Comments say what the code does and why, in plain English.
 - Gate before every commit: `npx vitest run <the test files touched>`. Before the PR: `npx vitest run` (the whole suite).
 

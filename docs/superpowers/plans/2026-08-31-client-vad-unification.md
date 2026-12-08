@@ -307,7 +307,7 @@ def init(self, model_id=None, language="", sample_rate=SRC_RATE, device="auto", 
     if notice:
         self.resolved["fallbackReason"] = notice
     import sys
-    print(f"[sokuji-sidecar] ASR ready: model={model_id or 'sense-voice'} "
+    print(f"[namdv-trans-sidecar] ASR ready: model={model_id or 'sense-voice'} "
           f"backend={plan.backend} device={plan.device} compute={plan.compute_type}"
           + (f" rtf={rtf:.3f} (~{1 / rtf:.0f}x realtime)" if rtf else "")
           + f"  [requested device={device or 'auto'}]", file=sys.stderr, flush=True)
@@ -597,7 +597,7 @@ async def _mark_utterance(self, send, ev):
         self._preroll, self._preroll_len = [], 0
         if rec_ms < dur_ms:
             import sys
-            print("[sokuji-sidecar] streaming caught up — back to always-stream mode",
+            print("[namdv-trans-sidecar] streaming caught up — back to always-stream mode",
                   file=sys.stderr, flush=True)
             self._mode = "always_stream"
             self._pending = ""
@@ -963,7 +963,7 @@ Expected: PASS.
 ```bash
 cmake -S native -B native/build/cpu -DSOKUJI_GPU=none
 cmake --build native/build/cpu -j
-cmake --install native/build/cpu --prefix native/build/cpu/stage --component sokuji
+cmake --install native/build/cpu --prefix native/build/cpu/stage --component namdv-trans
 SOKUJI_NATIVE_DIR=$PWD/native/build/cpu/stage python -m pytest native/python/tests -q
 SK_TEST_ASR_GGUF=~/.cache/sokuji-native-tests/whisper-tiny-Q8_0.gguf SK_TEST_ASR_STREAM_GGUF=~/.cache/sokuji-native-tests/moonshine-streaming-tiny-Q8_0.gguf ctest --test-dir native/build/cpu --output-on-failure
 ```

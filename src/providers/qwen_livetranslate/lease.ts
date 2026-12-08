@@ -1,5 +1,5 @@
 /**
- * Kizuna AI's lease on a managed Qwen LiveTranslate run (spec
+ * Cloud AI's lease on a managed Qwen LiveTranslate run (spec
  * 2026-10-17-kizuna-managed-qwen, §3–4). `acquire` buys the run's one 60 s
  * Alibaba token from our backend and hands each leg its own
  * `QwenCredentials` — the same grant, dialled by the device directly; it

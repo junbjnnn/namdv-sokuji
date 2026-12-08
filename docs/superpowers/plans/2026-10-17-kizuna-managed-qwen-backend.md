@@ -8,7 +8,7 @@
 
 **Tech Stack:** Cloudflare Workers, Hono, D1 (Drizzle schema + `drizzle/` SQL migrations), Durable Objects, WebCrypto, vitest 2.1.9 with `node:sqlite` (Node ≥ 22), React admin web (`web/src/admin`).
 
-**Spec:** `docs/superpowers/specs/2026-10-17-kizuna-managed-qwen-design.md` (sokuji repo, branch `docs/kizuna-managed-qwen-design`, commit `3a8ab39a9`). This plan runs in a worktree of **kizuna-ai-lab/sokuji-backend**; every path below is in that repo.
+**Spec:** `docs/superpowers/specs/2026-10-17-kizuna-managed-qwen-design.md` (namdv-trans repo, branch `docs/kizuna-managed-qwen-design`, commit `3a8ab39a9`). This plan runs in a worktree of **kizuna-ai-lab/sokuji-backend**; every path below is in that repo.
 
 ## Global Constraints
 

@@ -1,6 +1,6 @@
 # GitHub Secrets Setup for Production Builds
 
-This guide explains how to configure GitHub Secrets for automated production builds of Sokuji.
+This guide explains how to configure GitHub Secrets for automated production builds of namdv-trans.
 
 ## Overview
 

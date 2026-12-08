@@ -96,9 +96,9 @@ export async function listAudioDevices({ warmUp = true }: { warmUp?: boolean } =
         label: device.label || `Microphone ${device.deviceId.substring(0, 5)}...`,
         // Use the same detector as the Settings device pickers (hooks.ts) so a
         // device flagged virtual there is also excluded from default-selection
-        // fallbacks here — e.g. Sokuji's own "Sokuji_Virtual_Mic" (the monitor of
+        // fallbacks here — e.g. namdv-trans's own "Sokuji_Virtual_Mic" (the monitor of
         // its own virtual speaker, meant for other apps to consume, not for
-        // Sokuji to listen to itself).
+        // namdv-trans to listen to itself).
         isVirtual: device.label ? isVirtualMic(device) : false
       }));
 
@@ -144,13 +144,13 @@ export async function listSystemAudioSources(): Promise<AudioDevice[]> {
     // Check if platform supports system audio capture
     const supported = await window.electron.invoke('supports-system-audio-capture');
     if (!supported) {
-      console.info('[Sokuji] [AudioDevices] System audio capture not supported on this platform');
+      console.info('[namdv-trans] [AudioDevices] System audio capture not supported on this platform');
       return [];
     }
 
     // Get list of audio sinks from the main process
     const sources = await window.electron.invoke('list-system-audio-sources');
-    console.info('[Sokuji] [AudioDevices] Found system audio sources:', sources?.length || 0);
+    console.info('[namdv-trans] [AudioDevices] Found system audio sources:', sources?.length || 0);
     return sources || [];
   } catch (error) {
     reportWarning('AudioDevices', `Error getting system audio sources: ${describeCause(error)}`, { cause: error });
@@ -200,7 +200,7 @@ function showPermissionError(permissionError: any): void {
       permissionUrl = chrome.runtime.getURL('permission.html');
     }
 
-    errorMessage += 'Please allow microphone access to use Sokuji. ';
+    errorMessage += 'Please allow microphone access to use namdv-trans. ';
 
     if (permissionUrl) {
       errorMessage += `<a href="${permissionUrl}" target="_blank" style="color: white; text-decoration: underline; font-weight: bold;">Click here</a> to grant microphone permission, or `;
@@ -226,13 +226,13 @@ function showPermissionError(permissionError: any): void {
  */
 function displayErrorNotification(errorMessage: string): void {
   // Create or update error notification element
-  let notification = document.getElementById('sokuji-mic-error');
+  let notification = document.getElementById('namdv-trans-mic-error');
   if (!notification) {
     notification = document.createElement('div');
-    notification.id = 'sokuji-mic-error';
+    notification.id = 'namdv-trans-mic-error';
     // z-index 1400 keeps this above ordinary content but BELOW the setup
     // wizard (1500) and the auth overlay (2000): on a fresh install the
-    // permission toast used to paint over "Set up Sokuji / Step N of 6".
+    // permission toast used to paint over "Set up tool / Step N of 6".
     notification.style.cssText = 'position:fixed; top:10px; left:50%; transform:translateX(-50%); '
       + 'background:#f44336; color:white; padding:12px 24px; border-radius:4px; z-index:1400; '
       + 'max-width:80%; text-align:center; box-shadow:0 2px 5px rgba(0,0,0,0.3); font-family:sans-serif;';

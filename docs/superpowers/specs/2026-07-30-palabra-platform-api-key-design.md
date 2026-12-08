@@ -5,7 +5,7 @@
 
 ## Summary
 
-Palabra split its developer offering into the legacy **app** (app.palabra.ai, `ClientId`/`ClientSecret` header pair) and the new **platform** (platform.palabra.ai, single API key via `Authorization: Bearer`). Sokuji currently supports only app credentials. This design adds platform API key support as a second auth mode on the existing `palabraai` provider — same client, same provider, only the auth header construction is parameterized. Users holding both credential kinds can switch freely; all three credential values persist independently.
+Palabra split its developer offering into the legacy **app** (app.palabra.ai, `ClientId`/`ClientSecret` header pair) and the new **platform** (platform.palabra.ai, single API key via `Authorization: Bearer`). namdv-trans currently supports only app credentials. This design adds platform API key support as a second auth mode on the existing `palabraai` provider — same client, same provider, only the auth header construction is parameterized. Users holding both credential kinds can switch freely; all three credential values persist independently.
 
 Out of scope: voice selection ([#367](https://github.com/kizuna-ai-lab/sokuji/issues/367)), the WebSocket streaming transport, clone-upload UI, removing app mode.
 

@@ -15,13 +15,13 @@ interface Props { draft: SetupDraft; dispatch: React.Dispatch<SetupAction> }
 const PATH_COPY: Record<ProviderPath, { title: string; desc: string; cost: string }> = {
   managed: {
     title: 'Start right away',
-    desc: 'Kizuna AI runs the translation for you.',
+    desc: 'Cloud AI runs the translation for you.',
     cost: 'Sign up with your email address and verify it — verified accounts get a trial credit. After that you top up your balance, and translation is billed by how much you use.',
   },
   'own-key': {
     title: 'I have my own API key',
     desc: 'Bring your own key from OpenAI, Gemini, Doubao (Volcengine) and others.',
-    cost: 'Your key stays on this device and reaches the provider straight from it. You are their customer: you pay them for what you use, and nothing goes through Kizuna AI.',
+    cost: 'Your key stays on this device and reaches the provider straight from it. You are their customer: you pay them for what you use, and nothing goes through Cloud AI.',
   },
   offline: {
     title: 'No key needed',
@@ -106,16 +106,7 @@ const StepProviderPath: React.FC<Props> = ({ draft, dispatch }) => {
       {draft.providerPath === 'own-key' && (
         <>
         <p className="setup-step__note">
-          {t('setup.paths.ownKeyNote', 'Pick the provider you have an account with. Each one issues its own key:')}
-          {' '}
-          <a
-            className="setup-link"
-            href={AI_PROVIDERS_DOCS_URL}
-            onClick={(e) => { e.preventDefault(); openExternalUrl(AI_PROVIDERS_DOCS_URL); }}
-          >
-            <ExternalLink size={12} />
-            {t('setup.paths.ownKeyGuides', 'guides for every provider')}
-          </a>
+          {t('setup.paths.ownKeyNote', 'Pick the provider you have an account with. Each one issues its own key.')}
         </p>
         <div className="setup-cards setup-cards--compact" role="radiogroup" aria-label={t('setup.paths.pickProvider', 'Which provider?')}>
           {ownKeyOptions(scenario).map(({ id, fit }) => (

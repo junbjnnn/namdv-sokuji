@@ -177,7 +177,7 @@ const ModeDevicePopover: React.FC<ModeDevicePopoverProps> = ({ mode, open, ancho
   });
   const { getFloatingProps } = useInteractions([dismiss]);
 
-  // Hide Sokuji virtual devices from the device lists — they're not
+  // Hide namdv-trans virtual devices from the device lists — they're not
   // user-selectable (they're internal routing). Mirrors what
   // AudioDeviceSection's DeviceList does in Settings.
   const filteredInputDevices = audioInputDevices.filter(d => !isVirtualDevice(d as any));

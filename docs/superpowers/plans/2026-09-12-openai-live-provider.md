@@ -2416,7 +2416,7 @@ async function openaiLiveSetDNRHeaders(apiKey) {
       removeRuleIds: existingRuleIds,
       addRules: rules,
     });
-    console.debug('[Sokuji] [Background] OpenAI Live DNR rule registered');
+    console.debug('[namdv-trans] [Background] OpenAI Live DNR rule registered');
   });
   return dnrUpdatePromise;
 }
@@ -2428,7 +2428,7 @@ async function openaiLiveClearDNRHeaders() {
       .map(r => r.id);
     if (existingRuleIds.length > 0) {
       await chrome.declarativeNetRequest.updateDynamicRules({ removeRuleIds: existingRuleIds });
-      console.debug('[Sokuji] [Background] OpenAI Live DNR rule cleared');
+      console.debug('[namdv-trans] [Background] OpenAI Live DNR rule cleared');
     }
   });
   return dnrUpdatePromise;
@@ -2443,7 +2443,7 @@ Inside `chrome.runtime.onMessage.addListener`, after the `EDGE_TTS_CLEAR_HEADERS
     openaiLiveSetDNRHeaders(message.apiKey)
       .then(() => sendResponse({ success: true }))
       .catch((error) => {
-        console.error('[Sokuji] [Background] Failed to set OpenAI Live DNR headers:', error);
+        console.error('[namdv-trans] [Background] Failed to set OpenAI Live DNR headers:', error);
         sendResponse({ success: false, error: error.message });
       });
     return true;
@@ -2453,7 +2453,7 @@ Inside `chrome.runtime.onMessage.addListener`, after the `EDGE_TTS_CLEAR_HEADERS
     openaiLiveClearDNRHeaders()
       .then(() => sendResponse({ success: true }))
       .catch((error) => {
-        console.error('[Sokuji] [Background] Failed to clear OpenAI Live DNR headers:', error);
+        console.error('[namdv-trans] [Background] Failed to clear OpenAI Live DNR headers:', error);
         sendResponse({ success: false, error: error.message });
       });
     return true;

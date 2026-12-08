@@ -37,7 +37,7 @@ async function waitForFiles(dir, count, ms) {
 
 function check(label, text, failures) {
   const want = [
-    ['the header title', text.startsWith('Sokuji conversation export\n')],
+    ['the header title', text.startsWith('namdv-trans conversation export\n')],
     ['the provider', text.includes('\nProvider: fake\n')],
     ['the models', text.includes('\nModels: asr=fake, translation=fake, tts=fake\n')],
     ['the block', BLOCK.test(text)],

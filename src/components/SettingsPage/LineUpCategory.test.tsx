@@ -182,7 +182,7 @@ describe('languages and line-up', () => {
     render(<LineUpCategory locked={false} />);
     const translation = optionTexts('Translation');
     // Soniox is not chosen here, so it shows what it lacks.
-    expect(translation).toEqual(expect.arrayContaining(['KizunaAI (Soniox)', 'KizunaAI (Qwen)', 'Soniox (needs a key)', 'This device', 'Bing']));
+    expect(translation).toEqual(expect.arrayContaining(['KizunaAI (Soniox)', 'KizunaAI (Qwen)', 'Soniox (needs a key)', 'This device', 'Bing', 'LLM API']));
     expect(translation.filter((t) => t.startsWith('KizunaAI (Soniox)'))).toHaveLength(1);
     expect(translation.some((t) => t.startsWith('OpenAI Realtime') && t.includes('needs a key'))).toBe(true);
     const speech = optionTexts('Speech');
@@ -282,7 +282,7 @@ describe('languages and line-up', () => {
     const { unmount } = render(<LineUpCategory locked={false} />);
     expect(screen.getAllByText('Word list: 5 entries over this service’s limit are left out.')).toHaveLength(1);
     unmount();
-    useWordList.setState({ entries: [{ written: 'Sokuji' }], background: '', loaded: true });
+    useWordList.setState({ entries: [{ written: 'namdv-trans' }], background: '', loaded: true });
     render(<LineUpCategory locked={false} />);
     expect(screen.queryByText(/left out/)).toBeNull();
   });
@@ -295,7 +295,7 @@ describe('languages and line-up', () => {
   });
 
   it('says when the chosen Gemini model cannot use the word list, and not when it can or the list is empty', () => {
-    useWordList.setState({ entries: [{ written: 'Sokuji' }], background: '', loaded: true });
+    useWordList.setState({ entries: [{ written: 'namdv-trans' }], background: '', loaded: true });
     useLineUpStore.setState({ lineUp: { transcription: 'gemini', translation: 'gemini', speech: 'gemini', summarisation: null }, stored: true });
     const gemini = (model: string) => useProviderStore.setState({
       entries: { gemini: { settings: { model }, credentials: { apiKey: 'k' }, pair: { source: 'ja', target: 'en' } } } as never,

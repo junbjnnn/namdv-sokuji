@@ -10,7 +10,7 @@ import { reportWarning, describeCause } from '../lib/diagnostics/report';
  * Settings too large for `chrome.storage.sync` (8 KB an item, 120 writes a minute): the extension keeps them in
  * `chrome.storage.local`, which takes megabytes. The word list and the session background (spec §9).
  */
-const LOCAL_AREA_KEYS: ReadonlySet<string> = new Set(['settings.words', 'settings.sessionBackground']);
+const LOCAL_AREA_KEYS: ReadonlySet<string> = new Set(['settings.words', 'settings.sessionBackground', 'settings.meetingGlossaries']);
 
 /** The extension's storage area for `key`. */
 // @ts-ignore - Chrome API is defined in global scope for extensions
@@ -24,7 +24,7 @@ export class SettingsService implements ISettingsService {
     this.usesChromeStorage = typeof chrome !== 'undefined' && 
                              chrome?.storage?.sync !== undefined;
     
-    console.info(`[Sokuji] [SettingsService] Using ${this.usesChromeStorage ? 'Chrome Storage' : 'localStorage'} for settings persistence`);
+    console.info(`[namdv-trans] [SettingsService] Using ${this.usesChromeStorage ? 'Chrome Storage' : 'localStorage'} for settings persistence`);
   }
   
   /**

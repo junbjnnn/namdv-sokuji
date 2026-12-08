@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Add Tencent HY-MT1.5-1.8B as a new WebGPU-backed multilingual local translation option in Sokuji, promoting it to the default-recommended local translation model.
+**Goal:** Add Tencent HY-MT1.5-1.8B as a new WebGPU-backed multilingual local translation option in namdv-trans, promoting it to the default-recommended local translation model.
 
 **Architecture:** Manifest-driven integration. A new `'hy-mt'` `translationWorkerType` routes to a fresh worker (`hy-mt-translation.worker.ts`) that wraps `@huggingface/transformers` `pipeline('text-generation', ...)`. The ONNX weights are pulled directly from `onnx-community/HY-MT1.5-1.8B-ONNX` via existing `ModelManager` + IndexedDB plumbing — no changes to download/storage/UI layers.
 

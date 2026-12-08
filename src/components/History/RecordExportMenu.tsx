@@ -114,7 +114,7 @@ export function RecordExportMenu({ record, legs, rows, transcript, notes = null,
     decision: t('history.notesKind.decision', 'Decision'), todo: t('history.notesKind.todo', 'To do'), risk: t('history.notesKind.risk', 'Risk'),
     mySide: t('history.sideMine', 'Your side'), otherSide: t('history.sideOther', 'The other side'),
   };
-  const notesFile = (ext: 'md' | 'txt') => `sokuji-notes-${formatTimestampForFilename(record.startedAt)}.${ext}`;
+  const notesFile = (ext: 'md' | 'txt') => `namdv-trans-notes-${formatTimestampForFilename(record.startedAt)}.${ext}`;
 
   const items = [
     {
@@ -164,7 +164,7 @@ export function RecordExportMenu({ record, legs, rows, transcript, notes = null,
             : mine ? t('history.saveMyRecording', 'Save your side’s recording')
               : t('history.saveOtherRecording', 'Save the other side’s recording');
           try {
-            await historyPort().saveTrack({ recordId: record.id, source: track.source, title, defaultName: `sokuji-recording-${stamp}-${mine ? 'me' : 'other'}.opus` });
+            await historyPort().saveTrack({ recordId: record.id, source: track.source, title, defaultName: `namdv-trans-recording-${stamp}-${mine ? 'me' : 'other'}.opus` });
           } catch {
             onResult?.(t('history.saveRecordingFailed', 'The recording could not be saved.'));
             return;

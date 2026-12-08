@@ -41,6 +41,6 @@
     </marker>
   </defs>
   
-  <text x="400" y="25" font-family="Arial" font-size="18" text-anchor="middle" fill="#333">Sokuji Usage Guide</text>
+  <text x="400" y="25" font-family="Arial" font-size="18" text-anchor="middle" fill="#333">namdv-trans Usage Guide</text>
   <text x="400" y="430" font-family="Arial" font-size="14" text-anchor="middle" fill="#666">800×450</text>
 </svg>

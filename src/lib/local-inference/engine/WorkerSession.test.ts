@@ -152,4 +152,29 @@ describe('WorkerSession', () => {
     session.dispose(); // torn already → no-op
     expect(worker.terminate).toHaveBeenCalledTimes(1);
   });
+
+  it('rejects, terminates the worker, and revokes blobs when init times out', async () => {
+    vi.useFakeTimers();
+    try {
+      const revokeBlobs = vi.fn();
+      const onFatalError = vi.fn();
+      const worker = new MockWorker('x');
+      const session = new WorkerSession({
+        makeWorker: () => worker as unknown as Worker,
+        onMessage: vi.fn(),
+        revokeBlobs,
+        onFatalError,
+        initTimeoutMs: 5_000,
+      });
+      const p = session.start({ type: 'init' });
+      vi.advanceTimersByTime(5_000);
+      await expect(p).rejects.toThrow(/timed out/i);
+      expect(worker.terminate).toHaveBeenCalledTimes(1);
+      expect(revokeBlobs).toHaveBeenCalledTimes(1);
+      expect(onFatalError).toHaveBeenCalledWith(expect.stringMatching(/timed out/i));
+      expect(session.ready).toBe(false);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
 });

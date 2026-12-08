@@ -13,8 +13,8 @@
 ## Global Constraints
 
 - llama.cpp pinned version: **`b9835`** (bucket + GitHub release tag; ≥ b8xxx required for Qwen3.5 correctness).
-- Mirror namespace: `SOKUJI_TRANSLATE_NS` env var, default **`jiangzhuo9357`**. GGUF repos: `{NS}/sokuji-translate-{card_id}-{quant}` (exactly one `.gguf` file each). Opus repos: `{NS}/sokuji-translate-{opus_card_id}` (the 6-file Xenova set). *(Refines the spec's "one owned dataset": per-artifact **model** repos ride the existing `hf_hub_download`/variant-repo-override machinery with zero changes and give per-variant delete for free.)*
-- Binary storage: `~/.config/Sokuji/llama-bin/<version>/<flavor>/` (override: `SOKUJI_LLAMA_BIN_DIR`). Flavors: `cuda`, `metal`, `cpu` (`vulkan` reserved). Entry point: `llama` (bucket single-file, Linux/macOS) / `llama-server.exe` (GitHub zip, Windows).
+- Mirror namespace: `SOKUJI_TRANSLATE_NS` env var, default **`jiangzhuo9357`**. GGUF repos: `{NS}/namdv-trans-translate-{card_id}-{quant}` (exactly one `.gguf` file each). Opus repos: `{NS}/namdv-trans-translate-{opus_card_id}` (the 6-file Xenova set). *(Refines the spec's "one owned dataset": per-artifact **model** repos ride the existing `hf_hub_download`/variant-repo-override machinery with zero changes and give per-variant delete for free.)*
+- Binary storage: `~/.config/namdv-trans/llama-bin/<version>/<flavor>/` (override: `SOKUJI_LLAMA_BIN_DIR`). Flavors: `cuda`, `metal`, `cpu` (`vulkan` reserved). Entry point: `llama` (bucket single-file, Linux/macOS) / `llama-server.exe` (GitHub zip, Windows).
 - New backend NAMEs: `llamacpp_qwen`, `llamacpp_hunyuan`, `llamacpp_gemma`, `opus_onnx_translate`. Old NAMEs (`qwen_translate`, `qwen35_translate`, `hunyuan_translate`, `gemma_translate`, `opus_translate`) are deleted in Task 12.
 - Quant defaults: `q8_0` for qwen2.5-0.5b and qwen3-0.6b; `q4_k_m` for everything else. Every LLM card exposes exactly the two variants `q4_k_m` and `q8_0`. Default quant Deployment rank = 2.0, alternate = 1.0 (rank encodes the default).
 - llama-server requests: `temperature 0`, `max_tokens 512` (gemma: 256), per-request timeout 120 s. No `-ngl` flag ever (rely on `auto` + `--fit on`); `--fit-target = 1024 + reserved_MiB` on GPU tiers.
@@ -59,7 +59,7 @@ def test_bin_root_env_override(monkeypatch, tmp_path):
 
 def test_bin_root_default(monkeypatch):
     monkeypatch.delenv("SOKUJI_LLAMA_BIN_DIR", raising=False)
-    assert rt.bin_root().endswith(os.path.join("Sokuji", "llama-bin", rt.BUCKET_VERSION))
+    assert rt.bin_root().endswith(os.path.join("namdv-trans", "llama-bin", rt.BUCKET_VERSION))
 
 
 def test_binary_path_absent(monkeypatch, tmp_path):
@@ -129,7 +129,7 @@ def flavor_for_device(device: str) -> str:
 
 def bin_root() -> str:
     base = os.environ.get("SOKUJI_LLAMA_BIN_DIR") or os.path.join(
-        os.path.expanduser("~/.config/Sokuji"), "llama-bin")
+        os.path.expanduser("~/.config/namdv-trans"), "llama-bin")
     return os.path.join(base, BUCKET_VERSION)
 
 
@@ -276,7 +276,7 @@ def _fetch(url: str) -> bytes:
     """GET a URL fully into memory (assets are ≤ ~370 MB). Separate function so
     tests monkeypatch it."""
     import urllib.request
-    req = urllib.request.Request(url, headers={"User-Agent": "sokuji-sidecar"})
+    req = urllib.request.Request(url, headers={"User-Agent": "namdv-trans-sidecar"})
     with urllib.request.urlopen(req, timeout=300) as r:
         return r.read()
 
@@ -913,7 +913,7 @@ class TestLlamaCppQwen:
         assert not b.is_loaded
 
     def test_qwen3_gets_no_think(self, llama_env, monkeypatch, tmp_path):
-        d = tmp_path / "sokuji-translate-qwen3-0.6b-q8_0"
+        d = tmp_path / "namdv-trans-translate-qwen3-0.6b-q8_0"
         d.mkdir()
         (d / "w.gguf").write_bytes(b"GGUF")
         b = make_backend("llamacpp_qwen")
@@ -923,7 +923,7 @@ class TestLlamaCppQwen:
         b.unload()
 
     def test_qwen35_no_think_absent(self, llama_env, tmp_path):
-        d = tmp_path / "sokuji-translate-qwen3.5-0.8b-q4_k_m"
+        d = tmp_path / "namdv-trans-translate-qwen3.5-0.8b-q4_k_m"
         d.mkdir()
         (d / "w.gguf").write_bytes(b"GGUF")
         b = make_backend("llamacpp_qwen")
@@ -1018,7 +1018,7 @@ class LlamaCppQwenBackend(_LlamaCppBase):
     def _payload(self, text, system_prompt, src, tgt, wrap):
         sys_p = system_prompt or _default_prompt(src, tgt)
         # Qwen3 (not 3.5) needs thinking mode off; card repos are named
-        # sokuji-translate-qwen3-0.6b-* vs ...-qwen3.5-*, so match "qwen3-".
+        # namdv-trans-translate-qwen3-0.6b-* vs ...-qwen3.5-*, so match "qwen3-".
         if "qwen3-" in self._ref.lower():
             sys_p = f"{sys_p} /no_think"
         user = f"<transcript>{text}</transcript>" if wrap else text
@@ -1517,12 +1517,12 @@ def test_opus_rows_cpu_only():
     assert len(m.deployments) == 1
     d = m.deployments[0]
     assert (d.backend, d.tier, d.compute_type) == ("opus_onnx_translate", "cpu", "int8")
-    assert d.artifact.endswith("/sokuji-translate-opus-mt-ja-en")
+    assert d.artifact.endswith("/namdv-trans-translate-opus-mt-ja-en")
 
 
 def test_gguf_repo_naming(monkeypatch):
     assert catalog._gguf_repo("qwen3.5-2b", "q4_k_m").endswith(
-        "/sokuji-translate-qwen3.5-2b-q4_k_m")
+        "/namdv-trans-translate-qwen3.5-2b-q4_k_m")
 
 
 def test_all_translate_backends_installed_names():
@@ -1553,11 +1553,11 @@ TRANSLATE_NS = os.environ.get("SOKUJI_TRANSLATE_NS", "jiangzhuo9357")
 
 
 def _gguf_repo(mid: str, quant: str) -> str:
-    return f"{TRANSLATE_NS}/sokuji-translate-{mid}-{quant}"
+    return f"{TRANSLATE_NS}/namdv-trans-translate-{mid}-{quant}"
 
 
 def _opus_repo(mid: str) -> str:
-    return f"{TRANSLATE_NS}/sokuji-translate-{mid}"
+    return f"{TRANSLATE_NS}/namdv-trans-translate-{mid}"
 
 
 def _llm_translate_row(mid, name, family, sort_order, default_quant, default_bytes,
@@ -2201,7 +2201,7 @@ def main():
             continue
         for quant, (src, glob) in quants.items():
             fname = pick_gguf(api, src, glob)
-            dst = f"{NS}/sokuji-translate-{card}-{quant}"
+            dst = f"{NS}/namdv-trans-translate-{card}-{quant}"
             print(f"{dst}  <-  {src}/{fname}")
             if not args.dry_run:
                 local = hf_hub_download(src, fname)
@@ -2213,7 +2213,7 @@ def main():
         if args.only and card != args.only:
             continue
         src = f"Xenova/opus-mt-{pair}"
-        dst = f"{NS}/sokuji-translate-{card}"
+        dst = f"{NS}/namdv-trans-translate-{card}"
         print(f"{dst}  <-  {src} ({len(OPUS_FILES)} files)")
         if not args.dry_run:
             api.create_repo(dst, exist_ok=True, private=False)
@@ -2285,7 +2285,7 @@ jobs:
         with:
           path: |
             ~/.cache/huggingface
-            ~/.config/Sokuji/llama-bin
+            ~/.config/namdv-trans/llama-bin
           key: metal-smoke-${{ hashFiles('sidecar/sokuji_sidecar/llama_runtime.py') }}
       - name: Real Metal translation smoke
         run: |

@@ -75,7 +75,7 @@ function counting(open: OpenSource): OpenSource {
  *  cut made them). It counts for the page's lifetime, not per run. */
 const sealCounts: Record<string, number> = {};
 
-/** `&wire=1` (plan 1e-4 ruling 6): the overlay wire's traffic, read by `spine-subtitle-probe.mjs` from `window.__sokujiWire`. Page-lifetime, like `sealCounts`. */
+/** `&wire=1` (plan 1e-4 ruling 6): the overlay wire's traffic, read by `spine-subtitle-probe.mjs` from `window.__namdvTransWire`. Page-lifetime, like `sealCounts`. */
 const wireTally: WireTally = {};
 
 const framesBridge: FramePort = {
@@ -233,11 +233,11 @@ function PreviewOverlayFrame({ view, karaoke, session, controls, compact, measur
       // A ready before the iframe's ref is set cannot happen (its document
       // loads only after the element exists), but the guard costs nothing.
       if (event.source !== iframeRef.current?.contentWindow) return;
-      if ((event.data as { type?: unknown } | null)?.type !== 'sokuji-subtitle:ready') return;
+      if ((event.data as { type?: unknown } | null)?.type !== 'namdv-trans-subtitle:ready') return;
       current?.close();
       const channel = new MessageChannel();
       current = channel.port1;
-      iframeRef.current?.contentWindow?.postMessage({ type: 'sokuji-subtitle:connect' }, window.location.origin, [channel.port2]);
+      iframeRef.current?.contentWindow?.postMessage({ type: 'namdv-trans-subtitle:connect' }, window.location.origin, [channel.port2]);
       setPort(channel.port1);
     };
     window.addEventListener('message', onMessage);
@@ -252,7 +252,7 @@ function PreviewOverlayFrame({ view, karaoke, session, controls, compact, measur
     if (!port) return;
     const entries: Readable<readonly Entry[]> = { get: () => view.get().entries, subscribe: view.subscribe };
     const wire = messagePortWire(port);
-    if (measure) (window as unknown as { __sokujiWire?: WireTally }).__sokujiWire = wireTally;
+    if (measure) (window as unknown as { __namdvTransWire?: WireTally }).__namdvTransWire = wireTally;
     // The side panel's language rides too, as in the extension (plan 1e-4
     // ruling 5): the preview's wire carries the extension's four messages.
     return publishSubtitles(measure ? tallied(wire, wireTally) : wire, { entries, session, karaoke, language: uiLanguage }, {
@@ -289,7 +289,7 @@ function PreviewOverlayFrame({ view, karaoke, session, controls, compact, measur
  * `&settings=1` draws the app's settings page (settings page plan) in
  * place of `ProviderPanel`.
  * `&wire=1` (with `&overlay=1`) tallies the overlay's wire per message type
- * as the JSON bytes the extension's port would carry, on `window.__sokujiWire`
+ * as the JSON bytes the extension's port would carry, on `window.__namdvTransWire`
  * (plan 1e-4). `&signedin=1` (Stage 2 foundation Task 12) hands the session
  * a signed-in stand-in with no network, so a managed provider (the leased
  * fake) can start here — and to the `&settings=` blocks; Kizuna Soniox's

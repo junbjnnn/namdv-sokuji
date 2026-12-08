@@ -23,10 +23,10 @@ describe('old hot-word settings no longer appear (Soniox)', () => {
 
   it('sends the word list once and nothing of the old values, even when they are still in the settings object', () => {
     const s = { ...SONIOX_DEFAULTS, ...OLD } as typeof SONIOX_DEFAULTS;
-    const words = { entries: [{ written: 'Sokuji' }], background: 'New agenda' };
+    const words = { entries: [{ written: 'namdv-trans' }], background: 'New agenda' };
     const context = buildSoniox(CTX, s, { ...SHARED, words }).stt.context;
     expect(JSON.stringify(context)).not.toMatch(/OldTerm|旧|Old agenda/);
-    expect(context?.terms).toEqual(['Sokuji']);
+    expect(context?.terms).toEqual(['namdv-trans']);
     expect(context?.text).toBe('New agenda');
   });
 });

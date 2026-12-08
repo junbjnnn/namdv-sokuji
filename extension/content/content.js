@@ -1,6 +1,6 @@
 /* global chrome, browser */
 
-// Universal content script for the Sokuji browser extension
+// Universal content script for the namdv-trans browser extension
 // This script injects the core virtual microphone functionality
 // and provides a plugin system for site-specific features
 
@@ -18,11 +18,11 @@ function getExtensionURL(path) {
     }
     // Fallback for other browsers or testing environments
     else {
-      console.warn('[Sokuji] [Content] Browser extension API not available, using relative path');
+      console.warn('[namdv-trans] [Content] Browser extension API not available, using relative path');
       url = path;
     }
   } catch (error) {
-    console.error('[Sokuji] [Content] Error getting extension URL:', error);
+    console.error('[namdv-trans] [Content] Error getting extension URL:', error);
     url = path;
   }
   return url;
@@ -37,7 +37,7 @@ function injectDeviceEmulatorScript() {
   const script = document.createElement('script');
   script.src = scriptURL;
   script.async = false; // Ensure it's loaded synchronously
-  script.id = 'sokuji-device-emulator-script';
+  script.id = 'namdv-trans-device-emulator-script';
   
   // Insert the script as early as possible
   // Try to insert it at the beginning of the head or document
@@ -51,7 +51,7 @@ function injectDeviceEmulatorScript() {
     document.appendChild(script);
   }
   
-  console.info('[Sokuji] [Content] Device emulator script injected into page');
+  console.info('[namdv-trans] [Content] Device emulator script injected into page');
 }
 
 // Inject the virtual microphone script as early as possible
@@ -63,7 +63,7 @@ function injectVirtualMicrophoneScript() {
   const script = document.createElement('script');
   script.src = scriptURL;
   script.async = false; // Ensure it's loaded synchronously
-  script.id = 'sokuji-virtual-microphone-script';
+  script.id = 'namdv-trans-virtual-microphone-script';
   
   // Insert the script as early as possible
   // Try to insert it at the beginning of the head or document
@@ -77,7 +77,7 @@ function injectVirtualMicrophoneScript() {
     document.appendChild(script);
   }
   
-  console.info('[Sokuji] [Content] Virtual microphone script injected into page');
+  console.info('[namdv-trans] [Content] Virtual microphone script injected into page');
 }
 
 // Inject site plugins script (includes plugin initialization)
@@ -110,7 +110,7 @@ function injectSitePluginsScript() {
         const encodedValue = btoa(unescape(encodeURIComponent(value)));
         i18nParams.set(key, encodedValue);
       } catch (error) {
-        console.warn(`[Sokuji] [Content] Failed to encode i18n message for ${key}:`, error);
+        console.warn(`[namdv-trans] [Content] Failed to encode i18n message for ${key}:`, error);
         // Fallback to direct encoding if Base64 fails
         i18nParams.set(key, encodeURIComponent(value));
       }
@@ -125,7 +125,7 @@ function injectSitePluginsScript() {
   const script = document.createElement('script');
   script.src = scriptURL;
   script.async = false;
-  script.id = 'sokuji-site-plugins-script';
+  script.id = 'namdv-trans-site-plugins-script';
   
   // Insert the script
   if (document.head) {
@@ -136,13 +136,13 @@ function injectSitePluginsScript() {
     document.appendChild(script);
   }
   
-  console.info('[Sokuji] [Content] Site plugins script injected into page with i18n parameters (Base64 encoded)');
+  console.info('[namdv-trans] [Content] Site plugins script injected into page with i18n parameters (Base64 encoded)');
 }
 
 // Function to inject permission iframe
 function injectPermissionIframe() {
   // Check if an iframe with this ID already exists
-  const existingIframe = document.getElementById('sokujiPermissionsIFrame');
+  const existingIframe = document.getElementById('namdvTransPermissionsIFrame');
   if (existingIframe) {
     // Remove it if it exists
     existingIframe.remove();
@@ -151,7 +151,7 @@ function injectPermissionIframe() {
   // Create a hidden iframe to request permission
   const iframe = document.createElement('iframe');
   iframe.hidden = true;
-  iframe.id = 'sokujiPermissionsIFrame';
+  iframe.id = 'namdvTransPermissionsIFrame';
   iframe.allow = 'microphone';
   iframe.src = getExtensionURL('permission.html');
   
@@ -168,11 +168,11 @@ function injectPermissionIframe() {
   } else if (document.documentElement) {
     document.documentElement.appendChild(iframe);
   } else {
-    console.error('[Sokuji] [Content] Cannot inject permission iframe - no suitable parent element found');
+    console.error('[namdv-trans] [Content] Cannot inject permission iframe - no suitable parent element found');
     return; // Exit the function if we can't inject the iframe
   }
   
-  console.info('[Sokuji] [Content] Permission iframe injected into page');
+  console.info('[namdv-trans] [Content] Permission iframe injected into page');
 }
 
 // Run script injections immediately (before DOMContentLoaded)
@@ -192,12 +192,12 @@ if (document.readyState === 'complete' || document.readyState === 'interactive')
 
 // The largest visible <video> on the page, as its bounding rect in CSS pixels, or null: the meeting's
 // shared screen is the biggest video there is, and the screen context crops the tab's frame to it.
-// Small videos (participant tiles) and Sokuji's own elements are never it.
+// Small videos (participant tiles) and namdv-trans's own elements are never it.
 function findLargestVideoBox() {
   let best = null;
   let bestArea = 0;
   for (const video of document.querySelectorAll('video')) {
-    if (video.closest('[id^="sokuji"]')) continue;
+    if (video.closest('[id^="namdv-trans"]')) continue;
     const rect = video.getBoundingClientRect();
     if (rect.width < 320 || rect.height < 180) continue;
     // Wholly outside the viewport, so not in the tab's frame at all
@@ -217,7 +217,7 @@ function findLargestVideoBox() {
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   // Handle new PCM_DATA message
   if (message.type === 'PCM_DATA') {
-    console.debug(`[Sokuji] [Content] Received PCM data from side panel script: chunk ${message.chunkIndex + 1}/${message.totalChunks}`);
+    console.debug(`[namdv-trans] [Content] Received PCM data from side panel script: chunk ${message.chunkIndex + 1}/${message.totalChunks}`);
     
     // Forward PCM data to page's virtual microphone with same format
     window.postMessage(message, '*');
@@ -244,26 +244,26 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
 });
 
 // Content script loaded
-console.info('[Sokuji] [Content] Universal content script loaded and ready for audio bridging');
+console.info('[namdv-trans] [Content] Universal content script loaded and ready for audio bridging');
 
 // Expose API for debugging in content script context
-window.sokujiContentScript = {
+window.namdvTransContentScript = {
   version: '2.0.0',
   context: 'content',
   getStatus: () => ({
     initialized: true,
     context: 'content',
     canInjectScripts: true,
-    permissionIframeInjected: !!document.getElementById('sokujiPermissionsIFrame'),
-    deviceEmulatorScriptInjected: !!document.getElementById('sokuji-device-emulator-script'),
-    virtualMicScriptInjected: !!document.getElementById('sokuji-virtual-microphone-script'),
-    pluginsScriptInjected: !!document.getElementById('sokuji-site-plugins-script')
+    permissionIframeInjected: !!document.getElementById('namdvTransPermissionsIFrame'),
+    deviceEmulatorScriptInjected: !!document.getElementById('namdv-trans-device-emulator-script'),
+    virtualMicScriptInjected: !!document.getElementById('namdv-trans-virtual-microphone-script'),
+    pluginsScriptInjected: !!document.getElementById('namdv-trans-site-plugins-script')
   }),
   // Helper function to check page context status
   getPageContextStatus: () => {
     // Try to access page context API
     try {
-      const pageContext = window.wrappedJSObject ? window.wrappedJSObject.sokujiPageContext : null;
+      const pageContext = window.wrappedJSObject ? window.wrappedJSObject.namdvTransPageContext : null;
       return pageContext ? pageContext.getStatus() : { error: 'Page context not accessible from content script' };
     } catch (e) {
       return { error: 'Cannot access page context: ' + e.message };

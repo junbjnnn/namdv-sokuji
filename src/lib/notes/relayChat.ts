@@ -1,6 +1,6 @@
 // src/lib/notes/relayChat.ts
 //
-// The notes written by Kizuna AI: the chat port over our relay (`POST <backend>/api/openai/chat/completions`). The body
+// The notes written by Cloud AI: the chat port over our relay (`POST <backend>/api/openai/chat/completions`). The body
 // is the one an own key sends (`chatBody`) with the system message left empty: the relay puts in its own copy of the
 // prompt the headers name. Only the address and the credential differ otherwise, and four headers say which meeting it
 // is for, who pays, and which prompt and version it is. The relay's own refusals come in OpenAI's error shape and are
@@ -43,22 +43,22 @@ export function relayChat(o: RelayChatOptions): ChatPort {
 
   return async (r) => {
     const token = await o.token();
-    if (!token) throw new ChatError('Sign in to write notes with Kizuna AI', { code: 'sign-in', retryable: false });
+    if (!token) throw new ChatError('Sign in to write notes with Cloud AI', { code: 'sign-in', retryable: false });
     if (r.signal.aborted) throw abortError();
     // The relay puts in its own copy of the prompt named in the headers: the text is not sent.
     const body = chatBody(RELAY_NOTES_MODEL, { ...r, system: '' });
     const headers: Record<string, string> = {
       'Content-Type': 'application/json',
       Authorization: `Bearer ${token}`,
-      'X-Sokuji-Prompt': r.prompt,
-      'X-Sokuji-Prompt-Version': String(r.promptVersion),
-      ...(o.sessionRef ? { 'X-Sokuji-Session': o.sessionRef } : {}),
-      ...(o.payer ? { 'X-Sokuji-Payer': o.payer } : {}),
+      'X-namdv-trans-Prompt': r.prompt,
+      'X-namdv-trans-Prompt-Version': String(r.promptVersion),
+      ...(o.sessionRef ? { 'X-namdv-trans-Session': o.sessionRef } : {}),
+      ...(o.payer ? { 'X-namdv-trans-Payer': o.payer } : {}),
     };
     for (let waited = 0; ; ) {
       const response = await send(url, { method: 'POST', headers, body, signal: r.signal });
-      const balance = Number(response.headers.get('X-Sokuji-Balance-After'));
-      if (response.headers.has('X-Sokuji-Balance-After') && Number.isFinite(balance)) o.onBalance?.(balance);
+      const balance = Number(response.headers.get('X-namdv-trans-Balance-After'));
+      if (response.headers.has('X-namdv-trans-Balance-After') && Number.isFinite(balance)) o.onBalance?.(balance);
       if (response.ok) {
         // Read before the answer is: the body is consumed once.
         const copy = response.clone();
@@ -74,7 +74,7 @@ export function relayChat(o: RelayChatOptions): ChatPort {
       }
       r.onAnswered?.({});
       if (response.status === 404) {
-        throw new ChatError('Notes by Kizuna AI are not available yet', { status: 404, code: 'unavailable', retryable: false });
+        throw new ChatError('Notes by Cloud AI are not available yet', { status: 404, code: 'unavailable', retryable: false });
       }
       const refusal = await refusalOf(response);
       if (refusal.code === 'rate_limited' && waited < RATE_LIMIT_WAITS) {
@@ -84,7 +84,7 @@ export function relayChat(o: RelayChatOptions): ChatPort {
         continue;
       }
       const code = refusal.code ? FINAL_CODES[refusal.code] : undefined;
-      throw new ChatError(`Kizuna AI refused the notes request (${response.status})`, {
+      throw new ChatError(`Cloud AI refused the notes request (${response.status})`, {
         status: response.status,
         serviceMessage: refusal.message,
         ...(code ? { code, retryable: false } : {}),

@@ -160,8 +160,8 @@ describe('audioSystemStore', () => {
   // audio-status push, like retry's.
   it('repair() asks the main process to repair the driver, with the dialog prompt', async () => {
     const { electron } = mockElectron({ invoke: vi.fn(async () => ({ ok: true })) });
-    await useAudioSystemStore.getState().repair('Allow Sokuji to repair');
-    expect(electron.invoke).toHaveBeenCalledWith('repair-virtual-audio', { prompt: 'Allow Sokuji to repair' });
+    await useAudioSystemStore.getState().repair('Allow namdv-trans to repair');
+    expect(electron.invoke).toHaveBeenCalledWith('repair-virtual-audio', { prompt: 'Allow namdv-trans to repair' });
     expect(useAudioSystemStore.getState().repairing).toBe(false);
     expect(useAudioSystemStore.getState().repairFailed).toBe(false);
   });

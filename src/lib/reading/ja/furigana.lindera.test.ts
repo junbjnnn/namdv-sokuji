@@ -14,7 +14,7 @@ const require = createRequire(import.meta.url);
 const linderaDir = dirname(require.resolve('lindera-wasm'));
 // The dictionary archive is data, not a dependency: fetched once from Lindera's
 // release into node_modules/.cache and checked the way the app checks it.
-const CACHE = resolve(linderaDir, '..', '.cache', 'sokuji-reading', DICTIONARY_FILE);
+const CACHE = resolve(linderaDir, '..', '.cache', 'namdv-trans-reading', DICTIONARY_FILE);
 const sha256 = (b: Buffer) => createHash('sha256').update(b).digest('hex');
 const pinned = (b: Buffer) => b.length === DICTIONARY_BYTES && sha256(b) === DICTIONARY_SHA256;
 const toArrayBuffer = (b: Buffer) => b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength) as ArrayBuffer;

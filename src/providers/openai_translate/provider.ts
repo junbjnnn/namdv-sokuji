@@ -34,7 +34,6 @@ export const openaiTranslateProvider: Provider<TranslateSettings, TranslateCrede
   platforms: ['electron', 'extension', 'web'],
   icon: OpenAIIcon,
   // The OpenAI setup guide: the same key (ruling 12). Today's TUTORIAL_URLS value for OpenAI, as a literal (no import from src/services).
-  guideUrl: 'https://sokuji.kizuna.ai/docs/tutorials/openai-setup',
 
   settings: { key: 'openaiTranslate', defaults: TRANSLATE_DEFAULTS, migrate: migrateTranslateSettings },
   Settings: TranslateSettingsView,

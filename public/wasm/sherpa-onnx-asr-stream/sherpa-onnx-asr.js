@@ -573,7 +573,7 @@ function initSherpaOnnxOnlineRecognizerConfig(config, Module) {
   };
 }
 
-// Sokuji patch: upstream ships this as a demo with the model architecture
+// namdv-trans patch: upstream ships this as a demo with the model architecture
 // hardcoded (`let type = 0`); our streaming worker passes it as `modelType`
 // (see workers/sherpa-onnx-streaming-asr.worker.js ASR_ENGINE_TYPE_MAP).
 function createOnlineRecognizer(Module, myConfig, modelType) {

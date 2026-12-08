@@ -225,7 +225,7 @@ describe('prepareScreenContext — the desktop', () => {
     expect(cancelled.turnOff).toHaveBeenCalledTimes(1);
     expect(store().picked).toBeNull();
 
-    // The same for a portal pick held from the settings: Sokuji's picker is never asked.
+    // The same for a portal pick held from the settings: namdv-trans's picker is never asked.
     const held = deps({ invoke: vi.fn(async () => ({ ok: true, sources: [] })) });
     store().setPicked({ kind: 'portal' });
     await prepareScreenContext('electron', { legs: ['speaker'] }, held);
@@ -400,7 +400,7 @@ describe('prepareScreenContext — the held pick', () => {
     expect(store().picked).toBeNull();
   });
 
-  it("a held portal pick opens the portal at Start, asking Sokuji's picker nothing", async () => {
+  it("a held portal pick opens the portal at Start, asking namdv-trans's picker nothing", async () => {
     const slides = scripted(lit(), 'Slides');
     const invoke = vi.fn(async (channel: string) => (channel === 'list-capture-sources' ? { ok: true, sources: [SLIDES] } : undefined));
     const d = deps({ opens: { [SLIDES.id]: slides }, invoke });

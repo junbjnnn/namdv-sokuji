@@ -42,7 +42,7 @@ Reference (current code): `extension/popup.js` — `showUnsupportedState` at lin
 
 Delete these top-level keys (they are referenced only by the soon-to-be-rewritten render functions): `notSupported`, `currentlyOn`, `unableToDetect`, `refreshAndTry`, `needMoreSites`, `contactUs`, `contributeCode`, `openSourceProject`, `needMoreSitesShort`, `contactUsShort`, `contributeCodeShort`.
 
-Keep everything else (`sokujiAvailable`, `clickToStart`, `quickStart`, `quickStartInstructions`, `*Title`, `*Guidance`, `showMoreSites`, `showLessSites`, `popupTitle`, `openSokuji`, `chromeWebStore`, `edgeAddons`, etc.).
+Keep everything else (`namdvTransAvailable`, `clickToStart`, `quickStart`, `quickStartInstructions`, `*Title`, `*Guidance`, `showMoreSites`, `showLessSites`, `popupTitle`, `openNamdvTrans`, `chromeWebStore`, `edgeAddons`, etc.).
 
 - [ ] **Step 2: Add the 9 new keys**
 
@@ -50,7 +50,7 @@ Insert this block (anywhere among the top-level keys; placing it where the remov
 
 ```json
   "unsupportedHeadline": {
-    "message": "Sokuji isn't available on $HOSTNAME$ yet.",
+    "message": "namdv-trans isn't available on $HOSTNAME$ yet.",
     "placeholders": {
       "hostname": {
         "content": "$1",
@@ -68,7 +68,7 @@ Insert this block (anywhere among the top-level keys; placing it where the remov
     "message": "Download desktop app"
   },
   "browserSitesHeading": {
-    "message": "Prefer the browser? Sokuji works on these — click to open:"
+    "message": "Prefer the browser? namdv-trans works on these — click to open:"
   },
   "requestSiteLink": {
     "message": "Don't see your site? Request it →"
@@ -80,7 +80,7 @@ Insert this block (anywhere among the top-level keys; placing it where the remov
     "message": "Couldn't detect this tab"
   },
   "detectFailBody": {
-    "message": "Refresh the page and reopen Sokuji."
+    "message": "Refresh the page and reopen namdv-trans."
   },
 ```
 
@@ -368,20 +368,20 @@ Run:
 ```bash
 npm run extension:build
 ```
-Then in Chrome: `chrome://extensions` → enable Developer mode → "Load unpacked" → select `extension/dist/`. (If already loaded, click the reload icon on the Sokuji card.)
+Then in Chrome: `chrome://extensions` → enable Developer mode → "Load unpacked" → select `extension/dist/`. (If already loaded, click the reload icon on the namdv-trans card.)
 
 - [ ] **Step 2: Supported site (regression)**
 
-Open `https://meet.google.com`, click the Sokuji toolbar icon.
-Expected: unchanged supported state — "Sokuji is available on Google Meet!" + "Open Sokuji" button. No layout change.
+Open `https://meet.google.com`, click the namdv-trans toolbar icon.
+Expected: unchanged supported state — "namdv-trans is available on Google Meet!" + "Open namdv-trans" button. No layout change.
 
 - [ ] **Step 3: Unsupported site**
 
-Open `https://example.com`, click the Sokuji icon.
+Open `https://example.com`, click the namdv-trans icon.
 Expected:
-- Headline: "Sokuji isn't available on `example.com` yet." (hostname in a code pill, no amber box).
+- Headline: "namdv-trans isn't available on `example.com` yet." (hostname in a code pill, no amber box).
 - Purple-bordered card: 💻 "Translate in any app" + the OBS/YouTube/Twitch body + full-width "Download desktop app" button.
-- "Prefer the browser? Sokuji works on these — click to open:" + the sites grid.
+- "Prefer the browser? namdv-trans works on these — click to open:" + the sites grid.
 - Two footer links: "Don't see your site? Request it →" and "Learn more →".
 
 - [ ] **Step 4: Verify link behavior**
@@ -393,8 +393,8 @@ Expected:
 
 - [ ] **Step 5: Detect-failure state**
 
-Open `chrome://extensions` (a page with no accessible tab URL), click the Sokuji icon.
-Expected: same layout, headline "Couldn't detect this tab" + "Refresh the page and reopen Sokuji.", hero card + grid + footer present.
+Open `chrome://extensions` (a page with no accessible tab URL), click the namdv-trans icon.
+Expected: same layout, headline "Couldn't detect this tab" + "Refresh the page and reopen namdv-trans.", hero card + grid + footer present.
 
 - [ ] **Step 6: Verify analytics fire**
 
@@ -419,7 +419,7 @@ The 54 locales: `am ar bg bn ca cs da de el en_AU en_GB en_US es es_419 et fa fi
 **Invariants for every file:**
 1. Add all 9 new keys; remove the same 11 orphaned keys as Task 1.
 2. In `unsupportedHeadline`, keep the `$HOSTNAME$` token in the translated `message` **and** keep the identical `placeholders` block (copy it verbatim from the en version).
-3. Do **not** translate proper nouns: `Sokuji`, `OBS`, `YouTube`, `Twitch`, `Windows`, `macOS`, `Linux`. Keep the `·` separators and the trailing `→` on `requestSiteLink`/`learnMore`.
+3. Do **not** translate proper nouns: `namdv-trans`, `OBS`, `YouTube`, `Twitch`, `Windows`, `macOS`, `Linux`. Keep the `·` separators and the trailing `→` on `requestSiteLink`/`learnMore`.
 4. `en_AU`/`en_GB`/`en_US` reuse the en strings (regional spelling tweaks optional). `es`/`es_419` and `pt_BR`/`pt_PT` and `zh_CN`/`zh_TW` get region-appropriate wording.
 5. Valid JSON, UTF-8, same indentation style as the existing file.
 
@@ -429,59 +429,59 @@ These are complete, correct translations. Add the 9 keys (with the `unsupportedH
 
 **ja:**
 ```
-unsupportedHeadline: "Sokujiは$HOSTNAME$ではまだご利用いただけません。"
+unsupportedHeadline: "namdv-transは$HOSTNAME$ではまだご利用いただけません。"
 desktopCtaTitle:     "どんなアプリでも翻訳"
 desktopCtaBody:      "デスクトップアプリは、システム全体で動作する仮想マイクを追加します。OBS、YouTube、Twitch、ネイティブのデスクトップクライアントなど、あらゆるアプリで利用できます。Windows · macOS · Linux。"
 desktopCtaButton:    "デスクトップアプリをダウンロード"
-browserSitesHeading: "ブラウザをご利用ですか？Sokujiは以下のサイトで動作します。クリックして開いてください:"
+browserSitesHeading: "ブラウザをご利用ですか？namdv-transは以下のサイトで動作します。クリックして開いてください:"
 requestSiteLink:     "サイトが見つかりませんか？リクエストする →"
 learnMore:           "詳しく見る →"
 detectFailHeadline:  "このタブを検出できませんでした"
-detectFailBody:      "ページを再読み込みして、Sokujiを開き直してください。"
+detectFailBody:      "ページを再読み込みして、namdv-transを開き直してください。"
 ```
 
 **zh_CN:**
 ```
-unsupportedHeadline: "Sokuji 暂不支持 $HOSTNAME$。"
+unsupportedHeadline: "namdv-trans 暂不支持 $HOSTNAME$。"
 desktopCtaTitle:     "在任意应用中翻译"
 desktopCtaBody:      "桌面应用会添加一个系统级虚拟麦克风，适用于 OBS、YouTube、Twitch、原生桌面客户端以及任何其他应用。Windows · macOS · Linux。"
 desktopCtaButton:    "下载桌面应用"
-browserSitesHeading: "想用浏览器？Sokuji 支持以下网站，点击即可打开："
+browserSitesHeading: "想用浏览器？namdv-trans 支持以下网站，点击即可打开："
 requestSiteLink:     "没有你的网站？申请支持 →"
 learnMore:           "了解更多 →"
 detectFailHeadline:  "无法识别当前标签页"
-detectFailBody:      "请刷新页面后重新打开 Sokuji。"
+detectFailBody:      "请刷新页面后重新打开 namdv-trans。"
 ```
 
 **es:**
 ```
-unsupportedHeadline: "Sokuji aún no está disponible en $HOSTNAME$."
+unsupportedHeadline: "namdv-trans aún no está disponible en $HOSTNAME$."
 desktopCtaTitle:     "Traduce en cualquier aplicación"
 desktopCtaBody:      "La aplicación de escritorio añade un micrófono virtual que funciona en todo el sistema: con OBS, YouTube, Twitch, clientes de escritorio nativos y cualquier otra aplicación. Windows · macOS · Linux."
 desktopCtaButton:    "Descargar la app de escritorio"
-browserSitesHeading: "¿Prefieres el navegador? Sokuji funciona en estos sitios; haz clic para abrir:"
+browserSitesHeading: "¿Prefieres el navegador? namdv-trans funciona en estos sitios; haz clic para abrir:"
 requestSiteLink:     "¿No ves tu sitio? Solicítalo →"
 learnMore:           "Más información →"
 detectFailHeadline:  "No se pudo detectar esta pestaña"
-detectFailBody:      "Actualiza la página y vuelve a abrir Sokuji."
+detectFailBody:      "Actualiza la página y vuelve a abrir namdv-trans."
 ```
 
 **fr:**
 ```
-unsupportedHeadline: "Sokuji n'est pas encore disponible sur $HOSTNAME$."
+unsupportedHeadline: "namdv-trans n'est pas encore disponible sur $HOSTNAME$."
 desktopCtaTitle:     "Traduisez dans n'importe quelle application"
 desktopCtaBody:      "L'application de bureau ajoute un microphone virtuel qui fonctionne sur tout le système : avec OBS, YouTube, Twitch, les clients de bureau natifs et toute autre application. Windows · macOS · Linux."
 desktopCtaButton:    "Télécharger l'application de bureau"
-browserSitesHeading: "Vous préférez le navigateur ? Sokuji fonctionne sur ces sites — cliquez pour ouvrir :"
+browserSitesHeading: "Vous préférez le navigateur ? namdv-trans fonctionne sur ces sites — cliquez pour ouvrir :"
 requestSiteLink:     "Votre site n'apparaît pas ? Demandez-le →"
 learnMore:           "En savoir plus →"
 detectFailHeadline:  "Impossible de détecter cet onglet"
-detectFailBody:      "Actualisez la page et rouvrez Sokuji."
+detectFailBody:      "Actualisez la page et rouvrez namdv-trans."
 ```
 
 - [ ] **Step 2: Translate the remaining 50 locales**
 
-For each remaining locale (`am ar bg bn ca cs da de el en_AU en_GB en_US es_419 et fa fi fil gu he hi hr hu id it kn ko lt lv ml mr ms nl no pl pt_BR pt_PT ro ru sk sl sr sv sw ta te th tr uk vi zh_TW`), add the 9 keys translated into that language following the four templates and the invariants, and remove the 11 orphaned keys. Use the existing strings in each file (e.g. how `sokujiAvailable`/`quickStart` are phrased) as the tone/spelling reference for that locale. For RTL locales (`ar`, `fa`, `he`) translate the text normally; keep the literal `$HOSTNAME$`, `·`, and `→` characters as-is.
+For each remaining locale (`am ar bg bn ca cs da de el en_AU en_GB en_US es_419 et fa fi fil gu he hi hr hu id it kn ko lt lv ml mr ms nl no pl pt_BR pt_PT ro ru sk sl sr sv sw ta te th tr uk vi zh_TW`), add the 9 keys translated into that language following the four templates and the invariants, and remove the 11 orphaned keys. Use the existing strings in each file (e.g. how `namdvTransAvailable`/`quickStart` are phrased) as the tone/spelling reference for that locale. For RTL locales (`ar`, `fa`, `he`) translate the text normally; keep the literal `$HOSTNAME$`, `·`, and `→` characters as-is.
 
 - [ ] **Step 3: Validate every locale parses, has the 9 keys, lacks the 11, and keeps the placeholder**
 
@@ -539,7 +539,7 @@ Expected: prints the zh_CN download-button text and the headline containing `$HO
 
 - [ ] **Step 3: Localized UI spot-check**
 
-Reload the unpacked `extension/dist/` in Chrome. Set Chrome's UI language to Japanese (`chrome://settings/languages` → move 日本語 to top → relaunch), open `https://example.com`, click the Sokuji icon.
+Reload the unpacked `extension/dist/` in Chrome. Set Chrome's UI language to Japanese (`chrome://settings/languages` → move 日本語 to top → relaunch), open `https://example.com`, click the namdv-trans icon.
 Expected: the popup renders the Japanese strings, and the headline interpolates `example.com` into the `$HOSTNAME$` slot. Repeat for `zh_CN` if convenient.
 
 - [ ] **Step 4: Done**

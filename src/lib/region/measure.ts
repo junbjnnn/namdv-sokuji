@@ -16,14 +16,14 @@ type Measure = (family: RegionFamily, signal?: AbortSignal) => Promise<RegionMed
  * that they come from the latency test.
  */
 function startLine(vendor: string, urls: readonly string[]): string {
-  return `[Sokuji] [RegionLatency] ===== ${vendor} latency test: start. The "HEAD … 404 (Not Found)" and "net::ERR_ABORTED" errors that follow, for ${urls.join(', ')}, come from this test and are expected: these servers answer 404 at their root, and only the time to answer is used. =====`;
+  return `[namdv-trans] [RegionLatency] ===== ${vendor} latency test: start. The "HEAD … 404 (Not Found)" and "net::ERR_ABORTED" errors that follow, for ${urls.join(', ')}, come from this test and are expected: these servers answer 404 at their root, and only the time to answer is used. =====`;
 }
 
 function endLine(vendor: string, medians: RegionMedians | null, cancelled: boolean): string {
   const outcome = medians
     ? Object.entries(medians).map(([region, ms]) => (ms === null ? `${region} no answer` : `${region} ${ms} ms`)).join(', ')
     : cancelled ? 'cancelled' : 'stopped by an error';
-  return `[Sokuji] [RegionLatency] ===== ${vendor} latency test: end (${outcome}). The 404 and net::ERR_ABORTED errors above came from this test. =====`;
+  return `[namdv-trans] [RegionLatency] ===== ${vendor} latency test: end (${outcome}). The 404 and net::ERR_ABORTED errors above came from this test. =====`;
 }
 
 /**

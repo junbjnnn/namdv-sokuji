@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { Minus, Square, X, Settings, Terminal } from 'lucide-react';
 import { isElectron, isMacOS } from '../../utils/environment';
 import SubtitleEnterButton from '../Subtitle/SubtitleEnterButton';
-import AccountButton from './AccountButton';
+import MeetingProfileButton from './MeetingProfileButton';
 import HistoryButton from './HistoryButton';
 import { nextFit, overflowOf, type Fit } from './titleBarFit';
 import './TitleBar.scss';
@@ -110,9 +110,9 @@ const TitleBar: React.FC<TitleBarProps> = ({
       role="banner"
       data-fit={fitLevel}
     >
-      <span className="title-bar__title">Sokuji</span>
+      <span className="title-bar__title">namdv-trans</span>
       <div className="title-bar__actions">
-        <AccountButton />
+        <MeetingProfileButton />
         <SubtitleEnterButton />
         <HistoryButton />
         <button

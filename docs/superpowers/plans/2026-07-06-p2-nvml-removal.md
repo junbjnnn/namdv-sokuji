@@ -1018,7 +1018,7 @@ All P2 logic is stub-tested on Linux; these confirm the real probes feed the new
 
 ## Post-plan notes (explicitly NOT tasks)
 
-- Machine fingerprints change in Task 5 (the NVML component leaves `fp_src`), so existing `~/.cache/sokuji-sidecar/accel-bench.json` entries stop matching. That cache is best-effort by design — entries are re-measured lazily; no migration.
+- Machine fingerprints change in Task 5 (the NVML component leaves `fp_src`), so existing `~/.cache/namdv-trans-sidecar/accel-bench.json` entries stop matching. That cache is best-effort by design — entries are re-measured lazily; no migration.
 - `_cudnn_preload.py` and the `__main__.py` cuDNN comment mention "nvidia" only as the cuDNN wheel's directory name; they are D8 territory (P5), untouched here.
 - The renderer already renders `hardware_info.gpus[]` entries generically (`vendor`/`name`/`vramMb` keys unchanged) and treats `list_variants.reason` as free-form; dropping the "needs compute capability X" reason string needs no renderer change.
 - `select_variant`'s non-llamacpp GPU path currently has no live catalog rows (all LLM translate cards are llamacpp; Opus is cpu-only) — it is kept, total-budget-based, because P5's DML TTS variants will need exactly this generic path.

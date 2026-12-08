@@ -8,7 +8,7 @@ Worktree directory: `.claude/worktrees/` (gitignored)
 
 ## Project Overview
 
-Sokuji is a real-time AI-powered translation application available as both an Electron desktop app and a browser extension. It provides live speech translation through Kizuna AI (managed Soniox), free on-device inference, Google Gemini, Doubao AST 2.0, OpenAI Realtime, OpenAI Translate, OpenAI Live, Soniox, Qwen LiveTranslate and Palabra AI, with modern audio processing capabilities. Local Native, the Electron sidecar, still runs on the old provider path until kizuna-ai-lab/sokuji#578.
+namdv-trans is a real-time AI-powered translation application available as both an Electron desktop app and a browser extension. It provides live speech translation through Kizuna AI (managed Soniox), free on-device inference, Google Gemini, Doubao AST 2.0, OpenAI Realtime, OpenAI Translate, OpenAI Live, Soniox, Qwen LiveTranslate and Palabra AI, with modern audio processing capabilities. Local Native, the Electron sidecar, still runs on the old provider path until kizuna-ai-lab/sokuji#578.
 
 ## Development Commands
 
@@ -417,7 +417,7 @@ useSettingsStore.subscribe(
 - Audio playback uses queue-based system with event-driven processing
 - Passthrough: the microphone's processed voice, under the translation, into the meeting (the virtual output) on its own `passthrough` feed (`src/lib/audio/routes.ts`); off by default, its volume `audioStore`'s `realVoicePassthroughVolume`, default 0.2 — the settings show 20%, on a 0–60% slider; its switch and slider are the Passthrough sub-row of Translation the other side hears in the Speech block (hidden in face-to-face), greyed and silent while Translation the other side hears is off
 - AudioWorklet preferred for processing, falls back to ScriptProcessor for compatibility
-- Echo cancellation on by default, requesting the `'all'` mode (every sound the system plays, a meeting app's far end included — `AUDIO_CONSTRAINT_PROFILES` in `src/lib/config/performance.js`); Chromium 141+ grants it on Windows and macOS and falls back to `true` on Linux, an older browser reads the string as `true`, and `track.getSettings().echoCancellation` (logged at `begin()`) says which took effect. The Echo Cancellation control under Noise Suppression (`audioStore.echoCancellationMode`, `audio.echoCancellationMode`; Windows and macOS only — Chromium on Linux has no `'all'`) can ask for `true` instead ("Sokuji only", or "Browser only" outside Electron): a loopback microphone such as BlackHole carries system playout, which `'all'` cancels to silence. A change mid-session reopens the microphone (`openMic`'s `follow`)
+- Echo cancellation on by default, requesting the `'all'` mode (every sound the system plays, a meeting app's far end included — `AUDIO_CONSTRAINT_PROFILES` in `src/lib/config/performance.js`); Chromium 141+ grants it on Windows and macOS and falls back to `true` on Linux, an older browser reads the string as `true`, and `track.getSettings().echoCancellation` (logged at `begin()`) says which took effect. The Echo Cancellation control under Noise Suppression (`audioStore.echoCancellationMode`, `audio.echoCancellationMode`; Windows and macOS only — Chromium on Linux has no `'all'`) can ask for `true` instead ("namdv-trans only", or "Browser only" outside Electron): a loopback microphone such as BlackHole carries system playout, which `'all'` cancels to silence. A change mid-session reopens the microphone (`openMic`'s `follow`)
 
 ## Testing and Quality
 
@@ -551,7 +551,7 @@ never copy that); nothing re-checks them at runtime, so a wrong number is what t
    `src/lib/local-inference/native/nativeCatalog.ts` `LANG_ALIASES`, or the card is silently
    marked incompatible. Nothing else in the renderer enumerates ASR cards.
 
-**An ASR architecture new to Sokuji**: first check that the pinned transcribe.cpp registers it
+**An ASR architecture new to namdv-trans**: first check that the pinned transcribe.cpp registers it
 (`ls native/build/cpu/_deps/transcribe-src/src/arch/`; at 0.2.4 `medasr` (HF-gated) and
 `sortformer` (a diarization arch, not ASR) are compiled in but have no card). Otherwise it is a
 pin bump first: `GIT_TAG` and `SOKUJI_TRANSCRIBE_VERSION` in `native/cmake/upstreams.cmake`, the
@@ -779,6 +779,7 @@ are still manual.
 ### Security Policy
 - Strict CSP configuration for extension pages
 - Allowed connections to AI provider APIs (OpenAI, Google, Doubao, Qwen, Soniox, Palabra, Kizuna AI)
+- `connect-src` also allows any `https:` origin plus `http://localhost:*` / `http://127.0.0.1:*`, and `optional_host_permissions` lists `https://*/*` / `http://*/*`: the line-up's "LLM API" translation (`llm_api`, `src/lib/llm-translation/`) calls a base URL the user types, and its Save asks for that one origin at run time
 - PostHog analytics integration for usage tracking
 
 ## Authentication and API Key Management

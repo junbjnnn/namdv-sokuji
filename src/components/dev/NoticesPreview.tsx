@@ -47,7 +47,7 @@ export const EVENT_CASES: readonly EventCase[] = [
   { label: 'info · mic_now_using (transient, 8 s)', notice: notice('e7', 'info', 'Now using the microphone.', { code: 'mic_now_using', params: { device: 'USB Mic' }, lifetime: 'transient' }) },
   { label: 'panel note · export_copied (info, transient)', notice: notice('panel:1', 'info', 'Conversation copied to clipboard', { code: 'export_copied', lifetime: 'transient' }) },
   { label: 'panel note · export_copy_failed (warning, transient)', notice: notice('panel:2', 'warning', 'Failed to copy. Check browser permissions.', { code: 'export_copy_failed', lifetime: 'transient' }) },
-  { label: 'panel note · autosave_saved → Show in folder', notice: notice('panel:3', 'info', 'Conversation saved', { code: 'autosave_saved', params: { filename: 'sokuji-2026-10-05-1112.txt' } }), action: { kind: 'show-in-folder', dir: '/home/me/Documents/Sokuji' } },
+  { label: 'panel note · autosave_saved → Show in folder', notice: notice('panel:3', 'info', 'Conversation saved', { code: 'autosave_saved', params: { filename: 'namdv-trans-2026-10-05-1112.txt' } }), action: { kind: 'show-in-folder', dir: '/home/me/Documents/namdv-trans' } },
   { label: 'panel note · autosave_failed (warning)', notice: notice('panel:4', 'warning', "Couldn't auto-save the conversation.", { code: 'autosave_failed', params: { action: 'Download as .txt' } }) },
 ];
 

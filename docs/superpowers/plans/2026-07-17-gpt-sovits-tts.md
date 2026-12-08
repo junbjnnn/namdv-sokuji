@@ -90,7 +90,7 @@ Prepend to every vendored `.py` file (adjust the original path per file):
 ```python
 # Vendored from Genie-TTS 2.0.2 (MIT, https://github.com/High-Logic/Genie-TTS),
 # original path: genie_tts/G2P/Chinese/ChineseG2P.py. Local modifications are
-# marked with "SOKUJI:" comments. See gpt_sovits/LICENSE.
+# marked with "NAMDV-TRANS:" comments. See gpt_sovits/LICENSE.
 ```
 
 - [ ] **Step 5: Write `assets.py`** (new file, full content):
@@ -135,7 +135,7 @@ def english_g2p_dir() -> str:
 
 In every vendored file, apply these mechanical rewrites (grep each pattern to find all sites; original tree is flat genie-relative):
 1. `from ..Core.Resources import Chinese_G2P_DIR` (in `g2p/chinese/ChineseG2P.py`) → `from ...gpt_sovits import assets` + replace each use of `Chinese_G2P_DIR` with `assets.chinese_g2p_dir()`. Same for `English_G2P_DIR` in `g2p/english/EnglishG2P.py` → `assets.english_g2p_dir()`.
-2. `import jieba_fast as jieba` / `import jieba_fast.posseg as psg` / `from jieba_fast import ...` (in `g2p/chinese/ChineseG2P.py` and `g2p/chinese/ToneSandhi.py`) → same statements with `jieba_fast` → `jieba`. Mark each with `# SOKUJI: jieba_fast -> pure-python jieba (identical API)`.
+2. `import jieba_fast as jieba` / `import jieba_fast.posseg as psg` / `from jieba_fast import ...` (in `g2p/chinese/ChineseG2P.py` and `g2p/chinese/ToneSandhi.py`) → same statements with `jieba_fast` → `jieba`. Mark each with `# NAMDV-TRANS: jieba_fast -> pure-python jieba (identical API)`.
 3. `from ..SymbolsV2 import ...` → `from ..symbols_v2 import ...`; any `from .G2P...`-style absolute genie paths → relative paths within `gpt_sovits/g2p/`.
 4. `text.py`: its lazy imports `from .G2P.Chinese.ChineseG2P import chinese_to_phones` etc. → `from .g2p.chinese.ChineseG2P import chinese_to_phones`, `from .g2p.english.EnglishG2P import english_to_phones`, `from .g2p.japanese.JapaneseG2P import japanese_to_phones` (keep them lazy, inside the function bodies).
 5. `text.py`: replace its `model_manager.load_roberta_model()` coupling with the explicit parameter — new signature `get_phones_and_bert(text, language, roberta=None)` where the zh branch uses `roberta` if not None (session.run with `input_ids`/`attention_mask`/`repeats` exactly as upstream) else the existing zeros fallback. Keep `BERT_FEATURE_DIM = 1024` as a local constant (upstream `Utils/Constants.py:1`).
@@ -152,7 +152,7 @@ Upstream bug (spike-verified): vowel-less syllabic nasals (嗯/呣/唔) produce 
 Rewrite each affected condition to skip empty entries. In both functions, insert immediately before the condition that indexes `[-1][-1]`:
 
 ```python
-            # SOKUJI: syllabic nasals (嗯/呣/唔) have empty finals — upstream
+            # NAMDV-TRANS: syllabic nasals (嗯/呣/唔) have empty finals — upstream
             # indexes [-1][-1] into them and crashes (IndexError). Skip merging
             # around empty-final syllables instead.
             if not sub_finals_list[i - 1] or not sub_finals_list[i - 1][-1] \
@@ -522,8 +522,8 @@ git commit -m "feat(sidecar): GPT-SoVITS runtime — fp16 bin expansion + ORT se
 
 **Interfaces:**
 - Produces: `reference.Reference` dataclass: `audio_32k: np.ndarray (float32)`, `ssl_content: np.ndarray`, `prompt_text: str`, `prompt_language: str` (`"chinese"|"english"|"japanese"`).
-- Produces: `reference.build_reference(audio: np.ndarray, sr: int, text: str, language: str, hubert_session) -> Reference` — resamples with soxr to 32k, appends 0.3s silence, warns outside 3-10s (upstream behavior), computes 16k track, runs hubert for `ssl_content`. Input is an in-memory float32 array (upstream took a file path — SOKUJI adaptation).
-- Produces: `inference.Synthesizer(sessions: dict, sv_session, roberta)` with `synthesize(text: str, ref: Reference, language: str) -> np.ndarray | None` — the ported t2s+vits loop; returns float32 @32k or `None` when generation degenerates (idx==0 first-step stop, or empty semantic after EOS trim — both SOKUJI guards on spike-documented upstream hazards).
+- Produces: `reference.build_reference(audio: np.ndarray, sr: int, text: str, language: str, hubert_session) -> Reference` — resamples with soxr to 32k, appends 0.3s silence, warns outside 3-10s (upstream behavior), computes 16k track, runs hubert for `ssl_content`. Input is an in-memory float32 array (upstream took a file path — NAMDV-TRANS adaptation).
+- Produces: `inference.Synthesizer(sessions: dict, sv_session, roberta)` with `synthesize(text: str, ref: Reference, language: str) -> np.ndarray | None` — the ported t2s+vits loop; returns float32 @32k or `None` when generation degenerates (idx==0 first-step stop, or empty semantic after EOS trim — both NAMDV-TRANS guards on spike-documented upstream hazards).
 
 - [ ] **Step 1: Copy the two upstream sources for reference while porting**
 
@@ -622,7 +622,7 @@ Expected: FAIL (modules missing).
 """Reference-audio processing for GPT-SoVITS zero-shot cloning.
 
 Ported from genie_tts Audio/Audio.py + Audio/ReferenceAudio.py (MIT, see
-LICENSE). SOKUJI changes: input is an in-memory float32 array (the sidecar
+LICENSE). NAMDV-TRANS changes: input is an in-memory float32 array (the sidecar
 receives raw PCM over the wire, not a file); no LRU cache (one active
 reference); sessions are passed in explicitly.
 """
@@ -669,7 +669,7 @@ NOTE to implementer: before finalizing, diff against upstream `ReferenceAudio.py
 ```python
 """GPT-SoVITS synthesis loop (t2s encoder/decoders + VITS vocoder).
 
-Ported from genie_tts Core/Inference.py (MIT, see LICENSE). SOKUJI changes:
+Ported from genie_tts Core/Inference.py (MIT, see LICENSE). NAMDV-TRANS changes:
 sessions and language are explicit parameters (no globals, no per-character
 duplication); two degenerate-generation guards return None instead of letting
 the vocoder replay the reference (spike-documented upstream hazards).
@@ -1189,7 +1189,7 @@ cat > "$OUT/voices/manifest.json" <<'EOF'
 EOF
 
 cat > "$OUT/README.md" <<'EOF'
-# GPT-SoVITS v2ProPlus — ONNX (Sokuji Local Native TTS)
+# GPT-SoVITS v2ProPlus — ONNX (namdv-trans Local Native TTS)
 
 Converted from the base pretrained checkpoints of
 [GPT-SoVITS](https://github.com/RVC-Boss/GPT-SoVITS) (MIT) —
@@ -1201,7 +1201,7 @@ hubert originally [TencentGameMate/chinese-hubert-base](https://huggingface.co/T
 RoBERTa Apache-2.0).
 
 Weight bins under `model/` and `genie_data/chinese-hubert-base/` are fp16;
-the Sokuji sidecar expands them to fp32 in place at load time.
+the namdv-trans sidecar expands them to fp32 in place at load time.
 
 Default voice clip: JFK 1961 inaugural address excerpt (US government work,
 public domain).

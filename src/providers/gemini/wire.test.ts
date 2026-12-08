@@ -8,7 +8,7 @@ const PARTICIPANT = { direction: { source: 'ja', target: 'en' }, speech: true, t
 
 describe("Gemini's wire", () => {
   it('asks the input transcription to expect the custom vocabulary, when there is one', () => {
-    expect(setupFrame({ ...configFor(DIALOGUE), vocabulary: ['Sokuji', 'Kizuna AI'] }, null).setup.inputAudioTranscription).toEqual({ customVocabulary: ['Sokuji', 'Kizuna AI'] });
+    expect(setupFrame({ ...configFor(DIALOGUE), vocabulary: ['namdv-trans', 'Kizuna AI'] }, null).setup.inputAudioTranscription).toEqual({ customVocabulary: ['namdv-trans', 'Kizuna AI'] });
     expect(setupFrame(configFor(DIALOGUE), null).setup.inputAudioTranscription).toEqual({});
   });
 

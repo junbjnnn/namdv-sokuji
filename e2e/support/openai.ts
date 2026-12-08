@@ -1,5 +1,5 @@
 import type { Route } from '@playwright/test';
-import type { Sokuji } from './app';
+import type { namdv-trans } from './app';
 
 /** One request the app sent to OpenAI: the path under /v1 and its JSON body (null for a GET). */
 export interface OpenAiRequest {
@@ -67,14 +67,14 @@ export function notesAnswer(request: OpenAiRequest): ChatAnswer {
  * changed and nothing leaves the machine. Notes are a plain chat-completions request, and the key check a GET of the
  * model list.
  */
-export async function fakeOpenAi(sokuji: Sokuji): Promise<FakeOpenAi> {
+export async function fakeOpenAi(namdvTrans: NamdvTrans): Promise<FakeOpenAi> {
   const requests: OpenAiRequest[] = [];
   let chat: (request: OpenAiRequest) => ChatAnswer | Promise<ChatAnswer> = notesAnswer;
   let keyAccepted = true;
   let served = 0;
   const failures: string[] = [];
 
-  await sokuji.app.context().route('https://api.openai.com/**', async (route: Route) => {
+  await namdvTrans.app.context().route('https://api.openai.com/**', async (route: Route) => {
     const request = route.request();
     if (request.method() === 'OPTIONS') return route.fulfill({ status: 204, headers: CORS });
     const path = new URL(request.url()).pathname.replace(/^\/v1/, '');

@@ -92,7 +92,7 @@ describe('createEchoWatch', () => {
     fake.hooks().onDiagnostic?.('rho=0.1');
     watch.setDiagnostics(true);
     fake.hooks().onDiagnostic?.('rho=0.2');
-    expect(info.mock.calls.map(([line]) => line)).toEqual(['[Sokuji] [EchoMonitor] rho=0.2']);
+    expect(info.mock.calls.map(([line]) => line)).toEqual(['[namdv-trans] [EchoMonitor] rho=0.2']);
     info.mockRestore();
   });
 });

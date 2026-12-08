@@ -2,8 +2,8 @@
 words, in seconds into a session's output audio (every chunk the provider sent,
 concatenated in arrival order, as the probes save it).
 
-    python3 -m venv ~/.cache/sokuji-whisper && ~/.cache/sokuji-whisper/bin/pip install faster-whisper
-    ~/.cache/sokuji-whisper/bin/python scripts/dev/karaoke-probe/words.py <out.wav> <words.json> [<out.wav> <words.json> ...]
+    python3 -m venv ~/.cache/namdv-trans-whisper && ~/.cache/namdv-trans-whisper/bin/pip install faster-whisper
+    ~/.cache/namdv-trans-whisper/bin/python scripts/dev/karaoke-probe/words.py <out.wav> <words.json> [<out.wav> <words.json> ...]
 
 The model is `medium`, int8 on the CPU (CUDA is not assumed). The wav is
 decoded here, not by faster-whisper: its PyAV call fails on the PyAV versions

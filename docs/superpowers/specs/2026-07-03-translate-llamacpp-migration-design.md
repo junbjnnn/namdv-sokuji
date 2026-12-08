@@ -85,7 +85,7 @@ constant + rerun the checksum script.
 The CPU tier downloads its own cpu-flavor binary (15 MB) rather than reusing the
 CUDA binary with `-ngl 0` — the CUDA binary cannot start on driverless machines, and
 15 MB buys an always-available floor. Storage:
-`~/.config/Sokuji/llama-bin/<version>/<flavor>/llama`. Probe results are cached.
+`~/.config/namdv-trans/llama-bin/<version>/<flavor>/llama`. Probe results are cached.
 Downloads go through `native_models.py`'s existing progress/cancel protocol; the
 binary is registered as a **dependency artifact of each translate model download**,
 so downloading a model queues the required binary automatically (one extra row in

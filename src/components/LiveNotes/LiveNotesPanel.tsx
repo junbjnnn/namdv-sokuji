@@ -119,10 +119,10 @@ export function LiveNotesPanel({ onOpenHistory }: LiveNotesPanelProps) {
   }, [shown, alone, present]);
   useEffect(() => { setPreview(null); setPreviewHeight(null); }, [narrow]);
   const { recordId, state, hint, running, off, ended, history, fullNotes, stopped, used, balanceMicroUsd } = useLiveNotes();
-  // With Kizuna AI the panel's foot says what this session's live notes have used, at the published rates.
+  // With Cloud AI the panel's foot says what this session's live notes have used, at the published rates.
   const hosted = useLineUpStore((s) => notesServiceOf(s.lineUp) === KIZUNA_NOTES);
   const pricing = useNotesPricing(hosted && isElectron());
-  // Everything the body may add to, the cost line too (review, PR #787: Kizuna AI chosen or its rates loaded, it comes
+  // Everything the body may add to, the cost line too (review, PR #787: Cloud AI chosen or its rates loaded, it comes
   // in with nothing else changing): the newest stays in view as any of it comes in.
   const followed = useMemo(
     () => [state, hint, off, stopped, ended, history, fullNotes, used, balanceMicroUsd, hosted, pricing],
@@ -205,7 +205,7 @@ export function LiveNotesPanel({ onOpenHistory }: LiveNotesPanelProps) {
           <p className="live-notes__line" role="status">
             {stopped === 'no-balance'
               ? t('liveNotes.noBalance', 'Your balance ran out; live notes stopped.')
-              : t('liveNotes.stoppedByService', 'Kizuna AI cannot write live notes right now; they stopped.')}
+              : t('liveNotes.stoppedByService', 'Cloud AI cannot write live notes right now; they stopped.')}
           </p>
         )}
         {state?.title && <h3 className="live-notes__title">{state.title}</h3>}

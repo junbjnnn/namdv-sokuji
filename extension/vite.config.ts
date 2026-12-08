@@ -18,7 +18,7 @@ import { serializePlatformsForVanilla } from './platforms'
  */
 function emitGeneratedPlatforms(): Plugin {
   return {
-    name: 'sokuji-emit-platforms',
+    name: 'namdv-trans-emit-platforms',
     generateBundle() {
       this.emitFile({
         type: 'asset',
@@ -167,9 +167,7 @@ export default defineConfig(({ mode }) => {
       // Omitted, the gate reads false in extension builds no matter how it is
       // configured — which makes the switch unturnable-on.
       // `featureGateForwarding.consistency.test.ts` fails when one is missing.
-      'import.meta.env.VITE_ENABLE_KIZUNA_AI': JSON.stringify(
-        envVal('VITE_ENABLE_KIZUNA_AI', 'false', 'true')
-      ),
+      'import.meta.env.VITE_ENABLE_KIZUNA_AI': JSON.stringify('false'),
       // The flagged providers a release offers (D19), one comma-separated
       // list. Dev builds offer every flagged provider in code, so there is no
       // dev override here.

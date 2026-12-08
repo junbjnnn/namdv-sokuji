@@ -235,7 +235,7 @@ export interface FileRecognitionBase {
 
 /**
  * What a provider's file recognition needs: which service runs it, with the user's own key, in which of its regions;
- * or, `hosted`, Kizuna AI's service, which runs it at Soniox in `region` for the signed-in account. The History page
+ * or, `hosted`, Cloud AI's service, which runs it at Soniox in `region` for the signed-in account. The History page
  * attaches how to reach a hosted one (the service's address, the sign-in, the payer); the provider holds no key for it.
  */
 export type FileRecognitionSpec =

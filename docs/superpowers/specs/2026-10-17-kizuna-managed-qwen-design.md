@@ -10,7 +10,7 @@ learns each session's usage from Alibaba's request log and charges the user's wa
 `kizuna-ai-lab/sokuji-backend` (the lease routes, key slots, reconciliation, billing).
 **Related**: `2026-10-13-qwen-livetranslate-provider-design.md` (the own-key provider this composes,
 with the keepalive, server-cut and quiet rules of #637); `2026-09-22-client-contract-design.md`
-("Managed twins are composition"); managed Soniox — sokuji `src/providers/soniox/kizuna.ts` and
+("Managed twins are composition"); managed Soniox — namdv-trans `src/providers/soniox/kizuna.ts` and
 `lease.ts`, sokuji-backend `src/routes/soniox.ts`, `src/services/session-lease.ts`,
 `src/durable-objects/SonioxReconcilerDO.ts`, `src/services/billing-service.ts` (read on its
 `origin/main` of 2026-10-14).
@@ -47,7 +47,7 @@ handshake's request id) to find the row and to check the answer; it charges the 
 | Attribution | Nothing the client or the token mint sends reaches the log: no pass-through field, no custom header or query. A token's sessions log the parent key's `apikey_id`. The one per-session id in the log is `task_uuid`, the client's `sess_…` from `session.created` (confirmed by Alibaba's product team, 2026-10-16). |
 | Usage source | `listModelLogs`, called as `bailian` 2023-06-01 `IntlBroadScopeAspnGateway` (RPC, V3-signed, `bailian.ap-southeast-1.aliyuncs.com`), undocumented. A row appears about 2–60 s after its session ends, with `request_id`, `task_uuid`, `apikey_id`, `start_unix_timestamp` (ms, session start), `duration`, `usage` (text and audio × input and output), `status_code` (400 is normal for realtime), `workspace_id`, `client_ip`. One workspace per call (`cornerstoneParam.switchAgent` = its tenant id); pages of ≤ 50; 14-day retention. `taskUuid` is a filter field but rejects `sess_…` ("taskUuid illegal"); `modelRequestId` filters. The time range filters on when a row is written — its session's end — not on its start: three 10–11-minute sessions were each listed in a window around their end and in none around their start (probed 2026-10-17). So reading `[watermark − 2 min, now]` sees a long session when it ends, and attribution still uses the row's own start. |
 | Its call rate | No throttling seen. Probed 2026-10-17 with the RAM AccessKey over the reconciler's own query ([now − 2 min, now], one page of 50): every 5 s for an hour, 720/720 OK; every 2 s for an hour, 1800/1800 OK (140 of those pages held rows). Latency p50 ≈ 450–500 ms, p95 ≈ 1 s, max 1.6 s, flat across both hours. The 5 s polling of section 5 is well inside it; faster was not tried (the owner: no use for it). |
-| Workspaces in the log | Each `listModelLogs` call reads one workspace: `cornerstoneParam.switchAgent` = the workspace's tenant id from ModelStudio `ListWorkspaces` (the default workspace answers without it too). A row carries `workspace_id` as the Alibaba id (`ws-ilmjk0mva2djka6n`, the default workspace, tenant 1683763) beside `apikey_id`; another workspace's rows (sokuji-test, tenant 1690620) appear only under its own `switchAgent` (probed 2026-10-16 and 10-17). New workspaces can call the 3.8 model at once. |
+| Workspaces in the log | Each `listModelLogs` call reads one workspace: `cornerstoneParam.switchAgent` = the workspace's tenant id from ModelStudio `ListWorkspaces` (the default workspace answers without it too). A row carries `workspace_id` as the Alibaba id (`ws-ilmjk0mva2djka6n`, the default workspace, tenant 1683763) beside `apikey_id`; another workspace's rows (namdv-trans-test, tenant 1690620) appear only under its own `switchAgent` (probed 2026-10-16 and 10-17). New workspaces can call the 3.8 model at once. |
 | Access to it | A RAM user with `AliyunBailianReadOnlyAccess` that is a member of the workspace with the 模型日志 permission. No OAuth. |
 | Official cross-check | BSS `DescribeInstanceBill` (DAILY, `IsBillingItem=true`) and ModelStudio `GetBillingTrend` (`groupBy API_KEY_ID`) show a key's day about 7.5–8 min after a session ends; amounts are 0 while free quota covers usage. |
 | Rate limits | 10 RPM and 100K TPM per root account per model, shared by every workspace and key. A request is a session start (counted at `session.update`), in calendar minutes; turns do not count. Raised only through the account manager. |
@@ -219,7 +219,7 @@ as each key's issue history.
 **`POST /session-end`** `{ leaseId }` — a hint, as Soniox's: it sets `end_signalled_at` and pokes the
 reconciler into fast polling; it releases nothing by itself.
 
-## 4. Client (`sokuji`)
+## 4. Client (`namdv-trans`)
 
 - **`src/providers/qwen_livetranslate/kizuna.ts`** — the twin: `managed(qwenLiveTranslateProvider,
   { id: 'kizunaai_qwen', vendor: 'Qwen', settingsKey: 'kizunaQwen', Settings: QwenSettingsView,
@@ -540,7 +540,7 @@ The page never shows a secret, and nothing it does reaches Alibaba other than th
   account until its lease expires: the first start plus the granted duration, up to an hour. The owner
   ruled on 2026-10-20 that no lease is released without `session-end`: a report proves only the sessions
   it names, and the account's one-session lock is shared with Kizuna Soniox. The `session_in_use` notice
-  ("if Sokuji just closed unexpectedly, try again in a minute") reads true for Soniox, whose blocked
+  ("if namdv-trans just closed unexpectedly, try again in a minute") reads true for Soniox, whose blocked
   sweep frees such a lease from its usage logs, but not for this case.
 
 ## Amendment 2026-10-21: regions

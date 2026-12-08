@@ -1,5 +1,5 @@
 /**
- * The regions Kizuna AI's managed Qwen runs in. Alibaba serves LiveTranslate
+ * The regions Cloud AI's managed Qwen runs in. Alibaba serves LiveTranslate
  * from two accounts in two places, each with its own key pool, prices and
  * storefront; the user picks one, as they pick a Soniox region, and the
  * backend tells the lease which endpoint that region dials.

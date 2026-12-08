@@ -12,7 +12,7 @@ passed through verbatim to the server at session start via the existing proto
 `Corpus` message carried on `ReqParams.corpus`.
 
 Users create and manage the library contents in the Volcengine console
-(自学习平台 → 热词管理 / 替换词 / 术语词); sokuji only stores the library IDs
+(自学习平台 → 热词管理 / 替换词 / 术语词); namdv-trans only stores the library IDs
 and references them per session.
 
 ## Non-goals
@@ -332,7 +332,7 @@ doesn't exist, creating one is acceptable scope.
 ### Manual
 
 - With real Volcengine credentials and a real terminology library:
-  create a term like `Sokuji → そくじ` in the console, start a session
+  create a term like `namdv-trans → そくじ` in the console, start a session
   referencing the library ID, speak the source term, confirm the
   translation uses the mapped target. Repeat for hot words (improved
   recognition of a proper noun) and replacement (post-transcription

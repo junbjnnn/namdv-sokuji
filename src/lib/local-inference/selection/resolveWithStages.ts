@@ -8,6 +8,7 @@ import { wasmCandidates, type WasmCandidateCtx } from './candidates.wasm';
 import { resolveDirection } from './resolveStage';
 import { directionKey, type DirectionResult, type Selections, type Stage } from './types';
 import type { LocalStages } from '../../lineup/localStages';
+import { LLM_TRANSLATOR_MODEL_ID } from '../../llm-translation/connection';
 
 export function resolveWasmDirection(
   src: string, tgt: string, selections: Selections, ctx: Omit<WasmCandidateCtx, 'withCloud'>, stages: LocalStages | null,
@@ -22,6 +23,8 @@ export function resolveWasmDirection(
   // Bing keeps its own list of languages: a pair outside it stays on this machine's models, as it would without a line-up.
   const bing = getManifestEntry('bing-translator');
   if (stages.translation === 'bing' && bing && isTranslationModelCompatible(bing, src, tgt)) cloud.push(['translation', 'bing-translator']);
+  // The user's LLM API translates any pair; whether it is set up is the readiness check's to say (check.ts).
+  if (stages.translation === 'llm') cloud.push(['translation', LLM_TRANSLATOR_MODEL_ID]);
   if (stages.speech === 'edge') cloud.push(['tts', 'edge-tts']);
   for (const [stage, modelId] of cloud) {
     out[stage] = { modelId, variant: undefined, source: 'explicit' };

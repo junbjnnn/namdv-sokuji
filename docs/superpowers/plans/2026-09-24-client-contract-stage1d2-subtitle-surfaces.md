@@ -1873,7 +1873,7 @@ describe('OverlayPreview', () => {
     const channel = new MessageChannel();
     await act(async () => {
       // A plain event carrying what a MessageEvent would: jsdom's MessageEvent rejects Node's MessagePort.
-      window.dispatchEvent(Object.assign(new Event('message'), { data: { type: 'sokuji-subtitle:connect' }, ports: [channel.port2], origin: window.location.origin }));
+      window.dispatchEvent(Object.assign(new Event('message'), { data: { type: 'namdv-trans-subtitle:connect' }, ports: [channel.port2], origin: window.location.origin }));
     });
     channel.port1.postMessage({ type: 'subtitle:entries', entries: [{ kind: 'notice', id: 'n', leg: 'speaker', severity: 'warning', message: 'm', at: 0 }] });
     const view = await findByTestId('view');
@@ -1927,7 +1927,7 @@ export function OverlayPreview() {
     if (new URLSearchParams(window.location.search).get('compact') === '1') void useSubtitleStore.getState().setCompactMode(true);
     const onMessage = (event: MessageEvent) => {
       if (event.origin !== window.location.origin) return;
-      if ((event.data as { type?: unknown } | null)?.type !== 'sokuji-subtitle:connect' || !event.ports[0]) return;
+      if ((event.data as { type?: unknown } | null)?.type !== 'namdv-trans-subtitle:connect' || !event.ports[0]) return;
       setReceiver((previous) => {
         previous?.dispose();
         return receiveSubtitles(messagePortWire(event.ports[0]));
@@ -1963,7 +1963,7 @@ In `src/components/dev/SpinePreview.tsx`:
 3. The page's fake source: when `turn` is a manual mode, the bridge's `openSource` builds `createFakeSource(realClock, { voiced: true })` — a turn needs voice to end rather than be cancelled (`MIN_VOICED_MS`).
 4. A session source per page, beside `previewView`: `appSubtitleSession(getPreviewRunner(), getPreviewView(runner))`, created once (module level, like the view).
 5. `&subtitle=1`: under the conversation list, a fixed box (`.spine-subtitle`, 900 × 240) holding `<SubtitleView surface="electron" model={…} controls={…} />` — model from the view's entries, the karaoke's `lit` and the session (`useReadable` on each); controls: `start: () => void runner.start()`, `stop: () => void runner.stop()`, `press`/`release` → the runner's, `clear: () => runner.clear()`, `exit: () => {}` (the preview has no subtitle mode to leave). Keep the controls object stable (`useMemo`).
-6. `&overlay=1`: an iframe (`.spine-overlay-frame`, 900 × 240, `src` = `?preview=overlay` plus `&compact=1` when the page has it) and, on its `load`, one `MessageChannel`: post `{ type: 'sokuji-subtitle:connect' }` to `iframe.contentWindow` with `window.location.origin` as the target origin and `[channel.port2]` as the transfer list, and `publishSubtitles(messagePortWire(channel.port1), { entries, session, karaoke }, { clear, exit, press, release })` with the same runner controls (`exit` does nothing). `entries` is `{ get: () => view.get().entries, subscribe: view.subscribe }`; `karaoke` is the page's karaoke once the playback loaded — until then a `Readable` of the empty state (reuse `NO_KARAOKE`). Stop the publisher and close the port when the iframe reloads or the page unmounts.
+6. `&overlay=1`: an iframe (`.spine-overlay-frame`, 900 × 240, `src` = `?preview=overlay` plus `&compact=1` when the page has it) and, on its `load`, one `MessageChannel`: post `{ type: 'namdv-trans-subtitle:connect' }` to `iframe.contentWindow` with `window.location.origin` as the target origin and `[channel.port2]` as the transfer list, and `publishSubtitles(messagePortWire(channel.port1), { entries, session, karaoke }, { clear, exit, press, release })` with the same runner controls (`exit` does nothing). `entries` is `{ get: () => view.get().entries, subscribe: view.subscribe }`; `karaoke` is the page's karaoke once the playback loaded — until then a `Readable` of the empty state (reuse `NO_KARAOKE`). Stop the publisher and close the port when the iframe reloads or the page unmounts.
 7. In `SpinePreview.scss`:
 
 ```scss

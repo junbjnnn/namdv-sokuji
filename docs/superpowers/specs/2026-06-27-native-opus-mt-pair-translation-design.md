@@ -7,7 +7,7 @@ translators (Qwen 0.5/0.6/0.8/2B, TranslateGemma-4B, HY-MT2-1.8B/7B). Legacy
 Opus-MT was removed from the sidecar in `9cec5236` (merged via PR #272) because
 the multilingual models cover its language pairs.
 
-PostHog usage (`translation_session_start`, project "sokuji") contradicts the
+PostHog usage (`translation_session_start`, project "namdv-trans") contradicts the
 assumption that nobody needs the small pair-specific models: in the last 365
 days ~20 users actively selected `opus-mt-*` models across 25 directional pairs,
 led by `ru-en` (166 sessions / 27 users), `zh-en` (115 / 20), `en-zh` (101 / 19).

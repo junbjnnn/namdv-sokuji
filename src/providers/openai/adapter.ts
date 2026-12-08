@@ -117,7 +117,7 @@ class RealtimeLeg implements AdapterSession {
   private readonly socket: WebSocket;
   private readonly items: RealtimeItems;
   private readonly queue: ResponseQueue;
-  /** The client's own ids, one counter: request event ids (`sokuji_<n>`) and typed items' (`sokuji_text_<n>`, under the API's 32 characters). */
+  /** The client's own ids, one counter: request event ids (`namdv_trans_<n>`) and typed items' (`namdv_trans_text_<n>`, under the API's 32 characters). */
   private ids = 0;
   /** Typed items already sent: a request asked again sends its `response.create` alone (choice 10). */
   private readonly itemsSent = new Set<string>();
@@ -146,7 +146,7 @@ class RealtimeLeg implements AdapterSession {
     this.items = new RealtimeItems(events);
     this.queue = new ResponseQueue({
       clock,
-      eventId: () => `sokuji_${++this.ids}`,
+      eventId: () => `namdv_trans_${++this.ids}`,
       sink: {
         send: (asked, eventId, waitedMs, merged) => this.ask(asked, eventId, waitedMs, merged),
         queued: (asked, waiting) => this.frame('out', 'response.queued', { for: asked.kind, waiting }),
@@ -194,7 +194,7 @@ class RealtimeLeg implements AdapterSession {
   appendText(text: string): void {
     const trimmed = text.trim();
     if (this.phase !== 'live' || !trimmed) return;
-    const itemId = `sokuji_text_${++this.ids}`;
+    const itemId = `namdv_trans_text_${++this.ids}`;
     this.items.typed(itemId, trimmed);
     this.queue.push({ kind: 'text', itemId, text: trimmed });
   }
@@ -453,7 +453,7 @@ class RealtimeLeg implements AdapterSession {
   private anchor(): void {
     if (this.phase !== 'live' || this.anchoredAt === this.completed) return;
     this.anchoredAt = this.completed;
-    const eventId = `sokuji_${++this.ids}`;
+    const eventId = `namdv_trans_${++this.ids}`;
     if (!this.send(JSON.stringify(anchorResponse(eventId, this.request.config.instructions)))) return;
     this.frame('out', 'response.anchor', { eventId, translations: this.completed });
   }

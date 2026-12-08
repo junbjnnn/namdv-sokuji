@@ -303,7 +303,7 @@ describe("a record's notes", () => {
 
   it('dismisses a name to check in the shown version and shows it again', async () => {
     withNotes([7]);
-    const names = [{ written: 'Soku G', likely: 'Sokuji', sentences: [4] }, { written: 'Ozaka', likely: 'Osaka', sentences: [9] }];
+    const names = [{ written: 'Soku G', likely: 'namdv-trans', sentences: [4] }, { written: 'Ozaka', likely: 'Osaka', sentences: [9] }];
     const getNotes = port.getNotes;
     port.getNotes = (async (arg: { id: number }) => {
       const n = await (getNotes as (a: { id: number }) => Promise<HistoryNotes>)(arg);
@@ -365,7 +365,7 @@ describe("a record's notes", () => {
 
   it('takes one dismissal at a time, so a second click does not undo the first', async () => {
     withNotes([7]);
-    let names = [{ written: 'Soku G', likely: 'Sokuji', sentences: [4] }, { written: 'Ozaka', likely: 'Osaka', sentences: [9] }];
+    let names = [{ written: 'Soku G', likely: 'namdv-trans', sentences: [4] }, { written: 'Ozaka', likely: 'Osaka', sentences: [9] }];
     const getNotes = port.getNotes;
     port.getNotes = (async (arg: { id: number }) => {
       const n = await (getNotes as (a: { id: number }) => Promise<HistoryNotes>)(arg);
@@ -390,7 +390,7 @@ describe("a record's notes", () => {
 
   it('adds a name to the word list as it is often heard, says when it was already there, and dismisses it', async () => {
     withNotes([7]);
-    const names = [{ written: 'Soku G', likely: 'Sokuji', sentences: [4] }, { written: 'Ozaka', likely: 'Osaka', sentences: [9] }];
+    const names = [{ written: 'Soku G', likely: 'namdv-trans', sentences: [4] }, { written: 'Ozaka', likely: 'Osaka', sentences: [9] }];
     const getNotes = port.getNotes;
     port.getNotes = (async (arg: { id: number }) => {
       const n = await (getNotes as (a: { id: number }) => Promise<HistoryNotes>)(arg);
@@ -399,15 +399,15 @@ describe("a record's notes", () => {
     port.updateNotesNames = (async (arg: unknown) => { port.calls.push(['updateNotesNames', arg]); }) as never;
     useWordList.setState({ entries: [{ written: 'Osaka' }], background: '', loaded: true });
     await store.getState().openRecord(A);
-    expect(await store.getState().addName(0, 'Sokuji')).toBe('added');
+    expect(await store.getState().addName(0, 'namdv-trans')).toBe('added');
     expect(await store.getState().addName(1, ' Osaka ')).toBe('known');
-    expect(useWordList.getState().entries).toEqual([{ written: 'Osaka', heardAs: 'Ozaka' }, { written: 'Sokuji', heardAs: 'Soku G' }]);
+    expect(useWordList.getState().entries).toEqual([{ written: 'Osaka', heardAs: 'Ozaka' }, { written: 'namdv-trans', heardAs: 'Soku G' }]);
     expect(calls('updateNotesNames')).toHaveLength(2);
   });
 
   it('keeps a name to check when the word list could not be saved', async () => {
     withNotes([7]);
-    const names = [{ written: 'Soku G', likely: 'Sokuji', sentences: [4] }];
+    const names = [{ written: 'Soku G', likely: 'namdv-trans', sentences: [4] }];
     const getNotes = port.getNotes;
     port.getNotes = (async (arg: { id: number }) => {
       const n = await (getNotes as (a: { id: number }) => Promise<HistoryNotes>)(arg);
@@ -419,7 +419,7 @@ describe("a record's notes", () => {
     const save = useWordList.getState().setEntries;
     useWordList.setState({ setEntries: async () => false });
     try {
-      expect(await store.getState().addName(0, 'Sokuji')).toBeNull();
+      expect(await store.getState().addName(0, 'namdv-trans')).toBeNull();
     } finally {
       useWordList.setState({ setEntries: save });
     }

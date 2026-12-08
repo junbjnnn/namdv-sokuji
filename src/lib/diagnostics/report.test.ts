@@ -36,18 +36,18 @@ describe('report', () => {
   describe('console leg', () => {
     it('writes the console line synchronously, prefixed for grep', () => {
       reportError('SettingsStore', 'Failed to load settings');
-      expect(errorSpy).toHaveBeenCalledWith('[Sokuji] [SettingsStore] Failed to load settings');
+      expect(errorSpy).toHaveBeenCalledWith('[namdv-trans] [SettingsStore] Failed to load settings');
     });
 
     it('passes the raw cause to console so the stack survives in devtools', () => {
       const cause = new Error('boom');
       reportError('X', 'it broke', { cause });
-      expect(errorSpy).toHaveBeenCalledWith('[Sokuji] [X] it broke', cause);
+      expect(errorSpy).toHaveBeenCalledWith('[namdv-trans] [X] it broke', cause);
     });
 
     it('reportWarning uses console.warn', () => {
       reportWarning('X', 'degraded');
-      expect(warnSpy).toHaveBeenCalledWith('[Sokuji] [X] degraded');
+      expect(warnSpy).toHaveBeenCalledWith('[namdv-trans] [X] degraded');
       expect(errorSpy).not.toHaveBeenCalled();
     });
   });

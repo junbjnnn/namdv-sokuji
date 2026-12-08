@@ -41,7 +41,7 @@
  * Escape check alone would hide, review Minor 3); a separate, short re-run
  * then checks Escape dismisses a fresh orphan the other way.
  *
- * The side panel's page also records the `sender` of every `sokuji-subtitle`
+ * The side panel's page also records the `sender` of every `namdv-trans-subtitle`
  * port it hears (a listener that keeps no reference to the port, beside the
  * surface's own): the surface accepts an overlay only when `sender.tab.id` is
  * its meeting tab (ruling 4), and no unit test can see what Chrome sets there.
@@ -54,7 +54,7 @@
  *              cancelled
  * --shot       the meeting page with the overlay up, right after the draw check
  * --no-build   reuse --build-dir as it is
- * --build-dir  where the development build goes (default: <tmpdir>/sokuji-extension-probe);
+ * --build-dir  where the development build goes (default: <tmpdir>/namdv-trans-extension-probe);
  *              each run's throwaway browser profile is made beside it and removed
  *
  * Exits 1 on any miss (and on a link of the chain that fails), 2 on a flag it
@@ -71,7 +71,7 @@ import { sleep } from './headless.mjs';
 const USAGE = 'usage: node scripts/dev/extension-overlay-probe.mjs [--ptt] [--shot file.png] [--no-build] [--build-dir dir]';
 
 function parseArgs(argv) {
-  const out = { ptt: false, noBuild: false, shot: null, buildDir: join(tmpdir(), 'sokuji-extension-probe') };
+  const out = { ptt: false, noBuild: false, shot: null, buildDir: join(tmpdir(), 'namdv-trans-extension-probe') };
   for (let i = 0; i < argv.length; i++) {
     const arg = argv[i];
     if (arg === '--ptt') out.ptt = true;
@@ -118,7 +118,7 @@ const EXCHANGE_TEXTS = ['Hello, how are you?', 'こんにちは、お元気で�
 const HOLD_MS = 3000;
 
 const STUB = `<!doctype html><html><head><title>Meeting stand-in</title></head><body>
-<p>Sokuji extension overlay probe — a stand-in for a meeting page.</p>
+<p>namdv-trans extension overlay probe — a stand-in for a meeting page.</p>
 <script>
   window.__keys = [];
   window.__pcm = 0;
@@ -135,12 +135,12 @@ const SEED = {
   'settings.common.turnMode': options.ptt ? 'push-to-talk' : 'auto',
 };
 
-// Every `sokuji-subtitle` port this document hears, with what Chrome says sent it.
+// Every `namdv-trans-subtitle` port this document hears, with what Chrome says sent it.
 const PORT_RECORDER = `(() => {
   if (window.__probePorts) return true;
   window.__probePorts = [];
   chrome.runtime.onConnect.addListener((port) => {
-    if (port.name !== 'sokuji-subtitle') return;
+    if (port.name !== 'namdv-trans-subtitle') return;
     window.__probePorts.push({ tabId: port.sender?.tab?.id ?? null, url: port.sender?.url ?? null, frameId: port.sender?.frameId ?? null });
   });
   return true;
@@ -268,7 +268,7 @@ async function main(cdp) {
 
   // Link 2: the extension's id, from its service worker. Chromium ships a
   // component extension with a `background.js` of its own ("Gemini in
-  // Chrome"), so each candidate's manifest says which one is Sokuji.
+  // Chrome"), so each candidate's manifest says which one is namdv-trans.
   let lastTargets = [];
   const extensionId = await pollUntil(10000, 250, async () => {
     lastTargets = (await cdp.send('Target.getTargets')).result?.targetInfos ?? [];
@@ -306,7 +306,7 @@ async function main(cdp) {
     const committed = await pollUntil(10000, 200, () => meeting.evaluate(`location.href === ${JSON.stringify(url)} && document.readyState === 'complete' && Array.isArray(window.__keys)`));
     if (!committed) noGo(3, `the page never committed at ${url}; it reads ${JSON.stringify(await meeting.evaluate('location.href'))}`);
     // content.js injects the virtual microphone's page script: the content scripts ran here.
-    const injected = await pollUntil(3000, 200, () => meeting.evaluate(`!!document.getElementById('sokuji-virtual-microphone-script')`));
+    const injected = await pollUntil(3000, 200, () => meeting.evaluate(`!!document.getElementById('namdv-trans-virtual-microphone-script')`));
     if (!injected) noGo(3, `the content scripts never injected into ${url}`);
     return meeting;
   }
@@ -331,7 +331,7 @@ async function main(cdp) {
     }
     if (language) await panel.evaluate(`localStorage.setItem('i18nextLng', ${JSON.stringify(language)})`);
     // In this document only (controller ruling I5): the overlay reading it back means shared storage.
-    if (sentinel) await panel.evaluate(`localStorage.setItem('sokuji-probe-shared', '1')`);
+    if (sentinel) await panel.evaluate(`localStorage.setItem('namdv-trans-probe-shared', '1')`);
     await panel.send('Page.navigate', { url: `chrome-extension://${extensionId}/fullpage.html?tabId=${tabId}` });
     let title = '';
     const ready = await pollUntil(15000, 250, async () => {
@@ -353,7 +353,7 @@ async function main(cdp) {
     return panel.evaluate(`(() => { const el = document.querySelector(${JSON.stringify(selector)}); if (!el || el.disabled) return false; el.click(); return true; })()`);
   };
   const running = (panel) => pollUntil(8000, 250, () => panel.evaluate(`!!document.querySelector('.status-dot.active')`));
-  const hasHost = (meeting) => meeting.evaluate(`!!document.getElementById('sokuji-subtitle-host')`);
+  const hasHost = (meeting) => meeting.evaluate(`!!document.getElementById('namdv-trans-subtitle-host')`);
   const hostGone = (meeting, ms) => pollUntil(ms, 100, async () => (await hasHost(meeting)) === false);
 
   /** A new overlay frame under `meeting` — one not in `known` — once it has loaded the overlay page. */
@@ -514,7 +514,7 @@ async function main(cdp) {
   }
 
   // 4. Whether storage is shared, and the language.
-  const shared = await overlay.evaluate(`localStorage.getItem('sokuji-probe-shared') === '1'`);
+  const shared = await overlay.evaluate(`localStorage.getItem('namdv-trans-probe-shared') === '1'`);
   console.log(`extension storage shared with the overlay: ${shared ? 'yes' : 'no'}`);
   if (!(await click(panel, '[data-tour="main-action"]'))) {
     miss('no main action to click for Stop');
@@ -559,14 +559,14 @@ async function main(cdp) {
     await overlay.evaluate(`document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }))`);
     const gone = await hostGone(meeting, 3000);
     const inactive = await pollUntil(3000, 100, () => panel.evaluate(`!document.querySelector('[data-tour="subtitle-enter"]')?.classList.contains('is-active')`));
-    if (!gone) miss('Escape in the overlay left #sokuji-subtitle-host mounted after 3 s');
+    if (!gone) miss('Escape in the overlay left #namdv-trans-subtitle-host mounted after 3 s');
     if (!inactive) miss('Escape in the overlay left the side panel\'s subtitle button active after 3 s');
   }
 
   // 6. The side panel going away.
   overlay = await enterSubtitles(panel, meeting, known, 'check 6');
   await cdp.send('Target.closeTarget', { targetId: panel.targetId });
-  if (!(await hostGone(meeting, 3000))) miss('closing the side panel left #sokuji-subtitle-host mounted after 3 s (no sidepanel-gone)');
+  if (!(await hostGone(meeting, 3000))) miss('closing the side panel left #namdv-trans-subtitle-host mounted after 3 s (no sidepanel-gone)');
 
   // The two-panel case (plan 1e-4 review M12; the Task 6 ruling).
   if (!options.ptt) {
@@ -676,7 +676,7 @@ if (!options.noBuild) {
   }
   console.log(`development build in ${options.buildDir}`);
 }
-const profile = mkdtempSync(join(dirname(options.buildDir), 'sokuji-extension-probe-profile-'));
+const profile = mkdtempSync(join(dirname(options.buildDir), 'namdv-trans-extension-probe-profile-'));
 let browser = null;
 let exited = Promise.resolve();
 let cdp = null;

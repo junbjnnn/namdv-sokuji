@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** On desktop, Sokuji sends Soniox the text of each speech chunk it queues on one of the user's outlets, on the STT socket that hears the microphone, so the app's own read-aloud translation is kept out of recognition.
+**Goal:** On desktop, namdv-trans sends Soniox the text of each speech chunk it queues on one of the user's outlets, on the STT socket that hears the microphone, so the app's own read-aloud translation is kept out of recognition.
 
 **Architecture:** The STT stream gains the `enable_agent_text_input` flag and `sendAgentText`. Every microphone socket of a run that may speak asks for the flag, and a Soniox session exposes `agentText` through an optional contract method. Playback reports which of the user's outlets each queued clip plays on, and when a voice's queue empties. A run-level `AgentTextFeed` turns these facts, the rows' text and the chunks' ranges into sends on the speaker session. The new switch and a manual turn's key gate the sends live.
 

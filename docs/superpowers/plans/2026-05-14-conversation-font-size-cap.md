@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Raise the maximum conversation font size in MainPanel from 28 → 64 px and in Subtitle mode from 48 → 64 px so Sokuji is readable from the back of a classroom-projected screen, without changing defaults or adding new UI.
+**Goal:** Raise the maximum conversation font size in MainPanel from 28 → 64 px and in Subtitle mode from 48 → 64 px so namdv-trans is readable from the back of a classroom-projected screen, without changing defaults or adding new UI.
 
 **Architecture:** Two independent Zustand stores own the two font-size knobs (`settingsStore.conversationFontSize` and `subtitleStore.fontSize`). Subtitle already clamps via `FONT_SIZE_MIN / FONT_SIZE_MAX` constants — settingsStore does not, so we add the same pattern there. Existing +/- stepper UI in `MainPanel.tsx` and `SubtitleBar.tsx` automatically picks up the new bounds via the constants. CSS already uses a relative `line-height: 1.4` so nothing in styles needs to change.
 

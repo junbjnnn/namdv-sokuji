@@ -643,7 +643,7 @@ The block keeps its structure (recorder guard, `isPushToTranslate` pause gating,
             // New buffer each iteration — worker postMessage transfers (detaches) the ArrayBuffer
             client.appendInputAudio(new Int16Array(silenceFrameSize));
           }
-          console.debug(`[Sokuji] [MainPanel] PTT: Sent ${finalization.silenceTailFrames * 100}ms silence frames for VAD end detection`);
+          console.debug(`[namdv-trans] [MainPanel] PTT: Sent ${finalization.silenceTailFrames * 100}ms silence frames for VAD end detection`);
         }
 
         // Stop recording — but only for pure PTT. Push-to-translate keeps the recorder
@@ -672,7 +672,7 @@ The block keeps its structure (recorder guard, `isPushToTranslate` pause gating,
                 // No meaningful speech detected — reset speaking state without sending
                 // activityEnd so the provider doesn't generate a response for silence.
                 client.cancelPttTurn?.();
-                console.debug(`[Sokuji] [MainPanel] PTT: turn cancelled - only ${pttVoiceChunkCountRef.current} voice chunks detected (minimum: ${MIN_VOICE_CHUNKS})`);
+                console.debug(`[namdv-trans] [MainPanel] PTT: turn cancelled - only ${pttVoiceChunkCountRef.current} voice chunks detected (minimum: ${MIN_VOICE_CHUNKS})`);
               }
               break;
             case 'voice-gated':
@@ -680,7 +680,7 @@ The block keeps its structure (recorder guard, `isPushToTranslate` pause gating,
                 // Model drift prevention is handled by the silent anchor mechanism (useEffect)
                 client.createResponse();
               } else {
-                console.debug(`[Sokuji] [MainPanel] PTT: Skipping response - only ${pttVoiceChunkCountRef.current} voice chunks detected (minimum: ${MIN_VOICE_CHUNKS})`);
+                console.debug(`[namdv-trans] [MainPanel] PTT: Skipping response - only ${pttVoiceChunkCountRef.current} voice chunks detected (minimum: ${MIN_VOICE_CHUNKS})`);
               }
               break;
           }

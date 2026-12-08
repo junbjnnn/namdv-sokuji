@@ -10,7 +10,7 @@ vi.mock('../../utils/environment', async (importOriginal) => ({
   isElectron: () => true,
 }));
 const history = vi.hoisted(() => ({
-  status: { available: true, dir: '/home/u/.config/sokuji/history' } as { available: boolean; reason?: 'newer' | 'error'; dir: string },
+  status: { available: true, dir: '/home/u/.config/namdvTrans/history' } as { available: boolean; reason?: 'newer' | 'error'; dir: string },
   usage: { dbBytes: 0, audioBytes: 0, records: 0, binned: 0 },
   usageCalls: 0,
 }));
@@ -31,7 +31,7 @@ const settle = () => act(async () => { for (let i = 0; i < 5; i++) await Promise
 const folderRow = () => screen.getByText('History folder', { selector: '.general-row__name' }).closest('.general-row') as HTMLElement;
 
 beforeEach(() => {
-  history.status = { available: true, dir: '/home/u/.config/sokuji/history' };
+  history.status = { available: true, dir: '/home/u/.config/namdvTrans/history' };
   history.usageCalls = 0;
   useLineUpStore.setState({ lineUp: { transcription: 'soniox', translation: 'soniox', speech: 'soniox', summarisation: 'openai' }, stored: true });
 });
@@ -76,16 +76,16 @@ describe('Settings › History and notes: folder and usage', () => {
     history.usage = { dbBytes: MB, audioBytes: 0, records: 1, binned: 0 };
     render(<HistoryCategory locked={false} />);
     await settle();
-    expect(within(folderRow()).getByText('/home/u/.config/sokuji/history')).toBeInTheDocument();
+    expect(within(folderRow()).getByText('/home/u/.config/namdvTrans/history')).toBeInTheDocument();
     fireEvent.click(within(folderRow()).getByRole('button', { name: 'Open folder' }));
     expect(invoke).toHaveBeenCalledTimes(1);
-    expect(invoke).toHaveBeenCalledWith('open-directory', '/home/u/.config/sokuji/history');
+    expect(invoke).toHaveBeenCalledWith('open-directory', '/home/u/.config/namdvTrans/history');
   });
 
   it('while History cannot be opened, shows no size and the Open folder button does nothing', async () => {
     const invoke = vi.fn(async () => undefined);
     (window as unknown as { electron: unknown }).electron = { invoke };
-    history.status = { available: false, reason: 'error', dir: '/home/u/.config/sokuji/history' };
+    history.status = { available: false, reason: 'error', dir: '/home/u/.config/namdvTrans/history' };
     render(<HistoryCategory locked={false} />);
     await settle();
     expect(within(folderRow()).getByText('History could not be opened.')).toBeInTheDocument();

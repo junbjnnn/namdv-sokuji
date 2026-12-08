@@ -389,9 +389,9 @@ describe("isOurClientRef", () => {
     });
 
     it("does not accept a prefix that merely STARTS with ours", () => {
-        // Compared as a whole segment, never with startsWith: "sokuji10" is a
+        // Compared as a whole segment, never with startsWith: "namdv-trans10" is a
         // different namespace, not ours.
-        expect(isOurClientRef("sokuji10:acct1:L1:spk_stt")).toBe(false);
+        expect(isOurClientRef("namdv-trans10:acct1:L1:spk_stt")).toBe(false);
     });
 
     it("rejects BYOK traffic, empty and null", () => {
@@ -468,7 +468,7 @@ describe("parseClientRefId", () => {
     it("rejects a foreign four-segment reference that merely LOOKS like ours", () => {
         expect(parseClientRefId("a:b:c:d")).toBeNull();
         expect(parseClientRefId("team-7:call-91:x:y")).toBeNull();
-        expect(parseClientRefId("sokuji10:acct1:L1:spk_stt")).toBeNull();
+        expect(parseClientRefId("namdv-trans10:acct1:L1:spk_stt")).toBeNull();
     });
 
     it("rejects the old un-namespaced shape", () => {
@@ -606,7 +606,7 @@ export function clientRefIdFor(accountId: string, leaseId: string, role: SonioxS
  * time. Losing those sessions' revenue is an accepted cost; losing the
  * accounts is not.
  *
- * Compares the first SEGMENT rather than using `startsWith`, so `sokuji10:…`
+ * Compares the first SEGMENT rather than using `startsWith`, so `namdv-trans10:…`
  * — a different namespace — is not mistaken for ours.
  */
 export function isOurClientRef(ref: string | null | undefined): boolean {
@@ -2069,7 +2069,7 @@ describe("runSweep — a log we own releases its lease even when it produces no 
                           model: "stt-rt-v5", end_time: "2026-07-25T11:10:00.000Z" }),
                 makeLog({ uuid: "u-none", client_reference_id: null,
                           model: "stt-rt-v5", end_time: "2026-07-25T11:11:00.000Z" }),
-                makeLog({ uuid: "u-v2", client_reference_id: "sokuji2:acct1:L1:spk_stt",
+                makeLog({ uuid: "u-v2", client_reference_id: "namdv-trans2:acct1:L1:spk_stt",
                           model: "stt-rt-v5", end_time: "2026-07-25T11:12:00.000Z" }),
             ] }],
         });

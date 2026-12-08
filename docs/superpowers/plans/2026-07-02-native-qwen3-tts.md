@@ -84,7 +84,7 @@ Run: `cd sidecar && .venv/bin/python ../.superpowers/qwen3-ref/spike_zero_past.p
 - [ ] **Step 1: Write the script**
 ```python
 #!/usr/bin/env python3
-"""Repack zukky/Qwen3-TTS-ONNX-DLL into two per-size Sokuji repos.
+"""Repack zukky/Qwen3-TTS-ONNX-DLL into two per-size namdv-trans repos.
 Downloads the needed subset, stages a flat layout, prints total bytes,
 and (only with --upload) pushes via huggingface_hub. Apache-2.0 attribution
 is written into the staged README."""
@@ -98,7 +98,7 @@ GRAPHS = ["talker_decode.onnx", "code_predictor.onnx", "code_predictor_embed.onn
 TOK = ["config.json", "vocab.json", "merges.txt", "tokenizer_config.json"]
 SIZES = {"0.6b": ("onnx_kv_06b", "Qwen3-TTS-12Hz-0.6B-Base", "jiangzhuo9357/qwen3-tts-0.6b-onnx"),
          "1.7b": ("onnx_kv",     "Qwen3-TTS-12Hz-1.7B-Base", "jiangzhuo9357/qwen3-tts-1.7b-onnx")}
-README = """---\nlicense: apache-2.0\n---\n# Qwen3-TTS {size} Base — ONNX (fp32) for Sokuji\n
+README = """---\nlicense: apache-2.0\n---\n# Qwen3-TTS {size} Base — ONNX (fp32) for namdv-trans\n
 Repacked from [zukky/Qwen3-TTS-ONNX-DLL](https://huggingface.co/zukky/Qwen3-TTS-ONNX-DLL)
 (itself exported from [QwenLM/Qwen3-TTS](https://github.com/QwenLM/Qwen3-TTS)). Apache-2.0.\n"""
 

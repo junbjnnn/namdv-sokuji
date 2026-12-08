@@ -23,13 +23,13 @@ describe('the word list', () => {
     expect(normaliseEntries([
       { written: '  Kizuna AI ', translation: ' キズナ ', heardAs: '' },
       { written: '', translation: 'nothing written' },
-      { written: 'Sokuji', heardAs: '  so kuji, soku G ' },
+      { written: 'namdv-trans', heardAs: '  so kuji, soku G ' },
       { written: 'Kizuna AI', translation: 'キズナ' },
       { written: 'a = b, c\nd' },
       'not an entry', null, { translation: 'x' },
     ])).toEqual([
       { written: 'Kizuna AI', translation: 'キズナ' },
-      { written: 'Sokuji', heardAs: 'so kuji, soku G' },
+      { written: 'namdv-trans', heardAs: 'so kuji, soku G' },
       { written: 'a = b, c\nd' },
     ]);
     expect(normaliseEntries('nonsense')).toEqual([]);
@@ -58,14 +58,14 @@ describe('the word list', () => {
 
   it('adds a word at the end, or into the entry already written that way', async () => {
     await useWordList.getState().setEntries([{ written: 'Soniox' }, { written: 'Kizuna AI', heardAs: 'kizuna eye' }]);
-    await addWord({ written: 'Sokuji', heardAs: 'so cookie' });
+    await addWord({ written: 'namdv-trans', heardAs: 'so cookie' });
     await addWord({ written: 'Kizuna AI', heardAs: 'kids una' });
     await addWord({ written: 'Kizuna AI', heardAs: 'kizuna eye' });
     await addWord({ written: 'Soniox', translation: 'ソニオックス' });
     expect(useWordList.getState().entries).toEqual([
       { written: 'Soniox', translation: 'ソニオックス' },
       { written: 'Kizuna AI', heardAs: 'kizuna eye, kids una' },
-      { written: 'Sokuji', heardAs: 'so cookie' },
+      { written: 'namdv-trans', heardAs: 'so cookie' },
     ]);
   });
 

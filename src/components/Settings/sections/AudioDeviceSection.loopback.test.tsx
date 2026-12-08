@@ -1,9 +1,9 @@
 /**
  * Manual selection of an OS loopback-style input ("Stereo Mix", a PulseAudio
  * sink monitor, VoiceMeeter) must warn: such an input re-captures what the
- * machine is playing, which during a session includes Sokuji's own TTS.
+ * machine is playing, which during a session includes namdv-trans's own TTS.
  *
- * Unlike Sokuji's own virtual devices the selection is NOT blocked — loopback
+ * Unlike namdv-trans's own virtual devices the selection is NOT blocked — loopback
  * routing can be a deliberate setup (VoiceMeeter users), so the device is
  * selected and the modal explains the echo risk.
  */

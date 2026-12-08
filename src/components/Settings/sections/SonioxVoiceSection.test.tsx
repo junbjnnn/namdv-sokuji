@@ -1642,7 +1642,7 @@ describe('SonioxVoiceSection', () => {
   it('does NOT reinterpret a BYOK preview\'s 402/409 as a balance/session problem — those describe the managed mint, not Soniox\'s own API', async () => {
     // A BYOK user's own Soniox project can answer 402 (out of Soniox credit)
     // or 409 directly. Telling them to "top up your balance" points at a
-    // Sokuji billing page that has nothing to do with it.
+    // namdv-trans billing page that has nothing to do with it.
     listMock.mockResolvedValue([cloned()]);
     synthesizeMock.mockRejectedValue(new SonioxVoicesError('insufficient_balance', 'soniox says no funds', 402));
     mount({ managed: false });

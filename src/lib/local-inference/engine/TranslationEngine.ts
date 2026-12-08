@@ -10,12 +10,16 @@ import { ModelManager } from '../ModelManager';
 import { isExtension } from '../../../utils/environment';
 import { WorkerSession } from './WorkerSession';
 import { RequestRegistry } from './RequestRegistry';
+import { runSerializedModelInit } from './modelInitLock';
+import type { LlmWorkerOptions } from '../../llm-translation/connection';
 
 export interface TranslationResult {
   sourceText: string;
   translatedText: string;
   inferenceTimeMs: number;
   systemPrompt?: string;
+  /** The user's LLM API did not translate this sentence in time, or failed: Bing did (`llm-api-translation.worker.ts`). */
+  fallback?: { to: 'bing'; reason: string };
 }
 
 type ErrorCallback = (error: string) => void;
@@ -31,6 +35,7 @@ export class TranslationEngine {
   /** Set by `dispose()`: an `init()` still awaiting its model files stops
    *  before it creates a worker (a load aborted mid-way). */
   private disposed = false;
+  private disposeListeners = new Set<() => void>();
 
   onError: ErrorCallback | null = null;
 
@@ -42,8 +47,9 @@ export class TranslationEngine {
    *
    * @param modelId - Optional specific model ID to use (from user selection).
    *                  When omitted, auto-selects via getTranslationModel() preference.
+   * @param llm     - The user's LLM API, for the `llm-api` worker; ignored by every other worker.
    */
-  async init(sourceLang: string, targetLang: string, modelId?: string): Promise<{ loadTimeMs: number; device: string }> {
+  async init(sourceLang: string, targetLang: string, modelId?: string, llm?: LlmWorkerOptions): Promise<{ loadTimeMs: number; device: string }> {
     const entry = modelId ? getManifestEntry(modelId) : getTranslationModel(sourceLang, targetLang);
     if (!entry) {
       const available = getManifestByType('translation').map(m =>
@@ -57,8 +63,9 @@ export class TranslationEngine {
     // Use hfModelId as the cache key for local models, entry.id for cloud models.
     const modelCacheKey = entry.hfModelId ?? entry.id;
 
-    // If already loaded with same model and same language pair, skip
-    if (this.session?.ready && this.currentModelId === modelCacheKey
+    // If already loaded with same model and same language pair, skip. Never for the user's LLM API: its URL, model
+    // or key may have changed, and loading it costs nothing.
+    if (entry.translationWorkerType !== 'llm-api' && this.session?.ready && this.currentModelId === modelCacheKey
       && this.sourceLang === sourceLang && this.targetLang === targetLang) {
       return { loadTimeMs: 0, device: entry.isCloudModel ? 'cloud' : (entry.requiredDevice || 'wasm') };
     }
@@ -73,92 +80,111 @@ export class TranslationEngine {
     this.sourceLang = sourceLang;
     this.targetLang = targetLang;
 
-    // Load model file blob URLs from IndexedDB (skipped for cloud models)
-    const manager = ModelManager.getInstance();
-    let dtype: string | Record<string, string> | undefined;
-    let fileUrls: Record<string, string> = {};
-    if (!entry.isCloudModel) {
-      if (!await manager.isModelReady(entry.id)) {
-        throw new Error(`Translation model "${entry.id}" is not downloaded. Download it first via Model Management.`);
+    const loadWorker = async (): Promise<{ loadTimeMs: number; device: string }> => {
+      // Load model file blob URLs from IndexedDB (skipped for cloud models)
+      const manager = ModelManager.getInstance();
+      let dtype: string | Record<string, string> | undefined;
+      let fileUrls: Record<string, string> = {};
+      if (!entry.isCloudModel) {
+        if (!await manager.isModelReady(entry.id)) {
+          throw new Error(`Translation model "${entry.id}" is not downloaded. Download it first via Model Management.`);
+        }
+        if (this.disposed) throw new Error('disposed');
+        ({ dtype } = await manager.getModelVariantInfo(entry.id));
+        if (this.disposed) throw new Error('disposed');
+        fileUrls = await manager.getModelBlobUrls(entry.id);
+        if (this.disposed) { manager.revokeBlobUrls(fileUrls); throw new Error('disposed'); }
       }
-      if (this.disposed) throw new Error('disposed');
-      ({ dtype } = await manager.getModelVariantInfo(entry.id));
-      if (this.disposed) throw new Error('disposed');
-      fileUrls = await manager.getModelBlobUrls(entry.id);
-      if (this.disposed) { manager.revokeBlobUrls(fileUrls); throw new Error('disposed'); }
-    }
 
-    const workerType = entry.translationWorkerType
-      || (entry.multilingual ? 'qwen' : 'opus-mt');
+      const workerType = entry.translationWorkerType
+        || (entry.multilingual ? 'qwen' : 'opus-mt');
 
-    // For Bing, wait until the extension background registers DNR header-rewriting
-    // rules before we create the worker — otherwise the worker's first
-    // GET https://www.bing.com/translator could race the rule installation and
-    // come back as a bot-challenged HTML page (no IG/IID markers), which would
-    // surface as BingTokenFetchError on the very first translation.
-    // No-op outside extensions.
-    if (workerType === 'bing') {
-      await setBingTranslatorDNR(true);
-      if (this.disposed) { setBingTranslatorDNR(false); throw new Error('disposed'); }
-      this.bingDnrActive = true;
-    }
-
-    const makeWorker = (): Worker => {
-      switch (workerType) {
-        case 'bing':
-          return new Worker(
-            new URL('../workers/bing-translation.worker.ts', import.meta.url),
-            { type: 'module' }
-          );
-        case 'qwen35':
-          return new Worker(
-            new URL('../workers/qwen35-translation.worker.ts', import.meta.url),
-            { type: 'module' }
-          );
-        case 'qwen':
-          return new Worker(
-            new URL('../workers/qwen-translation.worker.ts', import.meta.url),
-            { type: 'module' }
-          );
-        case 'translategemma':
-          return new Worker(
-            new URL('../workers/translategemma-translation.worker.ts', import.meta.url),
-            { type: 'module' }
-          );
-        case 'hy-mt':
-          return new Worker(
-            new URL('../workers/hy-mt-translation.worker.ts', import.meta.url),
-            { type: 'module' }
-          );
-        default: // opus-mt
-          return new Worker(
-            new URL('../workers/translation.worker.ts', import.meta.url),
-            { type: 'module' }
-          );
+      // For Bing, wait until the extension background registers DNR header-rewriting
+      // rules before we create the worker — otherwise the worker's first
+      // GET https://www.bing.com/translator could race the rule installation and
+      // come back as a bot-challenged HTML page (no IG/IID markers), which would
+      // surface as BingTokenFetchError on the very first translation.
+      // No-op outside extensions. The user's LLM API falls back to Bing (a slow or failed sentence), so it needs them too.
+      if (workerType === 'bing' || (workerType === 'llm-api' && llm?.fallback !== 'none')) {
+        await setBingTranslatorDNR(true);
+        if (this.disposed) { setBingTranslatorDNR(false); throw new Error('disposed'); }
+        this.bingDnrActive = true;
       }
+
+      const makeWorker = (): Worker => {
+        switch (workerType) {
+          case 'llm-api':
+            return new Worker(
+              new URL('../workers/llm-api-translation.worker.ts', import.meta.url),
+              { type: 'module' }
+            );
+          case 'bing':
+            return new Worker(
+              new URL('../workers/bing-translation.worker.ts', import.meta.url),
+              { type: 'module' }
+            );
+          case 'qwen35':
+            return new Worker(
+              new URL('../workers/qwen35-translation.worker.ts', import.meta.url),
+              { type: 'module' }
+            );
+          case 'qwen':
+            return new Worker(
+              new URL('../workers/qwen-translation.worker.ts', import.meta.url),
+              { type: 'module' }
+            );
+          case 'translategemma':
+            return new Worker(
+              new URL('../workers/translategemma-translation.worker.ts', import.meta.url),
+              { type: 'module' }
+            );
+          case 'hy-mt':
+            return new Worker(
+              new URL('../workers/hy-mt-translation.worker.ts', import.meta.url),
+              { type: 'module' }
+            );
+          default: // opus-mt
+            return new Worker(
+              new URL('../workers/translation.worker.ts', import.meta.url),
+              { type: 'module' }
+            );
+        }
+      };
+
+      const session = new WorkerSession({
+        makeWorker,
+        revokeBlobs: () => manager.revokeBlobUrls(fileUrls),
+        onFatalError: (message) => this.onError?.(message),
+        onMessage: (msg) => this.route(msg),
+      });
+      this.session = session;
+
+      // Send init message with blob URLs + language info + dtype from variant.
+      // hfModelId / fileUrls / dtype are empty/undefined for cloud models (e.g. bing); those workers only read sourceLang/targetLang.
+      const ready = await session.start({
+        type: 'init',
+        hfModelId: entry.hfModelId,
+        fileUrls,
+        sourceLang,
+        targetLang,
+        dtype,
+        ortWasmBaseUrl: new URL('./wasm/ort/', window.location.href).href,
+        ...(workerType === 'llm-api' ? { llm } : {}),
+      });
+      this.currentModelId = modelCacheKey;
+      return { loadTimeMs: ready.loadTimeMs, device: ready.device || 'wasm' };
     };
 
-    const session = new WorkerSession({
-      makeWorker,
-      revokeBlobs: () => manager.revokeBlobUrls(fileUrls),
-      onFatalError: (message) => this.onError?.(message),
-      onMessage: (msg) => this.route(msg),
+    if (entry.isCloudModel) {
+      return loadWorker();
+    }
+    return runSerializedModelInit(loadWorker, {
+      isCancelled: () => this.disposed,
+      onCancel: (fn) => {
+        this.disposeListeners.add(fn);
+        return () => { this.disposeListeners.delete(fn); };
+      },
     });
-    this.session = session;
-
-    // Send init message with blob URLs + language info + dtype from variant.
-    // hfModelId / fileUrls / dtype are empty/undefined for cloud models (e.g. bing); those workers only read sourceLang/targetLang.
-    const ready = await session.start({
-      type: 'init',
-      hfModelId: entry.hfModelId,
-      fileUrls,
-      sourceLang,
-      targetLang,
-      dtype,
-      ortWasmBaseUrl: new URL('./wasm/ort/', window.location.href).href,
-    });
-    this.currentModelId = modelCacheKey;
-    return { loadTimeMs: ready.loadTimeMs, device: ready.device || 'wasm' };
   }
 
   /**
@@ -173,6 +199,7 @@ export class TranslationEngine {
           translatedText: msg.translatedText,
           inferenceTimeMs: msg.inferenceTimeMs,
           systemPrompt: msg.systemPrompt,
+          ...(msg.fallback ? { fallback: msg.fallback } : {}),
         });
         break;
 
@@ -197,7 +224,12 @@ export class TranslationEngine {
    * @param systemPrompt      Resolved system prompt. Ignored by non-LLM workers (opus-mt, translategemma).
    * @param wrapTranscript    If true, wrap user message in <transcript> tags. Ignored by non-LLM workers.
    */
-  async translate(text: string, systemPrompt: string, wrapTranscript: boolean): Promise<TranslationResult> {
+  async translate(
+    text: string,
+    systemPrompt: string,
+    wrapTranscript: boolean,
+    direction?: { source: string; target: string },
+  ): Promise<TranslationResult> {
     if (!this.session?.ready) {
       throw new Error('TranslationEngine not initialized. Call init() first.');
     }
@@ -208,8 +240,8 @@ export class TranslationEngine {
       type: 'translate',
       id,
       text,
-      sourceLang: this.sourceLang,
-      targetLang: this.targetLang,
+      sourceLang: direction?.source ?? this.sourceLang,
+      targetLang: direction?.target ?? this.targetLang,
       systemPrompt,
       wrapTranscript,
     });
@@ -248,6 +280,8 @@ export class TranslationEngine {
 
   dispose(): void {
     this.disposed = true;
+    for (const fn of this.disposeListeners) fn();
+    this.disposeListeners.clear();
     this.session?.dispose();
     this.session = null;
     if (this.bingDnrActive) {

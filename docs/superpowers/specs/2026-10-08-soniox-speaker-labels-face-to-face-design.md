@@ -82,7 +82,7 @@ The shared two_way config is unchanged (it already sends both). Managed Soniox f
 on the same adapter.
 
 **Elsewhere.** sokuji-backend's cost calculator says "Leave this off unless you turned the shared
-session off in Sokuji" (`dashboard.wallet.pricing.calcSplitHint`), and its checkbox defaults to
+session off in namdv-trans" (`dashboard.wallet.pricing.calcSplitHint`), and its checkbox defaults to
 shared. Both move to the new default in slice 3's backend PR.
 
 **Tests.** `settings.test.ts` (the default, a wrong-typed value's fallback), `lease.test.ts` (shared
@@ -147,7 +147,7 @@ agree:
 | Subtitle window, expanded | the same list: nothing more |
 | Subtitle window, compact (`lib/subtitle/bands.ts`, `SubtitleBands.tsx`, `SubtitleStream.scss`) | a run carries its person; where a labelled leg's person changes between runs, a numbered dot is drawn before the run, the same number in the source band and the translation band; it scales with the font size. Board 6 |
 | LAN viewer (`lib/share/types.ts` `ViewerRow`, `viewerEntry.ts`, `viewer/text.ts`, `viewer/CaptionList.tsx`) | the publisher sends the display number when the leg is labelled; the viewer renders "Speaker N" from its own strings. Board 5 |
-| JSON export (`lib/export/transcript.ts`) | a group of a labelled leg carries `person: N`; additive, so the format stays `sokuji-conversation/2` |
+| JSON export (`lib/export/transcript.ts`) | a group of a labelled leg carries `person: N`; additive, so the format stays `namdv-trans-conversation/2` |
 | TXT export and auto-save | a group's header reads `[10:02:11] Speaker 2` instead of `Other` when its leg is labelled |
 
 Words: one key, "Speaker {{n}}", in the 30 catalogs, reused by the export; its `viewer.*` twin, then

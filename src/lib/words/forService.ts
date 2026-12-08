@@ -42,6 +42,10 @@ export const WORD_LIMITS: Record<string, { columns: readonly Column[]; byModel?:
   // every sentence; each token there costs time on every one.
   // Read by its large-language-model translators only.
   local_inference: { columns: ['terms', 'translations', 'background'], byModel: ['terms', 'translations', 'background'], entries: 30, backgroundChars: 300 },
+  // The user's own LLM API (the line-up's `llm_api`): the same prompt as this device's translators, read by a large
+  // hosted model, so it takes far more — still bounded, since the list rides in every sentence's request.
+  // Each sentence's prompt carries only the entries it mentions, by written form, a known mishearing or translation.
+  llm_api: { columns: ['terms', 'translations', 'heardAs', 'background'], entries: 500, backgroundChars: 4000 },
 };
 
 /**
@@ -58,7 +62,7 @@ export function modelTakesWords(service: string, model: string | null | undefine
   return !only || (!!model && only.includes(model));
 }
 
-/** The service a provider in the line-up sends the word list to: Kizuna AI's twins use their base's. */
+/** The service a provider in the line-up sends the word list to: Cloud AI's twins use their base's. */
 export function wordServiceOf(providerId: string | null | undefined): string | null {
   if (!providerId) return null;
   const twin: Record<string, string> = { kizunaai_soniox: 'soniox', kizunaai_qwen: 'qwen_livetranslate' };
@@ -137,4 +141,36 @@ export function wordsFor(service: string, entries: readonly WordEntry[], backgro
     }
   }
   return { ...words, leftOut: relevant.length - kept.length };
+}
+
+/**
+ * Formats the active meeting's context and glossary entries into a concise prompt block
+ * for LLM-based interpreters (Gemini Live, OpenAI Realtime, OpenAI Live).
+ * Returns an empty string when neither context nor glossary entries are provided.
+ */
+export function formatGlossaryPrompt(words?: { entries?: readonly WordEntry[]; background?: string }): string {
+  if (!words) return '';
+  const background = (words.background ?? '').trim();
+  const entries = (words.entries ?? []).filter((e) => e.written.trim().length > 0);
+  if (!background && entries.length === 0) return '';
+
+  const sections: string[] = [];
+  if (background) {
+    sections.push(`# MEETING CONTEXT\n${background}`);
+  }
+  if (entries.length > 0) {
+    const lines = entries.map((e) => {
+      const parts = [e.written.trim()];
+      if (e.translation?.trim()) parts.push(`→ ${e.translation.trim()}`);
+      if (e.heardAs?.trim()) parts.push(`(often misheard as: ${e.heardAs.trim()})`);
+      return `- ${parts.join(' ')}`;
+    });
+    sections.push(
+      `# GLOSSARY & SPEECH RECOGNITION CORRECTIONS\n` +
+      `Use the following domain terms, preferred translations, and phonetic corrections. ` +
+      `If the speaker or transcript uses a misheard variant, interpret it as the intended term:\n` +
+      lines.join('\n'),
+    );
+  }
+  return sections.join('\n\n');
 }

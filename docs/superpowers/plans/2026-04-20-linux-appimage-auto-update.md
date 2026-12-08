@@ -101,8 +101,8 @@ git commit -m "chore(build): add afterPack Fuses script for electron-builder"
 Add this top-level field to `package.json` (place near `"main"` or at the end of the object):
 ```jsonc
 "build": {
-  "appId": "com.kizunaai.sokuji",
-  "productName": "Sokuji",
+  "appId": "com.kizunaai.namdv-trans",
+  "productName": "namdv-trans",
   "asar": true,
   "directories": {
     "output": "out/make-linux"
@@ -181,7 +181,7 @@ makers: [
   },
   {
     name: '@electron-forge/maker-dmg',
-    config: { name: 'Sokuji', overwrite: true }
+    config: { name: 'namdv-trans', overwrite: true }
   }
 ],
 ```
@@ -219,8 +219,8 @@ Expected: `build/` dir populated with `index.html`, JS bundles, and `build/wasm/
 
 Run: `npx electron-builder --linux AppImage deb --x64`
 Expected: `out/make-linux/` contains:
-- `Sokuji-<version>-x86_64.AppImage` (electron-builder uses `x86_64` for x64 Linux AppImage filenames)
-- `sokuji_<version>_amd64.deb`
+- `namdv-trans-<version>-x86_64.AppImage` (electron-builder uses `x86_64` for x64 Linux AppImage filenames)
+- `namdv_trans_<version>_amd64.deb`
 - `latest-linux.yml`
 
 Build log should include `[electron-builder-fuses] Applied Fuses to ...`.
@@ -232,23 +232,23 @@ Expected content looks like:
 ```yaml
 version: <current-version>
 files:
-  - url: Sokuji-<version>-x86_64.AppImage
+  - url: namdv-trans-<version>-x86_64.AppImage
     sha512: <base64-hash>
     size: <bytes>
-path: Sokuji-<version>-x86_64.AppImage
+path: namdv-trans-<version>-x86_64.AppImage
 sha512: <base64-hash>
 releaseDate: '<iso-timestamp>'
 ```
 
 - [ ] **Step 4: Smoke-test the AppImage**
 
-Run: `chmod +x out/make-linux/Sokuji-*-x86_64.AppImage && out/make-linux/Sokuji-*-x86_64.AppImage`
+Run: `chmod +x out/make-linux/namdv-trans-*-x86_64.AppImage && out/make-linux/namdv-trans-*-x86_64.AppImage`
 Expected: app window opens. In the main-process console, look for `Initializing Better Auth adapter` and `electron-audio-loopback initialized for linux`. No crashes within first 5 seconds.
 
 - [ ] **Step 5: Smoke-test the deb (only if on a Debian-based dev host)**
 
-Run: `sudo dpkg -i out/make-linux/sokuji_*_amd64.deb && sokuji`
-Expected: installs without errors; `sokuji` binary launches the app. (Skip if dev host isn't Debian-based; CI will cover this.)
+Run: `sudo dpkg -i out/make-linux/namdv_trans_*_amd64.deb && namdv-trans`
+Expected: installs without errors; `namdv-trans` binary launches the app. (Skip if dev host isn't Debian-based; CI will cover this.)
 
 - [ ] **Step 6: Commit (no changes expected)**
 
@@ -268,24 +268,24 @@ Spec pre-requisite verification. The electron-audio-loopback migration is alread
 
 With the AppImage from Task 5 step 4 still running, check its stdout for any log line emitted from `electron/main.js` startup. Add one if none exists — temporarily insert at the top of `app.whenReady()` in `electron/main.js`:
 ```js
-console.log('[Sokuji] [Main] process.env.APPIMAGE =', process.env.APPIMAGE || '<unset>');
+console.log('[namdv-trans] [Main] process.env.APPIMAGE =', process.env.APPIMAGE || '<unset>');
 ```
 
 Re-build (`npx electron-builder --linux AppImage --x64`) and launch again.
 
-Expected stdout: `[Sokuji] [Main] process.env.APPIMAGE = /tmp/.mount_Sokuji...` (a real path, not `<unset>`).
+Expected stdout: `[namdv-trans] [Main] process.env.APPIMAGE = /tmp/.mount_namdv-trans...` (a real path, not `<unset>`).
 
 - [ ] **Step 2: Verify `pactl` is reachable from inside AppImage**
 
-In the same AppImage session, check the main-process logs for `[Sokuji] [PulseAudio] Checking sinks: pactl list sinks short`. Confirm the subsequent `Orphaned device check completed` line appears without any `ENOENT` / `command not found` errors.
+In the same AppImage session, check the main-process logs for `[namdv-trans] [PulseAudio] Checking sinks: pactl list sinks short`. Confirm the subsequent `Orphaned device check completed` line appears without any `ENOENT` / `command not found` errors.
 
 - [ ] **Step 3: Verify virtual TTS devices are created**
 
 Check logs for:
-- `[Sokuji] [PulseAudio] virtual sink created (ID: <n>)`
-- `[Sokuji] [PulseAudio] virtual mic created (ID: <n>)`
-- `[Sokuji] [PulseAudio] Connected: sokuji_virtual_output:monitor_FL -> input.sokuji_virtual_mic:input_FL`
-- `[Sokuji] [PulseAudio] Virtual audio devices created successfully`
+- `[namdv-trans] [PulseAudio] virtual sink created (ID: <n>)`
+- `[namdv-trans] [PulseAudio] virtual mic created (ID: <n>)`
+- `[namdv-trans] [PulseAudio] Connected: sokuji_virtual_output:monitor_FL -> input.sokuji_virtual_mic:input_FL`
+- `[namdv-trans] [PulseAudio] Virtual audio devices created successfully`
 
 From a separate host terminal, also confirm: `pactl list sinks short | grep sokuji_virtual_output` returns a line.
 
@@ -297,7 +297,7 @@ Expected: full pipeline works identically to the `.deb` install.
 
 - [ ] **Step 5: Revert the temporary debug log**
 
-Remove the `console.log('[Sokuji] [Main] process.env.APPIMAGE ...')` line added in Step 1. (We will re-add it as a real field in Task 8, not as a console.log.)
+Remove the `console.log('[namdv-trans] [Main] process.env.APPIMAGE ...')` line added in Step 1. (We will re-add it as a real field in Task 8, not as a console.log.)
 
 - [ ] **Step 6: Commit if any fixes were required**
 
@@ -462,7 +462,7 @@ this.isAppImage = process.platform === 'linux' && !!process.env.APPIMAGE;
 Also log it once for easier debugging:
 ```js
 if (process.platform === 'linux') {
-  console.log(`[Sokuji] [UpdateManager] Linux runtime: isAppImage=${this.isAppImage}, APPIMAGE=${process.env.APPIMAGE || '<unset>'}`);
+  console.log(`[namdv-trans] [UpdateManager] Linux runtime: isAppImage=${this.isAppImage}, APPIMAGE=${process.env.APPIMAGE || '<unset>'}`);
 }
 ```
 
@@ -487,8 +487,8 @@ if (process.platform === 'linux') {
   const base = `https://github.com/kizuna-ai-lab/sokuji/releases/download/v${version}`;
 
   payload.supportsAutoUpdate = this.isAppImage;
-  payload.appImageUrl = `${base}/Sokuji-${version}-${appImageArch}.AppImage`;
-  payload.debUrl = `${base}/sokuji_${version}_${debArch}.deb`;
+  payload.appImageUrl = `${base}/namdv-trans-${version}-${appImageArch}.AppImage`;
+  payload.debUrl = `${base}/namdv_trans_${version}_${debArch}.deb`;
   payload.releasePageUrl = `https://github.com/kizuna-ai-lab/sokuji/releases/tag/v${version}`;
   // Legacy field kept for Windows / backward compat callers of updateStore:
   if (!this.isAppImage) {
@@ -1055,7 +1055,7 @@ path: |
   out/make-linux/*.AppImage
   out/make-linux/*.deb
   out/make-linux/latest-linux.yml
-  extension/sokuji-extension-*.zip
+  extension/namdv-trans-extension-*.zip
   CHANGELOG.md
 ```
 
@@ -1089,7 +1089,7 @@ Find the `- name: Collect release assets` step. In its `run:` block, locate thes
 ```bash
 find linux-x64-artifacts -name "*.deb" -exec cp {} release-assets/ \;
 find linux-x64-artifacts -name "*.zip" -exec cp {} release-assets/ \;
-find linux-x64-artifacts -name "sokuji-extension-*.zip" -exec cp {} release-assets/ \;
+find linux-x64-artifacts -name "namdv-trans-extension-*.zip" -exec cp {} release-assets/ \;
 find linux-arm64-artifacts -name "*.deb" -exec cp {} release-assets/ \;
 find linux-arm64-artifacts -name "*.zip" -exec cp {} release-assets/ \;
 ```
@@ -1099,7 +1099,7 @@ Replace them with:
 find linux-x64-artifacts -name "*.deb" -exec cp {} release-assets/ \;
 find linux-x64-artifacts -name "*.AppImage" -exec cp {} release-assets/ \;
 find linux-x64-artifacts -name "latest-linux.yml" -exec cp {} release-assets/ \;
-find linux-x64-artifacts -name "sokuji-extension-*.zip" -exec cp {} release-assets/ \;
+find linux-x64-artifacts -name "namdv-trans-extension-*.zip" -exec cp {} release-assets/ \;
 find linux-arm64-artifacts -name "*.deb" -exec cp {} release-assets/ \;
 find linux-arm64-artifacts -name "*.AppImage" -exec cp {} release-assets/ \;
 find linux-arm64-artifacts -name "latest-linux-arm64.yml" -exec cp {} release-assets/ \;
@@ -1132,13 +1132,13 @@ git tag -a v0.20.0-rc1 -m "Release v0.20.0-rc1 (AppImage auto-update test)"
 git push origin v0.20.0-rc1
 ```
 
-Expected: CI builds kick off; after build + sign-windows + release jobs succeed, a draft release is created with `Sokuji-0.20.0-rc1-x86_64.AppImage`, `Sokuji-0.20.0-rc1-arm64.AppImage`, two `.deb` files, `latest-linux.yml`, `latest-linux-arm64.yml`, and the existing Windows `.exe` + `latest.yml` + macOS `.pkg` assets.
+Expected: CI builds kick off; after build + sign-windows + release jobs succeed, a draft release is created with `namdv-trans-0.20.0-rc1-x86_64.AppImage`, `namdv-trans-0.20.0-rc1-arm64.AppImage`, two `.deb` files, `latest-linux.yml`, `latest-linux-arm64.yml`, and the existing Windows `.exe` + `latest.yml` + macOS `.pkg` assets.
 
 - [ ] **Step 2: Publish the draft release (required for electron-updater to see it)**
 
 On GitHub, find the draft release, edit it, un-check "Set as a pre-release" if needed, and click "Publish release". electron-updater only reads from published (non-draft) releases.
 
-- [ ] **Step 3: Install `Sokuji-0.20.0-rc1-x86_64.AppImage` on a Linux host, verify it runs**
+- [ ] **Step 3: Install `namdv-trans-0.20.0-rc1-x86_64.AppImage` on a Linux host, verify it runs**
 
 Download the AppImage from the release, `chmod +x`, run. Confirm basic function (audio, translation).
 
@@ -1166,7 +1166,7 @@ With rc1 still running, click "Check for Updates" in the app (or wait for startu
 
 - [ ] **Step 6: Confirm the old AppImage binary was replaced in place**
 
-Check that the AppImage file you originally downloaded now has the rc2 version string inside it (e.g., `strings Sokuji-0.20.0-rc1-x86_64.AppImage | grep -o '0\.20\.0-rc[12]'` should show `0.20.0-rc2`). This confirms AppImageUpdater did in-place replacement.
+Check that the AppImage file you originally downloaded now has the rc2 version string inside it (e.g., `strings namdv-trans-0.20.0-rc1-x86_64.AppImage | grep -o '0\.20\.0-rc[12]'` should show `0.20.0-rc2`). This confirms AppImageUpdater did in-place replacement.
 
 - [ ] **Step 7: Commit the rc2 version bump if it's still dangling**
 
@@ -1178,12 +1178,12 @@ Check that the AppImage file you originally downloaded now has the rc2 version s
 
 **Files:** no code changes (validation only).
 
-- [ ] **Step 1: Install `sokuji_0.20.0-rc1_amd64.deb`**
+- [ ] **Step 1: Install `namdv_trans_0.20.0-rc1_amd64.deb`**
 
 Run:
 ```bash
-sudo dpkg -i sokuji_0.20.0-rc1_amd64.deb
-sokuji
+sudo dpkg -i namdv_trans_0.20.0-rc1_amd64.deb
+namdv-trans
 ```
 
 Expected: app starts, main log shows `[UpdateManager] Linux runtime: isAppImage=false, APPIMAGE=<unset>` once rc2 is the latest published release.

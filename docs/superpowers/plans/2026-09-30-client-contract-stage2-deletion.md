@@ -3411,7 +3411,7 @@ diff --git a/src/stores/settingsStore.ts b/src/stores/settingsStore.ts
 -                  // field, so there is nothing to auto-select.
 -                  break;
                }
-               console.info(`[Sokuji] Model "${currentModel || '(empty)'}" not available, auto-selected "${latestModel}"`);
+               console.info(`[namdv-trans] Model "${currentModel || '(empty)'}" not available, auto-selected "${latestModel}"`);
              }
 @@ -1537,7 +1524,6 @@
  export const useOpenAICompatibleSettings = () => useSettingsStore((state) => state.openaiCompatible);
@@ -4589,7 +4589,7 @@ Doubao AST 2.0 runs on its own definition since the Stage 2 Volcengine AST2 plan
   ```
 
   ```
-  command grep -cE 'wss://sokuji|cometapi|yunai' extension/manifest.json
+  command grep -cE 'wss://namdv-trans|cometapi|yunai' extension/manifest.json
   ```
 
   Expected: `0`.
@@ -5130,7 +5130,7 @@ diff --git a/src/lib/diagnostics/redact.ts b/src/lib/diagnostics/redact.ts
 -  // VolcengineAST2Client (relay auth).
 +  // `sokuji-auth.${this.apiKey}` WebSocket subprotocol — OpenAITranslateGAClient.ts:707
 +  // (relay auth).
-   [/(\bsokuji-auth\.)[A-Za-z0-9._~+/=-]+/g, `$1${REDACTED}`],
+   [/(\bnamdv-trans-auth\.)[A-Za-z0-9._~+/=-]+/g, `$1${REDACTED}`],
    // `openai-insecure-api-key.${apiKey}` WebSocket subprotocol — OpenAI
    // Translate's own key (`openai_translate/wire.ts` `translateProtocols`,
 `````
@@ -7649,8 +7649,8 @@ diff --git a/src/providers/soniox/sttStream.ts b/src/providers/soniox/sttStream.
   * Soniox real-time STT+translation WebSocket wire component.
   *
   * Protocol-only: this class knows the Soniox STT wire protocol and nothing
-- * about IClient or Sokuji conversation semantics (that is SonioxClient's job).
-+ * about IClient or Sokuji conversation semantics (that is `adapter.ts`'s job).
+- * about IClient or namdv-trans conversation semantics (that is SonioxClient's job).
++ * about IClient or namdv-trans conversation semantics (that is `adapter.ts`'s job).
   *
   * Live-verified protocol facts (2026-07-18):
   * - The first frame after open MUST be a JSON config message.
@@ -8774,7 +8774,7 @@ their WebRTC transport was abandoned and OpenAI Compatible retired.
 Delete the WebSocket and WebRTC clients, the session builder, the
 ephemeral-token service, the descriptors, slices and migrations, the
 Compatible enum id, the openai-realtime-api fork, and evals/ with its
-scripts and its own dependencies. The sokuji-auth redaction rule stays
+scripts and its own dependencies. The namdv-trans-auth redaction rule stays
 as a net.
 
 Co-Authored-By: <implementing model> <noreply@anthropic.com>
@@ -9071,7 +9071,7 @@ diff --git a/src/lib/diagnostics/redact.ts b/src/lib/diagnostics/redact.ts
 +  // No client sends it since they went (Stage 2 deletion, ruling 2); kept as
 +  // a net, since it carried a Better Auth session token and the rule costs
 +  // nothing (Stage 2 deletion, choice 6).
-   [/(\bsokuji-auth\.)[A-Za-z0-9._~+/=-]+/g, `$1${REDACTED}`],
+   [/(\bnamdv-trans-auth\.)[A-Za-z0-9._~+/=-]+/g, `$1${REDACTED}`],
    // `openai-insecure-api-key.${apiKey}` WebSocket subprotocol — OpenAI
    // Translate's own key (`openai_translate/wire.ts` `translateProtocols`,
 `````
@@ -14175,8 +14175,8 @@ diff --git a/CLAUDE.md b/CLAUDE.md
  
  ## Project Overview
  
--Sokuji is a real-time AI-powered translation application available as both an Electron desktop app and a browser extension. It provides live speech translation using OpenAI, Google Gemini, Palabra.ai, and Kizuna AI APIs with modern audio processing capabilities. It also supports OpenAI-compatible API endpoints for flexibility.
-+Sokuji is a real-time AI-powered translation application available as both an Electron desktop app and a browser extension. It provides live speech translation through Kizuna AI (managed Soniox), free on-device inference, Google Gemini, Doubao AST 2.0, OpenAI Realtime, OpenAI Translate, OpenAI Live, Soniox and Palabra AI, with modern audio processing capabilities. Local Native, the Electron sidecar, still runs on the old provider path until kizuna-ai-lab/sokuji#578.
+-namdv-trans is a real-time AI-powered translation application available as both an Electron desktop app and a browser extension. It provides live speech translation using OpenAI, Google Gemini, Palabra.ai, and Kizuna AI APIs with modern audio processing capabilities. It also supports OpenAI-compatible API endpoints for flexibility.
++namdv-trans is a real-time AI-powered translation application available as both an Electron desktop app and a browser extension. It provides live speech translation through Kizuna AI (managed Soniox), free on-device inference, Google Gemini, Doubao AST 2.0, OpenAI Realtime, OpenAI Translate, OpenAI Live, Soniox and Palabra AI, with modern audio processing capabilities. Local Native, the Electron sidecar, still runs on the old provider path until kizuna-ai-lab/sokuji#578.
  
  ## Development Commands
  

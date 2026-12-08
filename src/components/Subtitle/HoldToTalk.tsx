@@ -23,7 +23,7 @@ export interface UseHoldToTalkArgs {
  * holds it too (plan 1e-4 ruling 9). A held button that goes away, or loses
  * focus, releases. After every release the button gives up focus: the
  * overlay sits inside a meeting page, and a focused button would take the
- * page's own Space — Google Meet's push-to-unmute — as a hold of Sokuji's.
+ * page's own Space — Google Meet's push-to-unmute — as a hold of namdv-trans's.
  *
  * Pulled out of the `HoldToTalk` component (plan follow-up D) so the
  * overlay's bar can render its own button over the same behaviour, with

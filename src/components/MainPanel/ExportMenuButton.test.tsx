@@ -59,8 +59,8 @@ describe('ExportMenuButton', () => {
     fireEvent.click(action('Download as .txt'));
     open();
     fireEvent.click(action('Download as .json'));
-    expect(downloadFile.mock.calls[0]).toEqual(['FILE-TEXT', expect.stringMatching(/^sokuji-conversation-\d{8}-\d{6}\.txt$/), 'text/plain;charset=utf-8']);
-    expect(downloadFile.mock.calls[1]).toEqual(['{"groups":[]}', expect.stringMatching(/^sokuji-conversation-\d{8}-\d{6}\.json$/), 'application/json']);
+    expect(downloadFile.mock.calls[0]).toEqual(['FILE-TEXT', expect.stringMatching(/^namdv-trans-conversation-\d{8}-\d{6}\.txt$/), 'text/plain;charset=utf-8']);
+    expect(downloadFile.mock.calls[1]).toEqual(['{"groups":[]}', expect.stringMatching(/^namdv-trans-conversation-\d{8}-\d{6}\.json$/), 'application/json']);
   });
 
   it('passes a cleared checkbox on as a narrower scope', () => {

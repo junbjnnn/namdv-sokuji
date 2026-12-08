@@ -320,7 +320,7 @@ describe('ChildWindowPopover', () => {
     renderPopover(false);
 
     expect(openSpy).toHaveBeenCalledTimes(1);
-    expect(String(openSpy.mock.calls[0][1])).toMatch(/^sokuji-popover:/);
+    expect(String(openSpy.mock.calls[0][1])).toMatch(/^namdv-trans-popover:/);
     const features = String(openSpy.mock.calls[0][2]);
     for (const f of ['frame=false', 'transparent=true', 'alwaysOnTop=true', 'skipTaskbar=true']) {
       expect(features).toContain(f);

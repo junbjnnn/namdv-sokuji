@@ -68,8 +68,8 @@ This change fixes that as a side effect: once CI produces `latest-linux.yml` and
 ```jsonc
 {
   "build": {
-    "appId": "com.kizunaai.sokuji",
-    "productName": "Sokuji",
+    "appId": "com.kizunaai.namdv-trans",
+    "productName": "namdv-trans",
     "asar": true,
     "directories": {
       "output": "out/make-linux"
@@ -108,7 +108,7 @@ This change fixes that as a side effect: once CI produces `latest-linux.yml` and
     "publish": {
       "provider": "github",
       "owner": "kizuna-ai-lab",
-      "repo": "sokuji"
+      "repo": "namdv-trans"
     },
     "afterPack": "./scripts/electron-builder-fuses.js"
   }
@@ -119,8 +119,8 @@ Notes:
 - `files` is the glob equivalent of Forge's function-based `ignore`. Exclude `build/wasm/**` then re-include runtime dirs explicitly (same semantics as current whitelist).
 - `extraResources` preserves `assets/` and `resources/` in the app resource dir.
 - Artifact names:
-  - **AppImage**: `Sokuji-${version}-${arch}.AppImage` where `${arch}` resolves to `x86_64` (for x64 builds) / `arm64` — electron-builder uses `x86_64` in Linux AppImage filenames, not the config's `x64`. `package.json` `linux.target.arch` still lists `x64` (the config name); the substitution in `artifactName` is what flips to `x86_64`.
-  - **deb**: `sokuji_${version}_${arch}.deb` where `${arch}` is auto-mapped by electron-builder's deb target to Debian conventions (config `x64` → filename `amd64`, `arm64` → `arm64`). UpdateManager must use the Debian-mapped value when constructing `debUrl`.
+  - **AppImage**: `namdv-trans-${version}-${arch}.AppImage` where `${arch}` resolves to `x86_64` (for x64 builds) / `arm64` — electron-builder uses `x86_64` in Linux AppImage filenames, not the config's `x64`. `package.json` `linux.target.arch` still lists `x64` (the config name); the substitution in `artifactName` is what flips to `x86_64`.
+  - **deb**: `namdv_trans_${version}_${arch}.deb` where `${arch}` is auto-mapped by electron-builder's deb target to Debian conventions (config `x64` → filename `amd64`, `arm64` → `arm64`). UpdateManager must use the Debian-mapped value when constructing `debUrl`.
 - `publish` is configured with the GitHub provider **for manifest generation only** — without a publisher configured, electron-builder does not emit `latest-linux*.yml`, which `electron-updater` needs to detect updates. The CI invokes `npx electron-builder --publish never` so no actual upload happens; the existing `release` job continues to upload artifacts via `softprops/action-gh-release`.
 
 ### 2. Fuses parity (`scripts/electron-builder-fuses.js`)
@@ -167,8 +167,8 @@ if (process.platform === 'linux') {
   const base = `https://github.com/kizuna-ai-lab/sokuji/releases/download/v${version}`;
 
   payload.supportsAutoUpdate = isAppImage;
-  payload.appImageUrl = `${base}/Sokuji-${version}-${appImageArch}.AppImage`;
-  payload.debUrl = `${base}/sokuji_${version}_${debArch}.deb`;
+  payload.appImageUrl = `${base}/namdv-trans-${version}-${appImageArch}.AppImage`;
+  payload.debUrl = `${base}/namdv_trans_${version}_${debArch}.deb`;
   payload.releasePageUrl = `https://github.com/kizuna-ai-lab/sokuji/releases/tag/v${version}`;
 }
 ```
@@ -283,7 +283,7 @@ The existing `npx electron-forge make` step stays exclusive to Windows (`runner.
       out/make-linux/*.AppImage
       out/make-linux/*.deb
       out/make-linux/latest-linux.yml
-      extension/sokuji-extension-*.zip
+      extension/namdv-trans-extension-*.zip
       CHANGELOG.md
 
 - name: Upload Linux ARM64 artifacts
@@ -344,7 +344,7 @@ AppImage runs unsandboxed with the host's `$PATH` and sockets accessible, so the
 
 ## Edge Cases
 
-- **FUSE missing**: AppImage needs FUSE 2 to mount itself. Every major desktop distro ships it; minimal/container environments may not. Error message from AppImage is self-explanatory. Document in release notes: `./Sokuji.AppImage --appimage-extract-and-run` as fallback. No code change.
+- **FUSE missing**: AppImage needs FUSE 2 to mount itself. Every major desktop distro ships it; minimal/container environments may not. Error message from AppImage is self-explanatory. Document in release notes: `./namdv-trans.AppImage --appimage-extract-and-run` as fallback. No code change.
 - **Executable bit after update**: `electron-updater`'s `AppImageUpdater` sets `chmod +x` on the replacement binary automatically.
 - **`--no-sandbox`**: some exotic distros require this flag for Chromium sandbox compatibility. Our app currently doesn't set it in Forge builds; if AppImage users hit sandbox errors in QA, add `--no-sandbox` to the AppRun command (electron-builder config: `linux.executableArgs`). Not pre-emptively added.
 - **Filename collisions**: With the pinned `artifactName` patterns, AppImage uses `x86_64`/`arm64` (electron-builder's Linux AppImage arch naming) and `.deb` uses `amd64`/`arm64` (auto-mapped by electron-builder's deb target from the config `x64` arch). Extensions differ anyway; no ambiguity in the release assets.

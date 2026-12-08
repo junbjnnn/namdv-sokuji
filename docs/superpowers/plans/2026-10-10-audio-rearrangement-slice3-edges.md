@@ -678,7 +678,7 @@ Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>"
 
 ### Task 6: The capture's widening silences 我听到的翻译, live
 
-Slice 1's final review (Important 2): on Electron, `participantSpeechHeard` answers true for an application source (`app:…`) because its tap does not capture Sokuji's own playback. But the system-audio source widens to whole-system capture mid-run — `APP_MONITOR_MISSING` when the tap's monitor never appears at connect, `APP_CAPTURE_LOST` when the helper dies — and from then on the other's translation played on the real device IS recaptured and translated again as Other, the loop the recapture rule exists to prevent, while `heard` still reads true from the stored source id. The run's shape stays frozen (the leg still runs); the routing, the replay slot and the surfaces follow a store flag the source raises.
+Slice 1's final review (Important 2): on Electron, `participantSpeechHeard` answers true for an application source (`app:…`) because its tap does not capture namdv-trans's own playback. But the system-audio source widens to whole-system capture mid-run — `APP_MONITOR_MISSING` when the tap's monitor never appears at connect, `APP_CAPTURE_LOST` when the helper dies — and from then on the other's translation played on the real device IS recaptured and translated again as Other, the loop the recapture rule exists to prevent, while `heard` still reads true from the stored source id. The run's shape stays frozen (the leg still runs); the routing, the replay slot and the surfaces follow a store flag the source raises.
 
 **Files:**
 - Modify: `src/lib/audio/capture/systemAudio.ts`, `src/lib/audio/appCapture.ts`, `src/stores/audioStore.ts`, `src/lib/session/appShape.ts`, `src/components/Settings/sections/SpeechOutputSection.tsx` (slice 2), `src/components/MainPanel/ModeDevicePopover.tsx` (Task 1), `src/components/MainPanel/useFaceToFace.ts`, `CLAUDE.md`
@@ -694,7 +694,7 @@ Slice 1's final review (Important 2): on Electron, `participantSpeechHeard` answ
 ```ts
 describe('openSystemAudio — the widening flag', () => {
   it("flags the capture as widened when the tap's monitor never appears, and clears it when the source stops", async () => {
-    const s = setup({ sourceId: 'app:7', answer: { success: true, monitorLabel: 'Sokuji Capture' } });
+    const s = setup({ sourceId: 'app:7', answer: { success: true, monitorLabel: 'namdv-trans Capture' } });
     const source = await openSystemAudio(s.settings, live(), s.deps);
     expect(s.widened).toHaveBeenLastCalledWith(true);
     await source.stop();
@@ -720,7 +720,7 @@ describe('openSystemAudio — the widening flag', () => {
   });
 
   it('clears it when a switch lands on a working application capture', async () => {
-    const s = setup({ sourceId: 'app:7', answer: [{ success: true, monitorLabel: 'Sokuji Capture' }, { success: true, capture: 'app' }] });
+    const s = setup({ sourceId: 'app:7', answer: [{ success: true, monitorLabel: 'namdv-trans Capture' }, { success: true, capture: 'app' }] });
     await openSystemAudio(s.settings, live(), s.deps);
     expect(s.widened).toHaveBeenLastCalledWith(true);
     s.set({ sourceId: 'app:9' });

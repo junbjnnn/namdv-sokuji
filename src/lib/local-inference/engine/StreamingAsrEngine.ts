@@ -20,6 +20,7 @@ import {
 } from '../modelManifest';
 import { ModelManager } from '../ModelManager';
 import { WorkerSession } from './WorkerSession';
+import { runSerializedModelInit } from './modelInitLock';
 
 
 export interface StreamingAsrResult {
@@ -39,6 +40,7 @@ export class StreamingAsrEngine {
   /** Set by `dispose()`: an `init()` still awaiting its model files stops
    *  before it creates a worker (a load aborted mid-way). */
   private disposed = false;
+  private disposeListeners = new Set<() => void>();
 
   onResult: ResultCallback | null = null;
   onPartialResult: PartialResultCallback | null = null;
@@ -67,139 +69,147 @@ export class StreamingAsrEngine {
     // A dispose() from here on cancels this load before its worker exists.
     this.disposed = false;
 
-    const manager = ModelManager.getInstance();
-    const workerType = model.asrWorkerType || 'sherpa-onnx';
+    return runSerializedModelInit(async () => {
+      const manager = ModelManager.getInstance();
+      const workerType = model.asrWorkerType || 'sherpa-onnx';
 
-    // Load model file blob URLs (and any worker-specific metadata) before
-    // creating the worker, so the WorkerSession can be constructed
-    // synchronously once everything it needs is in hand.
-    // `fileUrls` always holds the RAW/unfiltered blob-URL map for the model —
-    // it's what `revokeBlobs` below revokes, so every object URL we created
-    // must stay reachable through it (including package-metadata.json on the
-    // sherpa path, which is filtered OUT of the worker payload but must still
-    // be revoked). `dataFileUrls` (sherpa-only) holds the filtered payload
-    // actually sent to the worker.
-    let fileUrls: Record<string, string>;
-    let dataFileUrls: Record<string, string> | undefined;
-    let dtype: string | Record<string, string> | undefined;
-    let dataPackageMetadata: Record<string, unknown> | undefined;
+      // Load model file blob URLs (and any worker-specific metadata) before
+      // creating the worker, so the WorkerSession can be constructed
+      // synchronously once everything it needs is in hand.
+      // `fileUrls` always holds the RAW/unfiltered blob-URL map for the model —
+      // it's what `revokeBlobs` below revokes, so every object URL we created
+      // must stay reachable through it (including package-metadata.json on the
+      // sherpa path, which is filtered OUT of the worker payload but must still
+      // be revoked). `dataFileUrls` (sherpa-only) holds the filtered payload
+      // actually sent to the worker.
+      let fileUrls: Record<string, string>;
+      let dataFileUrls: Record<string, string> | undefined;
+      let dtype: string | Record<string, string> | undefined;
+      let dataPackageMetadata: Record<string, unknown> | undefined;
 
-    if (workerType === 'voxtral-webgpu') {
-      if (!await manager.isModelReady(modelId)) {
-        throw new Error(`Model "${modelId}" is not downloaded.`);
-      }
-      if (this.disposed) throw new Error('disposed');
-      // Variant info before blob URLs: if it throws, no object URLs exist yet
-      // to leak (matches AsrEngine's ordering).
-      ({ dtype } = await manager.getModelVariantInfo(modelId));
-      if (this.disposed) throw new Error('disposed');
-      fileUrls = await manager.getModelBlobUrls(modelId);
-      if (this.disposed) { manager.revokeBlobUrls(fileUrls); throw new Error('disposed'); }
-    } else {
-      // sherpa-onnx streaming path
-      if (!await manager.isModelReady(modelId)) {
-        throw new Error(`Streaming ASR model "${modelId}" is not downloaded.`);
-      }
-      if (this.disposed) throw new Error('disposed');
-      fileUrls = await manager.getModelBlobUrls(modelId);
-      if (this.disposed) { manager.revokeBlobUrls(fileUrls); throw new Error('disposed'); }
+      if (workerType === 'voxtral-webgpu') {
+        if (!await manager.isModelReady(modelId)) {
+          throw new Error(`Model "${modelId}" is not downloaded.`);
+        }
+        if (this.disposed) throw new Error('disposed');
+        // Variant info before blob URLs: if it throws, no object URLs exist yet
+        // to leak (matches AsrEngine's ordering).
+        ({ dtype } = await manager.getModelVariantInfo(modelId));
+        if (this.disposed) throw new Error('disposed');
+        fileUrls = await manager.getModelBlobUrls(modelId);
+        if (this.disposed) { manager.revokeBlobUrls(fileUrls); throw new Error('disposed'); }
+      } else {
+        // sherpa-onnx streaming path
+        if (!await manager.isModelReady(modelId)) {
+          throw new Error(`Streaming ASR model "${modelId}" is not downloaded.`);
+        }
+        if (this.disposed) throw new Error('disposed');
+        fileUrls = await manager.getModelBlobUrls(modelId);
+        if (this.disposed) { manager.revokeBlobUrls(fileUrls); throw new Error('disposed'); }
 
-      // `revokeBlobs` isn't wired up until the WorkerSession is constructed
-      // below, so any throw here must revoke the raw map itself, or the model's
-      // object URLs leak on init failure (matches AsrEngine's sherpa path).
-      const metadataBlobUrl = fileUrls['package-metadata.json'];
-      if (!metadataBlobUrl) {
-        manager.revokeBlobUrls(fileUrls);
-        throw new Error(`Missing package-metadata.json for streaming ASR model "${modelId}"`);
-      }
-      try {
-        const metadataResponse = await fetch(metadataBlobUrl);
-        dataPackageMetadata = await metadataResponse.json();
-      } catch (err: any) {
-        manager.revokeBlobUrls(fileUrls);
-        throw new Error(`Failed to read package metadata: ${err.message}`);
-      }
-      if (this.disposed) { manager.revokeBlobUrls(fileUrls); throw new Error('disposed'); }
+        // `revokeBlobs` isn't wired up until the WorkerSession is constructed
+        // below, so any throw here must revoke the raw map itself, or the model's
+        // object URLs leak on init failure (matches AsrEngine's sherpa path).
+        const metadataBlobUrl = fileUrls['package-metadata.json'];
+        if (!metadataBlobUrl) {
+          manager.revokeBlobUrls(fileUrls);
+          throw new Error(`Missing package-metadata.json for streaming ASR model "${modelId}"`);
+        }
+        try {
+          const metadataResponse = await fetch(metadataBlobUrl);
+          dataPackageMetadata = await metadataResponse.json();
+        } catch (err: any) {
+          manager.revokeBlobUrls(fileUrls);
+          throw new Error(`Failed to read package metadata: ${err.message}`);
+        }
+        if (this.disposed) { manager.revokeBlobUrls(fileUrls); throw new Error('disposed'); }
 
-      dataFileUrls = {};
-      for (const [name, url] of Object.entries(fileUrls)) {
-        if (name !== 'package-metadata.json') {
-          dataFileUrls[name] = url;
+        dataFileUrls = {};
+        for (const [name, url] of Object.entries(fileUrls)) {
+          if (name !== 'package-metadata.json') {
+            dataFileUrls[name] = url;
+          }
         }
       }
-    }
 
-    // Create worker based on type
-    const makeWorker = (): Worker => {
-      switch (workerType) {
-        case 'voxtral-webgpu':
-          return new Worker(
-            new URL('../workers/voxtral-webgpu.worker.ts', import.meta.url),
-            { type: 'module' },
-          );
-        default: // sherpa-onnx streaming
-          return new Worker('./workers/sherpa-onnx-streaming-asr.worker.js');
-      }
-    };
-
-    const session = new WorkerSession({
-      makeWorker,
-      revokeBlobs: () => manager.revokeBlobUrls(fileUrls),
-      onFatalError: (message) => (this.onFatal ?? this.onError)?.(message),
-      onMessage: (msg: StreamingAsrWorkerOutMessage) => {
-        switch (msg.type) {
-          case 'status':
-            this.onStatus?.(msg.message);
-            break;
-
-          case 'speech_start':
-            this.onSpeechStart?.();
-            break;
-
-          case 'partial':
-            this.onPartialResult?.(msg.text);
-            break;
-
-          case 'result':
-            this.onResult?.({
-              text: msg.text,
-              durationMs: msg.durationMs,
-              recognitionTimeMs: msg.recognitionTimeMs,
-            });
-            break;
-
-          case 'error':
-            // Post-ready error; pre-ready 'error' is handled by WorkerSession.
-            this.onError?.(msg.error);
-            break;
+      // Create worker based on type
+      const makeWorker = (): Worker => {
+        switch (workerType) {
+          case 'voxtral-webgpu':
+            return new Worker(
+              new URL('../workers/voxtral-webgpu.worker.ts', import.meta.url),
+              { type: 'module' },
+            );
+          default: // sherpa-onnx streaming
+            return new Worker('./workers/sherpa-onnx-streaming-asr.worker.js');
         }
+      };
+
+      const session = new WorkerSession({
+        makeWorker,
+        revokeBlobs: () => manager.revokeBlobUrls(fileUrls),
+        onFatalError: (message) => (this.onFatal ?? this.onError)?.(message),
+        onMessage: (msg: StreamingAsrWorkerOutMessage) => {
+          switch (msg.type) {
+            case 'status':
+              this.onStatus?.(msg.message);
+              break;
+
+            case 'speech_start':
+              this.onSpeechStart?.();
+              break;
+
+            case 'partial':
+              this.onPartialResult?.(msg.text);
+              break;
+
+            case 'result':
+              this.onResult?.({
+                text: msg.text,
+                durationMs: msg.durationMs,
+                recognitionTimeMs: msg.recognitionTimeMs,
+              });
+              break;
+
+            case 'error':
+              // Post-ready error; pre-ready 'error' is handled by WorkerSession.
+              this.onError?.(msg.error);
+              break;
+          }
+        },
+      });
+      this.session = session;
+
+      // Send init message based on worker type
+      const ready = workerType === 'voxtral-webgpu'
+        ? await session.start({
+            type: 'init',
+            fileUrls,
+            hfModelId: model.hfModelId,
+            language: options?.language,
+            vadConfig: options?.vadConfig,
+            punctuationEndpoint: options?.punctuationEndpoint,
+            dtype,
+            vadModelUrl: new URL('./wasm/vad/silero_vad_v5.onnx', window.location.href).href,
+            ortWasmBaseUrl: new URL('./wasm/ort/', window.location.href).href,
+          })
+        : await session.start({
+            type: 'init',
+            fileUrls: dataFileUrls,
+            asrEngine: model.asrEngine,
+            runtimeBaseUrl: new URL(ASR_STREAM_BUNDLED_RUNTIME_PATH, window.location.href).href,
+            dataPackageMetadata,
+          });
+
+      this.currentModel = model;
+      return { loadTimeMs: ready.loadTimeMs };
+    }, {
+      isCancelled: () => this.disposed,
+      onCancel: (fn) => {
+        this.disposeListeners.add(fn);
+        return () => { this.disposeListeners.delete(fn); };
       },
     });
-    this.session = session;
-
-    // Send init message based on worker type
-    const ready = workerType === 'voxtral-webgpu'
-      ? await session.start({
-          type: 'init',
-          fileUrls,
-          hfModelId: model.hfModelId,
-          language: options?.language,
-          vadConfig: options?.vadConfig,
-          punctuationEndpoint: options?.punctuationEndpoint,
-          dtype,
-          vadModelUrl: new URL('./wasm/vad/silero_vad_v5.onnx', window.location.href).href,
-          ortWasmBaseUrl: new URL('./wasm/ort/', window.location.href).href,
-        })
-      : await session.start({
-          type: 'init',
-          fileUrls: dataFileUrls,
-          asrEngine: model.asrEngine,
-          runtimeBaseUrl: new URL(ASR_STREAM_BUNDLED_RUNTIME_PATH, window.location.href).href,
-          dataPackageMetadata,
-        });
-
-    this.currentModel = model;
-    return { loadTimeMs: ready.loadTimeMs };
   }
 
   /**
@@ -248,6 +258,8 @@ export class StreamingAsrEngine {
 
   dispose(): void {
     this.disposed = true;
+    for (const fn of this.disposeListeners) fn();
+    this.disposeListeners.clear();
     this.session?.dispose();
     this.session = null;
     this.currentModel = null;

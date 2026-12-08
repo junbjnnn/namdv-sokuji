@@ -108,15 +108,15 @@ describe('openSystemAudio — opening', () => {
   it("records a PipeWire tap through its monitor device, found by label", async () => {
     const s = setup({
       sourceId: 'app:7',
-      answer: { success: true, monitorLabel: 'Sokuji Capture' },
-      devices: [{ kind: 'audioinput', label: 'Monitor of Sokuji Capture', deviceId: 'mon-1' }],
+      answer: { success: true, monitorLabel: 'namdv-trans Capture' },
+      devices: [{ kind: 'audioinput', label: 'Monitor of namdv-trans Capture', deviceId: 'mon-1' }],
     });
     await openSystemAudio(s.settings, live(), s.deps);
     expect(s.device.begun).toEqual([{ deviceId: 'mon-1' }]);
   });
 
   it("widens to whole-system capture, visibly, when the tap's monitor never appears", async () => {
-    const s = setup({ sourceId: 'app:7', answer: { success: true, monitorLabel: 'Sokuji Capture' } });
+    const s = setup({ sourceId: 'app:7', answer: { success: true, monitorLabel: 'namdv-trans Capture' } });
     const degraded = vi.fn();
     const source = await openSystemAudio(s.settings, live(), s.deps);
     // Raised while it opened, held by the core for the first listener (the leg's).
@@ -339,7 +339,7 @@ describe('electronSystemAudio', () => {
 
 describe('openSystemAudio — the widening flag', () => {
   it("flags the capture as widened when the tap's monitor never appears, and clears it when the source stops", async () => {
-    const s = setup({ sourceId: 'app:7', answer: { success: true, monitorLabel: 'Sokuji Capture' } });
+    const s = setup({ sourceId: 'app:7', answer: { success: true, monitorLabel: 'namdv-trans Capture' } });
     const source = await openSystemAudio(s.settings, live(), s.deps);
     expect(s.widened).toHaveBeenLastCalledWith(true);
     await source.stop();
@@ -365,7 +365,7 @@ describe('openSystemAudio — the widening flag', () => {
   });
 
   it('clears it when the open fails after the flag was raised', async () => {
-    const s = setup({ sourceId: 'app:7', answer: { success: true, monitorLabel: 'Sokuji Capture' }, screenRecording: 'denied' });
+    const s = setup({ sourceId: 'app:7', answer: { success: true, monitorLabel: 'namdv-trans Capture' }, screenRecording: 'denied' });
     const error = await openSystemAudio(s.settings, live(), s.deps).catch((e: unknown) => e);
     expect((error as InstanceType<typeof SourceOpenError>).code).toBe(LOOPBACK_DENIED);
     expect(s.widened).toHaveBeenCalledWith(true);
@@ -373,7 +373,7 @@ describe('openSystemAudio — the widening flag', () => {
   });
 
   it('clears it when a switch lands on a working application capture', async () => {
-    const s = setup({ sourceId: 'app:7', answer: [{ success: true, monitorLabel: 'Sokuji Capture' }, { success: true, capture: 'app' }] });
+    const s = setup({ sourceId: 'app:7', answer: [{ success: true, monitorLabel: 'namdv-trans Capture' }, { success: true, capture: 'app' }] });
     await openSystemAudio(s.settings, live(), s.deps);
     expect(s.widened).toHaveBeenLastCalledWith(true);
     s.set({ sourceId: 'app:9' });

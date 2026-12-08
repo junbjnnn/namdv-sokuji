@@ -4,7 +4,7 @@
 
 **Goal:** Close the work: bring all 30 locale catalogues back into lockstep (new `setup.*` / `tour.*` keys in, dead `userTypeSelection.*` / `onboarding.*` keys out), author `zh_CN` and `ja`, rewrite the onboarding guide and the analytics event doc, and settle the wording and layout by rendering both surfaces on both platforms.
 
-**Architecture:** One idempotent Node script performs the sweep (add-with-English-placeholder, delete-stale) against every `src/locales/*/translation.json` so the 29 files change mechanically and identically; `zh_CN` and `ja` are then hand-edited. Docs are rewritten from the spec. The rendering pass follows the house rule in the `sokuji-ui-decisions-by-rendering` memory: look, then fix, then re-look.
+**Architecture:** One idempotent Node script performs the sweep (add-with-English-placeholder, delete-stale) against every `src/locales/*/translation.json` so the 29 files change mechanically and identically; `zh_CN` and `ja` are then hand-edited. Docs are rewritten from the spec. The rendering pass follows the house rule in the `namdv-trans-ui-decisions-by-rendering` memory: look, then fix, then re-look.
 
 **Tech Stack:** Node 22 (script), JSON, Markdown, headless Chromium (chrome-devtools MCP / Playwright).
 
@@ -155,7 +155,7 @@ The values below are the authored translations. Replace the corresponding leaves
 
 ```json
   "setup": {
-    "title": "设置 Sokuji",
+    "title": "设置 namdv-trans",
     "stepOf": "第 {{current}} 步，共 {{total}} 步",
     "back": "上一步",
     "next": "下一步",
@@ -164,8 +164,8 @@ The values below are the authored translations. Replace the corresponding leaves
     "skipForNow": "先跳过，稍后设置",
     "rerun": "重新运行设置向导",
     "steps": {
-      "language": { "title": "Sokuji 用什么语言和你交流？", "desc": "这是菜单和按钮的语言。翻译用的语言稍后再选。", "label": "界面语言" },
-      "scenario": { "title": "你想用 Sokuji 做什么？", "desc": "选最接近的一个，之后都可以改。" },
+      "language": { "title": "namdv-trans 用什么语言和你交流？", "desc": "这是菜单和按钮的语言。翻译用的语言稍后再选。", "label": "界面语言" },
+      "scenario": { "title": "你想用 namdv-trans 做什么？", "desc": "选最接近的一个，之后都可以改。" },
       "path": { "title": "你有什么？" },
       "credentials": { "offlineTitle": "无需填写", "managedTitle": "你的 Kizuna AI 账号", "ownKeyTitle": "你的 API 密钥" },
       "languagePair": { "title": "翻译哪两种语言？", "desc": "你（或对方）说的语言，以及要翻译成的语言。" },
@@ -185,7 +185,7 @@ The values below are the authored translations. Replace the corresponding leaves
       "recommended": "推荐",
       "pickProvider": "选择哪家服务？",
       "offlineFlavor": "选择哪个引擎？",
-      "managed": { "title": "直接开始", "desc": "由 Sokuji 为你运行翻译。", "cost": "需要注册 Kizuna AI 账号（邮箱）并充值；新账号有试用额度。" },
+      "managed": { "title": "直接开始", "desc": "由 namdv-trans 为你运行翻译。", "cost": "需要注册 Kizuna AI 账号（邮箱）并充值；新账号有试用额度。" },
       "own-key": { "title": "我有自己的 API 密钥", "desc": "直接使用 OpenAI、Gemini、Soniox 等服务。", "cost": "按用量向服务商付费。" },
       "offline": {
         "title": "免费离线",
@@ -221,22 +221,22 @@ The values below are the authored translations. Replace the corresponding leaves
   "tour": {
     "back": "上一步", "next": "下一步", "skip": "跳过", "finish": "完成", "restart": "重新开始引导",
     "steps": {
-      "welcome": { "title": "设置完成", "content": "Sokuji 已按你的场景配置好。下面用不到一分钟认一下界面。" },
+      "welcome": { "title": "设置完成", "content": "namdv-trans 已按你的场景配置好。下面用不到一分钟认一下界面。" },
       "mode-picker": { "title": "翻译模式", "content": "已经为你设好。随时可以切换；切换也会改变翻译是出声还是显示为字幕。" },
-      "microphone": { "title": "你的麦克风", "content": "你的声音从这里进来，已选好系统默认设备。不要选 Sokuji 虚拟麦克风——那个是给会议软件用的。" },
+      "microphone": { "title": "你的麦克风", "content": "你的声音从这里进来，已选好系统默认设备。不要选 namdv-trans 虚拟麦克风——那个是给会议软件用的。" },
       "monitor": { "title": "听一听翻译后的自己", "content": "把翻译语音播放到你自己的耳机，检查效果。不需要可以关掉。" },
       "output-routing": {
         "title": "对方怎么听到你",
         "content": "你的翻译语音会送到一个虚拟麦克风；在会议软件里把它选为麦克风。",
-        "content_extension": "在 Google Meet、Zoom 或 Teams 里，把麦克风选为「Sokuji Virtual Microphone」。Sokuji 会自动把它加到支持的会议网站。",
-        "content_electronLinux": "Sokuji 已在本机创建了虚拟麦克风。在会议软件里把它选为麦克风。",
-        "content_electronOther": "需要一个虚拟声卡（例如 VB-Cable）。把 Sokuji 的输出接到它，再在会议软件里把它选为麦克风。"
+        "content_extension": "在 Google Meet、Zoom 或 Teams 里，把麦克风选为「namdv-trans Virtual Microphone」。namdv-trans 会自动把它加到支持的会议网站。",
+        "content_electronLinux": "namdv-trans 已在本机创建了虚拟麦克风。在会议软件里把它选为麦克风。",
+        "content_electronOther": "需要一个虚拟声卡（例如 VB-Cable）。把 namdv-trans 的输出接到它，再在会议软件里把它选为麦克风。"
       },
       "participant-source": {
         "title": "对方的声音",
-        "content": "Sokuji 在这里听对方说话。",
+        "content": "namdv-trans 在这里听对方说话。",
         "content_electron": "选择要翻译的应用，或整个系统音频。对方的原声照常播放。",
-        "content_extension": "Sokuji 翻译当前标签页的声音。对方的原声照常播放。"
+        "content_extension": "namdv-trans 翻译当前标签页的声音。对方的原声照常播放。"
       },
       "subtitle": { "title": "字幕模式", "content": "打开悬浮字幕——桌面端是一个窗口，扩展里是页面上的覆盖层。OBS 和屏幕共享都能捕获它。" },
       "account": { "title": "你的账户", "content": "余额和充值在这里。", "content_signedOut": "在这里登录。登录后才能开始。" },
@@ -257,12 +257,12 @@ The values below are the authored translations. Replace the corresponding leaves
 
 ```json
   "setup": {
-    "title": "Sokuji のセットアップ",
+    "title": "namdv-trans のセットアップ",
     "stepOf": "ステップ {{current}} / {{total}}",
     "back": "戻る", "next": "次へ", "finish": "完了", "close": "閉じる",
     "skipForNow": "今はスキップ", "rerun": "セットアップをやり直す",
     "steps": {
-      "language": { "title": "Sokuji の表示言語は？", "desc": "メニューやボタンの言語です。翻訳する言語は後で選びます。", "label": "表示言語" },
+      "language": { "title": "namdv-trans の表示言語は？", "desc": "メニューやボタンの言語です。翻訳する言語は後で選びます。", "label": "表示言語" },
       "scenario": { "title": "何をしたいですか？", "desc": "いちばん近いものを選んでください。あとから変更できます。" },
       "path": { "title": "お持ちのものは？" },
       "credentials": { "offlineTitle": "入力は不要です", "managedTitle": "Kizuna AI アカウント", "ownKeyTitle": "API キー" },
@@ -283,7 +283,7 @@ The values below are the authored translations. Replace the corresponding leaves
       "recommended": "おすすめ",
       "pickProvider": "どのプロバイダーを使いますか？",
       "offlineFlavor": "どのエンジンを使いますか？",
-      "managed": { "title": "すぐに始める", "desc": "翻訳は Sokuji 側で実行します。", "cost": "Kizuna AI アカウント（メールアドレス）と残高が必要です。新規アカウントにはお試しクレジットがあります。" },
+      "managed": { "title": "すぐに始める", "desc": "翻訳は namdv-trans 側で実行します。", "cost": "Kizuna AI アカウント（メールアドレス）と残高が必要です。新規アカウントにはお試しクレジットがあります。" },
       "own-key": { "title": "自分の API キーがある", "desc": "OpenAI、Gemini、Soniox などを直接利用します。", "cost": "利用量に応じて各プロバイダーに支払います。" },
       "offline": {
         "title": "無料・オフライン",
@@ -319,20 +319,20 @@ The values below are the authored translations. Replace the corresponding leaves
   "tour": {
     "back": "戻る", "next": "次へ", "skip": "スキップ", "finish": "完了", "restart": "ガイドをもう一度見る",
     "steps": {
-      "welcome": { "title": "セットアップ完了", "content": "Sokuji はあなたのシナリオに合わせて設定されました。1 分足らずで画面を案内します。" },
+      "welcome": { "title": "セットアップ完了", "content": "namdv-trans はあなたのシナリオに合わせて設定されました。1 分足らずで画面を案内します。" },
       "mode-picker": { "title": "翻訳モード", "content": "すでに設定済みです。いつでも切り替えられます。切り替えると、翻訳を音声で出すか字幕で出すかも変わります。" },
-      "microphone": { "title": "あなたのマイク", "content": "あなたの声はここから入ります。システム既定のデバイスが選ばれています。Sokuji 仮想マイクは選ばないでください——それは会議アプリ用です。" },
+      "microphone": { "title": "あなたのマイク", "content": "あなたの声はここから入ります。システム既定のデバイスが選ばれています。namdv-trans 仮想マイクは選ばないでください——それは会議アプリ用です。" },
       "monitor": { "title": "翻訳された自分の声を聞く", "content": "翻訳音声を自分のヘッドホンに流して確認できます。不要ならオフにしてください。" },
       "output-routing": {
         "title": "相手にはどう聞こえるか",
         "content": "翻訳音声は仮想マイクに送られます。会議アプリでそれをマイクとして選んでください。",
-        "content_extension": "Google Meet、Zoom、Teams で「Sokuji Virtual Microphone」をマイクに選んでください。対応する会議サイトには Sokuji が自動で追加します。",
-        "content_electronLinux": "Sokuji がこのシステムに仮想マイクを作成しました。会議アプリでそれをマイクに選んでください。",
-        "content_electronOther": "仮想オーディオケーブル（例：VB-Cable）が必要です。Sokuji の出力をそこへ送り、会議アプリでそれをマイクに選んでください。"
+        "content_extension": "Google Meet、Zoom、Teams で「namdv-trans Virtual Microphone」をマイクに選んでください。対応する会議サイトには namdv-trans が自動で追加します。",
+        "content_electronLinux": "namdv-trans がこのシステムに仮想マイクを作成しました。会議アプリでそれをマイクに選んでください。",
+        "content_electronOther": "仮想オーディオケーブル（例：VB-Cable）が必要です。namdv-trans の出力をそこへ送り、会議アプリでそれをマイクに選んでください。"
       },
       "participant-source": {
         "title": "相手の声",
-        "content": "Sokuji はここで相手の声を聞きます。",
+        "content": "namdv-trans はここで相手の声を聞きます。",
         "content_electron": "翻訳するアプリ、またはシステム音声全体を選びます。相手の元の声はそのまま流れます。",
         "content_extension": "現在のタブの音声を翻訳します。相手の元の声はそのまま流れます。"
       },
@@ -373,7 +373,7 @@ git commit -m "i18n(zh_CN, ja): translate the setup wizard and tour"
 Replace `docs/guides/onboarding-guide.md` in full with:
 
 ```markdown
-# Sokuji First-Run Guide: Setup Wizard and Tour
+# namdv-trans First-Run Guide: Setup Wizard and Tour
 
 Design: `docs/superpowers/specs/2026-08-25-first-run-setup-and-tour-design.md`.
 
@@ -466,7 +466,7 @@ git commit -m "docs: describe the setup wizard and tour; update analytics events
 
 ### Task 4: Rendering pass
 
-Per the house rule (`sokuji-ui-decisions-by-rendering` memory): decisions about copy length, card layout and spotlight behaviour are made by looking, not arguing. This task produces screenshots and fixes; it may touch `SetupWizard.scss`, `Tour.scss`, the `en` (and, for changed sentences, `zh_CN`/`ja`) catalogues **and** the components' default strings together.
+Per the house rule (`namdv-trans-ui-decisions-by-rendering` memory): decisions about copy length, card layout and spotlight behaviour are made by looking, not arguing. This task produces screenshots and fixes; it may touch `SetupWizard.scss`, `Tour.scss`, the `en` (and, for changed sentences, `zh_CN`/`ja`) catalogues **and** the components' default strings together.
 
 - [ ] **Step 1: Electron renderer, fresh profile**
 

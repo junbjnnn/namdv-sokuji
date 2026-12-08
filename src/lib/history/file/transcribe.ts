@@ -62,7 +62,7 @@ function serviceLanguage(service: LanguageCodes, code: string): string | null {
 /**
  * What a track is translated into, in the service's code; null when no translation is asked for it: none chosen;
  * "each side into the other's language" for a side the session translated into nothing; a language the service has
- * no code for; or, through Kizuna AI's service, the only language spoken (owner, 2026-11-19). Each side goes into what
+ * no code for; or, through Cloud AI's service, the only language spoken (owner, 2026-11-19). Each side goes into what
  * its own side was translated into in the session. The job sends, and the estimate prices, every track by this one
  * answer.
  */
@@ -72,7 +72,7 @@ export function trackTranslation(
 ): string | null {
   const into = options.translateTo === EACH_SIDE ? record.legs.find((l) => l.leg === source)?.languages.target : options.translateTo;
   const translateTo = into ? serviceLanguage(service, into) : null;
-  // The panels always name a language to translate into, an import's own by default. Kizuna AI's service charges a
+  // The panels always name a language to translate into, an import's own by default. Cloud AI's service charges a
   // translation: into the only language spoken there is nothing to translate, so it is not asked for, nor paid for.
   // Compared in the service's codes; "automatic" is never translated into, so never matches. The user's own key is
   // asked exactly as chosen.
@@ -105,7 +105,7 @@ export async function transcribeRecord(o: TranscribeOptions): Promise<{ transcri
     };
   };
 
-  // How a track's call reaches the service. With the user's own key: the key, in its region. Through Kizuna AI's
+  // How a track's call reaches the service. With the user's own key: the key, in its region. Through Cloud AI's
   // service: the region, the service's address, the sign-in's token as it is when the track starts (so a sign-out
   // between tracks stops the next one), who pays, and the length of the tracks still to come after this one, so the
   // service can tell at the first whether all of them fit.
@@ -116,7 +116,7 @@ export async function transcribeRecord(o: TranscribeOptions): Promise<{ transcri
     if (!token) {
       // Cancelled while the sign-in was read: the cancel is what happened, not a missing sign-in.
       if (o.signal?.aborted) throw cancelled();
-      throw new TranscribeError('SIGN_IN', 'Sign in to Kizuna AI to transcribe with it');
+      throw new TranscribeError('SIGN_IN', 'Sign in to Cloud AI to transcribe with it');
     }
     const laterAudioMs = tracks.slice(index + 1).reduce((sum, t) => sum + t.durationMs, 0);
     return { region: s.region, apiUrl: s.access.apiUrl, token, ...(s.access.payer ? { payer: s.access.payer } : {}), laterAudioMs };

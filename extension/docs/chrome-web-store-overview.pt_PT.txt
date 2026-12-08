@@ -1,12 +1,12 @@
 🗣️ Fala na tua língua. Sê compreendido na deles. Instantaneamente.
 
-O Sokuji é um tradutor de voz em tempo real com IA que funciona diretamente nas tuas videochamadas — sem aplicações extra, sem copiar e colar, sem pausas constrangedoras. Basta falares naturalmente e as tuas palavras serão traduzidas e pronunciadas em voz alta na língua do teu colega, em tempo real.
+O namdv-trans é um tradutor de voz em tempo real com IA que funciona diretamente nas tuas videochamadas — sem aplicações extra, sem copiar e colar, sem pausas constrangedoras. Basta falares naturalmente e as tuas palavras serão traduzidas e pronunciadas em voz alta na língua do teu colega, em tempo real.
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-✅ PORQUÊ O SOKUJI?
+✅ PORQUÊ O NAMDV-TRANS?
 
-Ao contrário dos tradutores de texto ou dos bots de reunião pouco práticos, o Sokuji oferece tradução de voz para voz que flui naturalmente na tua conversa:
+Ao contrário dos tradutores de texto ou dos bots de reunião pouco práticos, o namdv-trans oferece tradução de voz para voz que flui naturalmente na tua conversa:
 
 • Tradução de voz em tempo real — O teu discurso é traduzido E pronunciado em voz alta, não apenas apresentado como texto
 • Microfone virtual — Os outros ouvem a tradução diretamente através do áudio da reunião, sem necessidade de configuração da parte deles
@@ -20,15 +20,15 @@ Ao contrário dos tradutores de texto ou dos bots de reunião pouco práticos, o
 
 🖥️ FUNCIONA ONDE TU TRABALHAS
 
-O Sokuji funciona perfeitamente com todas as principais plataformas de videochamada baseadas na web. Seja uma reunião de equipa, uma chamada com um cliente ou uma conferência virtual, basta selecionar "Sokuji Virtual Microphone" nas definições de áudio da tua reunião e já está. É compatível com qualquer ferramenta de reunião web que permita a seleção do microfone.
+O namdv-trans funciona perfeitamente com todas as principais plataformas de videochamada baseadas na web. Seja uma reunião de equipa, uma chamada com um cliente ou uma conferência virtual, basta selecionar "namdv-trans Virtual Microphone" nas definições de áudio da tua reunião e já está. É compatível com qualquer ferramenta de reunião web que permita a seleção do microfone.
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 🚀 COMO FUNCIONA (3 Passos Simples)
 
 1. Abre a tua videochamada em qualquer plataforma compatível
-2. Clica no ícone do Sokuji e configura o teu fornecedor de IA e as línguas
-3. Seleciona "Sokuji Virtual Microphone" como o teu microfone — pronto!
+2. Clica no ícone do namdv-trans e configura o teu fornecedor de IA e as línguas
+3. Seleciona "namdv-trans Virtual Microphone" como o teu microfone — pronto!
 
 Os teus colegas ouvem a voz traduzida automaticamente. Nenhuma instalação ou configuração necessária da parte deles.
 
@@ -48,7 +48,7 @@ Os teus colegas ouvem a voz traduzida automaticamente. Nenhuma instalação ou c
 
 🔒 PRIVACIDADE EM PRIMEIRO — A TUA VOZ É TUA
 
-O Sokuji foi construído para que os teus dados de voz NUNCA toquem nos nossos servidores. Por arquitetura, não por política.
+O namdv-trans foi construído para que os teus dados de voz NUNCA toquem nos nossos servidores. Por arquitetura, não por política.
 
 • Zero recolha de dados — Não temos nenhum servidor que receba o teu áudio. É tecnicamente impossível ouvirmos as tuas conversas
 • Modo IA offline — Utiliza modelos de IA integrados que funcionam a 100% no teu dispositivo. A tua voz nunca sai do teu computador. Completamente grátis
@@ -70,6 +70,6 @@ O Sokuji foi construído para que os teus dados de voz NUNCA toquem nos nossos s
 
 Adoraríamos ouvir-te!
 • Reportar problemas: github.com/kizuna-ai-lab/sokuji/issues
-• Dá-nos uma estrela no GitHub se o Sokuji te for útil ⭐
+• Dá-nos uma estrela no GitHub se o namdv-trans te for útil ⭐
 
 Made with ❤️ by Kizuna AI Lab

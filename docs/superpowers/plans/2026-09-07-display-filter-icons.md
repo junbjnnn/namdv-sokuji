@@ -8,7 +8,7 @@
 
 **Tech Stack:** React 19 + TypeScript (strict), Zustand, i18next, SCSS via `sass`, Vitest + @testing-library/react (jsdom).
 
-**Spec:** https://github.com/kizuna-ai-lab/sokuji/issues/510 (sections 1–3, "Decided", "Consequence to handle", "Before it ships", "Acceptance"). Designer delivery: `~/Downloads/sokuji-icons.zip` → extracted at `$CLAUDE_JOB_DIR/tmp/designer/sokuji-icons/` (11 SVG + README.md + 3 PNG).
+**Spec:** https://github.com/kizuna-ai-lab/sokuji/issues/510 (sections 1–3, "Decided", "Consequence to handle", "Before it ships", "Acceptance"). Designer delivery: `~/Downloads/namdv-trans-icons.zip` → extracted at `$CLAUDE_JOB_DIR/tmp/designer/namdv-trans-icons/` (11 SVG + README.md + 3 PNG).
 
 ## Global Constraints
 
@@ -383,7 +383,7 @@ git commit -m "feat(display-filter): reorder the cycle and label the hidden mode
 
 ```bash
 mkdir -p src/components/Icons/side
-cp "$CLAUDE_JOB_DIR/tmp/designer/sokuji-icons/"side-*.svg src/components/Icons/side/
+cp "$CLAUDE_JOB_DIR/tmp/designer/namdv-trans-icons/"side-*.svg src/components/Icons/side/
 ```
 
 Then edit `src/components/Icons/side/side-both.svg` so its two `class` attributes read `class="side-other"` (first path) and `class="side-me"` (second path) — nothing else in the file changes.

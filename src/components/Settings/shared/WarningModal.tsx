@@ -20,10 +20,10 @@ const WarningModal: React.FC<WarningModalProps> = ({ isOpen, onClose, type, note
   const { t } = useTranslation();
 
   // macOS lists the process under the name of the bundle it launched. A
-  // packaged build is "Sokuji", but `npm run dev` runs Electron's own bundle,
-  // so telling a developer to look for "Sokuji" sends them hunting for an entry
+  // packaged build is "namdv-trans", but `npm run dev` runs Electron's own bundle,
+  // so telling a developer to look for "namdv-trans" sends them hunting for an entry
   // that is not there.
-  const [tccName, setTccName] = useState<string>('Sokuji');
+  const [tccName, setTccName] = useState<string>('namdv-trans');
   useEffect(() => {
     if (!isOpen) return;
     let cancelled = false;
@@ -55,7 +55,7 @@ const WarningModal: React.FC<WarningModalProps> = ({ isOpen, onClose, type, note
           title: t('audioPanel.loopbackMicNotice', 'Loopback Input Notice'),
           titleText: t('audioPanel.loopbackMicWarningTitle', 'This input re-captures what this computer is playing.'),
           paragraphs: [
-            t('audioPanel.loopbackMicWarningText1', 'Loopback inputs like "Stereo Mix" or a "Monitor of ..." device record the system\'s own audio output. During a session that includes Sokuji\'s translated speech, Sokuji would hear and translate itself in a loop.'),
+            t('audioPanel.loopbackMicWarningText1', 'Loopback inputs like "Stereo Mix" or a "Monitor of ..." device record the system\'s own audio output. During a session that includes namdv-trans\'s translated speech, namdv-trans would hear and translate itself in a loop.'),
             t('audioPanel.loopbackMicWarningText2', 'The device stays selected in case this routing is intentional, but for normal use please pick a physical microphone instead.')
           ]
         };

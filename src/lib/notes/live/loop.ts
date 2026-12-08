@@ -29,9 +29,9 @@ export interface LiveNotesDeps {
   onHint(shown: boolean): void;
   /** One line per update, for the measurement on live recognition (§12). */
   log?(line: Record<string, unknown>): void;
-  /** Kizuna AI refused for the account (no balance, a daily limit, signed out…): the loop has stopped for good. */
+  /** Cloud AI refused for the account (no balance, a daily limit, signed out…): the loop has stopped for good. */
   onStopped?(why: string): void;
-  /** What an update used, as the service reports it (Kizuna AI's relay does). */
+  /** What an update used, as the service reports it (Cloud AI's relay does). */
   onUsage?(usage: NotesUsage): void;
   /** Notes to go on from (live notes turned on again in the same session): their sentences are context, not new. */
   from?: { state: LiveState; seen: readonly LiveSentence[] };
@@ -60,7 +60,7 @@ interface Update {
   promise: Promise<void>;
 }
 
-/** Kizuna AI's refusals that the next update would get as well (relayChat's codes). */
+/** Cloud AI's refusals that the next update would get as well (relayChat's codes). */
 const STOPPING_CODES: ReadonlySet<string> = new Set(['no-balance', 'daily-limit', 'wallet-frozen', 'sign-in', 'not-member', 'update-required', 'unavailable']);
 
 const unstableCount = (s: LiveState) => s.topics.reduce((sum, t) => sum + t.points.filter((p) => p.unstable).length, 0);
@@ -76,7 +76,7 @@ export function createLiveNotes(d: LiveNotesDeps): LiveNotes {
   let failures = 0;
   let hint = false;
   let stopped = false;
-  /** Kizuna AI refused for the account: nothing more is sent, Stop's last update included. */
+  /** Cloud AI refused for the account: nothing more is sent, Stop's last update included. */
   let refused = false;
   let disposed = false;
   let open: Update | null = null;

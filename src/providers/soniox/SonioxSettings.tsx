@@ -48,7 +48,7 @@ export function createSonioxSettingsView({ providerId, managed, useVoiceSource }
     // The managed copy states what split costs as the help's last paragraph, not a block of its own.
     const sharedSessionHelp = [
       t('settings.sonioxSharedSessionTooltip', 'Both mode can run on one shared Soniox session or a separate session per direction.\n\nEnabled: a single session translates both sides with automatic speaker separation — lower cost and latency.\n\nDisabled: a separate session per direction — more reliable when both people talk at once, but about twice the cost.\n\nOnly affects Both mode.'),
-      ...(managed ? [t('settings.sonioxSharedSessionManagedCost', 'Kizuna AI supports both. Disabled runs two sessions at once — about twice the cost per minute, so your session allowance runs out in about half the time and a higher balance is needed to start.')] : []),
+      ...(managed ? [t('settings.sonioxSharedSessionManagedCost', 'Cloud AI supports both. Disabled runs two sessions at once — about twice the cost per minute, so your session allowance runs out in about half the time and a higher balance is needed to start.')] : []),
     ].join('\n\n');
     const splitBothReason = t('settings.sonioxAgentTextSplitBoth', 'Off in two-way mode with separate sessions: there it did not keep the read-aloud out of recognition and made it harder to recognize someone talking over it. Your setting is kept.');
     // Only the other side's leg numbers its people, and face-to-face never shows them.

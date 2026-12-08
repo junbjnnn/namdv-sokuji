@@ -1129,7 +1129,7 @@ Expected: FAIL — 1 test, `draws no temperature row when handed none…`: `Type
 --- a/src/lib/diagnostics/redact.ts
 +++ b/src/lib/diagnostics/redact.ts
 @@ -49,7 +49,9 @@
-   [/(\bsokuji-auth\.)[A-Za-z0-9._~+/=-]+/g, `$1${REDACTED}`],
+   [/(\bnamdv-trans-auth\.)[A-Za-z0-9._~+/=-]+/g, `$1${REDACTED}`],
    // `openai-insecure-api-key.${apiKey}` WebSocket subprotocol — OpenAI
    // Translate's own key (`openai_translate/wire.ts` `translateProtocols`,
 -  // Stage 2 OpenAI Translate, choice 3). The subprotocol is never put in a
@@ -1237,12 +1237,12 @@ describe("OpenAI Realtime's settings", () => {
   it('loads an old profile field by field, converting nothing: a stored temperature is not read, a WebRTC choice kept', () => {
     const s = migrate({
       model: 'gpt-realtime-2.1', voice: 'marin', turnDetectionMode: 'Semantic', threshold: 0.7, prefixPadding: 0.3, silenceDuration: 1.2,
-      semanticEagerness: 'High', maxTokens: 2048, transcriptModel: 'gpt-live-transcribe', transcriptKeywords: 'Sokuji', noiseReduction: 'Far field',
+      semanticEagerness: 'High', maxTokens: 2048, transcriptModel: 'gpt-live-transcribe', transcriptKeywords: 'namdv-trans', noiseReduction: 'Far field',
       transportType: 'webrtc', reasoningEffort: 'medium', temperature: 1.1,
     });
     expect(s).toMatchObject({
       model: 'gpt-realtime-2.1', voice: 'marin', turnDetectionMode: 'Semantic', threshold: 0.7, prefixPadding: 0.3, silenceDuration: 1.2,
-      semanticEagerness: 'High', maxTokens: 2048, transcriptModel: 'gpt-live-transcribe', transcriptKeywords: 'Sokuji', noiseReduction: 'Far field',
+      semanticEagerness: 'High', maxTokens: 2048, transcriptModel: 'gpt-live-transcribe', transcriptKeywords: 'namdv-trans', noiseReduction: 'Far field',
       transportType: 'webrtc', reasoningEffort: 'medium',
     });
     expect(s).not.toHaveProperty('temperature');
@@ -1391,7 +1391,7 @@ describe('normalizeTranscriptionLanguage', () => {
 
 describe('parseTranscriptionKeywords', () => {
   it('splits on commas, full-width commas and newlines, trims, and drops empties and repeats', () => {
-    expect(parseTranscriptionKeywords('Sokuji, Kizuna AI\nPulseAudio')).toEqual(['Sokuji', 'Kizuna AI', 'PulseAudio']);
+    expect(parseTranscriptionKeywords('namdv-trans, Kizuna AI\nPulseAudio')).toEqual(['namdv-trans', 'Kizuna AI', 'PulseAudio']);
     expect(parseTranscriptionKeywords('東京、大阪，京都')).toEqual(['東京', '大阪', '京都']);
     expect(parseTranscriptionKeywords('a,,  ,a, b ')).toEqual(['a', 'b']);
     expect(parseTranscriptionKeywords(undefined)).toEqual([]);
@@ -1401,25 +1401,25 @@ describe('parseTranscriptionKeywords', () => {
 
 describe('buildTranscriptionHint', () => {
   it('sends languages and keywords to the context-capable models', () => {
-    expect(buildTranscriptionHint('gpt-live-transcribe', 'en_US', 'Sokuji, Kizuna AI')).toEqual({ model: 'gpt-live-transcribe', languages: ['en'], keywords: ['Sokuji', 'Kizuna AI'] });
+    expect(buildTranscriptionHint('gpt-live-transcribe', 'en_US', 'namdv-trans, Kizuna AI')).toEqual({ model: 'gpt-live-transcribe', languages: ['en'], keywords: ['namdv-trans', 'Kizuna AI'] });
   });
 
   it('sends the singular language to a legacy model, and never keywords: the API would refuse the whole session.update', () => {
-    const hint = buildTranscriptionHint('gpt-4o-mini-transcribe', 'zh_CN', 'Sokuji');
+    const hint = buildTranscriptionHint('gpt-4o-mini-transcribe', 'zh_CN', 'namdv-trans');
     expect(hint).toEqual({ model: 'gpt-4o-mini-transcribe', language: 'zh' });
   });
 
   it('omits the language rather than sending an empty array or an unknown code — Auto-detect included — and keywords that parse to nothing', () => {
     expect(buildTranscriptionHint('gpt-live-transcribe', 'bn', '')).toEqual({ model: 'gpt-live-transcribe' });
-    expect(buildTranscriptionHint('gpt-live-transcribe', AUTO, 'Sokuji')).toEqual({ model: 'gpt-live-transcribe', keywords: ['Sokuji'] });
+    expect(buildTranscriptionHint('gpt-live-transcribe', AUTO, 'namdv-trans')).toEqual({ model: 'gpt-live-transcribe', keywords: ['namdv-trans'] });
     expect(buildTranscriptionHint('whisper-1', 'te', undefined)).toEqual({ model: 'whisper-1' });
     expect(buildTranscriptionHint('gpt-transcribe', 'ja', '  ,  ')).toEqual({ model: 'gpt-transcribe', languages: ['ja'] });
   });
 
   it('keeps every model the settings offer to a payload the API accepts', () => {
     for (const model of TRANSCRIPT_MODELS) {
-      const hint = buildTranscriptionHint(model, 'en_AU', 'Sokuji');
-      expect(hint, model).toEqual(supportsTranscriptionContext(model) ? { model, languages: ['en'], keywords: ['Sokuji'] } : { model, language: 'en' });
+      const hint = buildTranscriptionHint(model, 'en_AU', 'namdv-trans');
+      expect(hint, model).toEqual(supportsTranscriptionContext(model) ? { model, languages: ['en'], keywords: ['namdv-trans'] } : { model, language: 'en' });
     }
   });
 });
@@ -1466,12 +1466,12 @@ describe("OpenAI Realtime's builder", () => {
   });
 
   it("builds the participant as the reversed call: Other's prompt, the hint for the language it hears, text when it does not speak, and the user's own detection (ruling 4; D17)", () => {
-    const s: Partial<RealtimeSettings> = { useTemplateMode: false, systemInstructions: 'Mine.', participantSystemInstructions: "Other's.", transcriptModel: 'gpt-live-transcribe', transcriptKeywords: 'Sokuji', turnDetectionMode: 'Semantic', semanticEagerness: 'Low' };
+    const s: Partial<RealtimeSettings> = { useTemplateMode: false, systemInstructions: 'Mine.', participantSystemInstructions: "Other's.", transcriptModel: 'gpt-live-transcribe', transcriptKeywords: 'namdv-trans', turnDetectionMode: 'Semantic', semanticEagerness: 'Low' };
     const participant = build(s, PARTICIPANT);
     expect(participant).toMatchObject({
       instructions: "Other's.",
       modalities: ['text'],
-      transcription: { model: 'gpt-live-transcribe', languages: ['zh'], keywords: ['Sokuji'] },
+      transcription: { model: 'gpt-live-transcribe', languages: ['zh'], keywords: ['namdv-trans'] },
       turnDetection: { type: 'semantic_vad', eagerness: 'low' },
     });
     expect(participant).not.toHaveProperty('voice');
@@ -2114,7 +2114,7 @@ const response = (id: string, o: { outOfBand?: boolean; request?: string; status
 });
 export const USAGE = { total_tokens: 1_200, input_tokens: 1_000, output_tokens: 200, input_token_details: { cached_tokens: 800, text_tokens: 900, audio_tokens: 100 } };
 
-/** The server's events, by name, as the GA endpoint sends them: JSON text frames. Item ids are the server's (`item_…`), or ours (`sokuji_text_…`). */
+/** The server's events, by name, as the GA endpoint sends them: JSON text frames. Item ids are the server's (`item_…`), or ours (`namdv_trans_text_…`). */
 export const SERVER = {
   created: () => event({ type: 'session.created', session: SESSION }),
   updated: () => event({ type: 'session.updated', session: { ...SESSION, reasoning: { effort: 'low' }, audio: { ...SESSION.audio, input: { ...SESSION.audio.input, transcription: { model: 'gpt-4o-mini-transcribe', language: 'ja' } } } } }),
@@ -2285,9 +2285,9 @@ describe("OpenAI Realtime's wire: session.update", () => {
   });
 
   it('sends a chosen noise reduction as its type, the context hints to the models that take them, and reasoning to gpt-realtime-2* alone', () => {
-    const update = sessionUpdate(configFor(AUTO_CTX, { noiseReduction: 'Far field', transcriptModel: 'gpt-live-transcribe', transcriptKeywords: 'Sokuji, Kizuna AI' }));
+    const update = sessionUpdate(configFor(AUTO_CTX, { noiseReduction: 'Far field', transcriptModel: 'gpt-live-transcribe', transcriptKeywords: 'namdv-trans, Kizuna AI' }));
     expect(update.session.audio.input.noise_reduction).toEqual({ type: 'far_field' });
-    expect(update.session.audio.input.transcription).toEqual({ model: 'gpt-live-transcribe', languages: ['ja'], keywords: ['Sokuji', 'Kizuna AI'] });
+    expect(update.session.audio.input.transcription).toEqual({ model: 'gpt-live-transcribe', languages: ['ja'], keywords: ['namdv-trans', 'Kizuna AI'] });
     expect(sessionUpdate({ ...configFor(), model: 'gpt-realtime-mini', reasoningEffort: undefined }).session).not.toHaveProperty('reasoning');
   });
 });
@@ -2304,23 +2304,23 @@ describe("OpenAI Realtime's wire: the client's frames", () => {
   });
 
   it('sends typed text as an input item of its own id, and an in-band response by an event id (`OpenAIGAClient.ts:819-867`; choice 10)', () => {
-    expect(textItem('sokuji_text_1', 'Hello there')).toEqual({
+    expect(textItem('namdv_trans_text_1', 'Hello there')).toEqual({
       type: 'conversation.item.create',
-      item: { id: 'sokuji_text_1', type: 'message', role: 'user', content: [{ type: 'input_text', text: 'Hello there' }] },
+      item: { id: 'namdv_trans_text_1', type: 'message', role: 'user', content: [{ type: 'input_text', text: 'Hello there' }] },
     });
-    expect(responseCreate('sokuji_3')).toEqual({ type: 'response.create', event_id: 'sokuji_3', response: { metadata: { request: 'sokuji_3' } } });
-    expect(requestOf({ metadata: { request: 'sokuji_3' } })).toBe('sokuji_3');
+    expect(responseCreate('namdv_trans_3')).toEqual({ type: 'response.create', event_id: 'namdv_trans_3', response: { metadata: { request: 'namdv_trans_3' } } });
+    expect(requestOf({ metadata: { request: 'namdv_trans_3' } })).toBe('namdv_trans_3');
     expect(requestOf({ metadata: null })).toBeUndefined();
     expect(requestOf({ metadata: { request: 3 } })).toBeUndefined();
     expect(requestOf(undefined)).toBeUndefined();
   });
 
   it('sends the drift anchor out of band, as text, with the instructions when there are any, marked as the anchor (ruling 2)', () => {
-    expect(anchorResponse('sokuji_1', 'Translate.')).toEqual({
-      type: 'response.create', event_id: 'sokuji_1',
+    expect(anchorResponse('namdv_trans_1', 'Translate.')).toEqual({
+      type: 'response.create', event_id: 'namdv_trans_1',
       response: { conversation: 'none', output_modalities: ['text'], instructions: 'Translate.', metadata: { purpose: 'anchor' } },
     });
-    expect(anchorResponse('sokuji_2', '').response).not.toHaveProperty('instructions');
+    expect(anchorResponse('namdv_trans_2', '').response).not.toHaveProperty('instructions');
   });
 });
 
@@ -2820,9 +2820,9 @@ describe("OpenAI Realtime's items: the sources", () => {
 
   it("opens, writes and closes typed text at once, under the adapter's own item id", () => {
     const m = machine();
-    m.items.typed('sokuji_text_1', 'Hello there');
+    m.items.typed('namdv_trans_text_1', 'Hello there');
     expect(m.log.map((e) => [e.kind, e.payload])).toEqual([
-      ['segmentOpened', { ref: 1, side: 'source', origin: 'sokuji_text_1' }],
+      ['segmentOpened', { ref: 1, side: 'source', origin: 'namdv_trans_text_1' }],
       ['segmentText', { ref: 1, text: 'Hello there' }],
       ['segmentClosed', { ref: 1 }],
     ]);
@@ -2891,13 +2891,13 @@ describe("OpenAI Realtime's items: translations, paired exactly (choice 8)", () 
   it('does not fall back to a typed text the server does not hold yet; it does once the server added it', () => {
     const m = machine();
     m.items.committed('item_a');
-    m.items.typed('sokuji_text_1', 'queued words');
+    m.items.typed('namdv_trans_text_1', 'queued words');
     m.items.responseCreated('resp_1', false);
     m.items.outputDelta('item_x', 'resp_1', 'x');
-    m.items.inputAdded('sokuji_text_1');
+    m.items.inputAdded('namdv_trans_text_1');
     m.items.responseCreated('resp_2', false);
     m.items.outputDelta('item_y', 'resp_2', 'y');
-    expect(m.of('segmentOpened').filter((e) => e.side === 'translation').map((e) => e.origin)).toEqual(['item_a', 'sokuji_text_1']);
+    expect(m.of('segmentOpened').filter((e) => e.side === 'translation').map((e) => e.origin)).toEqual(['item_a', 'namdv_trans_text_1']);
   });
 
   it('leaves an input no response answers as a source of its own: an utterance spoken over a playing translation', () => {
@@ -2990,7 +2990,7 @@ describe("OpenAI Realtime's items: karaoke by arrival (ruling 3; choice 9)", () 
     const n = m.log.length;
     m.items.stop();
     m.items.committed('item_b');
-    m.items.typed('sokuji_text_1', 'x');
+    m.items.typed('namdv_trans_text_1', 'x');
     m.items.responseCreated('resp_2', false);
     m.items.outputDelta('item_y', 'resp_2', 'y');
     m.items.audio('item_y', 'resp_2', pcm());
@@ -3327,19 +3327,19 @@ function queue() {
   let n = 0;
   const q = new ResponseQueue({
     clock,
-    eventId: () => `sokuji_${++n}`,
+    eventId: () => `namdv_trans_${++n}`,
     sink: { send: (request, eventId, waitedMs) => sent.push({ request, eventId, waitedMs }), queued: (request, waiting) => queued.push({ request, waiting }) },
   });
   return { q, clock, sent, queued };
 }
 const TURN: Request = { kind: 'turn' };
-const text = (i: number): Request => ({ kind: 'text', itemId: `sokuji_text_${i}`, text: `words ${i}` });
+const text = (i: number): Request => ({ kind: 'text', itemId: `namdv_trans_text_${i}`, text: `words ${i}` });
 
 describe("OpenAI Realtime's response queue (ruling 8; choice 10)", () => {
   it('sends a request at once while no response is in progress, and waits for none', () => {
     const { q, sent, queued } = queue();
     q.push(TURN);
-    expect(sent).toEqual([{ request: TURN, eventId: 'sokuji_1', waitedMs: 0 }]);
+    expect(sent).toEqual([{ request: TURN, eventId: 'namdv_trans_1', waitedMs: 0 }]);
     expect(queued).toEqual([]);
     expect(q.busy).toBe(true);
   });
@@ -3347,7 +3347,7 @@ describe("OpenAI Realtime's response queue (ruling 8; choice 10)", () => {
   it('holds every request made while a response is in progress, first in first out, one at a time: nothing is overwritten', () => {
     const { q, clock, sent, queued } = queue();
     q.push(text(1));
-    q.created('resp_1', 'sokuji_1');
+    q.created('resp_1', 'namdv_trans_1');
     clock.advance(500);
     q.push(TURN);
     q.push(text(2));
@@ -3356,11 +3356,11 @@ describe("OpenAI Realtime's response queue (ruling 8; choice 10)", () => {
     expect(sent).toHaveLength(1);
     clock.advance(1_000);
     q.done('resp_1');
-    expect(sent.slice(1)).toEqual([{ request: TURN, eventId: 'sokuji_2', waitedMs: 1_000 }]);
+    expect(sent.slice(1)).toEqual([{ request: TURN, eventId: 'namdv_trans_2', waitedMs: 1_000 }]);
     // The next waits for this one's response, not for a timer.
-    q.created('resp_2', 'sokuji_2');
+    q.created('resp_2', 'namdv_trans_2');
     q.done('resp_2');
-    q.created('resp_3', 'sokuji_3');
+    q.created('resp_3', 'namdv_trans_3');
     q.done('resp_3');
     expect(sent.map((e) => e.request)).toEqual([text(1), TURN, text(2), text(3)]);
   });
@@ -3370,10 +3370,10 @@ describe("OpenAI Realtime's response queue (ruling 8; choice 10)", () => {
     q.push(TURN);
     q.push(text(1));
     expect(sent).toHaveLength(1);
-    q.created('resp_1', 'sokuji_1');
+    q.created('resp_1', 'namdv_trans_1');
     q.done('resp_1');
     expect(sent).toHaveLength(2);
-    q.created('resp_2', 'sokuji_2');
+    q.created('resp_2', 'namdv_trans_2');
     q.done('resp_2');
     // The server's own: it names no request.
     q.created('resp_vad', undefined);
@@ -3389,11 +3389,11 @@ describe("OpenAI Realtime's response queue (ruling 8; choice 10)", () => {
     // The server's own response was created before ours arrived; ours is refused, naming it.
     q.created('resp_vad', undefined);
     q.push(text(2));
-    q.refused('sokuji_1', ACTIVE_RESPONSE);
+    q.refused('namdv_trans_1', ACTIVE_RESPONSE);
     expect(sent).toHaveLength(1);
     q.done('resp_vad');
-    expect(sent.map((e) => [e.request, e.eventId])).toEqual([[text(1), 'sokuji_1'], [text(1), 'sokuji_2']]);
-    q.created('resp_1', 'sokuji_2');
+    expect(sent.map((e) => [e.request, e.eventId])).toEqual([[text(1), 'namdv_trans_1'], [text(1), 'namdv_trans_2']]);
+    q.created('resp_1', 'namdv_trans_2');
     q.done('resp_1');
     expect(sent.map((e) => e.request)).toEqual([text(1), text(1), text(2)]);
   });
@@ -3403,9 +3403,9 @@ describe("OpenAI Realtime's response queue (ruling 8; choice 10)", () => {
     q.push(text(1));
     q.push(text(2));
     q.push(text(3));
-    q.refused('sokuji_anchor', ACTIVE_RESPONSE);
+    q.refused('namdv_trans_anchor', ACTIVE_RESPONSE);
     expect(sent).toHaveLength(1);
-    q.refused('sokuji_1', 'invalid_value');
+    q.refused('namdv_trans_1', 'invalid_value');
     expect(sent.map((e) => e.request)).toEqual([text(1), text(2)]);
     q.refused(null, undefined);
     expect(sent.map((e) => e.request)).toEqual([text(1), text(2), text(3)]);
@@ -3461,7 +3461,7 @@ describe("OpenAI Realtime's response queue (ruling 8; choice 10)", () => {
       const pushed: Request[] = [];
       const q = new ResponseQueue({
         clock,
-        eventId: () => `sokuji_${++n}`,
+        eventId: () => `namdv_trans_${++n}`,
         sink: {
           // The server answers a `response.create` at once: refused while a response is active, else created.
           send: (request, eventId, waitedMs) => {
@@ -3994,11 +3994,11 @@ describe('RealtimeSettingsView (choice 17)', () => {
     expect(Array.from(transcript.options).map((o) => o.value)).toEqual(['gpt-live-transcribe', 'gpt-transcribe', 'gpt-4o-mini-transcribe', 'gpt-4o-transcribe', 'whisper-1']);
     fireEvent.change(transcript, { target: { value: 'gpt-live-transcribe' } });
     expect(update).toHaveBeenCalledWith({ transcriptModel: 'gpt-live-transcribe' });
-    rerender(<RealtimeSettingsView {...props({ update, settings: { ...REALTIME_DEFAULTS, transcriptModel: 'gpt-live-transcribe', transcriptKeywords: 'Sokuji' } })} />);
+    rerender(<RealtimeSettingsView {...props({ update, settings: { ...REALTIME_DEFAULTS, transcriptModel: 'gpt-live-transcribe', transcriptKeywords: 'namdv-trans' } })} />);
     const keywords = screen.getByLabelText('Transcription keywords') as HTMLInputElement;
-    expect(keywords.value).toBe('Sokuji');
-    fireEvent.change(keywords, { target: { value: 'Sokuji, Kizuna AI' } });
-    expect(update).toHaveBeenCalledWith({ transcriptKeywords: 'Sokuji, Kizuna AI' });
+    expect(keywords.value).toBe('namdv-trans');
+    fireEvent.change(keywords, { target: { value: 'namdv-trans, Kizuna AI' } });
+    expect(update).toHaveBeenCalledWith({ transcriptKeywords: 'namdv-trans, Kizuna AI' });
   });
 
   it('draws the reasoning effort for a gpt-realtime-2* model alone, with its option words', () => {
@@ -4169,7 +4169,7 @@ export function TranscriptionField({ model, keywords, onChange, disabled = false
             className="text-input"
             value={keywords}
             onChange={(e) => onChange({ transcriptKeywords: e.target.value })}
-            placeholder={t('settings.transcriptKeywordsPlaceholder', 'Sokuji, Kizuna AI, PulseAudio')}
+            placeholder={t('settings.transcriptKeywordsPlaceholder', 'namdv-trans, Kizuna AI, PulseAudio')}
             disabled={disabled}
           />
         </div>
@@ -4536,8 +4536,8 @@ function harness(): AdapterHarness<RealtimeConfig, RealtimeCredentials> {
     exchange: [reply(...exchange(1))],
     serverClose: [{ run: () => last().serverClose(1011, 'Internal error') }, { flush: true }],
     refuse: [{ run: () => last().drop() }, { flush: true }],
-    // The anchor took `sokuji_1`; the typed item is `sokuji_text_2`, its request `sokuji_3`.
-    answerText: [reply(SERVER.itemAdded('sokuji_text_2', 'user'), ...answer(1, 'sokuji_3', 'sokuji_text_2'))],
+    // The anchor took `namdv_trans_1`; the typed item is `namdv_trans_text_2`, its request `namdv_trans_3`.
+    answerText: [reply(SERVER.itemAdded('namdv_trans_text_2', 'user'), ...answer(1, 'namdv_trans_3', 'namdv_trans_text_2'))],
   };
 }
 
@@ -4590,8 +4590,8 @@ describe('the OpenAI Realtime adapter: opening', () => {
       outputModalities: ['audio'], reasoning: { effort: 'low' }, maxOutputTokens: null,
       audio: { input: { noise_reduction: null, transcription: { model: 'gpt-4o-mini-transcribe', language: 'ja' }, turn_detection: { type: 'server_vad', threshold: 0.5 } }, output: { voice: 'alloy' } },
     }]);
-    expect(h.sent()[1]).toEqual(anchorResponse('sokuji_1', h.config.instructions));
-    expect(h.frames('response.anchor')).toEqual([{ eventId: 'sokuji_1', translations: 0 }]);
+    expect(h.sent()[1]).toEqual(anchorResponse('namdv_trans_1', h.config.instructions));
+    expect(h.frames('response.anchor')).toEqual([{ eventId: 'namdv_trans_1', translations: 0 }]);
     expect(h.content()).toEqual([]);
     expect(h.timers()).toBe(0);
   });
@@ -4710,8 +4710,8 @@ describe('the OpenAI Realtime adapter: audio, turns and typed text going up', ()
     h.session.beginTurn();
     h.session.appendAudio(chunk());
     h.session.endTurn();
-    expect(h.said().slice(2)).toEqual([{ type: 'input_audio_buffer.commit' }, { type: 'response.create', event_id: 'sokuji_2', response: { metadata: { request: 'sokuji_2' } } }]);
-    expect(h.frames('response.create')).toEqual([{ eventId: 'sokuji_2', for: 'turn', waitedMs: 0 }]);
+    expect(h.said().slice(2)).toEqual([{ type: 'input_audio_buffer.commit' }, { type: 'response.create', event_id: 'namdv_trans_2', response: { metadata: { request: 'namdv_trans_2' } } }]);
+    expect(h.frames('response.create')).toEqual([{ eventId: 'namdv_trans_2', for: 'turn', waitedMs: 0 }]);
     h.session.beginTurn();
     h.session.appendAudio(chunk());
     h.session.cancelTurn();
@@ -4738,23 +4738,23 @@ describe('the OpenAI Realtime adapter: audio, turns and typed text going up', ()
     expect(h.frames('response.queued')).toEqual([{ for: 'turn', waiting: 1 }]);
     h.clock.advance(1_200);
     h.receive(SERVER.responseDone('resp_1'));
-    expect(h.said().slice(3)).toEqual([{ type: 'response.create', event_id: 'sokuji_2', response: { metadata: { request: 'sokuji_2' } } }]);
-    expect(h.frames('response.create')).toEqual([{ eventId: 'sokuji_2', for: 'turn', waitedMs: 1_200 }]);
+    expect(h.said().slice(3)).toEqual([{ type: 'response.create', event_id: 'namdv_trans_2', response: { metadata: { request: 'namdv_trans_2' } } }]);
+    expect(h.frames('response.create')).toEqual([{ eventId: 'namdv_trans_2', for: 'turn', waitedMs: 1_200 }]);
   });
 
   it('shows typed text at once as its own source, sends its item and asks its response; its translation pairs with it (ruling 8; choice 8)', async () => {
     const h = await liveRealtime();
     h.session.appendText('  Hello there  ');
-    expect(h.of('segmentOpened').map((e) => e.payload)).toEqual([{ ref: 1, side: 'source', origin: 'sokuji_text_2' }]);
+    expect(h.of('segmentOpened').map((e) => e.payload)).toEqual([{ ref: 1, side: 'source', origin: 'namdv_trans_text_2' }]);
     expect(h.of('segmentText').map((e) => e.payload)).toEqual([{ ref: 1, text: 'Hello there' }]);
     expect(h.of('segmentClosed').map((e) => e.payload)).toEqual([{ ref: 1 }]);
     expect(h.said().slice(2)).toEqual([
-      { type: 'conversation.item.create', item: { id: 'sokuji_text_2', type: 'message', role: 'user', content: [{ type: 'input_text', text: 'Hello there' }] } },
-      { type: 'response.create', event_id: 'sokuji_3', response: { metadata: { request: 'sokuji_3' } } },
+      { type: 'conversation.item.create', item: { id: 'namdv_trans_text_2', type: 'message', role: 'user', content: [{ type: 'input_text', text: 'Hello there' }] } },
+      { type: 'response.create', event_id: 'namdv_trans_3', response: { metadata: { request: 'namdv_trans_3' } } },
     ]);
-    expect(h.frames('conversation.item.create')).toEqual([{ itemId: 'sokuji_text_2', length: 11 }]);
-    h.receive(SERVER.itemAdded('sokuji_text_2', 'user'), ...answer(1, 'sokuji_3', 'sokuji_text_2', 'こんにちは。'));
-    expect(h.of('segmentOpened').map((e) => e.payload)[1]).toEqual({ ref: 2, side: 'translation', origin: 'sokuji_text_2' });
+    expect(h.frames('conversation.item.create')).toEqual([{ itemId: 'namdv_trans_text_2', length: 11 }]);
+    h.receive(SERVER.itemAdded('namdv_trans_text_2', 'user'), ...answer(1, 'namdv_trans_3', 'namdv_trans_text_2', 'こんにちは。'));
+    expect(h.of('segmentOpened').map((e) => e.payload)[1]).toEqual({ ref: 2, side: 'translation', origin: 'namdv_trans_text_2' });
     // Blank text is nothing.
     h.session.appendText('   ');
     expect(h.said()).toHaveLength(4);
@@ -4769,21 +4769,21 @@ describe('the OpenAI Realtime adapter: audio, turns and typed text going up', ()
     expect(h.frames('response.queued')).toEqual([{ for: 'text', waiting: 1 }, { for: 'text', waiting: 2 }]);
     expect(h.said().filter((m) => m.type === 'conversation.item.create')).toEqual([]);
     h.receive(...exchange(1).slice(5));
-    expect(h.said().filter((m) => m.type === 'conversation.item.create').map((m) => (m.item as { id: string }).id)).toEqual(['sokuji_text_2']);
-    h.receive(SERVER.itemAdded('sokuji_text_2', 'user', 'item_out_1'), ...answer(1, 'sokuji_4', 'sokuji_text_2'));
-    expect(h.said().filter((m) => m.type === 'conversation.item.create').map((m) => (m.item as { id: string }).id)).toEqual(['sokuji_text_2', 'sokuji_text_3']);
-    expect(h.frames('response.create').map((f) => (f as { eventId: string }).eventId)).toEqual(['sokuji_4', 'sokuji_5']);
+    expect(h.said().filter((m) => m.type === 'conversation.item.create').map((m) => (m.item as { id: string }).id)).toEqual(['namdv_trans_text_2']);
+    h.receive(SERVER.itemAdded('namdv_trans_text_2', 'user', 'item_out_1'), ...answer(1, 'namdv_trans_4', 'namdv_trans_text_2'));
+    expect(h.said().filter((m) => m.type === 'conversation.item.create').map((m) => (m.item as { id: string }).id)).toEqual(['namdv_trans_text_2', 'namdv_trans_text_3']);
+    expect(h.frames('response.create').map((f) => (f as { eventId: string }).eventId)).toEqual(['namdv_trans_4', 'namdv_trans_5']);
   });
 
   it("asks again, when that response ends, a request refused because the server's own response was active (choice 10)", async () => {
     const h = await liveRealtime();
     h.session.appendText('typed');
     // The server's detection answered first: its response is created, and ours refused, naming it.
-    h.receive(SERVER.responseCreated('resp_vad'), SERVER.error({ code: 'conversation_already_has_active_response', message: 'Conversation already has an active response.', event_id: 'sokuji_3' }));
+    h.receive(SERVER.responseCreated('resp_vad'), SERVER.error({ code: 'conversation_already_has_active_response', message: 'Conversation already has an active response.', event_id: 'namdv_trans_3' }));
     expect(h.of('failed')).toEqual([]);
     expect(h.frames('response.create')).toHaveLength(1);
     h.receive(SERVER.responseDone('resp_vad'));
-    expect(h.frames('response.create').map((f) => (f as { eventId: string }).eventId)).toEqual(['sokuji_3', 'sokuji_4']);
+    expect(h.frames('response.create').map((f) => (f as { eventId: string }).eventId)).toEqual(['namdv_trans_3', 'namdv_trans_4']);
     // The item went up once; only its response is asked again.
     expect(h.said().filter((m) => m.type === 'conversation.item.create')).toHaveLength(1);
     // A routine refusal is not the words of a close that follows it (ruling 13): the drop reads as the lost connection.
@@ -4855,9 +4855,9 @@ describe('the OpenAI Realtime adapter: what comes down', () => {
     h.receive(SERVER.responseCreated('resp_x'), SERVER.responseDone('resp_x', { status: 'cancelled' }));
     expect(h.frames('response.anchor')).toHaveLength(1);
     h.receive(...exchange(5));
-    expect(h.frames('response.anchor')).toEqual([{ eventId: 'sokuji_1', translations: 0 }, { eventId: 'sokuji_2', translations: 5 }]);
+    expect(h.frames('response.anchor')).toEqual([{ eventId: 'namdv_trans_1', translations: 0 }, { eventId: 'namdv_trans_2', translations: 5 }]);
     const creates = h.said().filter((m) => m.type === 'response.create');
-    expect(creates[creates.length - 1]).toEqual(anchorResponse('sokuji_2', h.config.instructions));
+    expect(creates[creates.length - 1]).toEqual(anchorResponse('namdv_trans_2', h.config.instructions));
     // The anchor's own response: framed with its cost, no segment, no busy; nothing waits for it, even while it runs (ruling 2).
     const before = h.content().length;
     h.receive(
@@ -4866,14 +4866,14 @@ describe('the OpenAI Realtime adapter: what comes down', () => {
     );
     h.session.appendText('typed');
     expect(h.frames('response.queued')).toEqual([]);
-    expect(h.frames('response.create').map((f) => (f as { eventId: string }).eventId)).toEqual(['sokuji_4']);
+    expect(h.frames('response.create').map((f) => (f as { eventId: string }).eventId)).toEqual(['namdv_trans_4']);
     h.receive(SERVER.responseDone('resp_anchor', { outOfBand: true }));
     // The typed text's own source is all that was added: the anchor made no segment and said no busy.
     expect(h.content().slice(before).map((e) => e.kind)).toEqual(['segmentOpened', 'segmentText', 'segmentClosed']);
     const dones = h.frames('response.done');
     expect(dones[dones.length - 1]).toMatchObject({ responseId: 'resp_anchor', outOfBand: true, usage: { total_tokens: 1_200 } });
     // Once per count: a response that ends short of completed while the count is five sends no second anchor.
-    h.receive(SERVER.responseCreated('resp_y', { request: 'sokuji_4' }), SERVER.responseDone('resp_y', { status: 'cancelled' }));
+    h.receive(SERVER.responseCreated('resp_y', { request: 'namdv_trans_4' }), SERVER.responseDone('resp_y', { status: 'cancelled' }));
     expect(h.frames('response.anchor')).toHaveLength(2);
     for (let n = 6; n <= 9; n++) h.receive(...exchange(n));
     expect(h.frames('response.anchor')).toHaveLength(2);
@@ -5177,7 +5177,7 @@ class RealtimeLeg implements AdapterSession {
   private readonly socket: WebSocket;
   private readonly items: RealtimeItems;
   private readonly queue: ResponseQueue;
-  /** The client's own ids, one counter: request event ids (`sokuji_<n>`) and typed items' (`sokuji_text_<n>`, under the API's 32 characters). */
+  /** The client's own ids, one counter: request event ids (`namdv_trans_<n>`) and typed items' (`namdv_trans_text_<n>`, under the API's 32 characters). */
   private ids = 0;
   /** Typed items already sent: a request asked again sends its `response.create` alone (choice 10). */
   private readonly itemsSent = new Set<string>();
@@ -5206,7 +5206,7 @@ class RealtimeLeg implements AdapterSession {
     this.items = new RealtimeItems(events);
     this.queue = new ResponseQueue({
       clock,
-      eventId: () => `sokuji_${++this.ids}`,
+      eventId: () => `namdv_trans_${++this.ids}`,
       sink: {
         send: (asked, eventId, waitedMs) => this.ask(asked, eventId, waitedMs),
         queued: (asked, waiting) => this.frame('out', 'response.queued', { for: asked.kind, waiting }),
@@ -5247,7 +5247,7 @@ class RealtimeLeg implements AdapterSession {
   appendText(text: string): void {
     const trimmed = text.trim();
     if (this.phase !== 'live' || !trimmed) return;
-    const itemId = `sokuji_text_${++this.ids}`;
+    const itemId = `namdv_trans_text_${++this.ids}`;
     this.items.typed(itemId, trimmed);
     this.queue.push({ kind: 'text', itemId, text: trimmed });
   }
@@ -5507,7 +5507,7 @@ class RealtimeLeg implements AdapterSession {
   private anchor(): void {
     if (this.phase !== 'live' || this.anchoredAt === this.completed) return;
     this.anchoredAt = this.completed;
-    const eventId = `sokuji_${++this.ids}`;
+    const eventId = `namdv_trans_${++this.ids}`;
     if (!this.send(JSON.stringify(anchorResponse(eventId, this.request.config.instructions)))) return;
     this.frame('out', 'response.anchor', { eventId, translations: this.completed });
   }

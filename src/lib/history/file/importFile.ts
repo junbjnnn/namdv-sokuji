@@ -25,7 +25,7 @@ const LOUD = 64;
 const FILE_MODEL = 'stt-async-v6';
 
 /**
- * `HOSTED_TOO_LONG`: longer than Kizuna AI's service takes; `HOSTED_UNAVAILABLE`: its service publishes no terms for a
+ * `HOSTED_TOO_LONG`: longer than Cloud AI's service takes; `HOSTED_UNAVAILABLE`: its service publishes no terms for a
  * file job (it has none yet); `unchecked`: its terms could not be had (no answer, a refusal), as the panel's block of
  * that name says.
  */
@@ -56,7 +56,7 @@ export interface ImportOptions {
   /** What the transcription is asked for: the languages spoken in the file (the main one first), the translation. */
   options: FileTranscriptionOptions;
   service: FileRecognitionService;
-  /** Kizuna AI's terms, for a file transcribed through its service: a file longer than it takes is refused first. */
+  /** Cloud AI's terms, for a file transcribed through its service: a file longer than it takes is refused first. */
   hostedTerms?: HostedFileTerms;
   appVersion: string;
   /** The file's length in ms (NaN or Infinity when it cannot be told). */
@@ -91,7 +91,7 @@ export async function importFile(o: ImportOptions): Promise<ImportResult> {
   }
   if (!Number.isFinite(durationMs)) throw new ImportError('UNSUPPORTED', 'The length of the file could not be told');
   if (durationMs <= 0) throw new ImportError('NO_AUDIO', 'The file holds no audio');
-  // Through Kizuna AI, the service's own limit is the one the user is told of: never the one of Soniox with a key.
+  // Through Cloud AI, the service's own limit is the one the user is told of: never the one of Soniox with a key.
   if (o.hostedTerms && durationMs > o.hostedTerms.maxAudioMs) {
     throw new ImportError('HOSTED_TOO_LONG', `The file is longer than ${Math.floor(o.hostedTerms.maxAudioMs / 60_000)} minutes`);
   }

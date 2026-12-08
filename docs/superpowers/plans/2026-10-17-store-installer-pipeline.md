@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Every release ships two Windows installers, both signed in one SignPath request: the website's `Sokuji-X.Y.Z.Setup.exe` and the Microsoft Store's `Sokuji-X.Y.Z-store-installer.exe`. The backend serves the Store's at a pinned URL, and the Store listing stops promising an install.
+**Goal:** Every release ships two Windows installers, both signed in one SignPath request: the website's `namdv-trans-X.Y.Z.Setup.exe` and the Microsoft Store's `namdv-trans-X.Y.Z-store-installer.exe`. The backend serves the Store's at a pinned URL, and the Store listing stops promising an install.
 
 **Architecture:**
 - **Store installer.** The Windows build job makes the website installer as today. It then moves `out/make` aside, writes `resources/distribution.json` into the packaged app, and runs `electron-forge make --from-package` again. The second Setup is renamed.
@@ -21,18 +21,18 @@
 - English for code, comments, commits and listing sources; conventional commits ending with `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`.
 - **Ask before outward acts.** Ask the owner before every push, PR, merge, deploy or SignPath change, naming the target, e.g. "push `worktree-vbcable-channels` to `kizuna-ai-lab/sokuji`" or "open a PR on `kizuna-ai-lab/sokuji-backend`". Merging sokuji-backend `main` deploys production.
 - **Installer names.**
-  - The Store installer's name is exactly `Sokuji-${VERSION}-store-installer.exe`. It must not contain `Setup`.
-  - The website installer stays `Sokuji-${VERSION} Setup.exe` from Squirrel, renamed to `Sokuji-${VERSION}.Setup.exe` in the release job.
+  - The Store installer's name is exactly `namdv-trans-${VERSION}-store-installer.exe`. It must not contain `Setup`.
+  - The website installer stays `namdv-trans-${VERSION} Setup.exe` from Squirrel, renamed to `namdv-trans-${VERSION}.Setup.exe` in the release job.
 - **Marker.** The marker file is `resources/distribution.json` with content `{"channel":"store"}`, exactly as `electron/distribution-channel.js` reads it.
 - **Signing.** One SignPath request per release, so one manual approval.
-- **Listing.** No URLs in the description, no claim of zero network activity, and the title stays "Sokuji" (`~/Desktop/kizunaai/sokuji-store-listing/README.md` copy rules).
+- **Listing.** No URLs in the description, no claim of zero network activity, and the title stays "namdv-trans" (`~/Desktop/kizunaai/namdv-trans-store-listing/README.md` copy rules).
 
 ## Review Focus
 
 1. **A PR build with no tag.** The store make still runs on every Windows build and must not need any secret. Only the upload steps are tag-gated (Task 1, by keeping the `if:` on uploads only).
-2. **A packaged-app folder name other than `Sokuji-win32-x64`** (product name change, arm64 matrix). The step must find exactly one `out/*-win32-<arch>` folder or fail loudly, never write the marker into the wrong tree (Task 1).
+2. **A packaged-app folder name other than `namdv-trans-win32-x64`** (product name change, arm64 matrix). The step must find exactly one `out/*-win32-<arch>` folder or fail loudly, never write the marker into the wrong tree (Task 1).
 3. **A release where SignPath returned only one file.** latest.yml must still be built from the website installer, and the job must fail rather than publish without the Store installer (Task 1).
-4. **The pinned route given the Store name with another version** (`v0.45.6` + `Sokuji-0.45.5-store-installer.exe`): it answers 404, like the website name (Task 2).
+4. **The pinned route given the Store name with another version** (`v0.45.6` + `namdv-trans-0.45.5-store-installer.exe`): it answers 404, like the website name (Task 2).
 5. **The SignPath UI configuration left at the old single pattern when a tag is pushed.** `*Setup*.exe` still matches exactly one file, so signing passes but the Store installer comes back unsigned. Task 1's release check catches the missing signed file only if SignPath drops it. Task 4 makes the UI update a precondition of tagging, and Task 1's release check verifies that every installer has an Authenticode signature block.
 
 ---
@@ -52,8 +52,8 @@
 **Interfaces:**
 - Consumes: `MARKER_FILE`, `STORE_MARKER` from `electron/distribution-channel.js`.
 - Produces:
-  - the artifact `windows-unsigned`, holding `Sokuji-X.Y.Z Setup.exe` and `Sokuji-X.Y.Z-store-installer.exe` at its root;
-  - release assets `Sokuji-X.Y.Z.Setup.exe` and `Sokuji-X.Y.Z-store-installer.exe`, plus a latest.yml naming the former.
+  - the artifact `windows-unsigned`, holding `namdv-trans-X.Y.Z Setup.exe` and `namdv-trans-X.Y.Z-store-installer.exe` at its root;
+  - release assets `namdv-trans-X.Y.Z.Setup.exe` and `namdv-trans-X.Y.Z-store-installer.exe`, plus a latest.yml naming the former.
 
 - [ ] **Step 1: Write the failing test**
 
@@ -97,14 +97,14 @@ describe('the Microsoft Store installer pipeline', () => {
   });
 
   it('puts both installers side by side under the names the rest of the pipeline expects', () => {
-    expect(make).toContain('"out/make-web/squirrel.windows/x64/Sokuji-${VERSION} Setup.exe" out/installers/');
-    expect(make).toContain('"out/installers/Sokuji-${VERSION}-store-installer.exe"');
+    expect(make).toContain('"out/make-web/squirrel.windows/x64/namdv-trans-${VERSION} Setup.exe" out/installers/');
+    expect(make).toContain('"out/installers/namdv-trans-${VERSION}-store-installer.exe"');
   });
 
   it('signs both installers in one request, each matched by exactly one pattern', () => {
     const patterns = [...signpath.matchAll(/<pe-file path="([^"]+)">/g)].map((m) => glob(m[1]));
     expect(patterns).toHaveLength(2);
-    for (const name of ['Sokuji-1.2.3 Setup.exe', 'Sokuji-1.2.3-store-installer.exe']) {
+    for (const name of ['namdv-trans-1.2.3 Setup.exe', 'namdv-trans-1.2.3-store-installer.exe']) {
       expect(patterns.filter((p) => p.test(name)), name).toHaveLength(1);
     }
   });
@@ -187,8 +187,8 @@ In `.github/workflows/build.yml`, insert this step after "Build Electron app wit
               sys.exit('Only the Store package may carry resources/distribution.json')
           EOF
           mkdir -p out/installers
-          cp "out/make-web/squirrel.windows/x64/Sokuji-${VERSION} Setup.exe" out/installers/
-          cp "out/make/squirrel.windows/x64/Sokuji-${VERSION} Setup.exe" "out/installers/Sokuji-${VERSION}-store-installer.exe"
+          cp "out/make-web/squirrel.windows/x64/namdv-trans-${VERSION} Setup.exe" out/installers/
+          cp "out/make/squirrel.windows/x64/namdv-trans-${VERSION} Setup.exe" "out/installers/namdv-trans-${VERSION}-store-installer.exe"
           ls -la out/installers
 ```
 
@@ -324,7 +324,7 @@ The PR build's Windows job is the first real run of the make step. After the own
 - Test: `src/routes/pinned-download.test.ts`
 
 **Interfaces:**
-- Produces: `pinnedAssetUrl('vX.Y.Z', 'Sokuji-X.Y.Z-store-installer.exe')` → `https://github.com/kizuna-ai-lab/sokuji/releases/download/vX.Y.Z/Sokuji-X.Y.Z-store-installer.exe`.
+- Produces: `pinnedAssetUrl('vX.Y.Z', 'namdv-trans-X.Y.Z-store-installer.exe')` → `https://github.com/kizuna-ai-lab/sokuji/releases/download/vX.Y.Z/Sokuji-X.Y.Z-store-installer.exe`.
 
 - [ ] **Step 1: Write the failing tests**
 
@@ -332,17 +332,17 @@ In `src/routes/pinned-download.test.ts`, inside `describe("pinnedAssetUrl", …)
 
 ```ts
     it("maps the Microsoft Store's installer of the same release too", () => {
-        expect(pinnedAssetUrl("v0.43.2", "Sokuji-0.43.2-store-installer.exe")).toBe(
-            `${GITHUB}/v0.43.2/Sokuji-0.43.2-store-installer.exe`
+        expect(pinnedAssetUrl("v0.43.2", "namdv-trans-0.43.2-store-installer.exe")).toBe(
+            `${GITHUB}/v0.43.2/namdv-trans-0.43.2-store-installer.exe`
         );
     });
 
     it("refuses a Store installer whose version is not the tag's", () => {
-        expect(pinnedAssetUrl("v0.43.2", "Sokuji-0.43.1-store-installer.exe")).toBeNull();
+        expect(pinnedAssetUrl("v0.43.2", "namdv-trans-0.43.1-store-installer.exe")).toBeNull();
     });
 ```
 
-and extend the "refuses every other asset" list with `"Sokuji-0.43.2-store-installer.exe.blockmap"` and `"Sokuji-0.43.2.store-installer.exe"`.
+and extend the "refuses every other asset" list with `"namdv-trans-0.43.2-store-installer.exe.blockmap"` and `"namdv-trans-0.43.2.store-installer.exe"`.
 
 - [ ] **Step 2: Run tests to verify they fail**
 
@@ -359,15 +359,15 @@ Replace `pinnedAssetUrl` and its JSDoc:
  *
  * `tag` must be `vX.Y.Z` exactly — not a prerelease, and not the `sidecar-v` or
  * `native-v` tags that share the repository — and `file` must be one of that
- * version's two Windows installers: the website's `Sokuji-X.Y.Z.Setup.exe`, or
- * the Microsoft Store's `Sokuji-X.Y.Z-store-installer.exe`, which leaves out the
+ * version's two Windows installers: the website's `namdv-trans-X.Y.Z.Setup.exe`, or
+ * the Microsoft Store's `namdv-trans-X.Y.Z-store-installer.exe`, which leaves out the
  * one-click VB-CABLE install the Store's policy forbids.
  */
 export function pinnedAssetUrl(tag: string, file: string): string | null {
     const match = /^v(\d+\.\d+\.\d+)$/.exec(tag);
     if (!match) return null;
     const version = match[1];
-    if (file !== `Sokuji-${version}.Setup.exe` && file !== `Sokuji-${version}-store-installer.exe`) return null;
+    if (file !== `namdv-trans-${version}.Setup.exe` && file !== `namdv-trans-${version}-store-installer.exe`) return null;
     return `${RELEASE_BASE}/${tag}/${file}`;
 }
 ```
@@ -392,16 +392,16 @@ Ask the owner before pushing the branch to `kizuna-ai-lab/sokuji-backend` and be
 
 ### Task 3: Store listing copy and certification notes
 
-**Files** (`~/Desktop/kizunaai/sokuji-store-listing/`, not a git repository):
+**Files** (`~/Desktop/kizunaai/namdv-trans-store-listing/`, not a git repository):
 - Modify: `master_en.json` (`Description`, `ApplicableLicenseTerms`)
 - Modify: `i18n/<code>.json` for all 29 languages (the same two fields)
 - Create: `certification-notes.txt`
-- Output: `out/Sokuji-store-listing.csv`, copied to `~/Downloads/Sokuji-store-listing-v3/`
+- Output: `out/namdv-trans-store-listing.csv`, copied to `~/Downloads/namdv-trans-store-listing-v3/`
 
 - [ ] **Step 1: Keep the v2 sources**
 
 ```bash
-cd ~/Desktop/kizunaai/sokuji-store-listing
+cd ~/Desktop/kizunaai/namdv-trans-store-listing
 cp master_en.json master_en.v2.json
 cp -r i18n i18n.v2
 ```
@@ -409,14 +409,14 @@ cp -r i18n i18n.v2
 - [ ] **Step 2: Change the English sentences**
 
 In `master_en.json`:
-- `Description`: replace "On Windows this uses the VB-CABLE virtual audio driver; if it is missing, Sokuji offers to install it for you." with "On Windows this uses VB-CABLE, a free virtual audio driver from VB-Audio that you install separately; Sokuji links to it and picks it up automatically."
-- `ApplicableLicenseTerms`: replace "The VB-CABLE virtual audio driver, which Sokuji can install with your consent, is third-party software from VB-Audio under its own license." with "The VB-CABLE virtual audio driver, which you can install separately for the virtual microphone, is third-party software from VB-Audio under its own license."
+- `Description`: replace "On Windows this uses the VB-CABLE virtual audio driver; if it is missing, namdv-trans offers to install it for you." with "On Windows this uses VB-CABLE, a free virtual audio driver from VB-Audio that you install separately; namdv-trans links to it and picks it up automatically."
+- `ApplicableLicenseTerms`: replace "The VB-CABLE virtual audio driver, which namdv-trans can install with your consent, is third-party software from VB-Audio under its own license." with "The VB-CABLE virtual audio driver, which you can install separately for the virtual microphone, is third-party software from VB-Audio under its own license."
 
 Check: `grep -c "offers to install\|with your consent" master_en.json` prints `0`.
 
 - [ ] **Step 3: Translate the two sentences into the 29 languages**
 
-For each `i18n/<code>.json`, replace only the sentence that carries the VB-CABLE install offer in `Description`, and the clause about installing VB-CABLE with consent in `ApplicableLicenseTerms`, with a translation of the new English. For example, ja `Description` has "Windows では VB-CABLE 仮想オーディオドライバーを使用します。インストールされていない場合は、Sokuji がインストールを提案します。", and ja `ApplicableLicenseTerms` ends "Sokuji は、お客様の同意を得た場合にのみこれをインストールします。".
+For each `i18n/<code>.json`, replace only the sentence that carries the VB-CABLE install offer in `Description`, and the clause about installing VB-CABLE with consent in `ApplicableLicenseTerms`, with a translation of the new English. For example, ja `Description` has "Windows では VB-CABLE 仮想オーディオドライバーを使用します。インストールされていない場合は、namdv-trans がインストールを提案します。", and ja `ApplicableLicenseTerms` ends "namdv-trans は、お客様の同意を得た場合にのみこれをインストールします。".
 - Keep "VB-CABLE" and "VB-Audio" verbatim.
 - Leave every other sentence unchanged.
 
@@ -437,21 +437,21 @@ for f in sorted(glob.glob('i18n/*.json')):
 Write `certification-notes.txt`:
 
 ```text
-Sokuji does not install any third-party software. One optional feature, sending the translated voice into meeting apps as a microphone, works when the user has installed the free VB-CABLE driver from VB-Audio. The app only links to vb-audio.com for that. Every other feature works without it.
+namdv-trans does not install any third-party software. One optional feature, sending the translated voice into meeting apps as a microphone, works when the user has installed the free VB-CABLE driver from VB-Audio. The app only links to vb-audio.com for that. Every other feature works without it.
 ```
 
 - [ ] **Step 5: Build and stage the CSV**
 
 Run: `python3 -I build_csv.py`
-Expected: it reports no limit or required-field errors and writes `out/Sokuji-store-listing.csv`.
+Expected: it reports no limit or required-field errors and writes `out/namdv-trans-store-listing.csv`.
 
 ```bash
-mkdir -p ~/Downloads/Sokuji-store-listing-v3
-cp out/Sokuji-store-listing.csv ~/Downloads/Sokuji-store-listing-v3/
-cp -r out/images ~/Downloads/Sokuji-store-listing-v3/
+mkdir -p ~/Downloads/namdv-trans-store-listing-v3
+cp out/namdv-trans-store-listing.csv ~/Downloads/namdv-trans-store-listing-v3/
+cp -r out/images ~/Downloads/namdv-trans-store-listing-v3/
 ```
 
-In README.md's "Copy rules", add a line: "Since v3 (2026-10-17) the listing never says Sokuji installs VB-CABLE; it says the user installs it separately and Sokuji links to it (Store policy 10.2.3.2)."
+In README.md's "Copy rules", add a line: "Since v3 (2026-10-17) the listing never says namdv-trans installs VB-CABLE; it says the user installs it separately and namdv-trans links to it (Store policy 10.2.3.2)."
 
 ---
 
@@ -460,14 +460,14 @@ In README.md's "Copy rules", add a line: "Since v3 (2026-10-17) the listing neve
 These are the owner's to take. The executor lists them in the hand-over and checks each when the owner reports it done.
 
 - [ ] **SignPath UI.** Set the `default` artifact configuration of the SignPath project to the new `.signpath/artifact-configurations/default.xml`. This must happen before the next `v*` tag, or the Store installer comes back unsigned and Task 1's release check fails the release.
-- [ ] **Merge both.** Merge this plan's and the VB-CABLE plan's sokuji PRs, and the sokuji-backend PR, which deploys.
+- [ ] **Merge both.** Merge this plan's and the VB-CABLE plan's namdv-trans PRs, and the sokuji-backend PR, which deploys.
 - [ ] **Release.** Cut the next app release as usual (CLAUDE.md "Version Update Process") and approve the one SignPath request.
 - [ ] **Verify** (I can run these when asked):
-  - `curl -sI https://sokuji.kizuna.ai/api/download/vX.Y.Z/Sokuji-X.Y.Z-store-installer.exe` answers `200` with `content-disposition: attachment; filename="Sokuji-X.Y.Z-store-installer.exe"`;
-  - `latest.yml` names `Sokuji-X.Y.Z.Setup.exe`;
+  - `curl -sI https://sokuji.kizuna.ai/api/download/vX.Y.Z/Sokuji-X.Y.Z-store-installer.exe` answers `200` with `content-disposition: attachment; filename="namdv-trans-X.Y.Z-store-installer.exe"`;
+  - `latest.yml` names `namdv-trans-X.Y.Z.Setup.exe`;
   - both installers show a valid SignPath Foundation signature on Windows (`Get-AuthenticodeSignature`).
 - [ ] **Smart App Control.** On the Windows test machine (.13), with Smart App Control on, the Store installer installs and the app starts in store mode: the Speech row offers a link, not an install.
 - [ ] **Partner Center.** New submission:
   - Packages: the installer URL becomes the Store installer's pinned URL; the `--silent` argument is unchanged.
-  - Store listings: import `~/Downloads/Sokuji-store-listing-v3/`.
+  - Store listings: import `~/Downloads/namdv-trans-store-listing-v3/`.
   - Submission options: paste `certification-notes.txt` into the certification notes.

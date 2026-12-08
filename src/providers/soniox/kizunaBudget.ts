@@ -1,5 +1,5 @@
 /**
- * What Kizuna AI's backend charges a managed Soniox session to start, and
+ * What Cloud AI's backend charges a managed Soniox session to start, and
  * how long it grants one — mirrored so the start gate and the grant-end
  * words can be right before the backend says so (Stage 2 Kizuna Soniox,
  * rulings 3 and 6). Ported from `sonioxManagedMinBalance.ts` (deleted

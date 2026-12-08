@@ -78,7 +78,7 @@ export function createOggOpusWriter(o: { serial: number; opusHead: Uint8Array })
 
   return {
     begin() {
-      const vendor = new TextEncoder().encode('Sokuji');
+      const vendor = new TextEncoder().encode('namdv-trans');
       const tags = new Uint8Array(8 + 4 + vendor.length + 4);
       tags.set(new TextEncoder().encode('OpusTags'), 0);
       new DataView(tags.buffer).setUint32(8, vendor.length, true);

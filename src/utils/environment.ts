@@ -121,8 +121,7 @@ export function hasChromeRuntime(): boolean {
  * For API calls that need /api prefix, use getApiUrl() instead.
  */
 export function getBackendUrl(): string {
-  // Use environment variable if available, otherwise use production URL
-  return import.meta.env.VITE_BACKEND_URL || 'https://sokuji.kizuna.ai';
+  return import.meta.env.VITE_BACKEND_URL || '';
 }
 
 /**
@@ -162,21 +161,15 @@ export function isProductionMode(): boolean {
 }
 
 /**
- * Check if Kizuna AI features should be enabled
- * @returns true if Kizuna AI features should be shown
+ * Check if Cloud AI features should be enabled
+ * @returns true if Cloud AI features should be shown
  *
  * In development mode: always returns true
  * In production mode: returns false (unless explicitly enabled via VITE_ENABLE_KIZUNA_AI env var)
  */
 export function isKizunaAIEnabled(): boolean {
-  // In development mode, always show Kizuna AI features
-  if (isDevelopmentMode()) {
-    return true;
-  }
-
-  // In production, check for explicit environment variable
-  // Default to false if not set
-  return import.meta.env.VITE_ENABLE_KIZUNA_AI === 'true';
+  // Login/logout and Cloud AI managed accounts are disabled in namdv-trans.
+  return false;
 }
 
 /**

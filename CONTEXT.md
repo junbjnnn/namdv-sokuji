@@ -1,6 +1,6 @@
 # CONTEXT.md — Domain Glossary
 
-Domain terms used across Sokuji. Use these names exactly in code, docs, and design discussions.
+Domain terms used across namdv-trans. Use these names exactly in code, docs, and design discussions.
 
 ## Provider domain
 

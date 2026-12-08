@@ -1,6 +1,6 @@
-# Sokuji Documentation
+# namdv-trans Documentation
 
-This directory contains comprehensive documentation for the Sokuji project, organized with consistent naming conventions.
+This directory contains comprehensive documentation for the namdv-trans project, organized with consistent naming conventions.
 
 ## Documentation Structure
 

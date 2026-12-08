@@ -13,7 +13,7 @@ const SHARED: SharedSettings = {
   reversed: (d) => d.source === 'ja' && d.target === 'en',
   segmentation: { mode: 'pause', sentencesPerRow: 0 },
   models: [{ id: TRANSLATE }, { id: DIALOGUE }],
-  words: { entries: [{ written: 'Sokuji' }, { written: 'Kizuna AI' }], background: 'Weekly.' },
+  words: { entries: [{ written: 'namdv-trans' }, { written: 'Kizuna AI' }], background: 'Weekly.' },
 };
 
 describe('over-limit and not-used hints (Gemini)', () => {

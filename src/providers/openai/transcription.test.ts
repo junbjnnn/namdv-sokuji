@@ -59,18 +59,18 @@ describe('normalizeTranscriptionLanguage', () => {
 
 describe('buildTranscriptionHint', () => {
   it('sends languages and keywords to the context-capable models', () => {
-    expect(buildTranscriptionHint('gpt-live-transcribe', 'en-US', { terms: ['Sokuji', 'Kizuna AI'], background: 'Weekly sync.' })).toEqual({ model: 'gpt-live-transcribe', languages: ['en'], keywords: ['Sokuji', 'Kizuna AI'] });
+    expect(buildTranscriptionHint('gpt-live-transcribe', 'en-US', { terms: ['namdv-trans', 'Kizuna AI'], background: 'Weekly sync.' })).toEqual({ model: 'gpt-live-transcribe', languages: ['en'], keywords: ['namdv-trans', 'Kizuna AI'] });
   });
 
   // A legacy prompt keeps only its last 224 tokens (whisper-1); the client keeps it under its own budget, so nothing is cut.
   it('keeps a legacy prompt within its budget: the background is shortened first, then terms go from the end', () => {
     expect(PROMPT_TOKEN_BUDGET).toBe(200);
-    const terms = ['Sokuji', 'Kizuna AI'];
+    const terms = ['namdv-trans', 'Kizuna AI'];
     const long = `周会讨论交货。${'议程内容很长'.repeat(60)}`;
     const shortened = buildTranscriptionHint('gpt-4o-mini-transcribe', 'zh', { terms, background: long }).prompt!;
-    expect(shortened).toBe('周会讨论交货。…\nSokuji, Kizuna AI.');
+    expect(shortened).toBe('周会讨论交货。…\nnamdv-trans, Kizuna AI.');
     const noSentence = buildTranscriptionHint('gpt-4o-mini-transcribe', 'zh', { terms, background: '议程'.repeat(150) }).prompt!;
-    expect(noSentence).toBe('Sokuji, Kizuna AI.');
+    expect(noSentence).toBe('namdv-trans, Kizuna AI.');
     const many = Array.from({ length: 150 }, (_, i) => `术语${i + 1}`);
     const kept = buildTranscriptionHint('gpt-4o-mini-transcribe', 'zh', { terms: many }).prompt!;
     expect(estimatePromptTokens(kept)).toBeLessThanOrEqual(PROMPT_TOKEN_BUDGET);
@@ -80,28 +80,28 @@ describe('buildTranscriptionHint', () => {
 
   it('counts tokens on the safe side: a CJK character, a punctuation mark and a line break one each, four Latin letters one', () => {
     expect(estimatePromptTokens('会议')).toBe(2);
-    expect(estimatePromptTokens('Sokuji')).toBe(2);
+    expect(estimatePromptTokens('namdv-trans')).toBe(5);
     expect(estimatePromptTokens('a, b.\nc')).toBe(6);
   });
 
   it('sends the singular language to a legacy model, and never keywords: the API would refuse the whole session.update; the background, then the written forms, go as its prompt', () => {
-    const hint = buildTranscriptionHint('gpt-4o-mini-transcribe', 'zh-CN', { terms: ['Sokuji', 'Kizuna AI'], background: 'Weekly sync.' });
-    expect(hint).toEqual({ model: 'gpt-4o-mini-transcribe', language: 'zh', prompt: 'Weekly sync.\nSokuji, Kizuna AI.' });
-    expect(buildTranscriptionHint('gpt-4o-mini-transcribe', 'zh-CN', { terms: ['Sokuji'] }).prompt).toBe('Sokuji.');
+    const hint = buildTranscriptionHint('gpt-4o-mini-transcribe', 'zh-CN', { terms: ['namdv-trans', 'Kizuna AI'], background: 'Weekly sync.' });
+    expect(hint).toEqual({ model: 'gpt-4o-mini-transcribe', language: 'zh', prompt: 'Weekly sync.\nnamdv-trans, Kizuna AI.' });
+    expect(buildTranscriptionHint('gpt-4o-mini-transcribe', 'zh-CN', { terms: ['namdv-trans'] }).prompt).toBe('namdv-trans.');
     expect(buildTranscriptionHint('gpt-4o-mini-transcribe', 'zh-CN', { background: 'Weekly sync.' }).prompt).toBe('Weekly sync.');
   });
 
   it('omits the language rather than sending an empty array or an unknown code — Auto-detect included — and keywords that parse to nothing', () => {
     expect(buildTranscriptionHint('gpt-live-transcribe', 'bn', {})).toEqual({ model: 'gpt-live-transcribe' });
-    expect(buildTranscriptionHint('gpt-live-transcribe', AUTO, { terms: ['Sokuji'] })).toEqual({ model: 'gpt-live-transcribe', keywords: ['Sokuji'] });
+    expect(buildTranscriptionHint('gpt-live-transcribe', AUTO, { terms: ['namdv-trans'] })).toEqual({ model: 'gpt-live-transcribe', keywords: ['namdv-trans'] });
     expect(buildTranscriptionHint('whisper-1', 'te')).toEqual({ model: 'whisper-1' });
     expect(buildTranscriptionHint('gpt-transcribe', 'ja', { terms: [] })).toEqual({ model: 'gpt-transcribe', languages: ['ja'] });
   });
 
   it('keeps every model the settings offer to a payload the API accepts', () => {
     for (const model of TRANSCRIPT_MODELS) {
-      const hint = buildTranscriptionHint(model, 'en-AU', { terms: ['Sokuji'] });
-      expect(hint, model).toEqual(supportsTranscriptionContext(model) ? { model, languages: ['en'], keywords: ['Sokuji'] } : { model, language: 'en', prompt: 'Sokuji.' });
+      const hint = buildTranscriptionHint(model, 'en-AU', { terms: ['namdv-trans'] });
+      expect(hint, model).toEqual(supportsTranscriptionContext(model) ? { model, languages: ['en'], keywords: ['namdv-trans'] } : { model, language: 'en', prompt: 'namdv-trans.' });
     }
   });
 });

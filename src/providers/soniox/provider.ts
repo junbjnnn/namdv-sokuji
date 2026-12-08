@@ -27,7 +27,7 @@ function sonioxLanguageHint(code: string): string | null {
 
 /**
  * What a file recognition at Soniox asks with, however it is reached (the user's own key here, the sign-in through
- * Kizuna AI's service in `kizuna.ts`): the app's codes as Soniox writes them, Soniox's languages, and the word list in
+ * Cloud AI's service in `kizuna.ts`): the app's codes as Soniox writes them, Soniox's languages, and the word list in
  * Soniox's context shape, as a live session sends it.
  */
 export function sonioxFileRecognitionBase(words?: SessionWords): Omit<FileRecognitionBase, 'region'> {
@@ -56,7 +56,6 @@ export const sonioxProvider: Provider<SonioxSettings, SonioxCredentials, SonioxC
   platforms: ['electron', 'extension', 'web'],
   icon: SonioxIcon,
   // Today's TUTORIAL_URLS value, as a literal (LocalInference's rule: no import from src/services).
-  guideUrl: 'https://sokuji.kizuna.ai/docs/tutorials/soniox-setup',
 
   settings: { key: 'soniox', defaults: SONIOX_DEFAULTS, migrate: migrateSonioxSettings },
   Settings: SonioxSettingsView,

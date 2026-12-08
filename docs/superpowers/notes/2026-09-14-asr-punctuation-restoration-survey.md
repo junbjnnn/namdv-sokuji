@@ -1,4 +1,4 @@
-# ASR punctuation restoration: survey and Sokuji fit
+# ASR punctuation restoration: survey and namdv-trans fit
 
 Date: 2026-09-14. Worktree `research-asr-punctuation` at `fb384d84` (v0.41.0). Research note: no code changed.
 
@@ -10,7 +10,7 @@ Date: 2026-09-14. Worktree `research-asr-punctuation` at `fb384d84` (v0.41.0). R
 ## TL;DR
 
 - **The gap is smaller than it looks, and much of it is configuration.** Per their own sources, most cards we recommend already emit punctuation (§2): Cohere, Whisper, SenseVoice (ITN on), Canary, Parakeet v3, the Nemotron streaming models, plus Qwen3-ASR and Voxtral Realtime (our own observation). The unpunctuated output comes from:
-  - **Fun-ASR:** transcribe.cpp runs it with ITN off by default and Sokuji never overrides that (`native/src/sk_asr.cpp:183-185`), so it drops the final `。`.
+  - **Fun-ASR:** transcribe.cpp runs it with ITN off by default and namdv-trans never overrides that (`native/src/sk_asr.cpp:183-185`), so it drops the final `。`.
   - **Granite in the browser:** we prompt it without asking for punctuation (`granite-speech-webgpu.worker.ts:183`).
   - **English CTC/RNNT Parakeets and Granite 4.1 plus:** no punctuation by design.
   - **Unverified:** Moonshine (including the ja/zh/ko fine-tunes), Breeze, and the sherpa streaming zipformers.
@@ -45,7 +45,7 @@ Date: 2026-09-14. Worktree `research-asr-punctuation` at `fb384d84` (v0.41.0). R
 
 ---
 
-## 1. The problem in Sokuji
+## 1. The problem in namdv-trans
 
 Three places depend on sentence punctuation. None of them can recover it.
 
@@ -71,7 +71,7 @@ Three places depend on sentence punctuation. None of them can recover it.
 - `src/utils/splitSentences.ts:27` uses `Intl.Segmenter(locale, { granularity: 'sentence' })`, called from `LocalInferenceClient.ts:621` and `LocalNativeClient.ts:511`.
 - It splits the **translated** text in the target language. It depends on the translator emitting punctuation, not on the ASR. §5 covers whether it can cope when the translator doesn't.
 
-**1d. Sokuji never sets the ASR punctuation switches.**
+**1d. namdv-trans never sets the ASR punctuation switches.**
 - `native/src/sk_asr.cpp:183-185` (batch) and `:208-212` (stream) call `transcribe_run_params_init` and set only `language`. Every transcribe.cpp family therefore runs on its own default punctuation/ITN setting (§2).
 - Browser:
   - Granite asks for plain transcription: `'<|audio|>Transcribe the speech to text'` (`granite-speech-webgpu.worker.ts:183`).
@@ -82,7 +82,7 @@ Three places depend on sentence punctuation. None of them can recover it.
 
 ## 2. Roster audit (A): which of our ASR models punctuate
 
-Sources: each model's owner card or paper. transcribe.cpp docs are used where they describe the runtime default Sokuji inherits. "Unverified" means no primary source says. For CJK, "casing" is n/a.
+Sources: each model's owner card or paper. transcribe.cpp docs are used where they describe the runtime default namdv-trans inherits. "Unverified" means no primary source says. For CJK, "casing" is n/a.
 
 | Card (runtime) | ja/zh/en/ko | Punct | Casing | Evidence | Source |
 |---|---|---|---|---|---|
@@ -120,7 +120,7 @@ Nuances that matter for the design:
 
 ## 3. Candidates compared (B)
 
-Sizes are exact byte counts from the Hub or GitHub APIs. "Browser" means onnxruntime-web inside a renderer worker. "Native" means Sokuji's ggml-only sidecar. Bidirectional encoders all need right context (see §6.2).
+Sizes are exact byte counts from the Hub or GitHub APIs. "Browser" means onnxruntime-web inside a renderer worker. "Native" means namdv-trans's ggml-only sidecar. Bidirectional encoders all need right context (see §6.2).
 
 | Model | Smallest usable artifact | ja / zh / ko / en | License (commercial?) | Output | Architecture, formats | Browser fit | Native (ggml) fit | Sources |
 |---|---|---|---|---|---|---|---|---|
@@ -219,7 +219,7 @@ Sizes are exact byte counts from the Hub or GitHub APIs. "Browser" means onnxrun
   - I found no per-language unpunctuated ja/zh/ko figures.
 - **LoRA adapters:** `loras/ted2020-corrupted/<lang>` exists for 76 languages, including ja/ko/zh/en, in `sat-3l` [38]. ONNX use needs a merged re-export.
 - **JS/browser port:** none found.
-- **Role for Sokuji:** it could cut unpunctuated run-ons (1a, 1c), but the translator would still receive unpunctuated sentences. PCS-47 has its own sentence-boundary head *and* restores punctuation.
+- **Role for namdv-trans:** it could cut unpunctuated run-ons (1a, 1c), but the translator would still receive unpunctuated sentences. PCS-47 has its own sentence-boundary head *and* restores punctuation.
 
 **Other 2025–2026 items**
 - **Cadence** (ai4bharat): `google/gemma-3-1b-pt` made bidirectional as a token classifier; gated; MIT metadata. English plus 22 Indic languages, no CJK [39] [40].
@@ -242,7 +242,7 @@ Sizes are exact byte counts from the Hub or GitHub APIs. "Browser" means onnxrun
 - **API and WASM:**
   - `OfflinePunctuation`/`OnlinePunctuation` exist in every sherpa binding.
   - `wasm/wasm-common.cmake:109-117` exports all eight punctuation C functions [47].
-  - The per-app `wasm/vad-asr` build, the kind Sokuji bundles, exports none. Our bundled WASM likewise has zero `Punct` symbols (§1d).
+  - The per-app `wasm/vad-asr` build, the kind namdv-trans bundles, exports none. Our bundled WASM likewise has zero `Punct` symbols (§1d).
   - Browser use means a new sherpa WASM build, or a separate one, that links punctuation.
 - **License:** sherpa-onnx code is Apache-2.0. The CT weights follow the FunASR cards (below).
 
@@ -303,7 +303,7 @@ Sizes are exact byte counts from the Hub or GitHub APIs. "Browser" means onnxrun
   - mBERT-base; marks `, . ?`.
   - Internal macro F1: ja 66%, zh 76%, ko 88%.
   - The card says it "needs to be used with NVIDIA Hardware and Software" and is encrypted with key `tlt_encode`, under the NVIDIA AI Enterprise EULA.
-  - Not usable in Sokuji.
+  - Not usable in namdv-trans.
 - No standalone 2024–2026 NVIDIA PnC model found. NVIDIA moved PnC into the ASR models (§2).
 
 ### 4.6 Silero Text Enhancement
@@ -341,13 +341,13 @@ Sizes are exact byte counts from the Hub or GitHub APIs. "Browser" means onnxrun
 - `conversion/bert.py` on master (`093a2f86`, 2026-09-14) registers `*Model`, `*ForMaskedLM` and `*ForSequenceClassification` for BERT, DistilBERT, RoBERTa, XLM-R, NeoBERT and ModernBERT, but no `*ForTokenClassification` [69].
 - The pooling types in `include/llama.h` are `NONE/MEAN/CLS/LAST/RANK`. `RANK` is "used by reranking models to attach the classification head" [70].
 - PR #19725 "llama: add BertForTokenClassification support" (BERT and ModernBERT, not XLM-R) has been open and unmerged since 2026-02-19, last updated 2026-02-26 [71].
-- On top of that, Sokuji's native ABI exposes only `sk_translate_load/chat/complete` for llama.cpp (`native/include/sokuji_native.h:251-267`).
+- On top of that, namdv-trans's native ABI exposes only `sk_translate_load/chat/complete` for llama.cpp (`native/include/sokuji_native.h:251-267`).
 
 **CrispASR already has a ggml implementation** [72]:
 - MIT, pushed 2026-09-13.
 - `crisp_punc/` provides a C API: `fireredpunc_init/process/free` and `pcs_init/process/free`.
 - `pcs.cpp` runs 1-800-BAD-CODE's XLM-R punctuation + truecase + sentence-boundary model, with four heads.
-- The graph ops used by `pcs.cpp` and `fireredpunc.cpp` (`mul_mat`, `get_rows`, `norm`, `gelu_erf`, `flash_attn_ext`, `soft_max_ext`, `permute`, `cont`, `view_2d`, `relu`) all exist in the ggml v0.22.0 header Sokuji pins (`34dc0e55`) [73].
+- The graph ops used by `pcs.cpp` and `fireredpunc.cpp` (`mul_mat`, `get_rows`, `norm`, `gelu_erf`, `flash_attn_ext`, `soft_max_ext`, `permute`, `cont`, `view_2d`, `relu`) all exist in the ggml v0.22.0 header namdv-trans pins (`34dc0e55`) [73].
 
 Vendoring costs:
 - CrispASR builds against its own ggml fork submodule (`CrispStrobe/ggml`, `.gitmodules`), so parity on pristine ggml is untested.
@@ -366,7 +366,7 @@ GGUFs on the Hub:
 
 ### 4.9 The LLM route
 
-Sokuji already loads Qwen3/Qwen3.5/HY-MT/TranslateGemma translators, natively via llama.cpp (`catalog.py` `TRANSLATE_MODELS`) and in the browser (`modelManifest.ts:3170-3304`).
+namdv-trans already loads Qwen3/Qwen3.5/HY-MT/TranslateGemma translators, natively via llama.cpp (`catalog.py` `TRANSLATE_MODELS`) and in the browser (`modelManifest.ts:3170-3304`).
 
 There are three ways to use them, in increasing cost:
 1. **Change nothing but the prompt.** Tell the translator its input is an unpunctuated transcript that may hold several sentences, and ask it to emit punctuated target text. This fixes 1b and 1c with zero new models, but not 1a (endpointing). No source measures small-LLM translation quality on unpunctuated input; this needs our own benchmark.
@@ -397,7 +397,7 @@ No. Punctuation is its only sentence signal.
   - The same en and ja text with punctuation came back as three.
   - `"the version is 3.5 and dr smith agreed"` stayed one segment.
 
-For Sokuji:
+For namdv-trans:
 - `splitSentences` is fine as long as its input carries punctuation. It cannot invent boundaries.
 - A punctuation restorer (or a translator that emits punctuation) must run **before** it.
 - It remains the right tool *after* restoration, because it handles abbreviations and decimals.
@@ -501,10 +501,10 @@ Could not verify:
 2. NVIDIA, nemotron-speech-streaming-en-0.6b model card — https://huggingface.co/nvidia/nemotron-speech-streaming-en-0.6b
 3. handy-computer, multitalker-parakeet-streaming-0.6b-v1-gguf card — https://huggingface.co/handy-computer/multitalker-parakeet-streaming-0.6b-v1-gguf
 4. Moonshine AI, moonshine-streaming-medium card; Moonshine v2 paper arXiv:2602.12241 — https://huggingface.co/moonshine-ai/moonshine-streaming-medium , https://arxiv.org/abs/2602.12241
-5. Mistral, Voxtral-Mini-4B-Realtime-2602 card; arXiv:2602.11298; Sokuji docs/superpowers/plans/2026-06-25-voxtral-always-stream.md:13 — https://huggingface.co/mistralai/Voxtral-Mini-4B-Realtime-2602 , https://arxiv.org/abs/2602.11298
+5. Mistral, Voxtral-Mini-4B-Realtime-2602 card; arXiv:2602.11298; namdv-trans docs/superpowers/plans/2026-06-25-voxtral-always-stream.md:13 — https://huggingface.co/mistralai/Voxtral-Mini-4B-Realtime-2602 , https://arxiv.org/abs/2602.11298
 6. NVIDIA, parakeet-unified-en-0.6b card — https://huggingface.co/nvidia/parakeet-unified-en-0.6b
 7. handy-computer, cohere-transcribe-03-2026-gguf card (owner card gated); transformers.js 4.2.0 src/models/cohere_asr/processing_cohere_asr.js — https://huggingface.co/handy-computer/cohere-transcribe-03-2026-gguf
-8. Qwen, Qwen3-ASR card and arXiv:2601.21337 (both silent on punctuation); Sokuji-owned jiangzhuo9357/Qwen3-ASR-0.6B-ONNX card — https://huggingface.co/Qwen/Qwen3-ASR-1.7B , https://arxiv.org/abs/2601.21337 , https://huggingface.co/jiangzhuo9357/Qwen3-ASR-0.6B-ONNX
+8. Qwen, Qwen3-ASR card and arXiv:2601.21337 (both silent on punctuation); namdv-trans-owned jiangzhuo9357/Qwen3-ASR-0.6B-ONNX card — https://huggingface.co/Qwen/Qwen3-ASR-1.7B , https://arxiv.org/abs/2601.21337 , https://huggingface.co/jiangzhuo9357/Qwen3-ASR-0.6B-ONNX
 9. transcribe.cpp, docs/porting/families/funasr_nano.md — https://github.com/handy-computer/transcribe.cpp/blob/main/docs/porting/families/funasr_nano.md
 10. transcribe.cpp, docs/models/sensevoice-small.md — https://github.com/handy-computer/transcribe.cpp/blob/main/docs/models/sensevoice-small.md
 11. FunAudioLLM, SenseVoiceSmall card (use_itn) — https://huggingface.co/FunAudioLLM/SenseVoiceSmall
@@ -569,7 +569,7 @@ Could not verify:
 70. llama.cpp, include/llama.h (pooling types) — https://github.com/ggml-org/llama.cpp/blob/master/include/llama.h
 71. llama.cpp PR #19725, llama: add BertForTokenClassification support (open) — https://github.com/ggml-org/llama.cpp/pull/19725
 72. CrispStrobe/CrispASR (MIT): README, crisp_punc/, examples/cli/crispasr_stream_punc.h, crispasr_punctuation_policy.h, .gitmodules — https://github.com/CrispStrobe/CrispASR
-73. ggml v0.22.0 include/ggml.h @ 34dc0e55 (Sokuji's pin) — https://github.com/ggml-org/ggml/blob/34dc0e5589504286cb40e13cbdae4bf2b5b4071b/include/ggml.h
+73. ggml v0.22.0 include/ggml.h @ 34dc0e55 (namdv-trans's pin) — https://github.com/ggml-org/ggml/blob/34dc0e5589504286cb40e13cbdae4bf2b5b4071b/include/ggml.h
 74. cstr/punctuate-all-GGUF (files, card incl. 2026-08-25 tokenizer fix) — https://huggingface.co/cstr/punctuate-all-GGUF
 75. cstr/pcs-xlmr-base-GGUF (files, card) — https://huggingface.co/cstr/pcs-xlmr-base-GGUF
 76. Pang et al., LLaMA based Punctuation Restoration With Forward Pass Only Decoding, arXiv:2408.11845 — https://arxiv.org/abs/2408.11845
@@ -578,4 +578,4 @@ Could not verify:
 79. Unicode Character Database, SentenceBreakProperty-17.0.0.txt — https://www.unicode.org/Public/UCD/latest/ucd/auxiliary/SentenceBreakProperty.txt
 80. ECMA-402 source, spec/segmenter.html (tc39/ecma402 @ b1c96198, 2026-08-17), note on boundary determination — https://github.com/tc39/ecma402/blob/main/spec/segmenter.html
 
-Sokuji code references are cited inline as `path:line` against worktree commit `fb384d84`. The `Intl.Segmenter` check was a local Node v22.23.1 (ICU 78.2, Unicode 17.0) run; its script is not kept.
+namdv-trans code references are cited inline as `path:line` against worktree commit `fb384d84`. The `Intl.Segmenter` check was a local Node v22.23.1 (ICU 78.2, Unicode 17.0) run; its script is not kept.

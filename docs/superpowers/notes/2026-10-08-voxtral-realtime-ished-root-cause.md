@@ -1,4 +1,4 @@
-# Voxtral Mini 4B Realtime — why Sokuji appends "ished", and what fixes it
+# Voxtral Mini 4B Realtime — why namdv-trans appends "ished", and what fixes it
 
 Research note, 2026-10-08, on `main` at `a7758923` (v0.43.2 + #604/#608/#609). Probe scripts:
 `scripts/dev/voxtral-realtime-probe/` (CPU, onnxruntime-node, the same `@huggingface/transformers`
@@ -56,7 +56,7 @@ Sources: model card <https://huggingface.co/mistralai/Voxtral-Mini-4B-Realtime-2
   returns False, so the loop ends before another forward
   (`modeling_voxtral_realtime.py`, `_update_model_kwargs_for_generation` / `_has_unfinished_sequences`).
 
-## 3. What Sokuji feeds
+## 3. What namdv-trans feeds
 
 `src/lib/local-inference/workers/voxtral-webgpu.worker.ts` with `_shared/streaming-generation.ts`:
 
@@ -82,7 +82,7 @@ In transformers.js (`modeling_voxtral_realtime.js`, identical on upstream `main`
   `AudioExhaustedCriteria` only fires after that step, so **the token sampled from the audio-less
   step is kept and streamed.**
 
-So every Sokuji utterance ends with one decoder step whose input is the text embedding of the
+So every namdv-trans utterance ends with one decoder step whose input is the text embedding of the
 previous token with no audio vector — an input the model never saw in training (every training
 position has audio + text summed). With nothing to listen to, the step behaves like a text-only
 language model continuing its last token: after a word it wants punctuation (`,` at −0.27 nats in

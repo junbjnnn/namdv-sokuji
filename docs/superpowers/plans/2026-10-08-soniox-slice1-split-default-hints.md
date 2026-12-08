@@ -58,7 +58,7 @@ In `src/providers/soniox/adapter.test.ts`, replace the test at lines 107-122:
 
 ```ts
   it("sends the leg's direction: one_way to the target, both languages as hints (the source first), the context and the knobs; no diarization, no client reference", async () => {
-    const { stt } = await live({ settings: { vocabularyTerms: 'Sokuji', endpointMaxDelayMs: 3000 } });
+    const { stt } = await live({ settings: { vocabularyTerms: 'namdv-trans', endpointMaxDelayMs: 3000 } });
     const config = stt().sentJson<Json>()[0];
     expect(config).toMatchObject({
       api_key: 'test-key',
@@ -67,7 +67,7 @@ In `src/providers/soniox/adapter.test.ts`, replace the test at lines 107-122:
       sample_rate: 24000,
       translation: { type: 'one_way', target_language: 'ja' },
       language_hints: ['en', 'ja'],
-      context: { terms: ['Sokuji'] },
+      context: { terms: ['namdv-trans'] },
       max_endpoint_delay_ms: 3000,
     });
     expect(config).not.toHaveProperty('enable_speaker_diarization');

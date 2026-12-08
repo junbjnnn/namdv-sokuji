@@ -22,8 +22,8 @@
 
 set -euo pipefail
 
-OUT_DIR="${1:-$HOME/sokuji-signing}"
-CN="Sokuji Code Signing"
+OUT_DIR="${1:-$HOME/namdv-trans-signing}"
+CN="namdv-trans Code Signing"
 ORG="Kizuna AI Lab"
 DAYS=7300  # ~20 years; codesign refuses to sign with an expired certificate
 
@@ -34,9 +34,9 @@ fi
 
 mkdir -p "$OUT_DIR"
 chmod 700 "$OUT_DIR"
-KEY="$OUT_DIR/sokuji-signing.key"
-CRT="$OUT_DIR/sokuji-signing.crt"
-P12="$OUT_DIR/sokuji-signing.p12"
+KEY="$OUT_DIR/namdv-trans-signing.key"
+CRT="$OUT_DIR/namdv-trans-signing.crt"
+P12="$OUT_DIR/namdv-trans-signing.p12"
 
 if [ -f "$P12" ]; then
   echo "Refusing to overwrite an existing certificate at $P12" >&2
@@ -112,7 +112,7 @@ if [ -z "$DR" ]; then
 fi
 
 echo
-echo "Designated requirement Sokuji builds will carry:"
+echo "Designated requirement namdv-trans builds will carry:"
 echo "  $DR"
 echo
 echo "This string must stay identical across releases — it is what Squirrel.Mac,"

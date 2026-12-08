@@ -11,7 +11,7 @@
     "autoDetect": "Automatische Detectie",
     "signIn": "Inloggen",
     "signUp": "Aanmelden",
-    "signInRequired": "<signInLink>Log in of registreer</signInLink> om Kizuna AI te gebruiken — geen API-sleutel nodig.",
+    "signInRequired": "<signInLink>Log in of registreer</signInLink> om Cloud AI te gebruiken — geen API-sleutel nodig.",
     "dismiss": "Sluiten",
     "none": "Geen",
     "retry": "Opnieuw proberen",
@@ -62,12 +62,12 @@
     },
     "echoCancellation": "Echo-onderdrukking",
     "echoCancellationTooltip": {
-      "app": "Alleen Sokuji — Verwijdert de vertaalde spraak van Sokuji als de microfoon die opvangt. Kies dit als de microfoon een virtuele kabel zoals BlackHole is.",
+      "app": "Alleen namdv-trans — Verwijdert de vertaalde spraak van namdv-trans als de microfoon die opvangt. Kies dit als de microfoon een virtuele kabel zoals BlackHole is.",
       "browser": "Alleen browser — Verwijdert wat deze browser afspeelt, vergadertabbladen inbegrepen, als de microfoon het opvangt. Kies dit als de microfoon een virtuele kabel zoals BlackHole is die het geluid van een andere app draagt.",
       "all": "Alle geluiden — Verwijdert ook wat andere apps via de luidsprekers afspelen, zoals een vergaderapp. Een virtuele kabel als microfoon draagt precies dat geluid en zou stil worden."
     },
     "echoCancellationMode": {
-      "app": "Alleen Sokuji",
+      "app": "Alleen namdv-trans",
       "browser": "Alleen browser",
       "all": "Alle geluiden"
     },
@@ -234,7 +234,7 @@
     "simpleMode": "Snel",
     "sonioxSharedSession": "Gedeelde sessie in de modus Beide",
     "sonioxSharedSessionTooltip": "In de modus Beide kan één gedeelde Soniox-sessie voor beide richtingen worden gebruikt, of een aparte sessie per richting.\n\nIngeschakeld: één sessie vertaalt beide kanten met automatische stemscheiding — lagere kosten en latentie.\n\nUitgeschakeld: een aparte sessie per richting — betrouwbaarder wanneer beiden tegelijk praten, maar ongeveer dubbele kosten.\n\nHeeft alleen invloed op de modus Beide.",
-    "sonioxSharedSessionManagedCost": "Kizuna AI ondersteunt beide. Uitgeschakeld voert twee sessies tegelijk uit — ongeveer twee keer zoveel kosten per minuut, dus je sessietegoed is in ongeveer de helft van de tijd op en je hebt een hoger saldo nodig om te starten.",
+    "sonioxSharedSessionManagedCost": "Cloud AI ondersteunt beide. Uitgeschakeld voert twee sessies tegelijk uit — ongeveer twee keer zoveel kosten per minuut, dus je sessietegoed is in ongeveer de helft van de tijd op en je hebt een hoger saldo nodig om te starten.",
     "sonioxEndpointTuning": "Afstelling van uitingsdetectie",
     "sonioxEndpointSensitivity": "Gevoeligheid van uitingsdetectie",
     "sonioxEndpointSensitivityTooltip": "Hoe snel een pauze als het einde van de uiting wordt beoordeeld — hogere waarden splitsen bij zwakkere aanwijzingen (sneller, meer voortijdige afkappingen), lagere waarden vragen sterkere aanwijzingen. De wachttijd wordt begrensd door de maximale pauze hieronder. 0 is de standaard van Soniox.",
@@ -250,7 +250,7 @@
     "sonioxVoiceCloneTitle": "Stem klonen",
     "sonioxVoiceCloneReview": "Luister naar uw clip en geef de stem een naam voordat u deze uploadt.",
     "sonioxVoiceCloneReviewNoName": "Luister naar uw clip voordat u deze uploadt.",
-    "sonioxManagedCloneNotice": "Deze opname wordt naar Kizuna AI gestuurd en doorgegeven aan Soniox om uw stem te bouwen. Deze wordt niet op onze servers opgeslagen — hij blijft op dit apparaat, zodat uw stem later opnieuw kan worden opgebouwd.",
+    "sonioxManagedCloneNotice": "Deze opname wordt naar Cloud AI gestuurd en doorgegeven aan Soniox om uw stem te bouwen. Deze wordt niet op onze servers opgeslagen — hij blijft op dit apparaat, zodat uw stem later opnieuw kan worden opgebouwd.",
     "sonioxVoiceNamePlaceholder": "Naam voor een nieuwe gekloonde stem (optioneel)",
     "sonioxVoiceDefaultName": "Mijn stem {{n}}",
     "sonioxManagedVoiceName": "Mijn stem",
@@ -368,9 +368,9 @@
     "virtualMicrophone": "Virtuele microfoon",
     "virtualMicrophoneNotice": "Virtuele microfoon kennisgeving",
     "iUnderstand": "Ik begrijp het",
-    "virtualMicWarningTitle": "Dit is een virtuele microfoon gemaakt door Sokuji.",
+    "virtualMicWarningTitle": "Dit is een virtuele microfoon gemaakt door namdv-trans.",
     "virtualMicWarningText1": "Selecteer dit apparaat hier niet. Gebruik in plaats daarvan deze virtuele microfoon in uw videoconferentie-applicaties (zoals Google Meet, Zoom, Microsoft Teams, enz.) om realtime spraakvertaling output te ontvangen.",
-    "virtualMicWarningText2": "Voor een juiste werking van Sokuji, selecteer uw echte fysieke microfoon uit de lijst.",
+    "virtualMicWarningText2": "Voor een juiste werking van namdv-trans, selecteer uw echte fysieke microfoon uit de lijst.",
     "realVoicePassthrough": "Doorvoer",
     "passthroughManagedByPushToTranslate": "In de Push-to-Translate-modus wordt passthrough automatisch beheerd: hij speelt op 100% volume wanneer je de toets niet ingedrukt houdt en stopt (audio gaat naar de vertaling) terwijl je de toets ingedrukt houdt.",
     "speechTitle": "Spraak",
@@ -410,7 +410,7 @@
     "screenRecordingDeniedNotice": "Toestemming vereist",
     "screenRecordingDeniedTitle": "Toestemming voor schermopname geweigerd",
     "screenRecordingDeniedText1": "Audio van de ander vereist toestemming voor schermopname om systeemaudio vast te leggen.",
-    "screenRecordingDeniedText2": "Ga naar Systeemvoorkeuren > Privacy en beveiliging > Schermopname en schakel Sokuji in.",
+    "screenRecordingDeniedText2": "Ga naar Systeemvoorkeuren > Privacy en beveiliging > Schermopname en schakel namdv-trans in.",
     "screenRecordingDeniedText3": "Start de app opnieuw op nadat u de toestemming hebt ingeschakeld.",
     "turnOnMicrophone": "Microfoon inschakelen",
     "turnOffMicrophone": "Microfoon uitschakelen",
@@ -427,9 +427,9 @@
     "participantFellBackToSystemAudio": "Het vastleggen van de geselecteerde applicatie is gestopt, dus wordt nu alle systeemaudio vertaald. Kies de applicatie opnieuw om het bereik weer te beperken.",
     "loopbackMicNotice": "Melding loopback-invoer",
     "loopbackMicWarningTitle": "Deze invoer neemt opnieuw op wat deze computer afspeelt.",
-    "loopbackMicWarningText1": "Loopback-invoer zoals \"Stereo Mix\" of een \"Monitor of ...\"-apparaat neemt de audio-uitvoer van het systeem zelf op. Tijdens een sessie met Sokuji's vertaalde spraak zou Sokuji zichzelf horen en in een lus vertalen.",
+    "loopbackMicWarningText1": "Loopback-invoer zoals \"Stereo Mix\" of een \"Monitor of ...\"-apparaat neemt de audio-uitvoer van het systeem zelf op. Tijdens een sessie met namdv-trans's vertaalde spraak zou namdv-trans zichzelf horen en in een lus vertalen.",
     "loopbackMicWarningText2": "Het apparaat blijft geselecteerd voor het geval deze routering opzettelijk is, maar kies voor normaal gebruik een fysieke microfoon.",
-    "participantNoAudioYet": "Er is nog geen audio van de geselecteerde bron binnengekomen. Speelt die af en wordt er niets vertaald, sta Sokuji dan toe onder Systeeminstellingen > Privacy en beveiliging > Alleen systeemaudio-opname (macOS) en start de sessie opnieuw.",
+    "participantNoAudioYet": "Er is nog geen audio van de geselecteerde bron binnengekomen. Speelt die af en wordt er niets vertaald, sta namdv-trans dan toe onder Systeeminstellingen > Privacy en beveiliging > Alleen systeemaudio-opname (macOS) en start de sessie opnieuw.",
     "audioCaptureUnprovenNotice": "Nog niets vastgelegd",
     "audioCaptureUnprovenTitle": "Er is nog geen audio van de geselecteerde bron binnengekomen",
     "audioCaptureUnprovenText1": "Speelt de bron af en wordt er niets vertaald, dan levert macOS waarschijnlijk stilte: het vastleggen van een app vereist de toestemming 'Alleen systeemaudio-opname', en zonder die toestemming is er geen fout, alleen stilte.",
@@ -473,7 +473,7 @@
     "verificationEmailFailed": "Kon verificatie-e-mail niet verzenden. Probeer het opnieuw",
     "alreadyVerified": "Je e-mail is al geverifieerd!",
     "cooldownMessage": "Wacht {{seconds}} seconden",
-    "checkYourEmail": "Verificatie-e-mail verzonden. Rond het af in je inbox en kom terug — Sokuji pikt het automatisch op.",
+    "checkYourEmail": "Verificatie-e-mail verzonden. Rond het af in je inbox en kom terug — namdv-trans pikt het automatisch op.",
     "emailVerifiedToast": "E-mail geverifieerd",
     "sessionExpired": "Je sessie is verlopen. Log opnieuw in.",
     "forgotPassword": "Wachtwoord vergeten?",
@@ -493,20 +493,20 @@
     "backToSignIn": "Terug naar inloggen",
     "forgotPasswordError": "Kon verificatiecode niet verzenden. Probeer het opnieuw.",
     "resetPasswordError": "Kon wachtwoord niet resetten. Probeer het opnieuw.",
-    "signedOut": "Log in om de ingebouwde vertaalservice van Kizuna AI te gebruiken."
+    "signedOut": "Log in om de ingebouwde vertaalservice van Cloud AI te gebruiken."
   },
   "simpleConfig": {
     "interfaceLanguage": "Interface Taal",
-    "interfaceLanguageDesc": "Dit verandert de taal van Sokuji's menu's en knoppen. Dit heeft GEEN invloed op de talen waartussen je kunt vertalen.",
+    "interfaceLanguageDesc": "Dit verandert de taal van namdv-trans's menu's en knoppen. Dit heeft GEEN invloed op de talen waartussen je kunt vertalen.",
     "translationLanguages": "Vertaaltalen",
     "translationLanguagesDesc": "Kies welke taal je spreekt (Mijn taal) en in welke taal je de vertaling wilt horen (Taal van de ander). Selecteer 'Automatische Detectie' als je niet zeker weet welke taal je gaat spreken.",
     "yourLanguage": "Mijn taal",
     "userAccount": "Gebruikersaccount",
     "userAccountTooltip": "Technische gebruikers kunnen hun eigen API-sleutels gebruiken. Gebruikersaccount is ontworpen voor vereenvoudigde setup.",
-    "signInRequired": "Registreer om de ingebouwde vertaalservice van Sokuji te gebruiken — geen API-sleutel nodig. U kunt ook gewoon uw eigen provider en sleutel blijven gebruiken.",
+    "signInRequired": "Registreer om de ingebouwde vertaalservice van namdv-trans te gebruiken — geen API-sleutel nodig. U kunt ook gewoon uw eigen provider en sleutel blijven gebruiken.",
     "targetLanguage": "Taal van de ander",
     "microphone": "Microfoon",
-    "microphoneDesc": "Selecteer de microfoon om uw spraak op te vangen. Spreek uw taal in deze microfoon, en Sokuji zal alles wat het hoort in realtime vertalen.",
+    "microphoneDesc": "Selecteer de microfoon om uw spraak op te vangen. Spreek uw taal in deze microfoon, en namdv-trans zal alles wat het hoort in realtime vertalen.",
     "swapLanguages": "Talen wisselen",
     "textOnly": "Alleen tekst",
     "textOnlyDesc": "Vertaal alleen naar tekst — geen spraakuitvoer",
@@ -516,11 +516,11 @@
   },
   "providers": {
     "kizunaai_soniox": {
-      "name": "KizunaAI",
+      "name": "Cloud AI",
       "description": "60 talen, 3.600 taalparen · kloon je eigen stem"
     },
     "kizunaai_qwen": {
-      "name": "KizunaAI",
+      "name": "Cloud AI",
       "description": "60 talen (29 gesproken) · deel je scherm voor correcte namen en termen"
     },
     "openai": {
@@ -577,7 +577,7 @@
       "voiceSummaryCloneTheirs": "De eigen stem van de ander (gekloond)",
       "keyRegion": "Regio van de sleutel: {{region}}",
       "screenContext": "Scherm­context",
-      "screenContextTooltip": "Laat het model één venster, tabblad of scherm zien dat je kiest, zodat de namen en termen erop worden herkend en vertaald zoals ze geschreven staan. Alles binnen dat gebied wordt als afbeeldingen verstuurd naar de Qwen-dienst van Alibaba Cloud, in de regio van deze sessie; Kizuna AI ontvangt ze nooit. Zolang het aan staat, komt er een bedrag bij op de kosten voor elke seconde spraak — op je Alibaba Cloud-rekening met je eigen sleutel, of volgens de prijspagina van je account met een Kizuna AI-account; in de modus Beide wordt de sessie van elke richting in rekening gebracht.",
+      "screenContextTooltip": "Laat het model één venster, tabblad of scherm zien dat je kiest, zodat de namen en termen erop worden herkend en vertaald zoals ze geschreven staan. Alles binnen dat gebied wordt als afbeeldingen verstuurd naar de Qwen-dienst van Alibaba Cloud, in de regio van deze sessie; Cloud AI ontvangt ze nooit. Zolang het aan staat, komt er een bedrag bij op de kosten voor elke seconde spraak — op je Alibaba Cloud-rekening met je eigen sleutel, of volgens de prijspagina van je account met een Cloud AI-account; in de modus Beide wordt de sessie van elke richting in rekening gebracht.",
       "screenContextPicked": "Het model ziet: {{name}}",
       "screenContextStill": "Beeld van het moment dat je het koos",
       "screenContextPortal": "Het systeem vraagt welk venster of scherm wanneer de sessie begint.",
@@ -611,6 +611,10 @@
     "edge": {
       "name": "Edge",
       "note": "Gratis · online, een dienst van Microsoft"
+    },
+    "llm_api": {
+      "name": "LLM API",
+      "note": "Je eigen sleutel · elke OpenAI-compatibele dienst"
     }
   },
   "logsPanel": {
@@ -702,7 +706,7 @@
       "scopeLabel": "Opnemen",
       "scopeItemAria": "{{scope}} — {{line}}",
       "scopeEmpty": "Niets geselecteerd",
-      "headerTitle": "Sokuji gespreksexport",
+      "headerTitle": "namdv-trans gespreksexport",
       "headerSessionStarted": "Sessie gestart",
       "headerExported": "Geëxporteerd",
       "headerProvider": "Aanbieder",
@@ -946,7 +950,7 @@
     "gpuSoftwareOnly": "GPU-versnelling niet beschikbaar — draait op de CPU",
     "gpuUnavailable": "GPU-versnelling niet beschikbaar",
     "gpuSlowWarning": "Lokale modellen blijven werken, maar transcriptie en vertaling worden merkbaar trager.",
-    "gpuWaylandRemedy": "In een Wayland-sessie kan Chromium de GPU hiervoor niet gebruiken. Sokuji starten met --ozone-platform=x11 herstelt de versnelling.",
+    "gpuWaylandRemedy": "In een Wayland-sessie kan Chromium de GPU hiervoor niet gebruiken. namdv-trans starten met --ozone-platform=x11 herstelt de versnelling.",
     "othersGroup": "Overige modellen",
     "requiresGpu": "Vereist een GPU",
     "licenseConsent": {
@@ -957,7 +961,7 @@
       "viewLicense": "Bekijk de volledige licentietekst",
       "nonCommercial": "Deze licentie staat alleen niet-commercieel gebruik toe — gebruik dit model niet in commerciële producten of diensten.",
       "restrictedTerms": "Dit is geen opensourcelicentie. Ze stelt voorwaarden aan het gebruik van het model en de uitvoer ervan — lees de volledige tekst voordat u erop vertrouwt.",
-      "disclaimer": "Sokuji is niet gelieerd aan de auteurs van het model en heeft geen relatie met hen. Deze integratie is onofficieel en wordt geleverd zoals ze is, zonder enige garantie.",
+      "disclaimer": "namdv-trans is niet gelieerd aan de auteurs van het model en heeft geen relatie met hen. Deze integratie is onofficieel en wordt geleverd zoals ze is, zonder enige garantie.",
       "attribution": "Naamsvermelding: {{attribution}}",
       "cancel": "Annuleren",
       "accept": "Begrepen — alleen niet-commercieel",
@@ -1039,25 +1043,25 @@
     "linuxMigrateTitle": "Nieuwe versie v{{version}} beschikbaar"
   },
   "audioSystem": {
-    "pactlMissingBody": "pactl (PulseAudio-opdrachtregelprogramma's) is niet gevonden, waardoor Sokuji de virtuele microfoon/luidspreker niet kon instellen. Installeer het en probeer het opnieuw:",
+    "pactlMissingBody": "pactl (PulseAudio-opdrachtregelprogramma's) is niet gevonden, waardoor namdv-trans de virtuele microfoon/luidspreker niet kon instellen. Installeer het en probeer het opnieuw:",
     "installCommand": "sudo apt install pulseaudio-utils",
-    "unavailableBody": "Sokuji kon de virtuele microfoon/luidspreker niet instellen. Zorg dat PulseAudio of PipeWire actief is.",
+    "unavailableBody": "namdv-trans kon de virtuele microfoon/luidspreker niet instellen. Zorg dat PulseAudio of PipeWire actief is.",
     "retry": "Opnieuw proberen",
     "retrying": "Opnieuw proberen...",
-    "macDriverNotLoadedBody": "De virtuele microfoon van Sokuji is geïnstalleerd, maar macOS heeft hem niet geladen, dus vergaderapps horen je vertaling niet. Repareer hem; macOS vraagt om je beheerderswachtwoord.",
-    "macRepairFailedBody": "Na de reparatie is de virtuele microfoon nog steeds niet terug. Start je Mac opnieuw op of installeer Sokuji opnieuw met het .pkg-installatieprogramma.",
+    "macDriverNotLoadedBody": "De virtuele microfoon van namdv-trans is geïnstalleerd, maar macOS heeft hem niet geladen, dus vergaderapps horen je vertaling niet. Repareer hem; macOS vraagt om je beheerderswachtwoord.",
+    "macRepairFailedBody": "Na de reparatie is de virtuele microfoon nog steeds niet terug. Start je Mac opnieuw op of installeer namdv-trans opnieuw met het .pkg-installatieprogramma.",
     "repair": "Repareren",
     "repairing": "Bezig met repareren...",
-    "macRepairPrompt": "Sokuji wil zijn virtuele microfoon repareren."
+    "macRepairPrompt": "namdv-trans wil zijn virtuele microfoon repareren."
   },
   "vbCable": {
     "title": "Laat de ander de vertaling horen",
-    "body": "Vergaderapps ontvangen de gesproken vertaling via een virtuele microfoon. Op Windows is dat VB-CABLE, een gratis stuurprogramma van VB-Audio. Al het andere in Sokuji werkt ook zonder.",
+    "body": "Vergaderapps ontvangen de gesproken vertaling via een virtuele microfoon. Op Windows is dat VB-CABLE, een gratis stuurprogramma van VB-Audio. Al het andere in namdv-trans werkt ook zonder.",
     "install": "VB-CABLE installeren",
     "about": "Over VB-CABLE",
     "adminOnce": "Windows vraagt één keer om beheerdersrechten.",
     "installingTitle": "VB-CABLE wordt geïnstalleerd…",
-    "installingBody": "Keur de melding van Windows goed en klik daarna in het venster van VB-CABLE op \"Install Driver\". Sokuji herkent het zodra het is geïnstalleerd.",
+    "installingBody": "Keur de melding van Windows goed en klik daarna in het venster van VB-CABLE op \"Install Driver\". namdv-trans herkent het zodra het is geïnstalleerd.",
     "installingBusy": "Bezig met installeren…",
     "failedTitle": "VB-CABLE is niet geïnstalleerd",
     "failedBody": "De installatie is geannuleerd of niet voltooid. Probeer het opnieuw, of installeer het zelf via de website van VB-Audio.",
@@ -1070,7 +1074,7 @@
     "storeStep3": "Klik op \"Install Driver\" en start daarna je pc opnieuw op.",
     "openWebsite": "Website van VB-Audio openen",
     "checkAgain": "Opnieuw controleren",
-    "picksUp": "Sokuji herkent het automatisch zodra het is geïnstalleerd.",
+    "picksUp": "namdv-trans herkent het automatisch zodra het is geïnstalleerd.",
     "notNow": "Niet nu"
   },
   "subtitle": {
@@ -1169,7 +1173,7 @@
     "previewChargedToBalance": "Het beluisteren van een voorbeeld synthetiseert een kort fragment en wordt van uw accountsaldo afgeschreven.",
     "previewFailed": "Kon geen voorbeeld genereren voor deze stem.",
     "renameFailed": "Kon deze stem niet hernoemen.",
-    "recordStartFailed": "Opnemen kon niet starten. Controleer of er een microfoon is aangesloten en of Sokuji die mag gebruiken.",
+    "recordStartFailed": "Opnemen kon niet starten. Controleer of er een microfoon is aangesloten en of namdv-trans die mag gebruiken.",
     "previewLanguageUnsupported": "Dit model heeft geen voorbeeldzin in een taal die het spreekt.",
     "previewNeedsBalance": "Laad uw saldo op om deze stem te beluisteren.",
     "previewNeedsSessionStopped": "Beëindig de sessie om deze stem te beluisteren.",
@@ -1277,10 +1281,10 @@
     }
   },
   "echoNotice": {
-    "ttsEcho": "Uw luidsprekers voeren Sokuji's vertaalde spraak terug in de microfoon.",
+    "ttsEcho": "Uw luidsprekers voeren namdv-trans's vertaalde spraak terug in de microfoon.",
     "meetingEcho": "Vergaderaudio uit uw luidsprekers bereikt de microfoon.",
     "farEndEcho": "Het apparaat van een deelnemer echoot uw vertaling terug de vergadering in.",
-    "selfCapture": "De audiobron van de ander neemt Sokuji's eigen audio op.",
+    "selfCapture": "De audiobron van de ander neemt namdv-trans's eigen audio op.",
     "routingLoop": "Het geselecteerde invoerapparaat neemt de weergave van deze computer rechtstreeks op.",
     "actionHeadphones": "Een koptelefoon verbreekt de lus.",
     "actionAskRemote": "Vraag die deelnemer een koptelefoon te gebruiken.",
@@ -1302,7 +1306,7 @@
     "clearAllKeepsPicks": "Je keuzes worden onthouden en keren terug zodra modellen opnieuw worden gedownload."
   },
   "setup": {
-    "title": "Sokuji instellen",
+    "title": "namdv-trans instellen",
     "stepOf": "Stap {{current}} van {{total}}",
     "back": "Terug",
     "next": "Volgende",
@@ -1312,7 +1316,7 @@
     "rerun": "Setup opnieuw uitvoeren",
     "steps": {
       "language": {
-        "title": "In welke taal moet Sokuji tegen u spreken?",
+        "title": "In welke taal moet namdv-trans tegen u spreken?",
         "desc": "Dit is de taal van menu's en knoppen. De talen waartussen u vertaalt, kiest u later.",
         "label": "Interface Taal"
       },
@@ -1325,7 +1329,7 @@
       },
       "credentials": {
         "offlineTitle": "Niets om in te vullen",
-        "managedTitle": "Uw Kizuna AI-account",
+        "managedTitle": "Uw Cloud AI-account",
         "ownKeyTitle": "Uw API-sleutel"
       },
       "languagePair": {
@@ -1380,7 +1384,7 @@
       "offlineFlavor": "Welke engine?",
       "managed": {
         "title": "Direct starten",
-        "desc": "Kizuna AI verzorgt de vertaling voor u.",
+        "desc": "Cloud AI verzorgt de vertaling voor u.",
         "cost": "Registreer u met uw e-mailadres en verifieer dit — geverifieerde accounts krijgen een proeftegoed. Daarna waardeert u uw saldo op, en wordt vertaling gefactureerd naar gebruik.",
         "options": {
           "kizunaai_soniox": "Transcriptie in realtime, snelle vertaling.",
@@ -1390,7 +1394,7 @@
       "own-key": {
         "title": "Ik heb mijn eigen API-sleutel",
         "desc": "Gebruik uw eigen sleutel van OpenAI, Gemini, Doubao (Volcengine) en anderen.",
-        "cost": "Uw sleutel blijft op dit apparaat en bereikt de provider rechtstreeks vanaf hier. U bent hun klant: u betaalt hen voor wat u gebruikt, en niets loopt via Kizuna AI."
+        "cost": "Uw sleutel blijft op dit apparaat en bereikt de provider rechtstreeks vanaf hier. U bent hun klant: u betaalt hen voor wat u gebruikt, en niets loopt via Cloud AI."
       },
       "offline": {
         "title": "Geen sleutel nodig",
@@ -1425,11 +1429,11 @@
       "offlineNotice": "Het herkenningsmodel wordt na de installatie gedownload via Instellingen → Modellen en opslag. De vertaling gebruikt Bing en de spraak Edge: niets te downloaden en geen account; de te vertalen tekst en de voor te lezen vertaling gaan naar Microsoft.",
       "pendingKey": "Je kunt de sleutel later toevoegen bij Instellingen → Accounts en sleutels. Starten blijft vergrendeld tot hij is gevalideerd.",
       "pendingSignIn": "U kunt later inloggen via de accountknop. Tot die tijd blijft Start vergrendeld.",
-      "ownKeyDesc": "Deze sleutel wordt alleen op dit apparaat opgeslagen, en de app benadert de provider rechtstreeks vanaf hier — hij bereikt Kizuna AI nooit. U betaalt de provider voor wat u gebruikt.",
+      "ownKeyDesc": "Deze sleutel wordt alleen op dit apparaat opgeslagen, en de app benadert de provider rechtstreeks vanaf hier — hij bereikt Cloud AI nooit. U betaalt de provider voor wat u gebruikt.",
       "guide": "Hoe u deze sleutel verkrijgt",
       "verifyEmail": "Ingelogd. Open de link die we u per e-mail hebben gestuurd om uw adres te verifiëren — het proeftegoed wordt bijgeschreven zodra u dat doet.",
       "onFile": "Er is al een sleutel opgeslagen — laat dit veld leeg om deze te behouden.",
-      "offlineHardware": "Sokuji werkt goed met een GPU en genoeg VRAM; met alleen een CPU is het merkbaar trager.",
+      "offlineHardware": "namdv-trans werkt goed met een GPU en genoeg VRAM; met alleen een CPU is het merkbaar trager.",
       "openaiOneKey": "Deze ene sleutel geldt voor OpenAI Realtime, Translate en Live."
     },
     "summary": {
@@ -1456,7 +1460,7 @@
     "steps": {
       "welcome": {
         "title": "Setup voltooid",
-        "content": "Sokuji is ingesteld voor uw scenario. Hier volgt een korte rondleiding — dit duurt minder dan een minuut."
+        "content": "namdv-trans is ingesteld voor uw scenario. Hier volgt een korte rondleiding — dit duurt minder dan een minuut."
       },
       "mode-picker": {
         "title": "Vertaalmodus",
@@ -1467,7 +1471,7 @@
       },
       "microphone": {
         "title": "Uw microfoon",
-        "content": "Hier komt uw spraak binnen. De systeemstandaard is al geselecteerd. Kies niet de virtuele microfoon van Sokuji — die is voor uw vergader-app."
+        "content": "Hier komt uw spraak binnen. De systeemstandaard is al geselecteerd. Kies niet de virtuele microfoon van namdv-trans — die is voor uw vergader-app."
       },
       "monitor": {
         "title": "Uzelf vertaald horen",
@@ -1476,15 +1480,15 @@
       "output-routing": {
         "title": "Hoe de ander u hoort",
         "content": "Uw vertaalde stem gaat naar een virtuele microfoon; kies deze als microfoon in uw vergader-app.",
-        "content_extension": "Kies in Google Meet, Zoom of Teams \"Sokuji Virtual Microphone\" als uw microfoon. Sokuji voegt dit automatisch toe aan ondersteunde vergadersites.",
-        "content_electronLinux": "Sokuji heeft een virtuele microfoon aangemaakt op dit systeem. Kies deze als microfoon in uw vergader-app.",
-        "content_electronOther": "U heeft een virtuele audiokabel nodig (bijvoorbeeld VB-Cable). Stuur Sokuji's uitvoer hiernaartoe en kies deze als microfoon in uw vergader-app."
+        "content_extension": "Kies in Google Meet, Zoom of Teams \"namdv-trans Virtual Microphone\" als uw microfoon. namdv-trans voegt dit automatisch toe aan ondersteunde vergadersites.",
+        "content_electronLinux": "namdv-trans heeft een virtuele microfoon aangemaakt op dit systeem. Kies deze als microfoon in uw vergader-app.",
+        "content_electronOther": "U heeft een virtuele audiokabel nodig (bijvoorbeeld VB-Cable). Stuur namdv-trans's uitvoer hiernaartoe en kies deze als microfoon in uw vergader-app."
       },
       "participant-source": {
         "title": "De stem van de ander",
-        "content": "Hier luistert Sokuji naar de ander.",
+        "content": "Hier luistert namdv-trans naar de ander.",
         "content_electron": "Kies de app om te vertalen, of alle systeemaudio. Hun originele stem blijft gewoon afspelen.",
-        "content_extension": "Sokuji vertaalt de audio van het huidige tabblad. Hun originele stem blijft gewoon afspelen."
+        "content_extension": "namdv-trans vertaalt de audio van het huidige tabblad. Hun originele stem blijft gewoon afspelen."
       },
       "subtitle": {
         "title": "Ondertitelmodus",
@@ -1534,7 +1538,7 @@
     "source_ended": "De audiobron is verdwenen (losgekoppeld, gesloten of gestopt).",
     "still_stopping": "De vorige sessie wordt nog gestopt; probeer het zo opnieuw.",
     "connection_restored": "Verbinding verbroken en hersteld",
-    "session_in_use": "Een ander venster of apparaat gebruikt dit account. Stop de sessie daar, of probeer het over een minuut opnieuw als Sokuji net onverwacht is afgesloten.",
+    "session_in_use": "Een ander venster of apparaat gebruikt dit account. Stop de sessie daar, of probeer het over een minuut opnieuw als namdv-trans net onverwacht is afgesloten.",
     "previous_session_ending": "Uw vorige sessie wordt nog beëindigd. Probeer het over een minuut opnieuw.",
     "app_capture_lost_using_system_audio": "Het vastleggen van de app is gestopt, dus wordt nu alle systeemaudio vertaald.",
     "app_capture_monitor_missing": "Het vastleggen van de app is niet gestart, dus wordt nu alle systeemaudio vertaald.",
@@ -1556,14 +1560,14 @@
     "translation_unavailable": "Geen vertaalmodel voor deze richting: de spraak wordt alleen getranscribeerd.",
     "local_models_missing": "Download de vereiste modellen in Instellingen om te beginnen.",
     "no_microphone": "Configureer apparaten voor deze modus om te starten.",
-    "silent_no_permission": "Er is nog geen audio van de geselecteerde bron binnengekomen. Speelt die af en wordt er niets vertaald, sta Sokuji dan toe onder Systeeminstellingen > Privacy en beveiliging > Alleen systeemaudio-opname (macOS) en start de sessie opnieuw.",
+    "silent_no_permission": "Er is nog geen audio van de geselecteerde bron binnengekomen. Speelt die af en wordt er niets vertaald, sta namdv-trans dan toe onder Systeeminstellingen > Privacy en beveiliging > Alleen systeemaudio-opname (macOS) en start de sessie opnieuw.",
     "loopback_denied": "Audio van de ander vereist toestemming voor schermopname om systeemaudio vast te leggen.",
     "mic_lost_using_other": "De microfoon “{{lost}}” is losgekoppeld, dus wordt nu “{{device}}” gebruikt.",
     "mic_lost_waiting": "De microfoon is losgekoppeld. De vertaling van je spraak gaat verder zodra er een microfoon is aangesloten.",
     "mic_now_using": "Nu wordt de microfoon “{{device}}” gebruikt.",
     "mic_in_use": "De microfoon “{{device}}” wordt gebruikt door {{apps}}. Sluit {{apps}} en start opnieuw, of kies een andere microfoon.",
     "mic_unreadable": "Windows kon de microfoon “{{device}}” niet openen. Mogelijk gebruikt een andere app hem, of reageert het stuurprogramma niet meer. Sluit apps die hem gebruiken of sluit hem opnieuw aan, en start dan opnieuw.",
-    "mic_blocked": "Windows staat niet toe dat Sokuji de microfoon gebruikt. Zet microfoontoegang voor bureaublad-apps aan via Instellingen › Privacy en beveiliging › Microfoon, en start dan opnieuw.",
+    "mic_blocked": "Windows staat niet toe dat namdv-trans de microfoon gebruikt. Zet microfoontoegang voor bureaublad-apps aan via Instellingen › Privacy en beveiliging › Microfoon, en start dan opnieuw.",
     "speaker_tts_missing": "De vertaling die de ander hoort, is alleen tekst: geen spraakmodel spreekt {{target}}.",
     "participant_tts_missing": "De vertaling die ik hoor, is alleen tekst: geen spraakmodel spreekt {{target}}.",
     "participant_tts_over_budget": "De vertaling die ik hoor, is alleen tekst: niet genoeg geheugen om ook het spraakmodel van de ander te laden.",
@@ -1576,11 +1580,13 @@
     "not_org_member_unnamed": "Je maakt geen deel meer uit van je organisatie.",
     "org_wallet_frozen": "Het account van {{organization}} is gepauzeerd. Neem contact op met de eigenaar of gebruik je eigen saldo.",
     "org_wallet_frozen_unnamed": "Het account van de organisatie is gepauzeerd. Neem contact op met de eigenaar of gebruik je eigen saldo.",
-    "org_wallet_frozen_owner": "Het account van {{organization}} is gepauzeerd. Neem contact op met Sokuji-support of gebruik je eigen saldo.",
-    "org_wallet_frozen_owner_unnamed": "Het account van de organisatie is gepauzeerd. Neem contact op met Sokuji-support of gebruik je eigen saldo."
+    "org_wallet_frozen_owner": "Het account van {{organization}} is gepauzeerd. Neem contact op met namdv-trans-support of gebruik je eigen saldo.",
+    "org_wallet_frozen_owner_unnamed": "Het account van de organisatie is gepauzeerd. Neem contact op met namdv-trans-support of gebruik je eigen saldo.",
+    "llm_translation_unconfigured": "Voer in Instellingen de basis-URL en het model van je LLM-API in om te starten.",
+    "translation_fallback": "Je LLM-API was traag of gaf geen antwoord, dus voorlopig wordt een snelle vertaling getoond."
   },
   "viewer": {
-    "title": "Sokuji-ondertiteling",
+    "title": "namdv-trans-ondertiteling",
     "connecting": "Verbinden…",
     "original": "Origineel",
     "enter": {
@@ -1638,7 +1644,7 @@
     },
     "shortcuts": "+ − lettergrootte · B beide talen · F volledig scherm · End terug naar live",
     "transcript": {
-      "header": "Sokuji-ondertiteling, opgeslagen op {{time}}"
+      "header": "namdv-trans-ondertiteling, opgeslagen op {{time}}"
     },
     "present": {
       "title": "Lees de ondertiteling op uw telefoon of computer",
@@ -1651,7 +1657,7 @@
       "androidChrome": "Opent Chrome op Android de pagina niet? Sta het toe via Instellingen → Apps → Chrome → Rechten → Apparaten in de buurt.",
       "watching": "Kijkers: {{count}}",
       "fullscreen": "Volledig scherm",
-      "windowTitle": "Sokuji-projectiepagina",
+      "windowTitle": "namdv-trans-projectiepagina",
       "ended": "Het delen is gestopt"
     }
   },
@@ -1660,7 +1666,7 @@
     "buttonActive": "Ondertiteling wordt gedeeld · kijkers: {{count}}",
     "intro": "Laat mensen op hetzelfde netwerk de ondertiteling en vertalingen van hier lezen op hun telefoon of computer.",
     "enable": "Ondertiteling delen",
-    "firewallNote": "Windows vraagt mogelijk of Sokuji het netwerk mag gebruiken. Kies 'Particuliere netwerken'.",
+    "firewallNote": "Windows vraagt mogelijk of namdv-trans het netwerk mag gebruiken. Kies 'Particuliere netwerken'.",
     "address": "Adres",
     "copy": "Kopiëren",
     "copied": "Gekopieerd",
@@ -1683,7 +1689,7 @@
     "openPresent": "Projectiepagina openen",
     "stop": "Delen stoppen",
     "stopNote": "Op de pagina's van de kijkers verschijnt dan dat het delen is gestopt.",
-    "warnNoViewers": "Na twee minuten is er nog geen apparaat verbonden. Mogelijk laat dit netwerk apparaten elkaar niet bereiken (dat doen gast-Wi‑Fi en sommige bedrijfsnetwerken), of blokkeert een firewall Sokuji. Controleer of iedereen op hetzelfde netwerk zit als deze computer, sta Sokuji in Windows toe op particuliere netwerken, of gebruik een hotspot van een telefoon of uw eigen router.",
+    "warnNoViewers": "Na twee minuten is er nog geen apparaat verbonden. Mogelijk laat dit netwerk apparaten elkaar niet bereiken (dat doen gast-Wi‑Fi en sommige bedrijfsnetwerken), of blokkeert een firewall namdv-trans. Controleer of iedereen op hetzelfde netwerk zit als deze computer, sta namdv-trans in Windows toe op particuliere netwerken, of gebruik een hotspot van een telefoon of uw eigen router.",
     "warnAddressChanged": "Het netwerk is gewijzigd. Het adres is nu {{address}}: stuur de link opnieuw of open de projectiepagina opnieuw.",
     "errorPortsBusy": "Delen kon niet starten: de poorten 7788–7797 zijn allemaal in gebruik.",
     "errorListen": "Delen kon niet starten: {{reason}}"
@@ -1703,7 +1709,7 @@
   "screenContext": {
     "picker": {
       "title": "Kies wat het model mag zien",
-      "privacy": "Alles binnen het gebied dat je kiest, wordt als afbeeldingen verstuurd naar de Qwen-dienst van Alibaba Cloud, in de regio van deze sessie — verder niets van je scherm. Kizuna AI ontvangt ze niet.",
+      "privacy": "Alles binnen het gebied dat je kiest, wordt als afbeeldingen verstuurd naar de Qwen-dienst van Alibaba Cloud, in de regio van deze sessie — verder niets van je scherm. Cloud AI ontvangt ze niet.",
       "windows": "Vensters",
       "screens": "Schermen",
       "portal": "Kies een venster of scherm…",
@@ -1711,11 +1717,11 @@
       "none": "Er is geen venster of scherm gevonden om te delen.",
       "minimizedHint": "Een geminimaliseerd venster kan niet worden gedeeld: herstel het venster en klik op Vernieuwen.",
       "deniedTitle": "Toestemming voor schermopname nodig",
-      "deniedText": "macOS laat Sokuji het scherm niet zien. Dat gebeurt ook als Sokuji in Systeeminstellingen is ingeschakeld, maar die toestemming aan een oudere versie is gegeven.",
+      "deniedText": "macOS laat namdv-trans het scherm niet zien. Dat gebeurt ook als namdv-trans in Systeeminstellingen is ingeschakeld, maar die toestemming aan een oudere versie is gegeven.",
       "openSettings": "Systeeminstellingen openen",
       "reask": "macOS opnieuw vragen",
-      "askedText": "Sta Sokuji toe wanneer macOS erom vraagt, of schakel het in via Systeeminstellingen. macOS past de toestemming pas toe nadat Sokuji opnieuw is gestart.",
-      "restart": "Sokuji opnieuw starten",
+      "askedText": "Sta namdv-trans toe wanneer macOS erom vraagt, of schakel het in via Systeeminstellingen. macOS past de toestemming pas toe nadat namdv-trans opnieuw is gestart.",
+      "restart": "namdv-trans opnieuw starten",
       "refresh": "Vernieuwen",
       "cancel": "Starten zonder schermcontext",
       "nothingVisible": "Het gekozen gebied laat op dit moment niets zien. Kies een ander gebied of start zonder schermcontext.",
@@ -1850,7 +1856,8 @@
         "keyRefused": "Sleutel geweigerd",
         "keyNotVerified": "Sleutel niet gecontroleerd",
         "checkingKey": "Sleutel controleren…",
-        "notUsed": "Deze keer niet gebruikt"
+        "notUsed": "Deze keer niet gebruikt",
+        "needsSetup": "Instellen nodig"
       },
       "speechModeHint": "Wanneer een stuk spraak naar de vertaling gaat; vast tijdens een sessie",
       "hint": "Welke dienst elke stap doet",
@@ -1874,15 +1881,40 @@
       "wordsLeftOut": "Woordenlijst: {{count}} items boven de grens van deze dienst worden weggelaten.",
       "wordsUnused": "Woordenlijst: dit model kan hem niet gebruiken.",
       "wordsLeftOut_one": "Woordenlijst: {{count}} item boven de limiet van deze dienst wordt weggelaten.",
-      "notesKizunaPrice": "Schatting van Kizuna AI: live notities ongeveer {{live}} per uur, notities na een sessie ongeveer {{after}} per uur, betaald uit het saldo dat je sessies betaalt.",
+      "notesKizunaPrice": "Schatting van Cloud AI: live notities ongeveer {{live}} per uur, notities na een sessie ongeveer {{after}} per uur, betaald uit het saldo dat je sessies betaalt.",
       "notesNeedSignInOrKey": "Log in, of voeg een OpenAI-sleutel toe bij ‘Accounts en sleutels’, om notities te laten schrijven.",
       "jointCard": "{{stages}} gaan over één verbinding; ze wisselen samen.",
-      "notesKizunaLine": "OpenAI schrijft de notities via Kizuna AI, betaald uit je saldo.",
+      "notesKizunaLine": "OpenAI schrijft de notities via Cloud AI, betaald uit je saldo.",
       "notesOpenAiLine": "Schrijft de notities met je eigen OpenAI-sleutel.",
       "notesNeedSignInOrChoose": "Log in, of kies hier OpenAI, om notities te laten schrijven.",
       "notesNeedSignInOrKeyAndChoose": "Log in, of voeg een OpenAI-sleutel toe bij ‘Accounts en sleutels’ en kies hier OpenAI, om notities te laten schrijven.",
       "speechNotUsed": "Deze keer wordt niets voorgelezen: de vertaling verschijnt alleen als tekst.",
-      "speechHowToHear": "Wil je dat ze wordt voorgelezen, kies dan ‘horen’ in de zin hierboven."
+      "speechHowToHear": "Wil je dat ze wordt voorgelezen, kies dan ‘horen’ in de zin hierboven.",
+      "llm": {
+        "hint": "Elke dienst met een OpenAI-compatibele chat-completions-API: OpenAI, OpenRouter, Groq, DeepSeek, Ollama, LM Studio… De sleutel blijft op dit apparaat.",
+        "baseUrl": "Basis-URL",
+        "invalidUrl": "Voer een URL in die begint met https:// of http://.",
+        "model": "Model",
+        "modelPlaceholder": "Model, bijv. gpt-4o-mini",
+        "apiKey": "API-sleutel",
+        "apiKeyPlaceholder": "API-sleutel (leeg laten als de dienst er geen nodig heeft)",
+        "test": "Testen",
+        "save": "Opslaan",
+        "testOk": "Het werkt: ‘{{sample}}’",
+        "testFailed": "Het werkte niet: {{detail}}",
+        "accessDenied": "Opgeslagen, maar de browser gaf geen toegang tot {{host}}: vertalingen kunnen worden geweigerd.",
+        "quickDraft": "Eerst snelle vertaling",
+        "quickDraftHint": "Chrome vertaalt elke zin direct op dit apparaat; de vertaling van de LLM-API vervangt die zodra ze binnen is, en blijft staan als de LLM-API traag is of faalt.",
+        "draftReady": "klaar",
+        "draftNeedsDownload": "download nodig",
+        "draftUnavailable": "niet aangeboden door Chrome",
+        "draftUnsupported": "Deze browser heeft geen vertaler op het apparaat (Chrome 138 of nieuwer): zinnen die de LLM-API mist, vertaalt Bing.",
+        "draftDownloading": "Downloaden… {{percent}}%",
+        "draftDownload": "Taalpakketten downloaden",
+        "thinkingBudget": "Denkbudget (tokens)",
+        "thinkingBudgetPlaceholder": "Denkbudget (tokens), leeg voor geen limiet",
+        "thinkingBudgetHint": "Beperkt hoe lang een redeneermodel nadenkt voor het antwoordt (thinking_token_budget van vLLM). 64 houdt de vertaalkwaliteit op ongeveer 1 s per zin; een dienst die het veld niet kent, wordt opnieuw gevraagd zonder."
+      }
     },
     "display": {
       "surface": "Welke weergave",
@@ -1991,7 +2023,7 @@
     "foundInNotes": "Gevonden in de notities",
     "foundInTitle": "Gevonden in de titel",
     "unavailable": "De geschiedenis kon niet worden geopend.",
-    "unavailableNewer": "Deze geschiedenis is geschreven door een nieuwere versie van Sokuji. Werk Sokuji bij om haar te openen.",
+    "unavailableNewer": "Deze geschiedenis is geschreven door een nieuwere versie van namdv-trans. Werk namdv-trans bij om haar te openen.",
     "failed": "Dat is niet gelukt. Probeer het opnieuw.",
     "me": "Ik",
     "other": "Ander",
@@ -2097,14 +2129,14 @@
       "no-answer": "Het model gaf geen antwoord.",
       "network": "De dienst voor notities was niet bereikbaar.",
       "refused": "De dienst weigerde het verzoek ({{status}}).",
-      "sign-in": "Meld je aan bij Kizuna AI om er notities mee te schrijven.",
-      "unavailable": "Notities van Kizuna AI zijn nog niet beschikbaar.",
-      "no-balance": "Je tegoed bij Kizuna AI is op.",
-      "daily-limit": "De limiet van vandaag voor notities van Kizuna AI is bereikt. Probeer het morgen opnieuw.",
-      "wallet-frozen": "Je Kizuna AI-portemonnee is bevroren.",
-      "not-member": "Je bent geen lid meer van de organisatie die voor Kizuna AI betaalt.",
-      "too-large": "Deze opname is te lang voor Kizuna AI om er notities van te schrijven.",
-      "update-required": "Werk Sokuji bij om notities te schrijven met Kizuna AI.",
+      "sign-in": "Meld je aan bij Cloud AI om er notities mee te schrijven.",
+      "unavailable": "Notities van Cloud AI zijn nog niet beschikbaar.",
+      "no-balance": "Je tegoed bij Cloud AI is op.",
+      "daily-limit": "De limiet van vandaag voor notities van Cloud AI is bereikt. Probeer het morgen opnieuw.",
+      "wallet-frozen": "Je Cloud AI-portemonnee is bevroren.",
+      "not-member": "Je bent geen lid meer van de organisatie die voor Cloud AI betaalt.",
+      "too-large": "Deze opname is te lang voor Cloud AI om er notities van te schrijven.",
+      "update-required": "Werk namdv-trans bij om notities te schrijven met Cloud AI.",
       "other": "De notitiedienst heeft het verzoek geweigerd."
     },
     "notesLatestFailed": "De laatste poging kon niet worden geschreven: {{reason}}",
@@ -2170,14 +2202,14 @@
       "eachSide": "Elke kant naar de taal van de ander",
       "asked": "Hoofdtaal: {{main}} · Vertaald naar: {{target}}",
       "askedEachSide": "Hoofdtaal: {{main}} · Elke kant vertaald naar de taal van de ander",
-      "serviceHosted": "Getranscribeerd door Soniox via Kizuna AI, betaald uit je tegoed.",
-      "serviceHostedOrg": "Getranscribeerd door Soniox via Kizuna AI, betaald uit het tegoed van je organisatie.",
+      "serviceHosted": "Getranscribeerd door Soniox via Cloud AI, betaald uit je tegoed.",
+      "serviceHostedOrg": "Getranscribeerd door Soniox via Cloud AI, betaald uit het tegoed van je organisatie.",
       "estimate": "Ongeveer {{price}}.",
-      "blockedSignIn": "Meld je aan bij Kizuna AI om er bestanden mee te transcriberen.",
-      "blockedNoBalance": "Je tegoed bij Kizuna AI is niet genoeg voor deze transcriptie.",
-      "blockedFrozen": "Je Kizuna AI-portemonnee is bevroren.",
-      "blockedHostedTooLong": "Deze opname duurt langer dan Kizuna AI in één keer transcribeert ({{hours}} uur). Neem contact met ons op, dan helpen we je:",
-      "blockedHostedUnavailable": "Bestanden transcriberen met Kizuna AI is nog niet beschikbaar.",
+      "blockedSignIn": "Meld je aan bij Cloud AI om er bestanden mee te transcriberen.",
+      "blockedNoBalance": "Je tegoed bij Cloud AI is niet genoeg voor deze transcriptie.",
+      "blockedFrozen": "Je Cloud AI-portemonnee is bevroren.",
+      "blockedHostedTooLong": "Deze opname duurt langer dan Cloud AI in één keer transcribeert ({{hours}} uur). Neem contact met ons op, dan helpen we je:",
+      "blockedHostedUnavailable": "Bestanden transcriberen met Cloud AI is nog niet beschikbaar.",
       "cancelCharged": "Soniox transcribeert al: als je nu annuleert, wordt het toch in rekening gebracht."
     },
     "transcriptStopped": "Een deel van de transcriptie van deze sessie kon niet worden bewaard: het kon niet naar de schijf worden geschreven.",
@@ -2192,9 +2224,9 @@
     "keptHereNotes": "Zolang notities aan staan, wordt de tekst van het transcript van elke sessie ook naar {{service}} gestuurd om ze te schrijven.",
     "notesModelOther": "Anders",
     "notesModelName": "Modelnaam",
-    "notesExplainKizuna": "Voor elke sessie gaan de tekst van de zinnen, hun nummers, welke kant en welke spreker ze zei en de schrijfwijzen uit je woordenlijst via de server van Kizuna AI naar OpenAI, dat de notities schrijft. Kizuna AI bewaart er niets van. Het wordt betaald uit het saldo dat je sessies betaalt. Nooit de audio of de vertaling.",
-    "liveExplainKizuna": "Tijdens een sessie gaan elke 20 seconden de nieuwe zinnen (hun tekst, nummers en welke kant en welke spreker ze zei), de notities tot nu toe en de schrijfwijzen uit je woordenlijst via de server van Kizuna AI naar OpenAI, dat de notities schrijft. Kizuna AI bewaart er niets van. Het wordt betaald uit het saldo dat je sessies betaalt. Nooit de audio of de vertaling.",
-    "notesModelKizuna": "Kizuna AI schrijft de notities met {{model}}.",
+    "notesExplainKizuna": "Voor elke sessie gaan de tekst van de zinnen, hun nummers, welke kant en welke spreker ze zei en de schrijfwijzen uit je woordenlijst via de server van Cloud AI naar OpenAI, dat de notities schrijft. Cloud AI bewaart er niets van. Het wordt betaald uit het saldo dat je sessies betaalt. Nooit de audio of de vertaling.",
+    "liveExplainKizuna": "Tijdens een sessie gaan elke 20 seconden de nieuwe zinnen (hun tekst, nummers en welke kant en welke spreker ze zei), de notities tot nu toe en de schrijfwijzen uit je woordenlijst via de server van Cloud AI naar OpenAI, dat de notities schrijft. Cloud AI bewaart er niets van. Het wordt betaald uit het saldo dat je sessies betaalt. Nooit de audio of de vertaling.",
+    "notesModelKizuna": "Cloud AI schrijft de notities met {{model}}.",
     "copyConversation": "Gesprek kopiëren",
     "saveConversationTxt": "Gesprek opslaan (.txt)",
     "saveConversationJson": "Gesprek opslaan (.json)",
@@ -2230,7 +2262,7 @@
     "notInHistory": "Live notities worden niet bewaard, en deze sessie staat niet in de geschiedenis.",
     "notKeptOnly": "Live notities worden niet bewaard.",
     "noBalance": "Je saldo is op; de live notities zijn gestopt.",
-    "stoppedByService": "Kizuna AI kan nu geen live notities schrijven; ze zijn gestopt.",
+    "stoppedByService": "Cloud AI kan nu geen live notities schrijven; ze zijn gestopt.",
     "costSoFar": "Live notities tot nu toe: ongeveer {{cost}}",
     "lowBalance": "Je saldo is laag: nog {{balance}}.",
     "hide": "Live notities verbergen",

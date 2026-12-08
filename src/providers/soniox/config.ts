@@ -51,7 +51,15 @@ export function clampNumber(value: unknown, min: number, max: number, dflt: numb
  * Absent when there is nothing to send. Its own old vocabulary is no longer read.
  */
 export function sonioxContext(words: SessionWords | undefined): SonioxWireContext | undefined {
-  const w = wordsFor('soniox', words?.entries ?? [], words?.background ?? '');
+  const entries = words?.entries ?? [];
+  const heardAsHints = entries
+    .filter((e) => e.heardAs?.trim())
+    .map((e) => `${e.heardAs!.trim()} -> ${e.written.trim()}`);
+  const baseBg = (words?.background ?? '').trim();
+  const combinedBg = heardAsHints.length > 0
+    ? [baseBg, `Common mishearings: ${heardAsHints.join('; ')}`].filter(Boolean).join('\n')
+    : baseBg;
+  const w = wordsFor('soniox', entries, combinedBg);
   if (w.leftOut > 0) {
     reportWarning('SonioxConfig', `The word list is over Soniox's context limit: ${w.leftOut} entries were left out`, { dedupeKey: 'soniox:context-budget' });
   }

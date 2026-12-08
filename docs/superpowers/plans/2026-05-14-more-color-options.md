@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Ship issue #231 — give Sokuji's subtitle and conversation panel each their own independent color settings (with three new dark color presets and a "+" custom-color picker), accessible from each surface's own ⚙ entry point.
+**Goal:** Ship issue #231 — give namdv-trans's subtitle and conversation panel each their own independent color settings (with three new dark color presets and a "+" custom-color picker), accessible from each surface's own ⚙ entry point.
 
 **Architecture:** Extract conversation display fields (`fontSize`, `compactMode`, plus three new color fields) from `settingsStore` into a dedicated `conversationDisplayStore` mirroring the v0.26 `subtitleStore` extraction. Rename `SubtitleSettingsPopover` to `DisplaySettingsPopover` and relocate to `src/components/Display/`; the popover takes a `source: 'subtitle' | 'conversation'` prop and is rendered through two thin store-binding wrappers (rules-of-hooks compliant). MainPanel's `conversation-toolbar` gains a new ⚙ button that opens the popover bound to conversation settings. Color CSS variables for the conversation panel use a new `--conversation-*` namespace, separate from the existing `--subtitle-*` used by the subtitle surface.
 

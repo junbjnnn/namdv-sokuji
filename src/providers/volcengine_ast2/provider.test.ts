@@ -44,7 +44,6 @@ describe('the Doubao AST 2.0 definition', () => {
       kind: 'own-key',
       platforms: ['electron', 'extension', 'web'],
       icon: VolcengineIcon,
-      guideUrl: 'https://sokuji.kizuna.ai/docs/tutorials/volcengine-ast2-setup',
       settings: { key: 'volcengineAST2', defaults: AST2_DEFAULTS, migrate: migrateAst2Settings },
       Settings: Ast2SettingsView,
       credentials: ast2Credentials,

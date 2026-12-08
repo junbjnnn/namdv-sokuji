@@ -1,6 +1,6 @@
 # sherpa-onnx WASM Integration Guide
 
-This document describes how sherpa-onnx ASR and TTS models are integrated into Sokuji's local inference pipeline, and how to add new models.
+This document describes how sherpa-onnx ASR and TTS models are integrated into namdv-trans's local inference pipeline, and how to add new models.
 
 ## Architecture Overview
 
@@ -540,7 +540,7 @@ The Emscripten glue JS files are patched during packing to support injectable me
 
 ## Appendix: Supertonic TTS Research
 
-> **Status: Not yet integrated.** This section documents research for future integration of the Supertonic TTS engine into Sokuji's local inference pipeline.
+> **Status: Not yet integrated.** This section documents research for future integration of the Supertonic TTS engine into namdv-trans's local inference pipeline.
 
 ### What is Supertonic?
 

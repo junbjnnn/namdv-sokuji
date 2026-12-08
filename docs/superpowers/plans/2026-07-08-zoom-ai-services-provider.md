@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Add a `Provider.ZOOM_AI` text-only cascade provider (Zoom Scribe ASR → Zoom Translator MT → subtitles) to Sokuji, BYOK, behind a feature flag.
+**Goal:** Add a `Provider.ZOOM_AI` text-only cascade provider (Zoom Scribe ASR → Zoom Translator MT → subtitles) to namdv-trans, BYOK, behind a feature flag.
 
 **Architecture:** A new `ZoomAIClient implements IClient` receives mic PCM via `appendInputAudio`, runs client-side Silero VAD (in a dedicated worker) to segment utterances, encodes each utterance as a WAV data-URI, calls Zoom Scribe (transcribe) then Zoom Translator (translate) over HTTPS signed with a client-side HS256 JWT, and emits `user`(transcript)+`assistant`(translation) `ConversationItem`s. Registration mirrors the existing Volcengine ST provider (two-secret BYOK). The cascade/textOnly shape mirrors `LocalInferenceClient`.
 
@@ -950,7 +950,7 @@ import { ZoomJwtSigner } from './zoom/ZoomJwtSigner';
 import { encodeWavDataUri, transcribe, translate, ZoomApiError } from './zoom/zoomApi';
 import { createVadWorker } from './zoom/createVadWorker';
 
-const VAD_INPUT_SAMPLE_RATE = 24000; // Sokuji recorder output
+const VAD_INPUT_SAMPLE_RATE = 24000; // namdv-trans recorder output
 
 export class ZoomAIClient implements IClient {
   private apiKey: string;

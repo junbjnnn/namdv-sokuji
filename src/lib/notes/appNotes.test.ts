@@ -56,7 +56,7 @@ describe('the notes service from the stores', () => {
       await service!.chat({ system: 'S', prompt: 'live-update', promptVersion: 2, user: {}, effort: 'none', maxTokens: 10, signal: new AbortController().signal });
       const [url, init] = fetch.mock.calls[0] as unknown as [string, RequestInit];
       expect(url).toBe(`${getBackendUrl()}/api/openai/chat/completions`);
-      expect(init.headers).toMatchObject({ Authorization: 'Bearer session-token', 'X-Sokuji-Session': 'rec-1', 'X-Sokuji-Payer': 'personal', 'X-Sokuji-Prompt': 'live-update' });
+      expect(init.headers).toMatchObject({ Authorization: 'Bearer session-token', 'X-namdv-trans-Session': 'rec-1', 'X-namdv-trans-Payer': 'personal', 'X-namdv-trans-Prompt': 'live-update' });
     } finally {
       vi.unstubAllGlobals();
       setUseOwnBalance(false);

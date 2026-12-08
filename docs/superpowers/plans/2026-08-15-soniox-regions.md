@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Let a Sokuji user run Soniox against the EU or Japan deployment instead of only the US one, for both BYOK Soniox and Kizuna AI managed Soniox.
+**Goal:** Let a namdv-trans user run Soniox against the EU or Japan deployment instead of only the US one, for both BYOK Soniox and Kizuna AI managed Soniox.
 
 **Architecture:** One module (`src/lib/soniox/regions.ts`) owns the `<service>.<region>.soniox.com` shape. The region then travels *with the keys it belongs to*, as a field on `SonioxCredentialBundle`, so a split Both session's two legs each carry their own region and pairing a US key with an EU host is unrepresentable. BYOK stores one API key and one voice selection per region; managed sends the region to the backend and dials whatever region the response comes back with.
 

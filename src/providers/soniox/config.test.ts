@@ -28,16 +28,16 @@ describe('buildSoniox — stt', () => {
   });
 
   it('sends the word list as terms and translations, and the session background as text', () => {
-    const words = { entries: [{ written: 'Sokuji' }, { written: 'Kizuna AI', translation: 'キズナAI', heardAs: 'kizuna eye' }], background: '  Quarterly review. ' };
+    const words = { entries: [{ written: 'namdv-trans' }, { written: 'Kizuna AI', translation: 'キズナAI', heardAs: 'kizuna eye' }], background: '  Quarterly review. ' };
     expect(buildSoniox(AUTO_CTX, SONIOX_DEFAULTS, { ...SHARED, words }).stt.context).toEqual({
-      terms: ['Sokuji', 'Kizuna AI'],
+      terms: ['namdv-trans', 'Kizuna AI'],
       translation_terms: [{ source: 'Kizuna AI', target: 'キズナAI' }],
       text: 'Quarterly review.',
     });
   });
 
   it('sends no context without a word list, whatever old vocabulary is still stored (no migration)', () => {
-    const old = { ...SONIOX_DEFAULTS, vocabularyTerms: 'Sokuji', vocabularyTranslations: 'a=b', contextText: 'Agenda' } as SonioxSettings;
+    const old = { ...SONIOX_DEFAULTS, vocabularyTerms: 'namdv-trans', vocabularyTranslations: 'a=b', contextText: 'Agenda' } as SonioxSettings;
     expect(buildSoniox(AUTO_CTX, old, SHARED).stt.context).toBeUndefined();
   });
 

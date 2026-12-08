@@ -56,9 +56,9 @@ Both states share one layout. The only difference is the headline.
 
 ```
 ┌─────────────────────────────────┐
-│ 🌐 Sokuji                       │   header — unchanged
+│ 🌐 namdv-trans                       │   header — unchanged
 ├─────────────────────────────────┤
-│ Sokuji isn't available on       │   headline (neutral, no amber box)
+│ namdv-trans isn't available on       │   headline (neutral, no amber box)
 │ example.com yet.                │   hostname inline
 │ ┌─────────────────────────────┐ │
 │ │ 💻 Translate in any app     │ │   HERO card (.cta-card), brand accent
@@ -70,7 +70,7 @@ Both states share one layout. The only difference is the headline.
 │ │ Windows · macOS · Linux     │ │
 │ │     [ Download desktop ▸ ]  │ │   primary button → sokuji.kizuna.ai/
 │ └─────────────────────────────┘ │
-│ Prefer the browser? Sokuji      │   secondary heading
+│ Prefer the browser? namdv-trans      │   secondary heading
 │ works on these — click to open: │
 │ [Meet ][Teams][Zoom ][Disc ]    │   REUSES generateSitesList() as-is
 │ [Slack][Gthr ][Wher ][Jitsi]    │
@@ -82,7 +82,7 @@ Both states share one layout. The only difference is the headline.
 
 **Error state** is identical, with the headline replaced by
 `Couldn't detect this tab` + a one-line body `Refresh the page and reopen
-Sokuji.` Everything below (hero card, sites grid, footer) is the same. This
+namdv-trans.` Everything below (hero card, sites grid, footer) is the same. This
 unifies the two states, removing today's duplicated markup.
 
 ### Why these choices
@@ -118,15 +118,15 @@ locales** (see Localization). Only `unsupportedHeadline` carries a placeholder.
 
 | Key | English message |
 |---|---|
-| `unsupportedHeadline` | `Sokuji isn't available on $HOSTNAME$ yet.` |
+| `unsupportedHeadline` | `namdv-trans isn't available on $HOSTNAME$ yet.` |
 | `desktopCtaTitle` | `Translate in any app` |
 | `desktopCtaBody` | `The desktop app adds a virtual microphone that works system-wide — with OBS, YouTube, Twitch, native desktop clients, and any other app. Windows · macOS · Linux.` |
 | `desktopCtaButton` | `Download desktop app` |
-| `browserSitesHeading` | `Prefer the browser? Sokuji works on these — click to open:` |
+| `browserSitesHeading` | `Prefer the browser? namdv-trans works on these — click to open:` |
 | `requestSiteLink` | `Don't see your site? Request it →` |
 | `learnMore` | `Learn more →` |
 | `detectFailHeadline` | `Couldn't detect this tab` |
-| `detectFailBody` | `Refresh the page and reopen Sokuji.` |
+| `detectFailBody` | `Refresh the page and reopen namdv-trans.` |
 
 `unsupportedHeadline` keeps the existing `$HOSTNAME$` placeholder block shape
 used by today's `currentlyOn` key.
@@ -140,7 +140,7 @@ pruned from `en/messages.json` and all 55 locale files in the same pass:
 `needMoreSites`, `contactUs`, `contributeCode`, `openSourceProject`,
 `needMoreSitesShort`, `contactUsShort`, `contributeCodeShort`.
 
-(Keys for the supported state and onboarding modals — `sokujiAvailable`,
+(Keys for the supported state and onboarding modals — `namdvTransAvailable`,
 `clickToStart`, `quickStart`, `*Guidance`, etc. — are kept.)
 
 ### Styling — `extension/popup.css`
@@ -182,7 +182,7 @@ Requirements:
 
 - Preserve the `$HOSTNAME$` placeholder (and its `placeholders` block) verbatim
   in every locale's `unsupportedHeadline`.
-- Keep proper nouns untranslated: `Sokuji`, `OBS`, `YouTube`, `Twitch`,
+- Keep proper nouns untranslated: `namdv-trans`, `OBS`, `YouTube`, `Twitch`,
   `Windows`, `macOS`, `Linux`, `sokuji.kizuna.ai`.
 - Respect regional variants (`en_AU`/`en_GB`/`en_US`, `es`/`es_419`,
   `pt_BR`/`pt_PT`, `zh_CN`/`zh_TW`).
@@ -238,7 +238,7 @@ checklist with the extension loaded unpacked:
 
 Feedback on the shipped first version: (1) the CTA card style didn't match the
 rest of the popup, (2) it was much taller than the old screen and the
-`logo + "Sokuji"` header felt redundant, (3) the two stacked footer links looked
+`logo + "namdv-trans"` header felt redundant, (3) the two stacked footer links looked
 empty. Options were explored in a web demo
 (`docs/superpowers/demos/popup-unsupported-redesign.html`); **Variant A** was
 chosen, with the **brand-green** button.
@@ -246,7 +246,7 @@ chosen, with the **brand-green** button.
 Changes (applied on top of the original design, unsupported + error states only):
 
 - **Header removed** from these two states — the global `.header` is hidden via
-  JS in `setupUnsupportedHandlers` (the headline already says "Sokuji"). The
+  JS in `setupUnsupportedHandlers` (the headline already says "namdv-trans"). The
   supported state keeps its header.
 - **CTA card restyled to the neutral site-tile look** — `background #f8fafc` /
   `border #e2e8f0` instead of the lavender `#f5f3ff` + purple `#667eea` border,

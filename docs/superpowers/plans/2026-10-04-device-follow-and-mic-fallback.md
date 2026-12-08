@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Sokuji follows the OS's audio devices as they change, and a microphone that goes away mid-run no longer ends the run: the source reopens it, falls back to another real input, or waits. A notice says which, and Sokuji switches back automatically.
+**Goal:** namdv-trans follows the OS's audio devices as they change, and a microphone that goes away mid-run no longer ends the run: the source reopens it, falls back to another real input, or waits. A notice says which, and namdv-trans switches back automatically.
 
 **Architecture:**
 - The device store alone decides which device is in use. A debounced `devicechange` listener calls a light `syncDevices()`, which re-lists the devices and applies one pure selection rule: the saved device first, so it switches back.
@@ -53,7 +53,7 @@
 ## Review Focus
 
 1. **A device lost while the mic is muted** (or push-to-talk not held): the source must still fall back or wait, with the same notices, and stay muted on the new device. Covered in Task 8.
-2. **Only Sokuji's own virtual mic or an OS loopback input ("Stereo Mix", "Monitor of …") left:** wait. Never fall back to it, or Sokuji transcribes its own speech. Covered in Tasks 1 and 3.
+2. **Only namdv-trans's own virtual mic or an OS loopback input ("Stereo Mix", "Monitor of …") left:** wait. Never fall back to it, or namdv-trans transcribes its own speech. Covered in Tasks 1 and 3.
 3. **The user stops the session while a loss is being handled:** no recorder is left open and no notice appears afterwards. Covered in Task 8.
 4. **A `devicechange` before the microphone permission is granted** (the extension side panel, first run): no permission prompt, no red toast, no selection change. Covered in Tasks 2 and 3.
 5. **The device listing itself fails during a sync:** lists and selections stay as they were. A failure must never look like "every device is gone". Covered in Task 3.
@@ -167,11 +167,11 @@ export interface DeviceChoice {
 
 /**
  * Pick a default microphone from an enumerated input list, excluding virtual
- * ones (e.g. Sokuji's own "Sokuji_Virtual_Mic" — the monitor of Sokuji's own
- * virtual speaker, meant for other apps to consume, not for Sokuji to listen
+ * ones (e.g. namdv-trans's own "Sokuji_Virtual_Mic" — the monitor of namdv-trans's own
+ * virtual speaker, meant for other apps to consume, not for namdv-trans to listen
  * to itself). Returns null when only virtual/loopback devices are available
  * rather than falling back to one — auto-selecting a loopback device as the
- * mic would feed Sokuji's own TTS output back into ASR as "user speech",
+ * mic would feed namdv-trans's own TTS output back into ASR as "user speech",
  * creating a self-sustaining transcription loop (observed on machines with
  * no physical microphone, where a virtual device is the only input listed).
  *
@@ -187,7 +187,7 @@ export function pickDefaultInputDevice(inputs: readonly AudioDevice[]): AudioDev
 /** The microphone to use: the saved one, else the current one, else the first real input; null when none is left. */
 export function chooseInput({ devices, savedId, currentId, unusable = new Set() }: DeviceChoice): AudioDevice | null {
   const usable = devices.filter((device) => !unusable.has(device.deviceId));
-  // A saved virtual device is refused: an old auto-select bug persisted Sokuji's own virtual mic.
+  // A saved virtual device is refused: an old auto-select bug persisted namdv-trans's own virtual mic.
   const saved = savedId ? usable.find((device) => device.deviceId === savedId && !device.isVirtual) : undefined;
   const current = currentId ? usable.find((device) => device.deviceId === currentId) : undefined;
   return saved ?? current ?? pickDefaultInputDevice(usable);
@@ -257,7 +257,7 @@ Append to the `describe('listAudioDevices', …)` block in `src/lib/audio/device
     const devices = await listAudioDevices({ warmUp: false });
 
     expect(getUserMedia).not.toHaveBeenCalled();
-    expect(document.getElementById('sokuji-mic-error')).toBeNull();
+    expect(document.getElementById('namdv-trans-mic-error')).toBeNull();
     expect(devices.complete).toBe(false);
     expect(devices.inputs.map((d) => d.deviceId)).toEqual(['mic-1']);
   });
@@ -535,7 +535,7 @@ and in the actions, after `refreshDevices`:
 
 ```ts
     selectInputDevice: (device) => {
-      console.info(`[Sokuji] [AudioStore] Selected input device: ${device.label} (${device.deviceId})`);
+      console.info(`[namdv-trans] [AudioStore] Selected input device: ${device.label} (${device.deviceId})`);
       set({
         selectedInputDevice: device,
         savedInputDeviceId: device.deviceId,
@@ -547,7 +547,7 @@ and in the actions, after `refreshDevices`:
       void persistSetting(STORAGE_KEYS.SELECTED_INPUT_DEVICE_ID, device.deviceId);
     },
     selectMonitorDevice: (device) => {
-      console.info(`[Sokuji] [AudioStore] Selected monitor device: ${device.label} (${device.deviceId})`);
+      console.info(`[namdv-trans] [AudioStore] Selected monitor device: ${device.label} (${device.deviceId})`);
       set({ selectedMonitorDevice: device, savedMonitorDeviceId: device.deviceId });
 
       // Persist the selected device ID
@@ -577,7 +577,7 @@ and in the actions, after `refreshDevices`:
         } else {
           // No real microphone available — either no input devices were
           // enumerated at all, or the only ones present are virtual/loopback
-          // (e.g. Sokuji's own "Sokuji_Virtual_Mic"). Clear the selection
+          // (e.g. namdv-trans's own "Sokuji_Virtual_Mic"). Clear the selection
           // AND mute: canStartSession (MainPanel.tsx) gates purely on
           // !!selectedInputDevice — by design "mute state does not block
           // start" — so leaving a stale device object in place would let
@@ -1209,7 +1209,7 @@ Expected: PASS.
 
 - [ ] **Step 5: Render the three bubbles and look**
 
-Render a page with `mic_lost_using_other` (warning), `mic_lost_waiting` (warning) and `mic_now_using` (info), in `zh_CN` and `en`. Use the headless-Chromium + CDP recipe from memory `sokuji-ui-decisions-by-rendering` (`npm run dev` page, or a scratch harness that mounts `ConversationList`). Save the screenshots under `$CLAUDE_JOB_DIR/tmp/mic-notices/`. Check:
+Render a page with `mic_lost_using_other` (warning), `mic_lost_waiting` (warning) and `mic_now_using` (info), in `zh_CN` and `en`. Use the headless-Chromium + CDP recipe from memory `namdv-trans-ui-decisions-by-rendering` (`npm run dev` page, or a scratch harness that mounts `ConversationList`). Save the screenshots under `$CLAUDE_JOB_DIR/tmp/mic-notices/`. Check:
 - the info bubble is grey, centred and italic, with the ⓘ icon and the header 提示 / Notice;
 - the warnings keep today's red style;
 - a long device name wraps inside the bubble.
@@ -1761,7 +1761,7 @@ pactl list short modules | grep sk_test
 
 Record each module id: unloading the `remap-source` module is the unplug.
 
-Run the development build with Vite (`npm run dev`, port 5173; if another worktree holds 5173 it moves to 5174, see memory `sokuji-worktree-vite-stale-transforms`). Then drive headless Chrome over CDP:
+Run the development build with Vite (`npm run dev`, port 5173; if another worktree holds 5173 it moves to 5174, see memory `namdv-trans-worktree-vite-stale-transforms`). Then drive headless Chrome over CDP:
 
 ```bash
 google-chrome --headless=new --remote-debugging-port=9333 --use-fake-ui-for-media-stream --autoplay-policy=no-user-gesture-required --user-data-dir="$CLAUDE_JOB_DIR/tmp/sk-chrome" http://localhost:5173/
@@ -1796,5 +1796,5 @@ These need hands on hardware.
 | Platform | Steps | Expect |
 |---|---|---|
 | Windows (.13) | Start a session on a USB mic or webcam mic. Unplug it, wait for the notice, replug it. If a Bluetooth headset is at hand: choose it as the microphone (Windows moves it to its hands-free mode by itself), then switch the headset off and on. | The run continues. "…went away, so … is being used instead", then "Now using …" on replug. The participant side keeps translating. VB-CABLE is never chosen. |
-| macOS (M4) | The same unplug and replug with a USB or webcam mic. Then break the driver (the three `mv` / `killall coreaudiod` commands), click Repair, and do not restart Sokuji. | The same notices. After Repair the meeting app hears the translation through SokujiVirtualAudio without a restart. Claude reads the logs to see whether `devicechange` fired after the Core Audio restart. |
+| macOS (M4) | The same unplug and replug with a USB or webcam mic. Then break the driver (the three `mv` / `killall coreaudiod` commands), click Repair, and do not restart namdv-trans. | The same notices. After Repair the meeting app hears the translation through SokujiVirtualAudio without a restart. Claude reads the logs to see whether `devicechange` fired after the Core Audio restart. |
 | Extension (Chrome side panel) | In a Meet call, unplug and replug the mic mid-session. | The same notices, and Meet keeps receiving the translation. |

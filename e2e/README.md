@@ -2,7 +2,7 @@
 
 Playwright drives the real Electron app. Each test starts its own app on its own
 user-data directory, so nothing here touches your settings, your history or a
-Sokuji you have open.
+namdv-trans you have open.
 
 ```bash
 npm run e2e:build   # the E2E build: build/ and dist-electron/
@@ -16,7 +16,7 @@ Node 22.20 or newer (the history reader uses `node:sqlite`; 22.19's has a bug).
 
 Rebuild after changing anything under `src/` or `electron/`. A failed test keeps
 its trace and a screenshot in `e2e/test-results/` (`npx playwright show-trace <trace.zip>`)
-and leaves its user-data directory in the system temp directory (`sokuji-e2e-*`).
+and leaves its user-data directory in the system temp directory (`namdv-trans-e2e-*`).
 
 Linux: the app is started with `--no-sandbox` and on `DISPLAY=:1` when `DISPLAY`
 is not set.
@@ -50,8 +50,8 @@ folds to `false`:
 Why not the development build: it opens DevTools, turns web security off, signs
 in from another origin and is tied to port 5173. Why not the packaged app: the
 fake providers are not in it, and packaging takes minutes. Both of them clean
-and recreate the `sokuji_*` virtual audio devices at startup, which takes the
-audio away from any Sokuji already running on the machine.
+and recreate the `namdv_trans_*` virtual audio devices at startup, which takes the
+audio away from any namdv-trans already running on the machine.
 
 ## What a test gets (`e2e/support`)
 
@@ -64,20 +64,20 @@ audio away from any Sokuji already running on the machine.
   the interface is English, noise suppression is off (the enhanced mode sometimes removes seconds of the
   injected microphone's tone from the recording), the fake provider runs every stage.
   Another interface language: `{ ...baseStorage('fake'), i18nextLng: 'ja' }`.
-- `sokuji.kill()` ends the process at once (a crash); launch again on the same `userData` to test recovery.
+- `namdv-trans.kill()` ends the process at once (a crash); launch again on the same `userData` to test recovery.
   The seeded settings are written to disk at launch, so they survive a kill; settings changed later through the app are
   on disk only when Chromium gets to them (seconds), as for a user.
-- `sokuji.answerSaveDialog(path)` / `answerOpenDialog(paths)` set what the system dialog answers (`null` is Cancel);
+- `namdv-trans.answerSaveDialog(path)` / `answerOpenDialog(paths)` set what the system dialog answers (`null` is Cancel);
   Playwright cannot click a native dialog.
 - `mainAction(page)` is the Start / End session button.
-- `fakeOpenAi(sokuji)` (`support/openai.ts`) answers the app's requests to api.openai.com from the test, in the page's network
+- `fakeOpenAi(namdv-trans)` (`support/openai.ts`) answers the app's requests to api.openai.com from the test, in the page's network
   layer: notes (a chat-completions request) and the key check (the model list). The app is not changed and nothing leaves the
   machine. By default every notes prompt gets a usable answer; `answerChat(...)` swaps in a refusal (`{ status, message }`) or
   no answer at all (`{ hang: true }`); `requests` is what the app sent. The user's key is seeded as `settings.openai.apiKey`.
 - `seedHistory(userData, records)` (`support/seed.ts`) writes closed records into History with the app's own store before the
   app starts (`newUserData()` first, then `launchApp({ userData, seed })`). Notes need a record of a minute or more, and no test
   should wait a minute for one. `meeting(18)` is eighteen sentences ten seconds apart.
-- `fakeTranscription(sokuji)` (`support/transcription.ts`) is the file transcription service (importing a file, transcribing
+- `fakeTranscription(namdv-trans)` (`support/transcription.ts`) is the file transcription service (importing a file, transcribing
   a record again), faked. That service is called from the app's **main process**, which the page's network routes do not
   reach, so the app is launched with `launchApp({ fakeServices: true })`: `support/main/fake-services.cjs` is then loaded into
   the main process before the app (`electron -r`), and sends each request by its host to the fake registered for it. Any other
@@ -88,7 +88,7 @@ audio away from any Sokuji already running on the machine.
   uploads and jobs when done). Fakes are registered under their service's id in the line-up, and
   `fakeTranscription` takes the one for the line-up's transcription service. Soniox is the one registered today
   (`support/main/transcription-soniox.cjs`); another service is another file there, registered in `fake-services.cjs`.
-  `addTranscriptionKey(sokuji)` puts the key in from Settings, as a user does.
+  `addTranscriptionKey(namdv-trans)` puts the key in from Settings, as a user does.
 - `e2e/fixtures/audio/` holds a few seconds of the same repository recording in each format a file may come in
   (`make.sh` makes them; the m4a and AC-3 ones were made on macOS). Never use synthesised speech for them.
 - `readHistory(userData)` reads `history/history.db` from disk. Call it after `close()`.

@@ -132,7 +132,7 @@ export function HistoryCategory(_props: CategoryBodyProps) {
   let folderLine: ReactNode = null;
   if (status && !status.available) {
     folderLine = status.reason === 'newer'
-      ? t('history.unavailableNewer', 'This History was written by a newer version of Sokuji. Update Sokuji to open it.')
+      ? t('history.unavailableNewer', 'This History was written by a newer version of namdv-trans. Update namdv-trans to open it.')
       : t('history.unavailable', 'History could not be opened.');
   } else if (status) {
     folderLine = (
@@ -178,8 +178,8 @@ export function HistoryCategory(_props: CategoryBodyProps) {
         </Row>
         {explaining === 'live' && explanation}
         {service === KIZUNA_NOTES ? (
-          // Kizuna AI writes with the one model its relay allows: nothing to choose.
-          <Row name={modelName} line={t('history.notesModelKizuna', 'Kizuna AI writes the notes with {{model}}.', { model: RELAY_NOTES_MODEL })}>{null}</Row>
+          // Cloud AI writes with the one model its relay allows: nothing to choose.
+          <Row name={modelName} line={t('history.notesModelKizuna', 'Cloud AI writes the notes with {{model}}.', { model: RELAY_NOTES_MODEL })}>{null}</Row>
         ) : (
         <Row name={modelName} line={t('history.notesModelLine', 'The text model that writes the notes, by its name at the service.')}>
           <span className="history-category__model-pick">

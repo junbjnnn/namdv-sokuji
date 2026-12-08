@@ -1,4 +1,4 @@
-# Sokuji First-Run Guide: Setup Wizard and Tour
+# namdv-trans First-Run Guide: Setup Wizard and Tour
 
 Design: `docs/superpowers/specs/2026-08-25-first-run-setup-and-tour-design.md`.
 

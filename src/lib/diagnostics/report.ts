@@ -108,7 +108,7 @@ function emit(
   message: string,
   opts?: ReportOptions,
 ): void {
-  const line = `[Sokuji] [${scope}] ${message}`;
+  const line = `[namdv-trans] [${scope}] ${message}`;
   const write = level === 'error' ? console.error : console.warn;
   if (opts?.cause === undefined) write(line);
   else write(line, opts.cause);

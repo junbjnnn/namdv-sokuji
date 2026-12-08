@@ -1534,3 +1534,107 @@ describe('the LocalInference adapter — when an utterance was heard', () => {
     expectConformant(t.log, t.context);
   });
 });
+
+describe('the LocalInference adapter — startBoth', () => {
+  it('shares a single worker when both legs use the same local multilingual translation model and local TTS model', async () => {
+    const speakerFakes = createFakeEngines();
+    const participantFakes = createFakeEngines();
+    let asrCreates = 0;
+    let trCreates = 0;
+    let ttsCreates = 0;
+    const sharedEngines = {
+      asr: (c: LocalInferenceConfig['asr']) => {
+        asrCreates += 1;
+        return (asrCreates === 1 ? speakerFakes : participantFakes).engines.asr(c);
+      },
+      translation: () => {
+        trCreates += 1;
+        return speakerFakes.engines.translation();
+      },
+      tts: () => {
+        ttsCreates += 1;
+        return speakerFakes.engines.tts();
+      },
+    };
+
+    const clock = createVirtualClock();
+    const signal = new AbortController().signal;
+    const speakerRec = recordConformance();
+    const participantRec = recordConformance();
+
+    // Real manifest ids: hy-mt15-1.8b-translation is multilingual local; supertonic-3 is local TTS.
+    const speakerCfg = makeConfig({
+      translation: { kind: 'engine', modelId: 'hy-mt15-1.8b-translation', instructions: 'vi->ja', wrapTranscript: true },
+      tts: { modelId: 'supertonic-3', speakerId: 0, speed: 1 },
+    });
+    const participantCfg = makeConfig({
+      translation: { kind: 'engine', modelId: 'hy-mt15-1.8b-translation', instructions: 'ja->vi', wrapTranscript: true },
+      tts: { modelId: 'supertonic-3', speakerId: 1, speed: 1 },
+    });
+
+    const adapter = createLocalInferenceAdapter(sharedEngines);
+    const starting = adapter.startBoth(
+      {
+        speaker: { context: { direction: { source: 'vi', target: 'ja' }, speech: true, turns: 'auto' }, config: speakerCfg, credentials: {}, clock, signal },
+        participant: { context: { direction: { source: 'ja', target: 'vi' }, speech: true, turns: 'auto' }, config: participantCfg, credentials: {}, clock, signal },
+      },
+      { speaker: speakerRec.events, participant: participantRec.events },
+    );
+
+    expect(asrCreates).toBe(2);
+    expect(trCreates).toBe(1);
+    expect(ttsCreates).toBe(1);
+
+    speakerFakes.asr.ready();
+    participantFakes.asr.ready();
+    speakerFakes.translation.ready();
+    speakerFakes.tts.ready();
+
+    const sessions = await starting;
+    expect(speakerFakes.translation.inits).toHaveLength(1);
+    expect(speakerFakes.tts.inits).toHaveLength(1);
+
+    await sessions.speaker.stop();
+    // Shared worker stays alive while participant is still running.
+    expect(speakerFakes.translation.disposes).toBe(0);
+    expect(speakerFakes.tts.disposes).toBe(0);
+
+    await sessions.participant.stop();
+    expect(speakerFakes.translation.disposes).toBe(1);
+    expect(speakerFakes.tts.disposes).toBe(1);
+  });
+
+  it('aborts and disposes the sibling leg when one leg fails to open', async () => {
+    const speakerFakes = createFakeEngines();
+    const participantFakes = createFakeEngines();
+    let asrCreates = 0;
+    const sharedEngines = {
+      asr: (c: LocalInferenceConfig['asr']) => {
+        asrCreates += 1;
+        return (asrCreates === 1 ? speakerFakes : participantFakes).engines.asr(c);
+      },
+      translation: () => speakerFakes.engines.translation(),
+      tts: () => speakerFakes.engines.tts(),
+    };
+
+    const clock = createVirtualClock();
+    const signal = new AbortController().signal;
+    const cfg = makeConfig({
+      translation: { kind: 'engine', modelId: 'hy-mt15-1.8b-translation', instructions: 'sys', wrapTranscript: true },
+    });
+
+    const starting = createLocalInferenceAdapter(sharedEngines).startBoth(
+      {
+        speaker: { context: { direction: { source: 'vi', target: 'ja' }, speech: false, turns: 'auto' }, config: cfg, credentials: {}, clock, signal },
+        participant: { context: { direction: { source: 'ja', target: 'vi' }, speech: false, turns: 'auto' }, config: cfg, credentials: {}, clock, signal },
+      },
+      { speaker: recordConformance().events, participant: recordConformance().events },
+    );
+
+    speakerFakes.asr.failInit('speaker asr failed');
+    await expect(starting).rejects.toThrow('speaker asr failed');
+    expect(speakerFakes.asr.disposes).toBe(1);
+    expect(participantFakes.asr.disposes).toBe(1);
+    expect(speakerFakes.translation.disposes).toBe(1);
+  });
+});

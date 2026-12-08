@@ -8,6 +8,7 @@ import type { TtsResult } from '../../lib/local-inference/engine/TtsEngine';
 import type { SegmentEnd } from '../../lib/local-inference/types';
 import type { AsrInit, AsrLike, LocalEngines, TranslationLike, TtsLike, TtsReady } from './engines';
 import type { LocalInferenceConfig } from './config';
+import type { LlmWorkerOptions } from '../../lib/llm-translation/connection';
 
 interface Deferred<T> {
   promise: Promise<T>;
@@ -68,14 +69,14 @@ export class FakeAsr implements AsrLike {
 export class FakeTranslation implements TranslationLike {
   onError: TranslationLike['onError'] = null;
 
-  inits: Array<{ sourceLang: string; targetLang: string; modelId?: string }> = [];
+  inits: Array<{ sourceLang: string; targetLang: string; modelId?: string; llm?: LlmWorkerOptions }> = [];
   calls: Array<{ text: string; systemPrompt: string; wrapTranscript: boolean }> = [];
   disposes = 0;
   private loading = deferred<unknown>();
   private pending: Array<Deferred<TranslationResult>> = [];
 
-  init(sourceLang: string, targetLang: string, modelId?: string): Promise<unknown> {
-    this.inits.push({ sourceLang, targetLang, modelId });
+  init(sourceLang: string, targetLang: string, modelId?: string, llm?: LlmWorkerOptions): Promise<unknown> {
+    this.inits.push({ sourceLang, targetLang, modelId, ...(llm ? { llm } : {}) });
     return this.loading.promise;
   }
   ready(): void { this.loading.resolve({ loadTimeMs: 1, device: 'wasm' }); }

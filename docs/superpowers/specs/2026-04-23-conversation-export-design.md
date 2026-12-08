@@ -37,7 +37,7 @@ a way to capture it before it's gone.
 - Native "Save As…" dialog in Electron. Default download behaviour is acceptable
   and matches Extension behaviour.
 - Sharing via OS share API.
-- Re-importing an exported file back into Sokuji.
+- Re-importing an exported file back into namdv-trans.
 
 ## User-Visible Behavior
 
@@ -228,7 +228,7 @@ serialized as empty string or `null` (cleaner schema, easier consumer parsing).
 ### `.txt`
 
 ```
-Sokuji conversation export
+namdv-trans conversation export
 Generated: 2026-04-23 14:30:00
 Provider: openai
 Models: translation=gpt-realtime-mini, transcription=gpt-4o-mini-transcribe
@@ -340,8 +340,8 @@ where the header is noise.
 
 ## File Naming
 
-- `sokuji-conversation-YYYYMMDD-HHMMSS.txt`
-- `sokuji-conversation-YYYYMMDD-HHMMSS.json`
+- `namdv-trans-conversation-YYYYMMDD-HHMMSS.txt`
+- `namdv-trans-conversation-YYYYMMDD-HHMMSS.json`
 
 Local time, matching the header's `Generated:` timestamp. No timezone suffix
 in the filename (keeps it short; the file content carries timezone info via the
@@ -500,7 +500,7 @@ mainPanel.export.copySuccess = "Conversation copied to clipboard"
 mainPanel.export.copyFailed = "Failed to copy. Check browser permissions."
 mainPanel.export.speakerYou = "You"
 mainPanel.export.speakerOther = "Other"
-mainPanel.export.headerTitle = "Sokuji conversation export"
+mainPanel.export.headerTitle = "namdv-trans conversation export"
 mainPanel.export.headerGenerated = "Generated"
 mainPanel.export.headerProvider = "Provider"
 mainPanel.export.headerModels = "Models"

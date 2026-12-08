@@ -39,7 +39,6 @@ export const openaiProvider: Provider<RealtimeSettings, RealtimeCredentials, Rea
   platforms: ['electron', 'extension', 'web'],
   icon: OpenAIIcon,
   // The OpenAI setup guide (ruling 19): today's TUTORIAL_URLS value, as a literal (no import from src/services).
-  guideUrl: 'https://sokuji.kizuna.ai/docs/tutorials/openai-setup',
 
   settings: { key: 'openai', defaults: REALTIME_DEFAULTS, legacyKeys: REALTIME_LEGACY_KEYS, migrate: migrateRealtimeSettings },
   Settings: RealtimeSettingsView,

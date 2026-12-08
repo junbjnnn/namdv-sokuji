@@ -4,7 +4,7 @@
 
 **Goal:** Add Soniox as a BYOK speech-to-speech translation provider: one WebSocket for STT+translation, a second for TTS, orchestrated by a new `SonioxClient`; `textOnly` toggles subtitles-only vs spoken translation.
 
-**Architecture:** Three-file symmetric split — `SonioxSttStream` and `SonioxTtsStream` are protocol-only wire components (zero knowledge of each other or of `IClient`); `SonioxClient` implements `IClient` and owns all Sokuji semantics (conversation items, finals-only TTS feeding, degradation). Descriptor + registration mirror `VolcengineSTProviderConfig`, credentials are single-key BYOK inherited from `BaseProviderDescriptor`.
+**Architecture:** Three-file symmetric split — `SonioxSttStream` and `SonioxTtsStream` are protocol-only wire components (zero knowledge of each other or of `IClient`); `SonioxClient` implements `IClient` and owns all namdv-trans semantics (conversation items, finals-only TTS feeding, degradation). Descriptor + registration mirror `VolcengineSTProviderConfig`, credentials are single-key BYOK inherited from `BaseProviderDescriptor`.
 
 **Tech Stack:** TypeScript, browser `WebSocket`, Zustand settings store, Vitest (jsdom). No new dependencies.
 
@@ -21,7 +21,7 @@
 
 ## Verified wire-protocol facts (do not re-derive; live-tested 2026-07-18)
 
-- STT: `wss://stt-rt.soniox.com/transcribe-websocket`, model `stt-rt-v5`. First frame = JSON config. Raw PCM **requires** `audio_format:"pcm_s16le"` + `sample_rate` + `num_channels` (`"auto"` sniffs containers and fails on raw PCM with 408). Sokuji mic pipeline is 24000 Hz Int16 mono (`BaseAudioRecorder.ts:23`).
+- STT: `wss://stt-rt.soniox.com/transcribe-websocket`, model `stt-rt-v5`. First frame = JSON config. Raw PCM **requires** `audio_format:"pcm_s16le"` + `sample_rate` + `num_channels` (`"auto"` sniffs containers and fails on raw PCM with 408). namdv-trans mic pipeline is 24000 Hz Int16 mono (`BaseAudioRecorder.ts:23`).
 - End of STT stream = **empty TEXT frame** `""` → server replies `{finished:true}` and closes. `{"type":"finalize"}` only flushes pending tokens (emits a `<fin>` pseudo-token); it does NOT end the session. ~20 s without input → `408 Request timeout`; prevent with `{"type":"keepalive"}`.
 - STT responses: `{tokens:[...]}` where each token has `text`, `is_final`, `translation_status` (`original`|`translation`|`none`), `language`, `source_language`, `start_ms` (originals only). In-band pseudo-tokens: `<end>` (endpoint) and `<fin>` (finalize marker). Partial (non-final) tokens are re-sent in full on every message — partial buffers must reset per message.
 - TTS: `wss://tts-rt.soniox.com/tts-websocket`, model `tts-rt-v1`. Per-utterance stream: config `{api_key, stream_id, model, voice, language, audio_format:"pcm_s16le", sample_rate:24000}` → `{stream_id, text, text_end:false}` chunks → `{stream_id, text:"", text_end:true}` to close. Server replies `{stream_id, audio:"<base64 pcm_s16le>"}` chunks then `{stream_id, terminated:true}`. TTS keepalive is `{"keep_alive":true}` (different shape from STT!). All 12 voices speak zh/ja/en (9/9 matrix verified) — one voice serves both two_way directions.
@@ -291,7 +291,7 @@ Create `src/services/clients/SonioxSttStream.ts`:
  * Soniox real-time STT+translation WebSocket wire component.
  *
  * Protocol-only: this class knows the Soniox STT wire protocol and nothing
- * about IClient or Sokuji conversation semantics (that is SonioxClient's job).
+ * about IClient or namdv-trans conversation semantics (that is SonioxClient's job).
  *
  * Live-verified protocol facts (2026-07-18):
  * - The first frame after open MUST be a JSON config message.
@@ -681,7 +681,7 @@ Create `src/services/clients/SonioxTtsStream.ts`:
  * Soniox real-time TTS WebSocket wire component.
  *
  * Protocol-only: knows the Soniox TTS wire protocol and nothing about STT,
- * IClient or Sokuji semantics. Deliberately decoupled — it consumes a
+ * IClient or namdv-trans semantics. Deliberately decoupled — it consumes a
  * (text, language) event stream from ANY source, which is the seam for
  * future cross-provider composition (e.g. другой STT → Soniox TTS).
  *
@@ -1241,7 +1241,7 @@ import i18n from '../../locales';
  * - SonioxTtsStream: spoken translation (only when !textOnly; best-effort —
  *   a TTS failure degrades the session to subtitles, never kills it)
  *
- * All Sokuji conversation semantics (items, finals-only feeding, <end>
+ * All namdv-trans conversation semantics (items, finals-only feeding, <end>
  * segmentation) live here; the streams speak only the Soniox wire protocol.
  *
  * No-interruption rule: createResponse/cancelResponse are no-ops and
@@ -1251,7 +1251,7 @@ import i18n from '../../locales';
 
 const STT_MODEL = 'stt-rt-v5';
 const TTS_MODEL = 'tts-rt-v1';
-const SAMPLE_RATE = 24000; // Sokuji mic pipeline and ModernAudioPlayer both run at 24 kHz
+const SAMPLE_RATE = 24000; // namdv-trans mic pipeline and ModernAudioPlayer both run at 24 kHz
 const AUTH_PROBE_URL = 'https://api.soniox.com/v1/auth/temporary-api-key';
 
 export class SonioxClient implements IClient {

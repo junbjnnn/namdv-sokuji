@@ -30,8 +30,8 @@ const bytesOf = (text: string) => {
 // The player's speed is a list of speeds with the current one shown; a choice applies at once and is kept for the
 // next time a record is opened.
 test('the speed chosen in the player applies at once and is kept when the record is opened again', async ({ launchApp }) => {
-  const sokuji = await launchApp({ seed: { storage: baseStorage('fake') } });
-  const { page } = sokuji;
+  const namdvTrans = await launchApp({ seed: { storage: baseStorage('fake') } });
+  const { page } = namdvTrans;
   await recordASession(page);
   await page.getByRole('button', { name: 'History', exact: true }).click();
   await openTheRecord(page);
@@ -57,14 +57,14 @@ test('the speed chosen in the player applies at once and is kept when the record
   await page.getByRole('button', { name: 'Back to the list' }).click();
   await openTheRecord(page);
   await expect(speed).toHaveValue('1');
-  expect(sokuji.errors).toEqual([]);
+  expect(namdvTrans.errors).toEqual([]);
 });
 
 // "Delete the recording" asks first and says what stays; then the record keeps its transcript, has no player and no
 // recording tag, the space History takes goes down by about the recording's size, and the file is gone from disk.
 test('deleting only the recording keeps the transcript and frees its space', async ({ launchApp }) => {
-  const sokuji = await launchApp({ seed: { storage: baseStorage('fake') } });
-  const { page, userData } = sokuji;
+  const namdvTrans = await launchApp({ seed: { storage: baseStorage('fake') } });
+  const { page, userData } = namdvTrans;
   await recordASession(page);
   await page.getByRole('button', { name: 'History', exact: true }).click();
 
@@ -117,8 +117,8 @@ test('deleting only the recording keeps the transcript and frees its space', asy
   await page.getByRole('button', { name: 'History and notes' }).click();
   await expect(page.getByText(after, { exact: true })).toBeVisible();
 
-  expect(sokuji.errors).toEqual([]);
-  await sokuji.close();
+  expect(namdvTrans.errors).toEqual([]);
+  await namdvTrans.close();
   const [record] = readHistory(userData);
   expect(record.state).toBe('closed');
   expect(record.sentences).toBeGreaterThan(0);

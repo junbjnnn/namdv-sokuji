@@ -47,11 +47,11 @@ describe("Doubao AST 2.0's builder", () => {
   });
 
   it('sends the word list as hot words, glossary and corrections, beside the console libraries (ruling 5)', () => {
-    const words = { entries: [{ written: 'Kizuna AI', translation: 'キズナAI', heardAs: 'kizuna eye, kids una' }, { written: 'Sokuji' }], background: 'Weekly.' };
+    const words = { entries: [{ written: 'Kizuna AI', translation: 'キズナAI', heardAs: 'kizuna eye, kids una' }, { written: 'namdv-trans' }], background: 'Weekly.' };
     const c = buildAst2(SPEAKER, { ...AST2_DEFAULTS, hotWordTableId: 'hot-1' }, { ...SHARED, words }) as Ast2Config;
     expect(c.corpus).toEqual({
       boostingTableId: 'hot-1',
-      hotWordsList: ['Kizuna AI', 'Sokuji'],
+      hotWordsList: ['Kizuna AI', 'namdv-trans'],
       glossaryList: { 'Kizuna AI': 'キズナAI' },
       correctWords: JSON.stringify({ 'kizuna eye': 'Kizuna AI', 'kids una': 'Kizuna AI' }),
     });

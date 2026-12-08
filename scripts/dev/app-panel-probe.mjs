@@ -170,7 +170,7 @@ async function waitForFiles(dir, count, ms) {
 }
 
 function checkExport(label, text) {
-  if (!text.startsWith('Sokuji conversation export\n')) failures.push(`${label}: missing the header title`);
+  if (!text.startsWith('namdv-trans conversation export\n')) failures.push(`${label}: missing the header title`);
   if (!text.includes('\nProvider: fake\n')) failures.push(`${label}: missing the provider line`);
 }
 

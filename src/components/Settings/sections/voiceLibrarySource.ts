@@ -135,7 +135,7 @@ function toSonioxVoice(voice: ManagedVoice): SonioxVoice {
 }
 
 /**
- * Managed (Kizuna AI): the account's single cached voice, via our backend.
+ * Managed (Cloud AI): the account's single cached voice, via our backend.
  *
  * Two things differ from BYOK in ways the section must not have to know:
  *

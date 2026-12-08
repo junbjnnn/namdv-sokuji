@@ -56,7 +56,7 @@ Implement transparent auto-reconnection using Google's Session Resumption API an
 ### Known Gotchas
 
 - Long system instructions (>200 tokens) may break resumption on some models.
-- Sending `sendRealtimeInput` during pending tool calls causes 1008 errors (not relevant for Sokuji currently — no tool use).
+- Sending `sendRealtimeInput` during pending tool calls causes 1008 errors (not relevant for namdv-trans currently — no tool use).
 - Preview models have varying session resumption support; `gemini-live-2.5-flash-preview-native-audio-*` models have best support.
 
 ### SDK Types (Confirmed in installed `@google/genai`)

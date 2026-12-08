@@ -1,5 +1,5 @@
 <p align="center">
-  <img width="200" src="https://github.com/kizuna-ai-lab/sokuji/raw/main/src/assets/logo.png" alt="Sokuji Logo">
+  <img width="200" src="https://github.com/kizuna-ai-lab/sokuji/raw/main/src/assets/logo.png" alt="namdv-trans Logo">
 </p>
 
 <h3 align="center">Dịch giọng nói hai chiều theo thời gian thực cho các cuộc họp song ngữ — trên cloud hoặc hoàn toàn offline ngay trên thiết bị của bạn</h3>
@@ -26,11 +26,11 @@
 
 ---
 
-## Tại sao chọn Sokuji?
+## Tại sao chọn namdv-trans?
 
-Được phát triển bởi [Kizuna AI Lab](https://github.com/kizuna-ai-lab) — chúng tôi dùng AI để phá bỏ rào cản ngôn ngữ và khả năng tiếp cận, tạo nên những kết nối thật sự giữa con người với nhau. "Kizuna" (絆) trong tiếng Nhật nghĩa là "sợi dây gắn kết", và Sokuji (即時 — "tức thì") là công cụ chủ lực của chúng tôi, giúp giao tiếp thời gian thực trở nên khả thi giữa mọi ngôn ngữ.
+Được phát triển bởi [Kizuna AI Lab](https://github.com/kizuna-ai-lab) — chúng tôi dùng AI để phá bỏ rào cản ngôn ngữ và khả năng tiếp cận, tạo nên những kết nối thật sự giữa con người với nhau. "Kizuna" (絆) trong tiếng Nhật nghĩa là "sợi dây gắn kết", và namdv-trans (即時 — "tức thì") là công cụ chủ lực của chúng tôi, giúp giao tiếp thời gian thực trở nên khả thi giữa mọi ngôn ngữ.
 
-Sokuji là ứng dụng dịch giọng nói trực tiếp đa nền tảng cho máy tính và trình duyệt. Ứng dụng hỗ trợ **Local Inference** — nhận dạng giọng nói (ASR), dịch và chuyển văn bản thành giọng nói (TTS) ngay trên thiết bị nhờ WASM và WebGPU: không cần API key, không cần GPU đắt tiền, hoạt động hoàn toàn offline và riêng tư tuyệt đối. Sokuji cũng tích hợp với các nhà cung cấp cloud như OpenAI, Google Gemini, Palabra.ai, Kizuna AI, Doubao AST 2.0, Soniox và các API tương thích OpenAI.
+namdv-trans là ứng dụng dịch giọng nói trực tiếp đa nền tảng cho máy tính và trình duyệt. Ứng dụng hỗ trợ **Local Inference** — nhận dạng giọng nói (ASR), dịch và chuyển văn bản thành giọng nói (TTS) ngay trên thiết bị nhờ WASM và WebGPU: không cần API key, không cần GPU đắt tiền, hoạt động hoàn toàn offline và riêng tư tuyệt đối. namdv-trans cũng tích hợp với các nhà cung cấp cloud như OpenAI, Google Gemini, Palabra.ai, Kizuna AI, Doubao AST 2.0, Soniox và các API tương thích OpenAI.
 
 ---
 
@@ -38,7 +38,7 @@ Sokuji là ứng dụng dịch giọng nói trực tiếp đa nền tảng cho m
 
 ```mermaid
 graph LR
-    A["🗣️ Bạn nói<br/>(bất kỳ ngôn ngữ nào)"] --> B["🎙️ Sokuji"]
+    A["🗣️ Bạn nói<br/>(bất kỳ ngôn ngữ nào)"] --> B["🎙️ namdv-trans"]
     B --> C{"Chọn một"}
     C -->|"☁️ Cloud"| D["OpenAI · Gemini<br/>Palabra · Doubao..."]
     C -->|"🖥️ Local"| E["AI trên thiết bị<br/>ASR → Dịch → TTS<br/>(offline hoàn toàn, không cần GPU)"]
@@ -73,7 +73,7 @@ https://github.com/user-attachments/assets/f48e2bee-4cad-4b40-b551-8ba59fb5652a
 
 ## Cài đặt
 
-Sokuji có hai phiên bản: **Ứng dụng desktop** và **Tiện ích mở rộng trình duyệt** — tính năng như nhau, phạm vi sử dụng khác nhau.
+namdv-trans có hai phiên bản: **Ứng dụng desktop** và **Tiện ích mở rộng trình duyệt** — tính năng như nhau, phạm vi sử dụng khác nhau.
 
 | | Ứng dụng desktop | Tiện ích trình duyệt |
 |---|---|---|
@@ -88,11 +88,11 @@ Tải về từ [trang Releases](https://github.com/kizuna-ai-lab/sokuji/release
 
 | Nền tảng | Gói cài đặt |
 |----------|-------------|
-| Windows | `Sokuji-x.y.z.Setup.exe` |
-| macOS (Apple Silicon) | `Sokuji-x.y.z-arm64.pkg` |
-| macOS (Intel) | `Sokuji-x.y.z-x64.pkg` |
-| Linux (Debian/Ubuntu x64) | `sokuji_x.y.z_amd64.deb` |
-| Linux (Debian/Ubuntu ARM64) | `sokuji_x.y.z_arm64.deb` |
+| Windows | `namdv-trans-x.y.z.Setup.exe` |
+| macOS (Apple Silicon) | `namdv-trans-x.y.z-arm64.pkg` |
+| macOS (Intel) | `namdv-trans-x.y.z-x64.pkg` |
+| Linux (Debian/Ubuntu x64) | `namdv_trans_x.y.z_amd64.deb` |
+| Linux (Debian/Ubuntu ARM64) | `namdv_trans_x.y.z_arm64.deb` |
 
 ### Tiện ích trình duyệt
 
@@ -108,7 +108,7 @@ Tải về từ [trang Releases](https://github.com/kizuna-ai-lab/sokuji/release
 <details>
 <summary>Cài tiện ích ở chế độ nhà phát triển (Developer Mode)</summary>
 
-1. Tải `sokuji-extension.zip` từ [trang Releases](https://github.com/kizuna-ai-lab/sokuji/releases)
+1. Tải `namdv-trans-extension.zip` từ [trang Releases](https://github.com/kizuna-ai-lab/sokuji/releases)
 2. Giải nén file zip
 3. Mở `chrome://extensions/` và bật "Developer mode"
 4. Nhấn "Load unpacked" rồi chọn thư mục vừa giải nén
@@ -119,7 +119,7 @@ Tải về từ [trang Releases](https://github.com/kizuna-ai-lab/sokuji/release
 
 ```bash
 git clone https://github.com/kizuna-ai-lab/sokuji.git
-cd sokuji && npm install
+cd namdv-trans && npm install
 npm run electron:dev        # Phát triển
 npm run electron:build      # Production
 ```
@@ -128,7 +128,7 @@ npm run electron:build      # Production
 
 ## Dịch hai chiều cho cuộc họp song ngữ
 
-Hai người, hai ngôn ngữ, một cuộc trò chuyện. Sokuji tự động nhận biết
+Hai người, hai ngôn ngữ, một cuộc trò chuyện. namdv-trans tự động nhận biết
 ngôn ngữ đang được nói và dịch sang ngôn ngữ còn lại — theo cả hai chiều,
 theo thời gian thực. Chỉ cần đặt Ngôn ngữ A và Ngôn ngữ B, thu đồng thời
 âm thanh hệ thống và micro, và mọi người đều theo kịp cuộc trò chuyện.
@@ -147,7 +147,7 @@ theo thời gian thực. Chỉ cần đặt Ngôn ngữ A và Ngôn ngữ B, thu
 
 ### Local Inference (Edge AI)
 
-Chạy mọi thứ trên thiết bị của bạn — không API key, không cần internet sau khi đã tải mô hình, không cần GPU đắt tiền, riêng tư tuyệt đối. Nhờ WASM và WebGPU, Sokuji chạy hiệu quả trên mọi trình duyệt hiện đại, tận dụng CPU và card đồ họa tích hợp sẵn có.
+Chạy mọi thứ trên thiết bị của bạn — không API key, không cần internet sau khi đã tải mô hình, không cần GPU đắt tiền, riêng tư tuyệt đối. Nhờ WASM và WebGPU, namdv-trans chạy hiệu quả trên mọi trình duyệt hiện đại, tận dụng CPU và card đồ họa tích hợp sẵn có.
 
 - **44 mô hình ASR** (23 offline + 10 streaming + 11 WebGPU, gồm Whisper, Cohere Transcribe, Voxtral, Granite Speech) bao phủ 99+ ngôn ngữ
 - **75 mô hình dịch** — 69 cặp ngôn ngữ Opus-MT + 6 LLM đa ngôn ngữ (Qwen 2.5 / 3 / 3.5, Hunyuan-MT 1.5, TranslateGemma) chạy bằng WebGPU

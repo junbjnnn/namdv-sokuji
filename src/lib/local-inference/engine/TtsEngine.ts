@@ -19,6 +19,7 @@ import { EdgeTtsConnection } from '../../edge-tts/EdgeTtsConnection';
 import { listVoices } from '../voiceStorage';
 import { importedSidFromDbKey } from '../sidMapping';
 import { WorkerSession } from './WorkerSession';
+import { runSerializedModelInit } from './modelInitLock';
 
 export interface TtsResult {
   samples: Float32Array;
@@ -50,6 +51,7 @@ export class TtsEngine {
   /** Set by `dispose()`: an `init()` still awaiting its model files stops
    *  before it creates a worker (a load aborted mid-way). */
   private disposed = false;
+  private disposeListeners = new Set<() => void>();
 
   onStatus: StatusCallback | null = null;
   onError: ErrorCallback | null = null;
@@ -92,167 +94,180 @@ export class TtsEngine {
     const isEdgeTts = model.engine === 'edge-tts';
     const isSupertonic = model.engine === 'supertonic';
 
-    // Load model file blob URLs from IndexedDB (only .data + package-metadata.json)
-    // Edge TTS skips the download check — it uses the network directly
-    let fileUrls: Record<string, string> = {};
-    let dataPackageMetadata: Record<string, unknown> | null = null;
-    let dataFileUrls: Record<string, string> = {};
+    const loadWorker = async () => {
+      // Load model file blob URLs from IndexedDB (only .data + package-metadata.json)
+      // Edge TTS skips the download check — it uses the network directly
+      let fileUrls: Record<string, string> = {};
+      let dataPackageMetadata: Record<string, unknown> | null = null;
+      let dataFileUrls: Record<string, string> = {};
 
-    if (!isEdgeTts) {
-      const manager = ModelManager.getInstance();
-      // For supertonic (and future plain-blob engines), skip the isModelReady pre-check
-      // and load URLs in a single await so the Worker can be created within one microtask
-      // after init() is called. For sherpa-onnx / piper-plus, keep the sequential check
-      // to give a clear error before attempting to fetch package metadata.
-      if (!isSupertonic) {
-        if (!await manager.isModelReady(modelId)) {
+      if (!isEdgeTts) {
+        const manager = ModelManager.getInstance();
+        // For supertonic (and future plain-blob engines), skip the isModelReady pre-check
+        // and load URLs in a single await so the Worker can be created within one microtask
+        // after init() is called. For sherpa-onnx / piper-plus, keep the sequential check
+        // to give a clear error before attempting to fetch package metadata.
+        if (!isSupertonic) {
+          if (!await manager.isModelReady(modelId)) {
+            throw new Error(`TTS model "${modelId}" is not downloaded. Download it first via Model Management.`);
+          }
+          if (this.disposed) throw new Error('disposed');
+        }
+        fileUrls = await manager.getModelBlobUrls(modelId);
+        if (this.disposed) { manager.revokeBlobUrls(fileUrls); throw new Error('disposed'); }
+        if (isSupertonic && Object.keys(fileUrls).length === 0) {
           throw new Error(`TTS model "${modelId}" is not downloaded. Download it first via Model Management.`);
         }
-        if (this.disposed) throw new Error('disposed');
-      }
-      fileUrls = await manager.getModelBlobUrls(modelId);
-      if (this.disposed) { manager.revokeBlobUrls(fileUrls); throw new Error('disposed'); }
-      if (isSupertonic && Object.keys(fileUrls).length === 0) {
-        throw new Error(`TTS model "${modelId}" is not downloaded. Download it first via Model Management.`);
-      }
-      dataFileUrls = fileUrls;
+        dataFileUrls = fileUrls;
 
-      // Sherpa-onnx path: read Emscripten loadPackage metadata
-      if (!isPiperPlus && !isSupertonic) {
-        const metadataBlobUrl = fileUrls['package-metadata.json'];
-        if (!metadataBlobUrl) {
-          throw new Error(`Missing package-metadata.json for TTS model "${modelId}"`);
-        }
-        const metadataResponse = await fetch(metadataBlobUrl);
-        if (this.disposed) { manager.revokeBlobUrls(fileUrls); throw new Error('disposed'); }
-        dataPackageMetadata = await metadataResponse.json();
-        if (this.disposed) { manager.revokeBlobUrls(fileUrls); throw new Error('disposed'); }
-        // Strip metadata from file URLs sent to worker
-        dataFileUrls = {};
-        for (const [name, url] of Object.entries(fileUrls)) {
-          if (name !== 'package-metadata.json') {
-            dataFileUrls[name] = url;
+        // Sherpa-onnx path: read Emscripten loadPackage metadata
+        if (!isPiperPlus && !isSupertonic) {
+          const metadataBlobUrl = fileUrls['package-metadata.json'];
+          if (!metadataBlobUrl) {
+            throw new Error(`Missing package-metadata.json for TTS model "${modelId}"`);
+          }
+          const metadataResponse = await fetch(metadataBlobUrl);
+          if (this.disposed) { manager.revokeBlobUrls(fileUrls); throw new Error('disposed'); }
+          dataPackageMetadata = await metadataResponse.json();
+          if (this.disposed) { manager.revokeBlobUrls(fileUrls); throw new Error('disposed'); }
+          // Strip metadata from file URLs sent to worker
+          dataFileUrls = {};
+          for (const [name, url] of Object.entries(fileUrls)) {
+            if (name !== 'package-metadata.json') {
+              dataFileUrls[name] = url;
+            }
           }
         }
       }
-    }
 
-    // For supertonic: load imported voices from IndexedDB before creating the worker.
-    // sid = dbKey + 10 (IMPORTED_SID_OFFSET).
-    let supertonicImportedEntries: Array<{
-      sid: number; name: string; source: 'imported'; gender: undefined; blobUrl: string;
-    }> = [];
-    if (isSupertonic) {
-      const imported = await listVoices('supertonic-3');
-      if (this.disposed) { ModelManager.getInstance().revokeBlobUrls(fileUrls); throw new Error('disposed'); }
-      supertonicImportedEntries = imported.map(v => ({
-        sid: importedSidFromDbKey(v.id),
-        name: v.name,
-        source: 'imported' as const,
-        gender: undefined,
-        blobUrl: URL.createObjectURL(v.jsonData),
-      }));
-      // Track imported blob URLs alongside fileUrls so revokeBlobUrls cleans them up
-      for (const e of supertonicImportedEntries) {
-        fileUrls[`__imported_${e.sid}`] = e.blobUrl;
-      }
-    }
-
-    // Select worker based on engine type. Supertonic uses Vite's bundled
-    // module-worker pattern (TypeScript source, ORT compiled into bundle).
-    // The other workers are hand-written JS served from public/.
-    const makeWorker = (): Worker => {
+      // For supertonic: load imported voices from IndexedDB before creating the worker.
+      // sid = dbKey + 10 (IMPORTED_SID_OFFSET).
+      let supertonicImportedEntries: Array<{
+        sid: number; name: string; source: 'imported'; gender: undefined; blobUrl: string;
+      }> = [];
       if (isSupertonic) {
-        return new Worker(
-          new URL('../workers/supertonic-tts.worker.ts', import.meta.url),
-          { type: 'module' },
-        );
+        const imported = await listVoices('supertonic-3');
+        if (this.disposed) { ModelManager.getInstance().revokeBlobUrls(fileUrls); throw new Error('disposed'); }
+        supertonicImportedEntries = imported.map(v => ({
+          sid: importedSidFromDbKey(v.id),
+          name: v.name,
+          source: 'imported' as const,
+          gender: undefined,
+          blobUrl: URL.createObjectURL(v.jsonData),
+        }));
+        // Track imported blob URLs alongside fileUrls so revokeBlobUrls cleans them up
+        for (const e of supertonicImportedEntries) {
+          fileUrls[`__imported_${e.sid}`] = e.blobUrl;
+        }
       }
-      const workerUrl = isEdgeTts
-        ? './workers/edge-tts.worker.js'
-        : isPiperPlus
-          ? './workers/piper-plus-tts.worker.js'
-          : './workers/sherpa-onnx-tts.worker.js';
-      return new Worker(workerUrl);
+
+      // Select worker based on engine type. Supertonic uses Vite's bundled
+      // module-worker pattern (TypeScript source, ORT compiled into bundle).
+      // The other workers are hand-written JS served from public/.
+      const makeWorker = (): Worker => {
+        if (isSupertonic) {
+          return new Worker(
+            new URL('../workers/supertonic-tts.worker.ts', import.meta.url),
+            { type: 'module' },
+          );
+        }
+        const workerUrl = isEdgeTts
+          ? './workers/edge-tts.worker.js'
+          : isPiperPlus
+            ? './workers/piper-plus-tts.worker.js'
+            : './workers/sherpa-onnx-tts.worker.js';
+        return new Worker(workerUrl);
+      };
+
+      const session = new WorkerSession({
+        makeWorker,
+        onMessage: (msg: TtsWorkerOutMessage) => this.route(msg),
+        // Edge TTS has nothing to revoke — it uses the network directly, not IndexedDB blobs.
+        revokeBlobs: isEdgeTts ? undefined : () => ModelManager.getInstance().revokeBlobUrls(fileUrls),
+        onFatalError: (message) => {
+          (this.onFatal ?? this.onError)?.(message);
+          if (this.pendingGenerate) {
+            this.pendingGenerate.reject(new Error(message));
+            this.pendingGenerate = null;
+          }
+          if (this.pendingStream) {
+            this.pendingStream.reject(new Error(message));
+            this.pendingStream = null;
+          }
+        },
+      });
+      this.session = session;
+
+      // Build the engine-specific init message
+      let initMessage: Record<string, unknown>;
+      if (isEdgeTts) {
+        initMessage = { type: 'init' };
+      } else if (isPiperPlus) {
+        initMessage = {
+          type: 'init',
+          fileUrls,
+          runtimeBaseUrl: new URL(PIPER_PLUS_BUNDLED_RUNTIME_PATH, window.location.href).href,
+          ortBaseUrl: new URL(ORT_BUNDLED_PATH, window.location.href).href,
+          engine: 'piper-plus',
+          ttsConfig: model.ttsConfig || {},
+        };
+      } else if (isSupertonic) {
+        const presets = model.ttsConfig?.presetVoices ?? [];
+        const presetEntries = presets.map(p => ({
+          sid: p.sid,
+          name: p.name,
+          source: 'preset' as const,
+          gender: p.gender,
+          blobUrl: fileUrls[p.file],
+        })).filter(v => v.blobUrl);
+
+        // Merge preset + imported voices (imported loaded before the worker was created, sid = dbKey + 10)
+        const voiceList = [...presetEntries, ...supertonicImportedEntries];
+
+        initMessage = {
+          type: 'init',
+          fileUrls: dataFileUrls,
+          voiceList,
+          // Trailing slash matches whisper-webgpu / voxtral-webgpu workers;
+          // ORT uses this as `ort.env.wasm.wasmPaths` to find jsep wasm files.
+          ortWasmBaseUrl: new URL('./wasm/ort/', window.location.href).href,
+          ttsConfig: model.ttsConfig || {},
+        };
+      } else {
+        initMessage = {
+          type: 'init',
+          modelFile: model.modelFile || '',
+          engine: model.engine || '',
+          ttsConfig: model.ttsConfig || {},
+          runtimeBaseUrl: new URL(TTS_BUNDLED_RUNTIME_PATH, window.location.href).href,
+          dataPackageMetadata,
+          fileUrls: dataFileUrls,
+        };
+      }
+
+      const ready = await session.start(initMessage);
+      this.currentModel = model;
+      this._numSpeakers = ready.numSpeakers ?? 0;
+      this._sampleRate = ready.sampleRate ?? 0;
+      return {
+        loadTimeMs: ready.loadTimeMs,
+        numSpeakers: ready.numSpeakers,
+        sampleRate: ready.sampleRate,
+        voices: ready.voices,
+        backend: ready.backend,
+      };
     };
 
-    const session = new WorkerSession({
-      makeWorker,
-      onMessage: (msg: TtsWorkerOutMessage) => this.route(msg),
-      // Edge TTS has nothing to revoke — it uses the network directly, not IndexedDB blobs.
-      revokeBlobs: isEdgeTts ? undefined : () => ModelManager.getInstance().revokeBlobUrls(fileUrls),
-      onFatalError: (message) => {
-        (this.onFatal ?? this.onError)?.(message);
-        if (this.pendingGenerate) {
-          this.pendingGenerate.reject(new Error(message));
-          this.pendingGenerate = null;
-        }
-        if (this.pendingStream) {
-          this.pendingStream.reject(new Error(message));
-          this.pendingStream = null;
-        }
+    if (isEdgeTts) {
+      return loadWorker();
+    }
+    return runSerializedModelInit(loadWorker, {
+      isCancelled: () => this.disposed,
+      onCancel: (fn) => {
+        this.disposeListeners.add(fn);
+        return () => { this.disposeListeners.delete(fn); };
       },
     });
-    this.session = session;
-
-    // Build the engine-specific init message
-    let initMessage: Record<string, unknown>;
-    if (isEdgeTts) {
-      initMessage = { type: 'init' };
-    } else if (isPiperPlus) {
-      initMessage = {
-        type: 'init',
-        fileUrls,
-        runtimeBaseUrl: new URL(PIPER_PLUS_BUNDLED_RUNTIME_PATH, window.location.href).href,
-        ortBaseUrl: new URL(ORT_BUNDLED_PATH, window.location.href).href,
-        engine: 'piper-plus',
-        ttsConfig: model.ttsConfig || {},
-      };
-    } else if (isSupertonic) {
-      const presets = model.ttsConfig?.presetVoices ?? [];
-      const presetEntries = presets.map(p => ({
-        sid: p.sid,
-        name: p.name,
-        source: 'preset' as const,
-        gender: p.gender,
-        blobUrl: fileUrls[p.file],
-      })).filter(v => v.blobUrl);
-
-      // Merge preset + imported voices (imported loaded before the worker was created, sid = dbKey + 10)
-      const voiceList = [...presetEntries, ...supertonicImportedEntries];
-
-      initMessage = {
-        type: 'init',
-        fileUrls: dataFileUrls,
-        voiceList,
-        // Trailing slash matches whisper-webgpu / voxtral-webgpu workers;
-        // ORT uses this as `ort.env.wasm.wasmPaths` to find jsep wasm files.
-        ortWasmBaseUrl: new URL('./wasm/ort/', window.location.href).href,
-        ttsConfig: model.ttsConfig || {},
-      };
-    } else {
-      initMessage = {
-        type: 'init',
-        modelFile: model.modelFile || '',
-        engine: model.engine || '',
-        ttsConfig: model.ttsConfig || {},
-        runtimeBaseUrl: new URL(TTS_BUNDLED_RUNTIME_PATH, window.location.href).href,
-        dataPackageMetadata,
-        fileUrls: dataFileUrls,
-      };
-    }
-
-    const ready = await session.start(initMessage);
-    this.currentModel = model;
-    this._numSpeakers = ready.numSpeakers ?? 0;
-    this._sampleRate = ready.sampleRate ?? 0;
-    return {
-      loadTimeMs: ready.loadTimeMs,
-      numSpeakers: ready.numSpeakers,
-      sampleRate: ready.sampleRate,
-      voices: ready.voices,
-      backend: ready.backend,
-    };
   }
 
   /**
@@ -509,6 +524,8 @@ export class TtsEngine {
 
   dispose(): void {
     this.disposed = true;
+    for (const fn of this.disposeListeners) fn();
+    this.disposeListeners.clear();
     if (this.edgeTtsConnection) {
       this.edgeTtsConnection.dispose();
       this.edgeTtsConnection = null;

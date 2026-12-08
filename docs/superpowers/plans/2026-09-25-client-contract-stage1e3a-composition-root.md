@@ -263,7 +263,7 @@
   - `noticeText.ts`, after the capture's two entries:
 
     ```ts
-      silent_no_permission: 'No audio has come through from the selected source yet. If it is playing and nothing is translated, allow Sokuji under System Settings > Privacy & Security > System Audio Recording Only (macOS), then start the session again.',
+      silent_no_permission: 'No audio has come through from the selected source yet. If it is playing and nothing is translated, allow namdv-trans under System Settings > Privacy & Security > System Audio Recording Only (macOS), then start the session again.',
       loopback_denied: "Other's audio requires Screen Recording permission to capture system audio.",
       no_microphone: 'Configure devices for this mode to start.',
       // Readiness (a provider's check).

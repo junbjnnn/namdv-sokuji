@@ -19,7 +19,7 @@
 - D4: diarization on the participant's one-way socket and on every shared socket; never on the speaker's own socket.
 - D6: a leg shows labels only once it has had two distinct people; until then it reads "Me" / "Other" as today.
 - The fixed interface slice 3 consumes, exactly (`src/lib/view/people.ts`): `interface People { numberOf(leg: LegName, person: string | undefined): number | undefined; labelled(leg: LegName): boolean }` and `function people(entries: readonly Entry[]): People`. There is no off switch: face-to-face (slice 3) strips `person` in the adapter, so its legs never label.
-- The JSON export stays `sokuji-conversation/2` (`person` is additive and optional).
+- The JSON export stays `namdv-trans-conversation/2` (`person` is additive and optional).
 - One phrase, "Speaker {{n}}": key `mainPanel.displayMode.person` in all 30 catalogs (the export reuses it), and its twin `viewer.legend.person`; run `node scripts/gen-viewer-strings.mjs` after editing any `viewer.*` string.
 - The project's lib is ES2020: no `Array.prototype.at`.
 - `src/providers` may not call `console.error` / `console.warn` (`consoleLedger.consistency.test.ts`); adapter code may not import stores or `report.ts` (`sessionSide.consistency.test.ts`). Nothing here needs either.

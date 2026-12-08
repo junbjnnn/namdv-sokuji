@@ -60,7 +60,7 @@ function stubFeed() {
  * tab (an `undefined` argument would take the default). `drop()` is Chrome
  * firing this end's `onDisconnect`; `listening()` counts the listeners left on it.
  */
-function makePort(tabId: number | null = 7, name = 'sokuji-subtitle') {
+function makePort(tabId: number | null = 7, name = 'namdv-trans-subtitle') {
   const messages = new Set<(m: unknown) => void>();
   const gone = new Set<() => void>();
   return {

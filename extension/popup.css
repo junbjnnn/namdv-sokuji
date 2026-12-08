@@ -1,4 +1,4 @@
-/* Popup styles for Sokuji extension */
+/* Popup styles for namdv-trans extension */
 body {
   margin: 0;
   padding: 0;
@@ -300,7 +300,7 @@ body {
 .cta-card-button {
   width: 100%;
   /* Brand primary action color (overrides .primary-button's purple gradient,
-     which is kept for the supported-state "Open Sokuji" button). */
+     which is kept for the supported-state "Open namdv-trans" button). */
   background: #10a37f;
 }
 

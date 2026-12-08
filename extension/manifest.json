@@ -12,7 +12,7 @@
     "128": "icons/icon128.png"
   },
   "action": {
-    "default_title": "Sokuji",
+    "default_title": "namdv-trans",
     "default_popup": "popup.html",
     "default_icon": {
       "16": "icons/icon16.png",
@@ -33,8 +33,6 @@
     "webRequest"
   ],
   "host_permissions": [
-    "https://sokuji-api.kizuna.ai/*",
-    "https://sokuji.kizuna.ai/*",
     "wss://openspeech.bytedance.com/*",
     "wss://api.openai.com/*",
     "wss://maas.qwencloudapi.com/*",
@@ -43,6 +41,10 @@
     "https://speech.platform.bing.com/*",
     "wss://speech.platform.bing.com/*",
     "https://www.bing.com/*"
+  ],
+  "optional_host_permissions": [
+    "https://*/*",
+    "http://*/*"
   ],
   "background": {
     "service_worker": "background.js",
@@ -117,6 +119,6 @@
     }
   ],
   "content_security_policy": {
-    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'; worker-src 'self'; connect-src 'self' https://us.i.posthog.com https://api.openai.com https://us-assets.i.posthog.com wss://api.openai.com https://cdn.openai.com https://generativelanguage.googleapis.com wss://generativelanguage.googleapis.com https://*.palabra.ai https://palabra-prod-web-cdn.s3.amazonaws.com wss://*.palabra.ai https://sokuji-api-dev.kizuna.ai https://sokuji-api.kizuna.ai https://sokuji.kizuna.ai wss://openspeech.bytedance.com https://lf3-static.bytednsdoc.com wss://api.msedgeservices.com wss://speech.platform.bing.com https://speech.platform.bing.com https://www.bing.com https://huggingface.co https://*.huggingface.co https://*.hf.co https://api.soniox.com wss://stt-rt.soniox.com wss://tts-rt.soniox.com https://tts-rt.soniox.com https://api.eu.soniox.com https://api.jp.soniox.com wss://stt-rt.eu.soniox.com wss://stt-rt.jp.soniox.com wss://tts-rt.eu.soniox.com wss://tts-rt.jp.soniox.com https://tts-rt.eu.soniox.com https://tts-rt.jp.soniox.com https://api.in.soniox.com wss://stt-rt.in.soniox.com wss://tts-rt.in.soniox.com https://tts-rt.in.soniox.com wss://maas.qwencloudapi.com wss://maas.qianwenaiapi.com https://maas.qwencloudapi.com https://maas.qianwenaiapi.com"
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'; worker-src 'self'; connect-src 'self' https: http://localhost:* http://127.0.0.1:* https://us.i.posthog.com https://api.openai.com https://us-assets.i.posthog.com wss://api.openai.com https://cdn.openai.com https://generativelanguage.googleapis.com wss://generativelanguage.googleapis.com https://*.palabra.ai https://palabra-prod-web-cdn.s3.amazonaws.com wss://*.palabra.ai wss://openspeech.bytedance.com https://lf3-static.bytednsdoc.com wss://api.msedgeservices.com wss://speech.platform.bing.com https://speech.platform.bing.com https://www.bing.com https://huggingface.co https://*.huggingface.co https://*.hf.co https://api.soniox.com wss://stt-rt.soniox.com wss://tts-rt.soniox.com https://tts-rt.soniox.com https://api.eu.soniox.com https://api.jp.soniox.com wss://stt-rt.eu.soniox.com wss://stt-rt.jp.soniox.com wss://tts-rt.eu.soniox.com wss://tts-rt.jp.soniox.com https://tts-rt.eu.soniox.com https://tts-rt.jp.soniox.com https://api.in.soniox.com wss://stt-rt.in.soniox.com wss://tts-rt.in.soniox.com https://tts-rt.in.soniox.com wss://maas.qwencloudapi.com wss://maas.qianwenaiapi.com https://maas.qwencloudapi.com https://maas.qianwenaiapi.com"
   }
 }

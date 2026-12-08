@@ -21,7 +21,12 @@ describe('the line-up catalog', () => {
     for (const family of new Set(CAPS.map((c) => c.family))) expect(runOf({ ...familyDefaults(family), summarisation: null })).toEqual({ ok: true, provider: family });
   });
 
-  it('covers every released provider, plus Bing and Edge', () => {
-    expect(new Set(CAPS.map((c) => c.id))).toEqual(new Set([...RELEASED.map((p) => p.id), 'bing', 'edge']));
+  it('covers every released provider, plus Bing, Edge and the user\'s LLM API', () => {
+    expect(new Set(CAPS.map((c) => c.id))).toEqual(new Set([...RELEASED.map((p) => p.id), 'bing', 'edge', 'llm_api']));
+  });
+
+  it('runs the LLM API for translation on the local provider, beside this device and Edge', () => {
+    expect(runOf(L('local_inference', 'llm_api', 'edge'))).toEqual({ ok: true, provider: 'local_inference' });
+    expect(runOf(L('soniox', 'llm_api', 'soniox'))).toEqual({ ok: false, reason: 'mixed' });
   });
 });

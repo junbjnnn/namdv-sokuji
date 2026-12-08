@@ -26,10 +26,10 @@ describe('Soniox file recognition', () => {
   });
 
   it('sends the word list as a live session sends it, and none when the list is empty', () => {
-    const words = { entries: [{ written: 'Sokuji' }, { written: 'Kizuna', translation: '絆' }], background: 'A weekly meeting.' };
+    const words = { entries: [{ written: 'namdv-trans' }, { written: 'Kizuna', translation: '絆' }], background: 'A weekly meeting.' };
     const spec = sonioxProvider.fileRecognition!({ ...sonioxProvider.settings.defaults, region: 'us' }, { apiKey: 'k' } as never, words);
     if ('missing' in spec) throw new Error('no spec');
-    expect(spec.context).toEqual({ terms: ['Sokuji', 'Kizuna'], translation_terms: [{ source: 'Kizuna', target: '絆' }], text: 'A weekly meeting.' });
+    expect(spec.context).toEqual({ terms: ['namdv-trans', 'Kizuna'], translation_terms: [{ source: 'Kizuna', target: '絆' }], text: 'A weekly meeting.' });
     const live = buildSoniox(
       { direction: { source: 'en', target: 'ja' }, speech: false } as never,
       sonioxProvider.settings.defaults,
@@ -43,7 +43,7 @@ describe('Soniox file recognition', () => {
 
   // Kizuna AI's Soniox builds its file recognition on the same parts, reached with the sign-in instead of the key.
   it('is the key and the region over what any Soniox file recognition asks with: the languages, their codes, the word list', () => {
-    const words = { entries: [{ written: 'Sokuji' }], background: '' };
+    const words = { entries: [{ written: 'namdv-trans' }], background: '' };
     const spec = sonioxProvider.fileRecognition!({ ...sonioxProvider.settings.defaults, region: 'us' }, { apiKey: 'k' } as never, words);
     expect(spec).toEqual({ service: 'soniox', apiKey: 'k', region: 'us', ...sonioxFileRecognitionBase(words) });
     expect(sonioxFileRecognitionBase()).not.toHaveProperty('context');

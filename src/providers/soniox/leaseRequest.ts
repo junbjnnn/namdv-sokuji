@@ -1,5 +1,5 @@
 /**
- * Kizuna AI's managed Soniox session-key request and the stream roles it
+ * Cloud AI's managed Soniox session-key request and the stream roles it
  * asks for (Stage 2 Kizuna Soniox, choice 19): the backend's matrix body
  * (`BE:config/soniox.ts:577-623`), in the order the old client sent it
  * (`ManagedSonioxSession.ts:707-711`), and its expansion into roles

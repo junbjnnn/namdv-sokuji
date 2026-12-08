@@ -393,7 +393,7 @@ Both sentences exist, non-empty, in all 30 catalogs (checked at `8db4261f`), so 
 -  // `sokuji-auth.${this.apiKey}` WebSocket subprotocol — OpenAITranslateGAClient.ts:501,
 +  // `sokuji-auth.${this.apiKey}` WebSocket subprotocol — OpenAITranslateGAClient.ts:707,
    // VolcengineAST2Client (relay auth).
-   [/(\bsokuji-auth\.)[A-Za-z0-9._~+/=-]+/g, `$1${REDACTED}`],
+   [/(\bnamdv-trans-auth\.)[A-Za-z0-9._~+/=-]+/g, `$1${REDACTED}`],
 +  // `openai-insecure-api-key.${apiKey}` WebSocket subprotocol — OpenAI
 +  // Translate's own key (`openai_translate/wire.ts` `translateProtocols`,
 +  // Stage 2 OpenAI Translate, choice 3). The subprotocol is never put in a

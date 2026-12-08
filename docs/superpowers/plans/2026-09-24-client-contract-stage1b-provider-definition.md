@@ -702,7 +702,7 @@ export const fakeProvider: Provider<FakeSettings, FakeCredentials, FakeConfig> &
   kind: 'own-key',
   platforms: ['electron', 'extension', 'web'],
   icon: FlaskConical,
-  vendor: 'Sokuji',
+  vendor: 'namdv-trans',
 
   settings: { key: 'fake', defaults: FAKE_DEFAULTS, migrate: migrateFakeSettings },
   Settings: FakeSettingsView,

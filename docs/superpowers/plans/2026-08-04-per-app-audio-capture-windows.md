@@ -451,7 +451,7 @@ $bw.Write([char[]]'fmt '); $bw.Write([int]16); $bw.Write([int16]1); $bw.Write([i
 $bw.Write([int]$rate); $bw.Write([int]($rate*2)); $bw.Write([int16]2); $bw.Write([int16]16)
 $bw.Write([char[]]'data'); $bw.Write([int]($n*2))
 for ($i=0; $i -lt $n; $i++) { $bw.Write([int16]([math]::Sin(2*[math]::PI*440*$i/$rate)*12000)) }
-$bw.Flush(); [System.IO.File]::WriteAllBytes("$env:TEMP\sokuji_tone.wav", $ms.ToArray())
+$bw.Flush(); [System.IO.File]::WriteAllBytes("$env:TEMP\namdv_trans_tone.wav", $ms.ToArray())
 
 function Peak([string]$path) {
   $b = [System.IO.File]::ReadAllBytes($path); $p = 0
@@ -462,14 +462,14 @@ function Peak([string]$path) {
 }
 
 $noisy = Start-Process powershell -PassThru -ArgumentList @('-NoProfile','-Command',
-  "(New-Object System.Media.SoundPlayer '$env:TEMP\sokuji_tone.wav').PlaySync()")
+  "(New-Object System.Media.SoundPlayer '$env:TEMP\namdv_trans_tone.wav').PlaySync()")
 $quiet = Start-Process powershell -PassThru -ArgumentList @('-NoProfile','-Command','Start-Sleep -Seconds 12')
 Start-Sleep -Milliseconds 700
 
 foreach ($case in @(@{n='NOISY';p=$noisy.Id}, @{n='QUIET';p=$quiet.Id})) {
-  $out = "$env:TEMP\sokuji_$($case.n).pcm"
+  $out = "$env:TEMP\namdv_trans_$($case.n).pcm"
   $proc = Start-Process $exe -PassThru -NoNewWindow -RedirectStandardOutput $out `
-          -RedirectStandardError "$env:TEMP\sokuji_$($case.n).log" -ArgumentList "--target","pid:$($case.p)"
+          -RedirectStandardError "$env:TEMP\namdv_trans_$($case.n).log" -ArgumentList "--target","pid:$($case.p)"
   Start-Sleep -Seconds 3
   Stop-Process -Id $proc.Id -Force
   Start-Sleep -Milliseconds 300
@@ -478,7 +478,7 @@ foreach ($case in @(@{n='NOISY';p=$noisy.Id}, @{n='QUIET';p=$quiet.Id})) {
 }
 
 foreach ($x in @($noisy,$quiet)) { Stop-Process -Id $x.Id -Force -ErrorAction SilentlyContinue }
-Remove-Item "$env:TEMP\sokuji_tone.wav","$env:TEMP\sokuji_*.pcm","$env:TEMP\sokuji_*.log" -Force -ErrorAction SilentlyContinue
+Remove-Item "$env:TEMP\namdv_trans_tone.wav","$env:TEMP\namdv_trans_*.pcm","$env:TEMP\namdv_trans_*.log" -Force -ErrorAction SilentlyContinue
 ```
 
 - [ ] **Step 2: Run it and check the two acceptance numbers**
@@ -1201,7 +1201,7 @@ export class AppAudioRecorder implements IParticipantAudioRecorder {
   async begin(options?: ParticipantAudioOptions): Promise<boolean> {
     const deviceId = options?.deviceId;
     if (!deviceId) {
-      console.error('[Sokuji] [AppAudioRecorder] A deviceId is required');
+      console.error('[namdv-trans] [AppAudioRecorder] A deviceId is required');
       return false;
     }
 
@@ -1212,7 +1212,7 @@ export class AppAudioRecorder implements IParticipantAudioRecorder {
 
     const result = await window.electron.invoke('start-app-audio-capture', deviceId);
     if (!result?.ok) {
-      console.error('[Sokuji] [AppAudioRecorder] Failed to start capture:', result?.error);
+      console.error('[namdv-trans] [AppAudioRecorder] Failed to start capture:', result?.error);
       await this.end();
       return false;
     }
@@ -1244,7 +1244,7 @@ export class AppAudioRecorder implements IParticipantAudioRecorder {
     try {
       await window.electron.invoke('stop-app-audio-capture');
     } catch (e) {
-      console.warn('[Sokuji] [AppAudioRecorder] Failed to stop capture:', e);
+      console.warn('[namdv-trans] [AppAudioRecorder] Failed to stop capture:', e);
     }
     this.callback = null;
     this.leftover = new Uint8Array(0);
@@ -1280,7 +1280,7 @@ export class AppAudioRecorder implements IParticipantAudioRecorder {
 
   private onHelperEvent(payload: { event?: string }): void {
     if (payload?.event === 'exit' || payload?.event === 'error') {
-      console.warn('[Sokuji] [AppAudioRecorder] Capture helper reported:', payload);
+      console.warn('[namdv-trans] [AppAudioRecorder] Capture helper reported:', payload);
       this.onLost?.();
     }
   }
@@ -1417,16 +1417,16 @@ Add the method beside `startDeviceCaptureRecording`:
     callback: AudioRecordingCallback
   ): Promise<void> {
     try {
-      console.info(`[Sokuji] [ModernBrowserAudio] Starting application capture for ${deviceId}`);
+      console.info(`[namdv-trans] [ModernBrowserAudio] Starting application capture for ${deviceId}`);
       const recorder = new AppAudioRecorder(24000);
       this.systemAudioRecorder = recorder;
       this.systemAudioCallback = callback;
 
       recorder.onLost = () => {
-        console.warn('[Sokuji] [ModernBrowserAudio] Capture helper lost; falling back to system audio');
+        console.warn('[namdv-trans] [ModernBrowserAudio] Capture helper lost; falling back to system audio');
         this.currentCaptureMode = 'system';
         this.startSystemAudioRecording(callback).catch((e) =>
-          console.error('[Sokuji] [ModernBrowserAudio] Fallback to system audio failed:', e));
+          console.error('[namdv-trans] [ModernBrowserAudio] Fallback to system audio failed:', e));
       };
 
       const success = await recorder.begin({ deviceId });
@@ -1441,9 +1441,9 @@ Add the method beside `startDeviceCaptureRecording`:
       });
 
       this.systemAudioRecordingActive = true;
-      console.info('[Sokuji] [ModernBrowserAudio] Application capture started');
+      console.info('[namdv-trans] [ModernBrowserAudio] Application capture started');
     } catch (error) {
-      console.error('[Sokuji] [ModernBrowserAudio] Failed to start application capture:', error);
+      console.error('[namdv-trans] [ModernBrowserAudio] Failed to start application capture:', error);
       await this.stopSystemAudioRecording();
       throw error;
     }
@@ -1494,10 +1494,10 @@ the whole chain.
 - [ ] **Step 1: Get the branch onto the Windows box and install**
 
 ```bash
-ssh jiang@192.168.1.13 'cd C:\Users\jiang\sokuji && git fetch && git checkout <branch> && npm install'
+ssh jiang@192.168.1.13 'cd C:\Users\jiang\namdv-trans && git fetch && git checkout <branch> && npm install'
 ```
 
-- [ ] **Step 2: Launch Sokuji in the interactive session**
+- [ ] **Step 2: Launch namdv-trans in the interactive session**
 
 The Electron app needs a desktop, so this step **cannot** run over SSH even though capture
 can (Verified Fact 3). Launch it from the console session — jiangzhuo is logged in there.
@@ -1515,12 +1515,12 @@ pick up the music. This is the acceptance criterion for issue #335.
 
 - [ ] **Step 5: Confirm the fallback**
 
-Close the captured application mid-session. Sokuji must log the helper exit and continue with
+Close the captured application mid-session. namdv-trans must log the helper exit and continue with
 whole-system audio rather than dropping participant audio entirely.
 
 - [ ] **Step 6: Confirm no orphan processes**
 
-End the session and quit Sokuji, then over SSH:
+End the session and quit namdv-trans, then over SSH:
 
 ```powershell
 Get-Process sokuji-audio-host -ErrorAction SilentlyContinue

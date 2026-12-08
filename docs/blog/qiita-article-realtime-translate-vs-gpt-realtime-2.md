@@ -21,7 +21,7 @@ OpenAI が提供する Realtime API ファミリの中で、**Speech-to-Speech �
 1. **`gpt-realtime-translate`** — 翻訳に特化した専用モデル
 2. **`gpt-realtime-2`**（+ `reasoning.effort`） — 汎用 Realtime モデルを翻訳役にプロンプトする方式
 
-リアルタイム AI 翻訳アプリ **[Sokuji](https://github.com/kizuna-ai-lab/sokuji)** ではこの両方を実装し、ユーザーが UI から切り替えられるようにしています。本記事は、1 ヶ月以上両方を本番で使い分けてわかった**「結局どちらを使うべきか」**の判断材料を、ユースケース別マトリクスとして整理します。
+リアルタイム AI 翻訳アプリ **[namdv-trans](https://github.com/kizuna-ai-lab/sokuji)** ではこの両方を実装し、ユーザーが UI から切り替えられるようにしています。本記事は、1 ヶ月以上両方を本番で使い分けてわかった**「結局どちらを使うべきか」**の判断材料を、ユースケース別マトリクスとして整理します。
 
 シリーズの第 3 回（最終回）：
 
@@ -73,7 +73,7 @@ OpenAI が提供する Realtime API ファミリの中で、**Speech-to-Speech �
 }
 ```
 
-「Sokuji 用の翻訳口調を作りたい」「ですます調を強制したい」「専門用語を辞書化したい」**といった調整はそもそも API として受け付けない**。
+「namdv-trans 用の翻訳口調を作りたい」「ですます調を強制したい」「専門用語を辞書化したい」**といった調整はそもそも API として受け付けない**。
 
 代わりに翻訳の精度・レイテンシは内部で最適化済みで、開発側がチューニングしなくてもそこそこの品質が出る、という設計。
 
@@ -120,16 +120,16 @@ en, es, pt, fr, ja, ru, zh, de, ko, hi, id, vi, it
 > 出力先が 13 言語に含まれる → translate を選ぶのが普通
 > 出力先が 13 言語にない → gpt-realtime-2 一択
 
-Sokuji もこの基準で UI を出し分けています（translate 選択時は出力 dropdown が 13 言語）。
+namdv-trans もこの基準で UI を出し分けています（translate 選択時は出力 dropdown が 13 言語）。
 
 ## レイテンシ・スループット
 
-`reasoning.effort` を上げない `gpt-realtime-2` と、`gpt-realtime-translate` の素のレイテンシは**ほぼ拮抗**します（Sokuji 内での体感）。差が顕著に出るのは：
+`reasoning.effort` を上げない `gpt-realtime-2` と、`gpt-realtime-translate` の素のレイテンシは**ほぼ拮抗**します（namdv-trans 内での体感）。差が顕著に出るのは：
 
 - `gpt-realtime-2` で `reasoning.effort` を `medium` 以上に上げた時 → 数百 ms から秒単位で遅くなる
 - `gpt-realtime-translate` のハートビート構造（200ms 単位の規則的な keep-alive）→ ジッタが安定し、UI 上の「翻訳中…」表示が安定する
 
-会議・配信のように **「テンポ命」のシナリオでは translate のジッタの安定性が効く**、というのが Sokuji を運用しての実感です。
+会議・配信のように **「テンポ命」のシナリオでは translate のジッタの安定性が効く**、というのが namdv-trans を運用しての実感です。
 
 ## 翻訳品質
 
@@ -141,7 +141,7 @@ Sokuji もこの基準で UI を出し分けています（translate 選択時�
 
 translate が leaderboard にいないのは、評価軸が「会話エージェントとしての汎用知能」だから。翻訳特化モデルを汎用知能で測るのはフェアでない、という運営側の判断とみられます。
 
-実運用での主観的観察（Sokuji ユーザーフィードバック含む）：
+実運用での主観的観察（namdv-trans ユーザーフィードバック含む）：
 
 | 観点 | translate | gpt-realtime-2（low） | gpt-realtime-2（xhigh） |
 |------|-----------|----------------------|-----------------------|
@@ -161,7 +161,7 @@ OpenAI の [Pricing](https://openai.com/api/pricing/) を参照ください。�
 - **`gpt-realtime-translate`** は単価が安い傾向（翻訳特化なので推論量が少なく済む）
 - **`gpt-realtime-2`** は単価が高い + `reasoning.effort` を上げると tokens 消費が増えて**実質コストがさらに上がる**
 
-長時間の会議翻訳（1 時間以上）を継続的に運用する場合、コスト差は無視できません。Sokuji ではユーザーが「自分の API キー」で使う前提なので、UI に reasoning.effort のラベルを置きつつ「上げると遅くなる + 高くなる」と注意書きを出しています。
+長時間の会議翻訳（1 時間以上）を継続的に運用する場合、コスト差は無視できません。namdv-trans ではユーザーが「自分の API キー」で使う前提なので、UI に reasoning.effort のラベルを置きつつ「上げると遅くなる + 高くなる」と注意書きを出しています。
 
 ## カスタマイズ性
 
@@ -198,9 +198,9 @@ OpenAI の [Pricing](https://openai.com/api/pricing/) を参照ください。�
 2. 出力言語のカバレッジが足りない or 制御したい → **gpt-realtime-2**
 3. 品質最優先（レイテンシ・コスト犠牲 OK）→ **gpt-realtime-2 + xhigh**
 
-## Sokuji での使い分け実装
+## namdv-trans での使い分け実装
 
-Sokuji ではユーザーが UI 上で provider を切り替えられるよう、両者を `IClient` インタフェース配下で抽象化しています：
+namdv-trans ではユーザーが UI 上で provider を切り替えられるよう、両者を `IClient` インタフェース配下で抽象化しています：
 
 ```
 src/services/clients/
@@ -243,9 +243,9 @@ Settings UI 側はこの capability を見て、reasoning.effort スライダや
 2. 安定したジッタで会議・配信に強い
 3. コストが低めで気軽に長時間運用できる
 
-それで物足りなくなったら（出力言語が足りない / 口調を変えたい / 専門用語が崩れる）、`gpt-realtime-2` に切り替えて `reasoning.effort` を `low` → `medium` → `high` と段階的に上げていく、というルートが Sokuji ユーザーの実際の遷移パターンに近いです。
+それで物足りなくなったら（出力言語が足りない / 口調を変えたい / 専門用語が崩れる）、`gpt-realtime-2` に切り替えて `reasoning.effort` を `low` → `medium` → `high` と段階的に上げていく、というルートが namdv-trans ユーザーの実際の遷移パターンに近いです。
 
-**両方を 1 click で切り替えながら使い分けたい方へ**：Sokuji は OSS で、本記事の比較構成をそのまま実装しています。Chrome 拡張 / Electron どちらでも動作します：
+**両方を 1 click で切り替えながら使い分けたい方へ**：namdv-trans は OSS で、本記事の比較構成をそのまま実装しています。Chrome 拡張 / Electron どちらでも動作します：
 
 - GitHub: https://github.com/kizuna-ai-lab/sokuji
 - Web サイト: https://sokuji.kizuna.ai
@@ -259,4 +259,4 @@ Settings UI 側はこの capability を見て、reasoning.effort スライダや
 - [Scale AI Labs — AudioMultiChallenge Leaderboard](https://labs.scale.com/leaderboard/audiomc)
 - [OpenAI Realtime API documentation](https://platform.openai.com/docs/guides/realtime)
 - [OpenAI Pricing](https://openai.com/api/pricing/)
-- [Sokuji on GitHub](https://github.com/kizuna-ai-lab/sokuji)
+- [namdv-trans on GitHub](https://github.com/kizuna-ai-lab/sokuji)

@@ -1501,7 +1501,7 @@ ggml_backend_i rec_iface = {
 ggml_guid_t rec_guid() { static ggml_guid g = {0x53,0x4b,0x52,0x45,0x43,0,0,0,0,0,0,0,0,0,0,1}; return &g; }
 
 const char *dev_name(ggml_backend_dev_t) { return "SKREC0"; }
-const char *dev_desc(ggml_backend_dev_t) { return "sokuji op recorder"; }
+const char *dev_desc(ggml_backend_dev_t) { return "namdv-trans op recorder"; }
 void dev_memory(ggml_backend_dev_t, size_t *f, size_t *t) { *f = *t = size_t(64) << 30; }
 enum ggml_backend_dev_type dev_type(ggml_backend_dev_t) { return GGML_BACKEND_DEVICE_TYPE_GPU; }
 void dev_props(ggml_backend_dev_t d, ggml_backend_dev_props *p) {

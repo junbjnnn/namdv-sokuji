@@ -11,7 +11,7 @@ function queue() {
   let n = 0;
   const q = new ResponseQueue({
     clock,
-    eventId: () => `sokuji_${++n}`,
+    eventId: () => `namdv_trans_${++n}`,
     sink: {
       send: (request, eventId, waitedMs, m) => {
         sent.push({ request, eventId, waitedMs });
@@ -25,13 +25,13 @@ function queue() {
 const TURN: Request = { kind: 'turn' };
 /** A release of its own: two turns are otherwise indistinguishable by value. */
 const turn = (): Request => ({ kind: 'turn' });
-const text = (i: number): Request => ({ kind: 'text', itemId: `sokuji_text_${i}`, text: `words ${i}` });
+const text = (i: number): Request => ({ kind: 'text', itemId: `namdv_trans_text_${i}`, text: `words ${i}` });
 
 describe("OpenAI Realtime's response queue (ruling 8; choice 10)", () => {
   it('sends a request at once while no response is in progress, and waits for none', () => {
     const { q, sent, queued } = queue();
     q.push(TURN);
-    expect(sent).toEqual([{ request: TURN, eventId: 'sokuji_1', waitedMs: 0 }]);
+    expect(sent).toEqual([{ request: TURN, eventId: 'namdv_trans_1', waitedMs: 0 }]);
     expect(queued).toEqual([]);
     expect(q.busy).toBe(true);
   });
@@ -39,7 +39,7 @@ describe("OpenAI Realtime's response queue (ruling 8; choice 10)", () => {
   it('holds every request made while a response is in progress, first in first out, one at a time: nothing is overwritten', () => {
     const { q, clock, sent, queued } = queue();
     q.push(text(1));
-    q.created('resp_1', 'sokuji_1');
+    q.created('resp_1', 'namdv_trans_1');
     clock.advance(500);
     q.push(TURN);
     q.push(text(2));
@@ -48,11 +48,11 @@ describe("OpenAI Realtime's response queue (ruling 8; choice 10)", () => {
     expect(sent).toHaveLength(1);
     clock.advance(1_000);
     q.done('resp_1');
-    expect(sent.slice(1)).toEqual([{ request: TURN, eventId: 'sokuji_2', waitedMs: 1_000 }]);
+    expect(sent.slice(1)).toEqual([{ request: TURN, eventId: 'namdv_trans_2', waitedMs: 1_000 }]);
     // The next waits for this one's response, not for a timer.
-    q.created('resp_2', 'sokuji_2');
+    q.created('resp_2', 'namdv_trans_2');
     q.done('resp_2');
-    q.created('resp_3', 'sokuji_3');
+    q.created('resp_3', 'namdv_trans_3');
     q.done('resp_3');
     expect(sent.map((e) => e.request)).toEqual([text(1), TURN, text(2), text(3)]);
   });
@@ -62,10 +62,10 @@ describe("OpenAI Realtime's response queue (ruling 8; choice 10)", () => {
     q.push(TURN);
     q.push(text(1));
     expect(sent).toHaveLength(1);
-    q.created('resp_1', 'sokuji_1');
+    q.created('resp_1', 'namdv_trans_1');
     q.done('resp_1');
     expect(sent).toHaveLength(2);
-    q.created('resp_2', 'sokuji_2');
+    q.created('resp_2', 'namdv_trans_2');
     q.done('resp_2');
     // The server's own: it names no request.
     q.created('resp_vad', undefined);
@@ -82,14 +82,14 @@ describe("OpenAI Realtime's response queue (ruling 8; choice 10)", () => {
     q.created('resp_vad', undefined);
     q.push(text(2));
     clock.advance(700);
-    q.refused('sokuji_1', ACTIVE_RESPONSE);
+    q.refused('namdv_trans_1', ACTIVE_RESPONSE);
     expect(sent).toHaveLength(1);
     clock.advance(300);
     q.done('resp_vad');
     // The re-ask's waitedMs counts from the first push, not reset when it went back to the head.
-    expect(sent[1]).toEqual({ request: text(1), eventId: 'sokuji_2', waitedMs: 1_000 });
-    expect(sent.map((e) => [e.request, e.eventId])).toEqual([[text(1), 'sokuji_1'], [text(1), 'sokuji_2']]);
-    q.created('resp_1', 'sokuji_2');
+    expect(sent[1]).toEqual({ request: text(1), eventId: 'namdv_trans_2', waitedMs: 1_000 });
+    expect(sent.map((e) => [e.request, e.eventId])).toEqual([[text(1), 'namdv_trans_1'], [text(1), 'namdv_trans_2']]);
+    q.created('resp_1', 'namdv_trans_2');
     q.done('resp_1');
     expect(sent.map((e) => e.request)).toEqual([text(1), text(1), text(2)]);
   });
@@ -99,9 +99,9 @@ describe("OpenAI Realtime's response queue (ruling 8; choice 10)", () => {
     q.push(text(1));
     q.push(text(2));
     q.push(text(3));
-    q.refused('sokuji_anchor', ACTIVE_RESPONSE);
+    q.refused('namdv_trans_anchor', ACTIVE_RESPONSE);
     expect(sent).toHaveLength(1);
-    q.refused('sokuji_1', 'invalid_value');
+    q.refused('namdv_trans_1', 'invalid_value');
     expect(sent.map((e) => e.request)).toEqual([text(1), text(2)]);
     q.refused(null, undefined);
     expect(sent.map((e) => e.request)).toEqual([text(1), text(2), text(3)]);
@@ -121,7 +121,7 @@ describe("OpenAI Realtime's response queue (ruling 8; choice 10)", () => {
     const { q, clock, sent, merged, queued } = queue();
     const first = turn();
     q.push(TURN);
-    q.created('resp_1', 'sokuji_1');
+    q.created('resp_1', 'namdv_trans_1');
     q.push(first);
     q.push(turn());
     q.push(turn());
@@ -129,9 +129,9 @@ describe("OpenAI Realtime's response queue (ruling 8; choice 10)", () => {
     clock.advance(800);
     q.done('resp_1');
     // One request goes up for the three: the first, counting the two behind it.
-    expect(sent.slice(1)).toEqual([{ request: first, eventId: 'sokuji_2', waitedMs: 800 }]);
+    expect(sent.slice(1)).toEqual([{ request: first, eventId: 'namdv_trans_2', waitedMs: 800 }]);
     expect(merged).toEqual([0, 2]);
-    q.created('resp_2', 'sokuji_2');
+    q.created('resp_2', 'namdv_trans_2');
     q.done('resp_2');
     // Nothing is left to ask: no response with nothing new.
     expect(sent).toHaveLength(2);
@@ -142,13 +142,13 @@ describe("OpenAI Realtime's response queue (ruling 8; choice 10)", () => {
     // A text, then a release, both waiting: the text's response answers the release.
     const a = queue();
     a.q.push(TURN);
-    a.q.created('resp_1', 'sokuji_1');
+    a.q.created('resp_1', 'namdv_trans_1');
     a.q.push(text(1));
     a.q.push(turn());
     a.q.done('resp_1');
     expect(a.sent.map((e) => e.request)).toEqual([TURN, text(1)]);
     expect(a.merged).toEqual([0, 1]);
-    a.q.created('resp_2', 'sokuji_2');
+    a.q.created('resp_2', 'namdv_trans_2');
     a.q.done('resp_2');
     expect(a.sent).toHaveLength(2);
 
@@ -156,18 +156,18 @@ describe("OpenAI Realtime's response queue (ruling 8; choice 10)", () => {
     const b = queue();
     const release = turn();
     b.q.push(TURN);
-    b.q.created('resp_1', 'sokuji_1');
+    b.q.created('resp_1', 'namdv_trans_1');
     b.q.push(release);
     b.q.push(text(1));
     b.q.push(turn());
     b.q.done('resp_1');
     expect(b.sent.map((e) => e.request)).toEqual([TURN, release]);
     expect(b.merged).toEqual([0, 1]);
-    b.q.created('resp_2', 'sokuji_2');
+    b.q.created('resp_2', 'namdv_trans_2');
     b.q.done('resp_2');
     expect(b.sent.map((e) => e.request)).toEqual([TURN, release, text(1)]);
     expect(b.merged).toEqual([0, 1, 0]);
-    b.q.created('resp_3', 'sokuji_3');
+    b.q.created('resp_3', 'namdv_trans_3');
     b.q.done('resp_3');
     expect(b.sent).toHaveLength(3);
   });
@@ -177,7 +177,7 @@ describe("OpenAI Realtime's response queue (ruling 8; choice 10)", () => {
     const r1 = turn();
     const r2 = turn();
     q.push(TURN);
-    q.created('resp_1', 'sokuji_1');
+    q.created('resp_1', 'namdv_trans_1');
     q.push(r1);
     q.push(r2);
     q.push(text(1));
@@ -185,19 +185,19 @@ describe("OpenAI Realtime's response queue (ruling 8; choice 10)", () => {
     q.done('resp_1');
     expect(merged).toEqual([0, 2]);
     // Refused as active (a response the queue did not know of): asked again once not busy, still answering the two.
-    q.refused('sokuji_2', ACTIVE_RESPONSE);
-    expect(sent.map((e) => [e.request, e.eventId])).toEqual([[TURN, 'sokuji_1'], [r1, 'sokuji_2'], [r1, 'sokuji_3']]);
+    q.refused('namdv_trans_2', ACTIVE_RESPONSE);
+    expect(sent.map((e) => [e.request, e.eventId])).toEqual([[TURN, 'namdv_trans_1'], [r1, 'namdv_trans_2'], [r1, 'namdv_trans_3']]);
     expect(merged).toEqual([0, 2, 2]);
     // Refused for another reason, naming it: dropped, and the first release it answered asks for the rest — at the head, ahead of the text.
     clock.advance(300);
-    q.refused('sokuji_3', 'invalid_value');
-    expect(sent.slice(3)).toEqual([{ request: r2, eventId: 'sokuji_4', waitedMs: 300 }]);
+    q.refused('namdv_trans_3', 'invalid_value');
+    expect(sent.slice(3)).toEqual([{ request: r2, eventId: 'namdv_trans_4', waitedMs: 300 }]);
     expect(merged).toEqual([0, 2, 2, 1]);
     // An error naming nothing is not known to be this request's refusal, and its response may be running: dropped, as before, with nothing re-queued; the text goes up.
     q.refused(null, 'server_error');
     expect(sent.map((e) => e.request)).toEqual([TURN, r1, r1, r2, text(1)]);
     expect(merged).toEqual([0, 2, 2, 1, 0]);
-    q.created('resp_2', 'sokuji_5');
+    q.created('resp_2', 'namdv_trans_5');
     q.done('resp_2');
     expect(sent).toHaveLength(5);
     expect(q.busy).toBe(false);
@@ -209,7 +209,7 @@ describe("OpenAI Realtime's response queue (ruling 8; choice 10)", () => {
     q.push(text(1));
     q.stop();
     // A refusal that would normally put the request back at the head must not reach `send` after stop.
-    q.refused('sokuji_1', ACTIVE_RESPONSE);
+    q.refused('namdv_trans_1', ACTIVE_RESPONSE);
     q.done('resp_1');
     q.push(text(2));
     expect(sent).toHaveLength(1);
@@ -277,7 +277,7 @@ describe("OpenAI Realtime's response queue (ruling 8; choice 10)", () => {
       };
       const q = new ResponseQueue({
         clock,
-        eventId: () => `sokuji_${++n}`,
+        eventId: () => `namdv_trans_${++n}`,
         sink: {
           send: (request, eventId, waitedMs) => {
             if (waitedMs < 0) broken.push(`waitedMs ${waitedMs}`);

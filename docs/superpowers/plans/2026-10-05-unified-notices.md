@@ -39,7 +39,7 @@
 
 **Code style:** English comments; conventional commits; match the neighbouring files' idiom (the comments in `MainPanel.tsx` cite the ruling or spec section a line serves — do the same, citing this spec's section). Do not touch `src/services/clients/LocalNativeClient.ts` or anything the old Local Native path owns (#578).
 
-**Rendering check per part:** before a part is called done, render its surfaces at 450px and 300px, `en` and `zh_CN`, and compare with the approved page (the memory file `sokuji-ui-decisions-by-rendering` has the headless-chromium recipe). This is jiangzhuo's rule, not optional.
+**Rendering check per part:** before a part is called done, render its surfaces at 450px and 300px, `en` and `zh_CN`, and compare with the approved page (the memory file `namdv-trans-ui-decisions-by-rendering` has the headless-chromium recipe). This is jiangzhuo's rule, not optional.
 
 ## Review Focus
 
@@ -622,7 +622,7 @@ The saved case (around line 62) becomes:
     expect(input).toMatchObject({
       severity: 'info',
       code: 'autosave_saved',
-      params: { filename: 'sokuji-conversation-20260924-100100.txt' },
+      params: { filename: 'namdv-trans-conversation-20260924-100100.txt' },
       action: { kind: 'show-in-folder', dir: '/home/u/Downloads' },
     });
     expect(input.lifetime).toBeUndefined();
@@ -636,7 +636,7 @@ The saved case (around line 62) becomes:
     expect(input.action).toBeUndefined();
 ```
 
-In `src/lib/export/appAutoSave.test.ts` (lines 47-101): `const note = vi.fn();` replaces `showToast`; every `{ showToast }` argument becomes `{ note }`; line 93 becomes `expect(note.mock.calls[0][0]).toMatchObject({ code: 'autosave_saved', params: { filename: 'sokuji-conversation-20260924-100100.txt' } });`; line 101 becomes `expect(note.mock.calls[0][0]).toMatchObject({ severity: 'warning', code: 'autosave_failed' });`.
+In `src/lib/export/appAutoSave.test.ts` (lines 47-101): `const note = vi.fn();` replaces `showToast`; every `{ showToast }` argument becomes `{ note }`; line 93 becomes `expect(note.mock.calls[0][0]).toMatchObject({ code: 'autosave_saved', params: { filename: 'namdv-trans-conversation-20260924-100100.txt' } });`; line 101 becomes `expect(note.mock.calls[0][0]).toMatchObject({ severity: 'warning', code: 'autosave_failed' });`.
 
 In `src/app/session.test.ts:242`, delete `expect(notify).toEqual({ showToast: expect.any(Function) });` (and the `notify` destructuring that fed it, if nothing else uses it). Add, in the same describe, with the file's existing session fixture:
 
@@ -1083,7 +1083,7 @@ import type { EchoCause } from '../modern-audio/EchoMonitor';
 export const ECHO_WORDS: Readonly<Record<EchoCause, { message: string; fallback: string; action: string; actionFallback: string }>> = {
   'tts-echo': {
     message: 'echoNotice.ttsEcho',
-    fallback: "Your speakers are feeding Sokuji's translated speech back into the microphone.",
+    fallback: "Your speakers are feeding namdv-trans's translated speech back into the microphone.",
     action: 'echoNotice.actionHeadphones',
     actionFallback: 'Using headphones will break the loop.',
   },
@@ -1101,7 +1101,7 @@ export const ECHO_WORDS: Readonly<Record<EchoCause, { message: string; fallback:
   },
   'self-capture': {
     message: 'echoNotice.selfCapture',
-    fallback: "The participant source is capturing Sokuji's own audio.",
+    fallback: "The participant source is capturing namdv-trans's own audio.",
     action: 'echoNotice.actionPickApp',
     actionFallback: 'Pick the meeting application as the participant source instead of system audio.',
   },

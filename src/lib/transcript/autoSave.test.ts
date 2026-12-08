@@ -27,13 +27,13 @@ const note = vi.fn();
 const notify = { note };
 
 const CONTENT = [
-  'Sokuji conversation export',
+  'namdv-trans conversation export',
   'Generated: 2026-09-18 15:30:00',
   '',
   '[15:30:01] Me:    MY-ORIGINAL',
   '[15:30:02] Other: THEIR-TRANSLATION',
 ].join('\n') + '\n';
-const FILENAME = 'sokuji-conversation-20260918-153000.txt';
+const FILENAME = 'namdv-trans-conversation-20260918-153000.txt';
 
 beforeEach(() => {
   note.mockReset();

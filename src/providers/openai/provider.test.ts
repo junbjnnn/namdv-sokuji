@@ -51,7 +51,6 @@ describe('the OpenAI Realtime definition', () => {
       kind: 'own-key',
       platforms: ['electron', 'extension', 'web'],
       icon: OpenAIIcon,
-      guideUrl: 'https://sokuji.kizuna.ai/docs/tutorials/openai-setup',
       settings: { key: 'openai', defaults: REALTIME_DEFAULTS, legacyKeys: REALTIME_LEGACY_KEYS, migrate: migrateRealtimeSettings },
       Settings: RealtimeSettingsView,
       TurnDetection: { Summary: RealtimeTurnDetectionSummary, Controls: RealtimeTurnDetectionControls, Help: RealtimeTurnDetectionHelp },

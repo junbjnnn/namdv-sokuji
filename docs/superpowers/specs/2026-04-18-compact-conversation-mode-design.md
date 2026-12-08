@@ -7,7 +7,7 @@
 ## Motivation
 
 The conversation panel currently renders a chat-style UI with avatars, speaker names,
-timestamps, and per-line `ZH`/`EN` language badges. For users who use Sokuji as a
+timestamps, and per-line `ZH`/`EN` language badges. For users who use namdv-trans as a
 live translation feed (not a chat log), this chrome is noise. They want a denser,
 more subtitle-like reading experience.
 

@@ -6,7 +6,7 @@
 
 ## 1. Summary
 
-Add **Zoom AI** as a new first-class provider in Sokuji, alongside OpenAI / Gemini / Volcengine / Local Inference. It is a **text-only cascade** provider: it captures microphone audio, segments utterances with client-side VAD, sends each finished utterance to **Zoom Scribe** (cloud ASR), sends the transcript to **Zoom Translator** (cloud MT), and renders the transcript + translation as conversation/subtitle items. There is **no TTS / no synthesized audio output**.
+Add **Zoom AI** as a new first-class provider in namdv-trans, alongside OpenAI / Gemini / Volcengine / Local Inference. It is a **text-only cascade** provider: it captures microphone audio, segments utterances with client-side VAD, sends each finished utterance to **Zoom Scribe** (cloud ASR), sends the transcript to **Zoom Translator** (cloud MT), and renders the transcript + translation as conversation/subtitle items. There is **no TTS / no synthesized audio output**.
 
 It is **BYOK**: the user supplies a Zoom Build Platform **API Key + API Secret**, which the client signs into an **HS256 JWT** in the browser (same client-side-signing model as the existing Volcengine provider).
 
@@ -106,7 +106,7 @@ Expose `getSourceLanguages()` and `getTargetLanguagesForSource(src)`. The target
 
 - **BYOK, two secrets**: `apiKey` + `apiSecret`, entered in Settings (two-field block, copy Volcengine ST's `ProviderSection.tsx:558–595`).
 - **Client-side JWT**: `ZoomJwtSigner` builds an HS256 JWT (`iss`=apiKey, `iat`, `exp≈now+2h`) signed with `apiSecret` via Web Crypto. Regenerate when near expiry (cache a signed token with its exp). No secret ever leaves the client except as the derived JWT sent to Zoom (`Authorization: Bearer`).
-- Consistent with Sokuji's existing model: the Volcengine provider already signs with a client-held secret in-browser. `apiKey` + `apiSecret` are **persisted to the settings service** (via `updateZoomAI`) the same way every other BYOK provider stores its credentials — OpenAI `apiKey`, Volcengine `secretAccessKey` — so the user doesn't re-enter them each session. They are held client-side only and sent to Zoom exclusively as the derived Bearer JWT.
+- Consistent with namdv-trans's existing model: the Volcengine provider already signs with a client-held secret in-browser. `apiKey` + `apiSecret` are **persisted to the settings service** (via `updateZoomAI`) the same way every other BYOK provider stores its credentials — OpenAI `apiKey`, Volcengine `secretAccessKey` — so the user doesn't re-enter them each session. They are held client-side only and sent to Zoom exclusively as the derived Bearer JWT.
 - **CORS**: POC confirmed `api.zoom.us/v2/aiservices/*` is callable directly. Extension CSP must allow `api.zoom.us` (add to `extension/` connect-src if not already permitted) — verify during implementation.
 
 ## 7. BYOK registration (files to change)

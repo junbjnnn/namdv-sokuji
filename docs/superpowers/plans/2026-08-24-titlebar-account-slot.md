@@ -1000,7 +1000,7 @@ Replace the popover body with:
           <>
             <p className="account-popover__msg">
               {t('simpleConfig.signInRequired',
-                 "Sign up to use Sokuji's built-in translation service — no API key needed. You can also keep using your own provider and key.")}
+                 "Sign up to use namdv-trans's built-in translation service — no API key needed. You can also keep using your own provider and key.")}
             </p>
             <div className="account-popover__btns">
               <button
@@ -1044,8 +1044,8 @@ with `const { t } = useTranslation();` and `const navigate = useNavigate();` add
 
 - [ ] **Step 5: Rewrite `simpleConfig.signInRequired` in `en` only**
 
-- en: `Sign up to use Sokuji's built-in translation service — no API key needed. You can also keep using your own provider and key.`
-- zh_CN: `注册后即可使用 Sokuji 自带的翻译服务，无需申请任何 API key。也可以继续使用你自己的服务商和密钥。`
+- en: `Sign up to use namdv-trans's built-in translation service — no API key needed. You can also keep using your own provider and key.`
+- zh_CN: `注册后即可使用 namdv-trans 自带的翻译服务，无需申请任何 API key。也可以继续使用你自己的服务商和密钥。`
 **There are TWO keys whose leaf name is `signInRequired`.** This task rewrites
 `simpleConfig.signInRequired`. `common.signInRequired` is a different string with a
 different meaning and a live consumer at `ProviderSection.tsx:963` — Task 12 rewrites
@@ -1055,7 +1055,7 @@ Only `en` here. Task 15 carries the rule for the other 29: same two-sentence sha
 what signing up gives first, bring-your-own-key as the fallback, no mention of
 purchase in the first sentence — reusing each catalogue's existing rendering of
 "API key". zh_CN is fixed at
-`注册后即可使用 Sokuji 自带的翻译服务，无需申请任何 API key。也可以继续使用你自己的服务商和密钥。`
+`注册后即可使用 namdv-trans 自带的翻译服务，无需申请任何 API key。也可以继续使用你自己的服务商和密钥。`
 
 - [ ] **Step 6: Run the tests**
 
@@ -1556,7 +1556,7 @@ Expected: FAIL — eleven steps, one targeting `#user-account-section`.
 Remove the step object at `:70-74`. Extend the provider step's copy so the built-in
 service is still introduced — English default:
 
-`Choose your translation provider. Sokuji has its own built-in service — sign up from the account button in the title bar and it works with no API key. You can also use OpenAI, Gemini, Volcengine (Doubao), or Local Inference, which needs no key at all.`
+`Choose your translation provider. namdv-trans has its own built-in service — sign up from the account button in the title bar and it works with no API key. You can also use OpenAI, Gemini, Volcengine (Doubao), or Local Inference, which needs no key at all.`
 
 - [ ] **Step 4: Renumber "Step N" prefixes in `en` only**
 
@@ -1912,7 +1912,7 @@ Expected: FAIL — module does not exist.
 ```ts
 // src/components/TitleBar/useVerificationRefresh.ts
 //
-// The user finishes verifying in a BROWSER and switches back to Sokuji.
+// The user finishes verifying in a BROWSER and switches back to namdv-trans.
 // Nothing else notices: the old polling ran only during the 60-second resend
 // cooldown, and it lived in a component that is now mounted only while the
 // popover is open. AccountButton is always mounted, so the listener lives here.
@@ -2014,7 +2014,7 @@ useEffect(() => {
 interpolation options, so it would render literally.
 
 `auth.checkYourEmail` becomes
-`Verification e-mail sent. Finish it in your inbox and come back — Sokuji picks it up automatically.`
+`Verification e-mail sent. Finish it in your inbox and come back — namdv-trans picks it up automatically.`
 and `auth.emailVerifiedToast` = `E-mail verified`. **No `{{email}}` placeholder**: the
 single call site passes no interpolation options, so it would render literally, and
 the address is already on screen ten lines above.
@@ -2062,7 +2062,7 @@ here, it may have been refined during implementation):
 | `titleBar.account.lowBalance` | Accessible label AND hover tooltip when the balance is below the session floor. Must name the balance — a screen reader has no other way to learn the dot exists. |
 | `titleBar.account.unverified` | Same, for an unverified e-mail address. |
 | `common.topUp` | **zh_CN is fixed at 「充值」** — the English label was chosen to match it. Other locales use their own established wording for adding money to a balance. |
-| `simpleConfig.signInRequired` | Two sentences: what signing up gives first, bring-your-own-key as the fallback. **Do not mention purchase in the first sentence** — the whole point of the rewrite. **zh_CN is fixed at** `注册后即可使用 Sokuji 自带的翻译服务，无需申请任何 API key。也可以继续使用你自己的服务商和密钥。` |
+| `simpleConfig.signInRequired` | Two sentences: what signing up gives first, bring-your-own-key as the fallback. **Do not mention purchase in the first sentence** — the whole point of the rewrite. **zh_CN is fixed at** `注册后即可使用 namdv-trans 自带的翻译服务，无需申请任何 API key。也可以继续使用你自己的服务商和密钥。` |
 | `common.signInRequired` | **A different key from `simpleConfig.signInRequired` above — every catalogue carries both, and they mean different things. Edit them by full path, never by the leaf name.** **Must keep the `<signInLink>…</signInLink>` markers.** Without them `<Trans>` renders no link and the control silently stops working. **zh_CN is fixed at** `<signInLink>登录或注册</signInLink>即可使用 Kizuna AI，无需 API key。` |
 | `auth.checkYourEmail` | Carries **no** interpolation — its single call site (`UserAccountInfo.tsx:104`) passes no options, so a `{{email}}` placeholder would render literally, and the address is already on screen ten lines above. Promises automatic pickup; that promise is true because of Task 14, so do not soften it to "click refresh". |
 | `auth.emailVerifiedToast` | Short toast text. |

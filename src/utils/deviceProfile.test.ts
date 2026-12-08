@@ -15,7 +15,7 @@ function stubBrowser(navigatorOverrides: Record<string, any> = {}) {
 
 /** An Electron renderer: the preload bridge answers, UA-CH does not exist. */
 function stubElectron(osInfo: Record<string, string>) {
-  vi.stubGlobal('navigator', { userAgent: 'Sokuji/0.40.2 Electron/40.8.5 (Windows)' });
+  vi.stubGlobal('navigator', { userAgent: 'namdv-trans/0.40.2 Electron/40.8.5 (Windows)' });
   vi.stubGlobal('window', { electron: { osInfo } });
 }
 
@@ -147,7 +147,7 @@ describe('collectDeviceProfile — OS version in Electron', () => {
   });
 
   it('falls through rather than throwing when the bridge exposes no version', async () => {
-    vi.stubGlobal('navigator', { userAgent: 'Sokuji/0.40.2 Electron/40.8.5 (Windows)' });
+    vi.stubGlobal('navigator', { userAgent: 'namdv-trans/0.40.2 Electron/40.8.5 (Windows)' });
     vi.stubGlobal('window', { electron: {} });   // older build, no osInfo
     const profile = await (await loadModule()).collectDeviceProfile();
     expect(profile.webgpu_available).toBe(false);

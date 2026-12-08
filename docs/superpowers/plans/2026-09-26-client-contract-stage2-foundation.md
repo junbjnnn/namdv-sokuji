@@ -1506,7 +1506,7 @@ Cited as *choice N*.
        - the helper control: `testOnly.has('src/providers/localInference/fakeEngines.ts')` is `true` (imported by two tests only), and `testOnly.has('src/providers/localInference/adapter.ts')` is `false`;
        - the definition's control, on a synthetic graph. The files are `a.test.ts`, `helper.ts` (imported by `a.test.ts`), `deep.ts` (imported by `helper.ts`), `app.ts` (imported by nothing), `used.ts` (imported by `app.ts` and `a.test.ts`), `cyc1.ts` and `cyc2.ts` (importing each other) and `orphan.ts`. `testOnlyModules` gives exactly `a.test.ts`, `helper.ts` and `deep.ts`: `used.ts` has a non-test importer, a cycle is not test-only, and a module nothing imports is not a helper.
     7. **"the rules catch a violating provider (a fixture tree, never the real one)"**:
-       - `const root = mkdtempSync(join(tmpdir(), 'sokuji-session-side-'))`, with `src/providers/probe/` created by `mkdirSync(…, { recursive: true })` and three files written:
+       - `const root = mkdtempSync(join(tmpdir(), 'namdv-trans-session-side-'))`, with `src/providers/probe/` created by `mkdirSync(…, { recursive: true })` and three files written:
          - `adapter.ts`: `import { keepAlive } from './proto';\nimport type { T } from './types';\nexport const run = (t: T) => keepAlive(t);\n`;
          - `proto.ts`: `import { useProviderStore } from '../../stores/providerStore';\nexport function keepAlive(t: number) { setInterval(() => useProviderStore.getState(), t); return Date.now(); }\n`;
          - `types.ts`: `export type T = number;\n`;
@@ -2505,7 +2505,7 @@ Cited as *choice N*.
       kind: 'managed',
       platforms: ['electron', 'extension', 'web'],
       icon: KeyRound,
-      vendor: 'Sokuji',
+      vendor: 'namdv-trans',
       settings: { key: 'fakeLeased', defaults: FAKE_LEASED_DEFAULTS, migrate: migrateFakeLeasedSettings },
       Settings: FakeLeasedSettingsView,
       credentials: {

@@ -1,10 +1,10 @@
-# Sokuji Audio Flow Path Analysis (Updated)
+# namdv-trans Audio Flow Path Analysis (Updated)
 
 ## 1. Modern Audio Flow Path Diagram
 
 ```
 ┌─────────────────────────────────────────────────────────────────────────────────────┐
-│                              Sokuji Modern Audio Flow                              │
+│                              namdv-trans Modern Audio Flow                              │
 └─────────────────────────────────────────────────────────────────────────────────────┘
 
 ┌───────────────┐    ┌─────────────────┐    ┌─────────────────┐    ┌─────────────────┐

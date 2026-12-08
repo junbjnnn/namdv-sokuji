@@ -9,9 +9,8 @@ import { fetchWithConnectTimeout, readStreamToBlob, retryWithBackoff } from '../
 // must be the same Lindera version: one built for another is refused when loaded.
 export const LINDERA_VERSION = '6.2.0';
 export const DICTIONARY_FILE = `lindera-ipadic-${LINDERA_VERSION}.zip`;
-export const DICTIONARY_URL = `https://sokuji.kizuna.ai/reading/${DICTIONARY_FILE}`;
-/** Where the backend takes the file from; the Lindera integration test fetches it from here too. */
 export const DICTIONARY_SOURCE_URL = `https://github.com/lindera/lindera/releases/download/v${LINDERA_VERSION}/${DICTIONARY_FILE}`;
+export const DICTIONARY_URL = DICTIONARY_SOURCE_URL;
 export const DICTIONARY_BYTES = 10_519_550;
 export const DICTIONARY_SHA256 = '5ed4bba6b429030b0387df67d40d5751d35dedef0306f4bac6d957cad5f04b72';
 /** Its key prefix in `sokuji-models`. No metadata is written, so the Models UI does not list it. */

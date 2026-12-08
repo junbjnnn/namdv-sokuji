@@ -52,8 +52,8 @@ function harness(): AdapterHarness<RealtimeConfig, RealtimeCredentials> {
     exchange: [reply(...exchange(1))],
     serverClose: [{ run: () => last().serverClose(1011, 'Internal error') }, { flush: true }],
     refuse: [{ run: () => last().drop() }, { flush: true }],
-    // The anchor took `sokuji_1`; the typed item is `sokuji_text_2`, its request `sokuji_3`.
-    answerText: [reply(SERVER.itemAdded('sokuji_text_2', 'user'), ...answer(1, 'sokuji_3', 'sokuji_text_2'))],
+    // The anchor took `namdv_trans_1`; the typed item is `namdv_trans_text_2`, its request `namdv_trans_3`.
+    answerText: [reply(SERVER.itemAdded('namdv_trans_text_2', 'user'), ...answer(1, 'namdv_trans_3', 'namdv_trans_text_2'))],
   };
 }
 
@@ -106,8 +106,8 @@ describe('the OpenAI Realtime adapter: opening', () => {
       outputModalities: ['audio'], reasoning: { effort: 'low' }, maxOutputTokens: null,
       audio: { input: { noise_reduction: null, transcription: { model: 'gpt-4o-mini-transcribe', language: 'ja' }, turn_detection: { type: 'server_vad', threshold: 0.5 } }, output: { voice: 'alloy' } },
     }]);
-    expect(h.sent()[1]).toEqual(anchorResponse('sokuji_1', h.config.instructions));
-    expect(h.frames('response.anchor')).toEqual([{ eventId: 'sokuji_1', translations: 0 }]);
+    expect(h.sent()[1]).toEqual(anchorResponse('namdv_trans_1', h.config.instructions));
+    expect(h.frames('response.anchor')).toEqual([{ eventId: 'namdv_trans_1', translations: 0 }]);
     expect(h.content()).toEqual([]);
     expect(h.timers()).toBe(0);
   });
@@ -240,8 +240,8 @@ describe('the OpenAI Realtime adapter: audio, turns and typed text going up', ()
     h.session.beginTurn();
     h.session.appendAudio(chunk());
     h.session.endTurn();
-    expect(h.said().slice(2)).toEqual([{ type: 'input_audio_buffer.commit' }, { type: 'response.create', event_id: 'sokuji_2', response: { metadata: { request: 'sokuji_2' } } }]);
-    expect(h.frames('response.create')).toEqual([{ eventId: 'sokuji_2', for: 'turn', waitedMs: 0 }]);
+    expect(h.said().slice(2)).toEqual([{ type: 'input_audio_buffer.commit' }, { type: 'response.create', event_id: 'namdv_trans_2', response: { metadata: { request: 'namdv_trans_2' } } }]);
+    expect(h.frames('response.create')).toEqual([{ eventId: 'namdv_trans_2', for: 'turn', waitedMs: 0 }]);
     h.session.beginTurn();
     h.session.appendAudio(chunk());
     h.session.cancelTurn();
@@ -268,8 +268,8 @@ describe('the OpenAI Realtime adapter: audio, turns and typed text going up', ()
     expect(h.frames('response.queued')).toEqual([{ for: 'turn', waiting: 1 }]);
     h.clock.advance(1_200);
     h.receive(SERVER.responseDone('resp_1'));
-    expect(h.said().slice(3)).toEqual([{ type: 'response.create', event_id: 'sokuji_2', response: { metadata: { request: 'sokuji_2' } } }]);
-    expect(h.frames('response.create')).toEqual([{ eventId: 'sokuji_2', for: 'turn', waitedMs: 1_200 }]);
+    expect(h.said().slice(3)).toEqual([{ type: 'response.create', event_id: 'namdv_trans_2', response: { metadata: { request: 'namdv_trans_2' } } }]);
+    expect(h.frames('response.create')).toEqual([{ eventId: 'namdv_trans_2', for: 'turn', waitedMs: 1_200 }]);
   });
 
   it("two releases while a translation streams ask one response when it ends, the second framed as merged into it: both commits are in the conversation, and its translation pairs with the later one (ruling 8)", async () => {
@@ -288,10 +288,10 @@ describe('the OpenAI Realtime adapter: audio, turns and typed text going up', ()
     expect(h.frames('response.queued')).toEqual([{ for: 'turn', waiting: 1 }, { for: 'turn', waiting: 2 }]);
     h.clock.advance(900);
     h.receive(SERVER.responseDone('resp_1'));
-    expect(h.said().slice(4)).toEqual([{ type: 'response.create', event_id: 'sokuji_2', response: { metadata: { request: 'sokuji_2' } } }]);
-    expect(h.frames('response.create')).toEqual([{ eventId: 'sokuji_2', for: 'turn', waitedMs: 900, merged: 1 }]);
+    expect(h.said().slice(4)).toEqual([{ type: 'response.create', event_id: 'namdv_trans_2', response: { metadata: { request: 'namdv_trans_2' } } }]);
+    expect(h.frames('response.create')).toEqual([{ eventId: 'namdv_trans_2', for: 'turn', waitedMs: 900, merged: 1 }]);
     // The server answers the conversation as it stands: both inputs, its item after the later one.
-    h.receive(...answer(1, 'sokuji_2', 'item_in_2'));
+    h.receive(...answer(1, 'namdv_trans_2', 'item_in_2'));
     expect(h.frames('response.create')).toHaveLength(1);
     expect(h.of('segmentOpened').map((e) => e.payload)).toEqual([
       { ref: 1, side: 'source', origin: 'item_in_1' }, { ref: 2, side: 'source', origin: 'item_in_2' }, { ref: 3, side: 'translation', origin: 'item_in_2' },
@@ -309,10 +309,10 @@ describe('the OpenAI Realtime adapter: audio, turns and typed text going up', ()
     expect(textFirst.frames('response.queued')).toEqual([{ for: 'text', waiting: 1 }, { for: 'turn', waiting: 2 }]);
     textFirst.receive(SERVER.responseDone('resp_1'));
     expect(textFirst.said().slice(2).map((m) => m.type)).toEqual(['input_audio_buffer.commit', 'conversation.item.create', 'response.create']);
-    expect(textFirst.frames('response.create')).toEqual([{ eventId: 'sokuji_3', for: 'text', waitedMs: 0, merged: 1 }]);
-    textFirst.receive(SERVER.itemAdded('sokuji_text_2', 'user', 'item_in_1'), ...answer(1, 'sokuji_3', 'sokuji_text_2'));
+    expect(textFirst.frames('response.create')).toEqual([{ eventId: 'namdv_trans_3', for: 'text', waitedMs: 0, merged: 1 }]);
+    textFirst.receive(SERVER.itemAdded('namdv_trans_text_2', 'user', 'item_in_1'), ...answer(1, 'namdv_trans_3', 'namdv_trans_text_2'));
     expect(textFirst.frames('response.create')).toHaveLength(1);
-    expect(textFirst.of('segmentOpened').map((e) => e.payload).filter((p) => p.side === 'translation')).toEqual([{ ref: 3, side: 'translation', origin: 'sokuji_text_2' }]);
+    expect(textFirst.of('segmentOpened').map((e) => e.payload).filter((p) => p.side === 'translation')).toEqual([{ ref: 3, side: 'translation', origin: 'namdv_trans_text_2' }]);
 
     const releaseFirst = await liveRealtime({ context: MANUAL_CTX });
     releaseFirst.receive(SERVER.responseCreated('resp_1'));
@@ -321,8 +321,8 @@ describe('the OpenAI Realtime adapter: audio, turns and typed text going up', ()
     releaseFirst.session.endTurn();
     releaseFirst.session.appendText('typed');
     releaseFirst.receive(SERVER.responseDone('resp_1'));
-    expect(releaseFirst.frames('response.create')).toEqual([{ eventId: 'sokuji_3', for: 'turn', waitedMs: 0 }]);
-    releaseFirst.receive(...answer(1, 'sokuji_3', 'item_in_1'));
+    expect(releaseFirst.frames('response.create')).toEqual([{ eventId: 'namdv_trans_3', for: 'turn', waitedMs: 0 }]);
+    releaseFirst.receive(...answer(1, 'namdv_trans_3', 'item_in_1'));
     expect(releaseFirst.said().slice(3).map((m) => m.type)).toEqual(['response.create', 'conversation.item.create', 'response.create']);
     expect(releaseFirst.frames('response.create').map((f) => (f as { for: string }).for)).toEqual(['turn', 'text']);
   });
@@ -336,24 +336,24 @@ describe('the OpenAI Realtime adapter: audio, turns and typed text going up', ()
       h.session.endTurn();
     }
     h.receive(SERVER.responseDone('resp_1'));
-    h.receive(SERVER.error({ code: 'invalid_value', message: 'The request was refused.', event_id: 'sokuji_2' }));
-    expect(h.frames('response.create')).toEqual([{ eventId: 'sokuji_2', for: 'turn', waitedMs: 0, merged: 1 }, { eventId: 'sokuji_3', for: 'turn', waitedMs: 0 }]);
+    h.receive(SERVER.error({ code: 'invalid_value', message: 'The request was refused.', event_id: 'namdv_trans_2' }));
+    expect(h.frames('response.create')).toEqual([{ eventId: 'namdv_trans_2', for: 'turn', waitedMs: 0, merged: 1 }, { eventId: 'namdv_trans_3', for: 'turn', waitedMs: 0 }]);
     expect(h.of('failed')).toEqual([]);
   });
 
   it('shows typed text at once as its own source, sends its item and asks its response; its translation pairs with it (ruling 8; choice 8)', async () => {
     const h = await liveRealtime();
     h.session.appendText('  Hello there  ');
-    expect(h.of('segmentOpened').map((e) => e.payload)).toEqual([{ ref: 1, side: 'source', origin: 'sokuji_text_2' }]);
+    expect(h.of('segmentOpened').map((e) => e.payload)).toEqual([{ ref: 1, side: 'source', origin: 'namdv_trans_text_2' }]);
     expect(h.of('segmentText').map((e) => e.payload)).toEqual([{ ref: 1, text: 'Hello there' }]);
     expect(h.of('segmentClosed').map((e) => e.payload)).toEqual([{ ref: 1 }]);
     expect(h.said().slice(2)).toEqual([
-      { type: 'conversation.item.create', item: { id: 'sokuji_text_2', type: 'message', role: 'user', content: [{ type: 'input_text', text: 'Hello there' }] } },
-      { type: 'response.create', event_id: 'sokuji_3', response: { metadata: { request: 'sokuji_3' } } },
+      { type: 'conversation.item.create', item: { id: 'namdv_trans_text_2', type: 'message', role: 'user', content: [{ type: 'input_text', text: 'Hello there' }] } },
+      { type: 'response.create', event_id: 'namdv_trans_3', response: { metadata: { request: 'namdv_trans_3' } } },
     ]);
-    expect(h.frames('conversation.item.create')).toEqual([{ itemId: 'sokuji_text_2', length: 11 }]);
-    h.receive(SERVER.itemAdded('sokuji_text_2', 'user'), ...answer(1, 'sokuji_3', 'sokuji_text_2', 'こんにちは。'));
-    expect(h.of('segmentOpened').map((e) => e.payload)[1]).toEqual({ ref: 2, side: 'translation', origin: 'sokuji_text_2' });
+    expect(h.frames('conversation.item.create')).toEqual([{ itemId: 'namdv_trans_text_2', length: 11 }]);
+    h.receive(SERVER.itemAdded('namdv_trans_text_2', 'user'), ...answer(1, 'namdv_trans_3', 'namdv_trans_text_2', 'こんにちは。'));
+    expect(h.of('segmentOpened').map((e) => e.payload)[1]).toEqual({ ref: 2, side: 'translation', origin: 'namdv_trans_text_2' });
     // Blank text is nothing.
     h.session.appendText('   ');
     expect(h.said()).toHaveLength(4);
@@ -368,21 +368,21 @@ describe('the OpenAI Realtime adapter: audio, turns and typed text going up', ()
     expect(h.frames('response.queued')).toEqual([{ for: 'text', waiting: 1 }, { for: 'text', waiting: 2 }]);
     expect(h.said().filter((m) => m.type === 'conversation.item.create')).toEqual([]);
     h.receive(...exchange(1).slice(5));
-    expect(h.said().filter((m) => m.type === 'conversation.item.create').map((m) => (m.item as { id: string }).id)).toEqual(['sokuji_text_2']);
-    h.receive(SERVER.itemAdded('sokuji_text_2', 'user', 'item_out_1'), ...answer(1, 'sokuji_4', 'sokuji_text_2'));
-    expect(h.said().filter((m) => m.type === 'conversation.item.create').map((m) => (m.item as { id: string }).id)).toEqual(['sokuji_text_2', 'sokuji_text_3']);
-    expect(h.frames('response.create').map((f) => (f as { eventId: string }).eventId)).toEqual(['sokuji_4', 'sokuji_5']);
+    expect(h.said().filter((m) => m.type === 'conversation.item.create').map((m) => (m.item as { id: string }).id)).toEqual(['namdv_trans_text_2']);
+    h.receive(SERVER.itemAdded('namdv_trans_text_2', 'user', 'item_out_1'), ...answer(1, 'namdv_trans_4', 'namdv_trans_text_2'));
+    expect(h.said().filter((m) => m.type === 'conversation.item.create').map((m) => (m.item as { id: string }).id)).toEqual(['namdv_trans_text_2', 'namdv_trans_text_3']);
+    expect(h.frames('response.create').map((f) => (f as { eventId: string }).eventId)).toEqual(['namdv_trans_4', 'namdv_trans_5']);
   });
 
   it("asks again, when that response ends, a request refused because the server's own response was active (choice 10)", async () => {
     const h = await liveRealtime();
     h.session.appendText('typed');
     // The server's detection answered first: its response is created, and ours refused, naming it.
-    h.receive(SERVER.responseCreated('resp_vad'), SERVER.error({ code: 'conversation_already_has_active_response', message: 'Conversation already has an active response.', event_id: 'sokuji_3' }));
+    h.receive(SERVER.responseCreated('resp_vad'), SERVER.error({ code: 'conversation_already_has_active_response', message: 'Conversation already has an active response.', event_id: 'namdv_trans_3' }));
     expect(h.of('failed')).toEqual([]);
     expect(h.frames('response.create')).toHaveLength(1);
     h.receive(SERVER.responseDone('resp_vad'));
-    expect(h.frames('response.create').map((f) => (f as { eventId: string }).eventId)).toEqual(['sokuji_3', 'sokuji_4']);
+    expect(h.frames('response.create').map((f) => (f as { eventId: string }).eventId)).toEqual(['namdv_trans_3', 'namdv_trans_4']);
     // The item went up once; only its response is asked again.
     expect(h.said().filter((m) => m.type === 'conversation.item.create')).toHaveLength(1);
     // A routine refusal is not the words of a close that follows it (ruling 13): the drop reads as the lost connection.
@@ -394,12 +394,12 @@ describe('the OpenAI Realtime adapter: audio, turns and typed text going up', ()
   it('drops a request refused for any other reason, so the next goes up at once: nothing waits behind a refusal (choice 10)', async () => {
     const h = await liveRealtime({ context: MANUAL_CTX });
     h.session.appendText('first');
-    h.receive(SERVER.error({ code: 'invalid_value', message: 'The request was refused.', event_id: 'sokuji_3' }));
+    h.receive(SERVER.error({ code: 'invalid_value', message: 'The request was refused.', event_id: 'namdv_trans_3' }));
     expect(h.of('failed')).toEqual([]);
     h.session.appendText('second');
     expect(h.frames('response.queued')).toEqual([]);
-    expect(h.said().filter((m) => m.type === 'conversation.item.create').map((m) => (m.item as { id: string }).id)).toEqual(['sokuji_text_2', 'sokuji_text_4']);
-    expect(h.frames('response.create').map((f) => (f as { eventId: string }).eventId)).toEqual(['sokuji_3', 'sokuji_5']);
+    expect(h.said().filter((m) => m.type === 'conversation.item.create').map((m) => (m.item as { id: string }).id)).toEqual(['namdv_trans_text_2', 'namdv_trans_text_4']);
+    expect(h.frames('response.create').map((f) => (f as { eventId: string }).eventId)).toEqual(['namdv_trans_3', 'namdv_trans_5']);
   });
 
   it('frames only what went up: a release, a cancel or a typed text on a socket already closing sends and frames nothing', async () => {
@@ -469,8 +469,8 @@ describe('the OpenAI Realtime adapter: what comes down', () => {
   it("pairs a typed text's translation whose item names no input with the typed item, once the server holds it (choice 8)", async () => {
     const h = await liveRealtime();
     h.session.appendText('Hello there');
-    h.receive(SERVER.itemAdded('sokuji_text_2', 'user'), ...answer(1, 'sokuji_3', null));
-    expect(h.of('segmentOpened').map((e) => e.payload)).toEqual([{ ref: 1, side: 'source', origin: 'sokuji_text_2' }, { ref: 2, side: 'translation', origin: 'sokuji_text_2' }]);
+    h.receive(SERVER.itemAdded('namdv_trans_text_2', 'user'), ...answer(1, 'namdv_trans_3', null));
+    expect(h.of('segmentOpened').map((e) => e.payload)).toEqual([{ ref: 1, side: 'source', origin: 'namdv_trans_text_2' }, { ref: 2, side: 'translation', origin: 'namdv_trans_text_2' }]);
   });
 
   it('pairs a translation with the input its item names, even when a newer input waits unanswered (choice 8)', async () => {
@@ -497,9 +497,9 @@ describe('the OpenAI Realtime adapter: what comes down', () => {
     h.receive(SERVER.responseCreated('resp_x'), SERVER.responseDone('resp_x', { status: 'cancelled' }));
     expect(h.frames('response.anchor')).toHaveLength(1);
     h.receive(...exchange(5));
-    expect(h.frames('response.anchor')).toEqual([{ eventId: 'sokuji_1', translations: 0 }, { eventId: 'sokuji_2', translations: 5 }]);
+    expect(h.frames('response.anchor')).toEqual([{ eventId: 'namdv_trans_1', translations: 0 }, { eventId: 'namdv_trans_2', translations: 5 }]);
     const creates = h.said().filter((m) => m.type === 'response.create');
-    expect(creates[creates.length - 1]).toEqual(anchorResponse('sokuji_2', h.config.instructions));
+    expect(creates[creates.length - 1]).toEqual(anchorResponse('namdv_trans_2', h.config.instructions));
     // The anchor's own response: framed with its cost, no segment, no busy; nothing waits for it, even while it runs (ruling 2).
     const before = h.content().length;
     h.receive(
@@ -508,14 +508,14 @@ describe('the OpenAI Realtime adapter: what comes down', () => {
     );
     h.session.appendText('typed');
     expect(h.frames('response.queued')).toEqual([]);
-    expect(h.frames('response.create').map((f) => (f as { eventId: string }).eventId)).toEqual(['sokuji_4']);
+    expect(h.frames('response.create').map((f) => (f as { eventId: string }).eventId)).toEqual(['namdv_trans_4']);
     h.receive(SERVER.responseDone('resp_anchor', { outOfBand: true }));
     // The typed text's own source is all that was added: the anchor made no segment and said no busy.
     expect(h.content().slice(before).map((e) => e.kind)).toEqual(['segmentOpened', 'segmentText', 'segmentClosed']);
     const dones = h.frames('response.done');
     expect(dones[dones.length - 1]).toMatchObject({ responseId: 'resp_anchor', outOfBand: true, usage: { total_tokens: 1_200 } });
     // Once per count: a response that ends short of completed while the count is five sends no second anchor.
-    h.receive(SERVER.responseCreated('resp_y', { request: 'sokuji_4' }), SERVER.responseDone('resp_y', { status: 'cancelled' }));
+    h.receive(SERVER.responseCreated('resp_y', { request: 'namdv_trans_4' }), SERVER.responseDone('resp_y', { status: 'cancelled' }));
     expect(h.frames('response.anchor')).toHaveLength(2);
     for (let n = 6; n <= 9; n++) h.receive(...exchange(n));
     expect(h.frames('response.anchor')).toHaveLength(2);

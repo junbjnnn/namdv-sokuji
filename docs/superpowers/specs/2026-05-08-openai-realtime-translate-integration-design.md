@@ -7,9 +7,9 @@
 
 OpenAI shipped `gpt-realtime-translate` as a dedicated speech-to-speech translation model with its own endpoint, session lifecycle, and configuration surface. The model is optimized for live interpretation: trained on professional interpreter audio, processes input while simultaneously streaming translated output, and is constrained to translation-only behavior (won't follow instructions or answer questions).
 
-This is a strong fit for Sokuji's primary use case (real-time translation), substantially better than prompt-engineering a general-purpose Realtime model into translating.
+This is a strong fit for namdv-trans's primary use case (real-time translation), substantially better than prompt-engineering a general-purpose Realtime model into translating.
 
-This design adds OpenAI Translate as an independent provider in Sokuji, supporting both WebSocket and WebRTC transports, with session lifecycle and event handling that match the upstream API exactly (since they differ from existing providers).
+This design adds OpenAI Translate as an independent provider in namdv-trans, supporting both WebSocket and WebRTC transports, with session lifecycle and event handling that match the upstream API exactly (since they differ from existing providers).
 
 ## Goals
 

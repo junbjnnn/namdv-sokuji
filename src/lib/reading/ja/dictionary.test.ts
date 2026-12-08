@@ -33,7 +33,7 @@ describe('the Japanese dictionary', () => {
   });
 
   it("refuses the site's index.html answered with 200 for a missing path, stores nothing, and does not retry", async () => {
-    const fetchImpl = respond('<!doctype html><title>Sokuji</title>');
+    const fetchImpl = respond('<!doctype html><title>namdv-trans</title>');
     await expect(downloadDictionary({ signal: new AbortController().signal, fetchImpl, expected, sleep: noSleep }))
       .rejects.toBeInstanceOf(DictionaryIntegrityError);
     expect(fetchImpl).toHaveBeenCalledTimes(1);

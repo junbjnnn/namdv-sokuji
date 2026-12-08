@@ -48,7 +48,7 @@ export function exportWords(t: (key: string, defaultValue: string, params?: Reco
       person: (n) => t('mainPanel.displayMode.person', 'Speaker {{n}}', { n }),
     },
     header: {
-      title: t('mainPanel.export.headerTitle', 'Sokuji conversation export'),
+      title: t('mainPanel.export.headerTitle', 'namdv-trans conversation export'),
       sessionStarted: t('mainPanel.export.headerSessionStarted', 'Session started'),
       exported: t('mainPanel.export.headerExported', 'Exported'),
       provider: t('mainPanel.export.headerProvider', 'Provider'),
@@ -105,7 +105,7 @@ export function conversationExporter({ entries, legs, info, words, appVersion, n
     // `format` first, so a reader of the file knows its schema before its
     // groups (plan 1d-3 review, Minor 3); this is the only JSON schema after
     // plan 1e.
-    json: (scope) => `${JSON.stringify({ format: 'sokuji-conversation/2', ...renderTranscriptJson(entries, legs, { scope, meta: meta() }) }, null, 2)}\n`,
+    json: (scope) => `${JSON.stringify({ format: 'namdv-trans-conversation/2', ...renderTranscriptJson(entries, legs, { scope, meta: meta() }) }, null, 2)}\n`,
   };
 }
 
@@ -131,7 +131,7 @@ export function rowsExporter({ rows, startedAt, legs, info, words, appVersion, n
       formatTime, scope, startedAt,
       ...(withHeader ? { header: { labels: words.header, meta: meta(), formatDateTime: formatLocalDateTime } } : {}),
     }),
-    json: (scope) => `${JSON.stringify({ format: 'sokuji-transcript/1', ...renderRowsJson(rows, legs, { scope, meta: meta(), startedAt }) }, null, 2)}\n`,
+    json: (scope) => `${JSON.stringify({ format: 'namdv-trans-transcript/1', ...renderRowsJson(rows, legs, { scope, meta: meta(), startedAt }) }, null, 2)}\n`,
   };
 }
 

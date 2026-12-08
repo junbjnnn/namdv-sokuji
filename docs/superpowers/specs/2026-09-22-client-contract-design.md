@@ -707,7 +707,7 @@ input surface only emits **press** and **release**:
 
 **The "Press Space to speak" hint is removed from the extension overlay.** The
 overlay sits inside a meeting page, and Google Meet uses Space itself for
-press-to-unmute: Space there is not Sokuji's key. The Electron subtitle
+press-to-unmute: Space there is not namdv-trans's key. The Electron subtitle
 takeover keeps its hint, where it is true.
 
 ### Defects removed by construction

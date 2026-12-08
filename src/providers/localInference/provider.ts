@@ -32,7 +32,6 @@ export const localInferenceProvider: Provider<LocalInferenceSettings, LocalCrede
   // literal: that module is under `src/services`, the old provider layer
   // this rewrite is replacing, and this provider's own code should not
   // depend on it.
-  guideUrl: 'https://sokuji.kizuna.ai/docs/tutorials/local-inference-setup',
 
   settings: { key: 'localInference', defaults: LOCAL_INFERENCE_DEFAULTS },
   Settings: LocalInferenceSettingsView,
@@ -63,5 +62,5 @@ export const localInferenceProvider: Provider<LocalInferenceSettings, LocalCrede
   describe: describeLocalInference,
   start: adapter.start,
 
-  session: { admit: admitLocalInference },
+  session: { admit: admitLocalInference, startBoth: adapter.startBoth },
 };

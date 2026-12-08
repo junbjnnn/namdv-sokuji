@@ -165,7 +165,7 @@ if __name__ == "__main__":
 
 Run on the existing 1.1.0-era CPU tree (`native/build/cpu`, built from main):
 ```bash
-cmake --install native/build/cpu --prefix "$CLAUDE_JOB_DIR/tmp/stage-probe" --component sokuji
+cmake --install native/build/cpu --prefix "$CLAUDE_JOB_DIR/tmp/stage-probe" --component namdv-trans
 python3 native/ci/check_single_ggml.py "$CLAUDE_JOB_DIR/tmp/stage-probe"
 ```
 Expected: `OK — N shared libraries, one ggml`.
@@ -176,7 +176,7 @@ Delete the probe stage afterwards.
 
 - [ ] **Step 3: Wire it into build.sh before the strip**
 
-In `native/ci/build.sh`, directly after `cmake --install "$BUILD" --prefix "$BUILD/stage" --component sokuji`:
+In `native/ci/build.sh`, directly after `cmake --install "$BUILD" --prefix "$BUILD/stage" --component namdv-trans`:
 ```bash
 # One shared ggml, nothing duplicated (jiangzhuo's bundle-size rule): checked on the
 # UNSTRIPPED stage, since a statically linked second copy vanishes from a stripped .so's
@@ -365,7 +365,7 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 
 ### Task 2b: ASR card for Granite Speech 5.0 470M TurboCTC (new in transcribe.cpp 0.2.4)
 
-An arch that is new to Sokuji but already compiled in after Task 2, so this is catalog-only (CLAUDE.md "An ASR model of an architecture already compiled in"). Facts, read 2026-09-25:
+An arch that is new to namdv-trans but already compiled in after Task 2, so this is catalog-only (CLAUDE.md "An ASR model of an architecture already compiled in"). Facts, read 2026-09-25:
 - Repo `handy-computer/granite-speech-5.0-470m-turboctc-gguf`: Apache-2.0, `language: [en]`, not streaming, LibriSpeech test-clean WER 1.33 (q8_0), CPU RTF 17 on a Ryzen 4750U.
 - `general.architecture` = `granite_speech5_ctc`, read with `gguf_header.read_header` from the Q4_K_M file's first 16 MiB. It is **not** the directory name `granite5_ctc`.
 - Exact `lfs.size` bytes: F16 947824480, Q8_0 505606496, Q6_K 391836000, Q5_K_M 335737184, Q4_K_M 279114080. BF16 (947824480) is outside the `_tc_row` ladder and is not listed.
@@ -923,7 +923,7 @@ Expected: `sidecar-bundles.yml` step 1 accepts the tag (`sidecarVersion` matches
 
 - [ ] **Step 7: Smoke the published bundles**
 
-On GB10, the M4 and the 4070 SUPER box, with `PYTHONNOUSERSITE=1`: the handshake, `hardware_info`, 3× `models_catalog`, and op coverage for nine families × rungs all `all_supported` (Review Focus #5), plus supertonic warm RTF. Recipe: memory `sokuji-test-fleet`. Check that the linux-arm64 bundle is not hollow (contains `sokuji_native 1.2.0`).
+On GB10, the M4 and the 4070 SUPER box, with `PYTHONNOUSERSITE=1`: the handshake, `hardware_info`, 3× `models_catalog`, and op coverage for nine families × rungs all `all_supported` (Review Focus #5), plus supertonic warm RTF. Recipe: memory `namdv-trans-test-fleet`. Check that the linux-arm64 bundle is not hollow (contains `sokuji_native 1.2.0`).
 
 ## Out of scope (follow-ups, nothing filed without jiangzhuo's go)
 

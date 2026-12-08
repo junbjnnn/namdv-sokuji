@@ -21,9 +21,6 @@ import { ownProps, useSelectedProvider } from './useSelectedProvider';
 // it — controller ruling 1).
 import '../Settings/Settings.scss';
 
-/** Today's link (`ProviderSection.tsx:599`) — a literal, never imported from `src/services`. */
-const AI_PROVIDERS_DOCS_URL = 'https://sokuji.kizuna.ai/docs/ai-providers';
-
 /** Today's key (`ProviderSection.tsx`'s `DISMISSED_KEY`) — a dismissal made in today's Settings carries over. */
 const DISMISSED_TUTORIALS_KEY = 'sokuji-dismissed-tutorials';
 
@@ -111,14 +108,6 @@ export function ProviderPicker({ providers, auth, disabled, openSlot }: Provider
             <div>
               <p>{t('settings.providerTooltip')}</p>
               <p style={{ marginTop: '8px' }}>{t('simpleSettings.apiKeyHelpTooltip2')}</p>
-              <a
-                href={AI_PROVIDERS_DOCS_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                style={{ color: 'var(--sk-primary)', textDecoration: 'underline' }}
-              >
-                {AI_PROVIDERS_DOCS_URL}
-              </a>
             </div>
           }
           position="top"

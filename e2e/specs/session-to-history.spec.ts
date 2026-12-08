@@ -4,8 +4,8 @@ import { expect, test } from '../support/test';
 
 // A session is stored in History by itself, and is still there after a restart.
 test('a session on the fake service is saved to History and survives a restart', async ({ launchApp }) => {
-  const sokuji = await launchApp({ seed: { storage: baseStorage('fake') } });
-  const { page, userData } = sokuji;
+  const namdvTrans = await launchApp({ seed: { storage: baseStorage('fake') } });
+  const { page, userData } = namdvTrans;
 
   await expect(mainAction(page)).toBeEnabled({ timeout: 30_000 });
   await mainAction(page).click();
@@ -14,7 +14,7 @@ test('a session on the fake service is saved to History and survives a restart',
   await page.waitForTimeout(8_000); // let the script play a few lines and the recording grow
   await mainAction(page).click();
   await expect(mainAction(page)).toBeEnabled({ timeout: 30_000 });
-  await sokuji.close();
+  await namdvTrans.close();
 
   const stored = readHistory(userData);
   expect(stored).toHaveLength(1);
@@ -29,7 +29,7 @@ test('a session on the fake service is saved to History and survives a restart',
   // Sound, not silence: the injected microphone compresses to well over 16 kbit/s, silence to a fraction of that.
   // (What the samples are is the playback tests' business: they play the file.)
   expect((track.bytes * 8) / (track.durationMs / 1000)).toBeGreaterThan(16_000);
-  expect(sokuji.errors).toEqual([]);
+  expect(namdvTrans.errors).toEqual([]);
 
   // The same state, started again: the record is still there, and nothing new was made.
   const again = await launchApp({ userData });

@@ -3,7 +3,7 @@
 // Where the notes prompts come from. The app carries a copy (`prompts.json`, at the built-in versions); the backend
 // publishes the newest version of each family at `GET /api/notes/prompts`. At launch the app reads the last good answer
 // it stored, then asks again; an own key uses, family by family, the newest of the two, so a prompt fix reaches it
-// without a release. With Kizuna AI the relay puts in its own copy of the version named, and the text is not sent.
+// without a release. With Cloud AI the relay puts in its own copy of the version named, and the text is not sent.
 // An answer is used only when each prompt of a family is a non-empty text, those written in a language keeping its
 // `__LANGUAGE__` mark; anything else keeps what was there.
 import { ServiceFactory } from '../../services/ServiceFactory';

@@ -38,7 +38,12 @@ export function buildLive(context: SessionContext, s: LiveSettings, shared: Shar
   return {
     model: LIVE_MODEL,
     // The participant's direction reads Other's prompt, as the other builders do.
-    instructions: resolveInstructions(s, { participant: shared.reversed(context.direction), source: liveLanguageName(source), target: liveLanguageName(target) }),
+    instructions: resolveInstructions(s, {
+      participant: shared.reversed(context.direction),
+      source: liveLanguageName(source),
+      target: liveLanguageName(target),
+      words: shared.words,
+    }),
     // Each leg its own voice: the participant's never mine.
     voice: shared.reversed(context.direction) ? liveParticipantVoice(s) : liveSpeakerVoice(s),
     silence: {

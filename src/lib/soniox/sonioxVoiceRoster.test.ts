@@ -11,7 +11,7 @@ import { SONIOX_VOICES, SONIOX_DEFAULT_VOICE } from './ttsCatalog';
  * The roster is generated (scripts/fetch-soniox-voices.mjs), so these are not
  * assertions about data someone typed — they are the checks that a REFRESH is
  * safe to land. The roster moved 71 → 70 → 200 in a month, and the last move
- * silently retired `Hugo` while Sokuji kept offering it; a session started on
+ * silently retired `Hugo` while namdv-trans kept offering it; a session started on
  * that voice got HTTP 400 and degraded to subtitles.
  */
 describe('SONIOX_VOICE_ROSTER', () => {

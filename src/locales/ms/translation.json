@@ -11,7 +11,7 @@
     "autoDetect": "Kesan Automatik",
     "signIn": "Log Masuk",
     "signUp": "Daftar",
-    "signInRequired": "<signInLink>Log masuk atau daftar</signInLink> untuk menggunakan Kizuna AI — tiada kunci API diperlukan.",
+    "signInRequired": "<signInLink>Log masuk atau daftar</signInLink> untuk menggunakan Cloud AI — tiada kunci API diperlukan.",
     "dismiss": "Ketepikan",
     "none": "Tiada",
     "retry": "Cuba lagi",
@@ -62,12 +62,12 @@
     },
     "echoCancellation": "Pembatalan Gema",
     "echoCancellationTooltip": {
-      "app": "Sokuji sahaja — Membuang pertuturan terjemahan Sokuji jika ditangkap mikrofon. Pilih ini apabila mikrofon ialah kabel maya seperti BlackHole.",
+      "app": "namdv-trans sahaja — Membuang pertuturan terjemahan namdv-trans jika ditangkap mikrofon. Pilih ini apabila mikrofon ialah kabel maya seperti BlackHole.",
       "browser": "Pelayar sahaja — Membuang bunyi yang dimainkan pelayar ini, termasuk tab mesyuarat, jika ditangkap mikrofon. Pilih ini apabila mikrofon ialah kabel maya seperti BlackHole yang membawa bunyi aplikasi lain.",
       "all": "Semua bunyi — Turut membuang bunyi yang dimainkan aplikasi lain melalui pembesar suara, seperti aplikasi mesyuarat. Kabel maya yang digunakan sebagai mikrofon membawa bunyi itu, jadi ia akan menjadi senyap."
     },
     "echoCancellationMode": {
-      "app": "Sokuji sahaja",
+      "app": "namdv-trans sahaja",
       "browser": "Pelayar sahaja",
       "all": "Semua bunyi"
     },
@@ -234,7 +234,7 @@
     "simpleMode": "Cepat",
     "sonioxSharedSession": "Sesi dikongsi dalam mod Kedua-duanya",
     "sonioxSharedSessionTooltip": "Mod Kedua-duanya boleh menggunakan satu sesi Soniox yang dikongsi atau sesi berasingan bagi setiap arah.\n\nDidayakan: satu sesi menterjemah kedua-dua belah pihak dengan pemisahan suara automatik — kos dan kependaman lebih rendah.\n\nDilumpuhkan: sesi berasingan bagi setiap arah — lebih boleh dipercayai apabila kedua-duanya bercakap serentak, tetapi kosnya kira-kira dua kali ganda.\n\nHanya menjejaskan mod Kedua-duanya.",
-    "sonioxSharedSessionManagedCost": "Kizuna AI menyokong kedua-duanya. Dilumpuhkan menjalankan dua sesi serentak — kira-kira dua kali ganda kos seminit, jadi peruntukan sesi anda habis dalam kira-kira separuh masa dan baki yang lebih tinggi diperlukan untuk bermula.",
+    "sonioxSharedSessionManagedCost": "Cloud AI menyokong kedua-duanya. Dilumpuhkan menjalankan dua sesi serentak — kira-kira dua kali ganda kos seminit, jadi peruntukan sesi anda habis dalam kira-kira separuh masa dan baki yang lebih tinggi diperlukan untuk bermula.",
     "sonioxEndpointTuning": "Penalaan Pengesanan Akhir Ujaran",
     "sonioxEndpointSensitivity": "Sensitiviti Pengesanan Akhir Ujaran",
     "sonioxEndpointSensitivityTooltip": "Sejauh mana mudahnya jeda dianggap sebagai penghujung ujaran — nilai tinggi memisah dengan bukti lebih lemah (lebih pantas, lebih banyak pemotongan awal); nilai rendah menuntut bukti lebih kukuh. Masa menunggu dihadkan oleh jeda maksimum di bawah. 0 ialah lalai Soniox.",
@@ -250,7 +250,7 @@
     "sonioxVoiceCloneTitle": "Klon suara",
     "sonioxVoiceCloneReview": "Dengar klip anda dan namakan suara sebelum memuat naik.",
     "sonioxVoiceCloneReviewNoName": "Dengar klip anda sebelum memuat naik.",
-    "sonioxManagedCloneNotice": "Rakaman ini dihantar ke Kizuna AI dan diteruskan ke Soniox untuk membina suara anda. Ia tidak disimpan pada pelayan kami — ia kekal pada peranti ini supaya suara anda boleh dibina semula kemudian.",
+    "sonioxManagedCloneNotice": "Rakaman ini dihantar ke Cloud AI dan diteruskan ke Soniox untuk membina suara anda. Ia tidak disimpan pada pelayan kami — ia kekal pada peranti ini supaya suara anda boleh dibina semula kemudian.",
     "sonioxVoiceNamePlaceholder": "Nama untuk suara klon baharu (pilihan)",
     "sonioxVoiceDefaultName": "Suara Saya {{n}}",
     "sonioxManagedVoiceName": "Suara saya",
@@ -368,9 +368,9 @@
     "virtualMicrophone": "Mikrofon maya",
     "virtualMicrophoneNotice": "Notis mikrofon maya",
     "iUnderstand": "Saya faham",
-    "virtualMicWarningTitle": "Ini adalah mikrofon maya yang dicipta oleh Sokuji.",
+    "virtualMicWarningTitle": "Ini adalah mikrofon maya yang dicipta oleh namdv-trans.",
     "virtualMicWarningText1": "Sila jangan pilih peranti ini di sini. Sebaliknya, gunakan mikrofon maya ini dalam aplikasi persidangan video anda (seperti Google Meet, Zoom, Microsoft Teams, dll.) untuk menerima output terjemahan suara masa nyata.",
-    "virtualMicWarningText2": "Untuk Sokuji berfungsi dengan betul, pilih mikrofon fizikal sebenar anda dari senarai.",
+    "virtualMicWarningText2": "Untuk namdv-trans berfungsi dengan betul, pilih mikrofon fizikal sebenar anda dari senarai.",
     "realVoicePassthrough": "Passthrough",
     "passthroughManagedByPushToTranslate": "Dalam mod Tekan untuk Terjemah, passthrough diurus secara automatik: dimainkan pada kelantangan 100% apabila anda tidak menahan kekunci, dan berhenti (audio dihantar ke terjemahan) semasa anda menahannya.",
     "speechTitle": "Pertuturan",
@@ -410,7 +410,7 @@
     "screenRecordingDeniedNotice": "Kebenaran Diperlukan",
     "screenRecordingDeniedTitle": "Kebenaran Rakaman Skrin Ditolak",
     "screenRecordingDeniedText1": "Audio pihak lain memerlukan kebenaran Rakaman Skrin untuk menangkap audio sistem.",
-    "screenRecordingDeniedText2": "Sila pergi ke System Preferences > Privacy & Security > Screen Recording dan dayakan Sokuji.",
+    "screenRecordingDeniedText2": "Sila pergi ke System Preferences > Privacy & Security > Screen Recording dan dayakan namdv-trans.",
     "screenRecordingDeniedText3": "Selepas mendayakan kebenaran itu, sila mulakan semula aplikasi.",
     "turnOnMicrophone": "Hidupkan mikrofon",
     "turnOffMicrophone": "Matikan mikrofon",
@@ -427,9 +427,9 @@
     "participantFellBackToSystemAudio": "Tangkapan aplikasi yang dipilih terhenti, jadi semua audio sistem kini diterjemahkan. Pilih semula aplikasi untuk menyempitkan skop.",
     "loopbackMicNotice": "Notis Input Loopback",
     "loopbackMicWarningTitle": "Input ini menangkap semula apa yang dimainkan komputer ini.",
-    "loopbackMicWarningText1": "Input loopback seperti \"Stereo Mix\" atau peranti \"Monitor of ...\" merakam output audio sistem itu sendiri. Dalam sesi yang mengandungi suara terjemahan Sokuji, Sokuji akan mendengar dan menterjemah dirinya sendiri dalam gelung.",
+    "loopbackMicWarningText1": "Input loopback seperti \"Stereo Mix\" atau peranti \"Monitor of ...\" merakam output audio sistem itu sendiri. Dalam sesi yang mengandungi suara terjemahan namdv-trans, namdv-trans akan mendengar dan menterjemah dirinya sendiri dalam gelung.",
     "loopbackMicWarningText2": "Peranti kekal dipilih sekiranya penghalaan ini disengajakan, tetapi untuk kegunaan biasa sila pilih mikrofon fizikal.",
-    "participantNoAudioYet": "Belum ada audio diterima daripada sumber yang dipilih. Jika ia sedang dimainkan tetapi tiada apa yang diterjemahkan, benarkan Sokuji di System Settings > Privacy & Security > System Audio Recording Only (macOS), kemudian mulakan sesi semula.",
+    "participantNoAudioYet": "Belum ada audio diterima daripada sumber yang dipilih. Jika ia sedang dimainkan tetapi tiada apa yang diterjemahkan, benarkan namdv-trans di System Settings > Privacy & Security > System Audio Recording Only (macOS), kemudian mulakan sesi semula.",
     "audioCaptureUnprovenNotice": "Belum ada yang ditangkap",
     "audioCaptureUnprovenTitle": "Belum ada audio diterima daripada sumber yang dipilih",
     "audioCaptureUnprovenText1": "Jika sumber sedang dimainkan tetapi tiada apa yang diterjemahkan, macOS berkemungkinan menghantar kesenyapan: menangkap sesebuah aplikasi memerlukan kebenaran \"System Audio Recording Only\", dan tanpanya tiada ralat, hanya kesenyapan.",
@@ -473,7 +473,7 @@
     "verificationEmailFailed": "Gagal menghantar e-mel pengesahan. Sila cuba lagi",
     "alreadyVerified": "E-mel anda sudah disahkan!",
     "cooldownMessage": "Sila tunggu {{seconds}} saat",
-    "checkYourEmail": "E-mel pengesahan dihantar. Selesaikannya dalam peti masuk anda dan kembali — Sokuji akan mengesannya secara automatik.",
+    "checkYourEmail": "E-mel pengesahan dihantar. Selesaikannya dalam peti masuk anda dan kembali — namdv-trans akan mengesannya secara automatik.",
     "emailVerifiedToast": "E-mel disahkan",
     "sessionExpired": "Sesi anda telah tamat. Sila log masuk semula.",
     "forgotPassword": "Lupa Kata Laluan?",
@@ -493,20 +493,20 @@
     "backToSignIn": "Kembali ke Log Masuk",
     "forgotPasswordError": "Gagal menghantar kod pengesahan. Sila cuba lagi.",
     "resetPasswordError": "Gagal menetapkan semula kata laluan. Sila cuba lagi.",
-    "signedOut": "Log masuk untuk menggunakan perkhidmatan terjemahan terbina dalam Kizuna AI."
+    "signedOut": "Log masuk untuk menggunakan perkhidmatan terjemahan terbina dalam Cloud AI."
   },
   "simpleConfig": {
     "interfaceLanguage": "Bahasa Antara Muka",
-    "interfaceLanguageDesc": "Ini mengubah bahasa menu dan butang Sokuji. Ia TIDAK mempengaruhi bahasa mana yang boleh anda terjemahkan.",
+    "interfaceLanguageDesc": "Ini mengubah bahasa menu dan butang namdv-trans. Ia TIDAK mempengaruhi bahasa mana yang boleh anda terjemahkan.",
     "translationLanguages": "Bahasa Terjemahan",
     "translationLanguagesDesc": "Pilih bahasa yang anda gunakan (Bahasa saya) dan bahasa yang anda mahu dengar terjemahannya (Bahasa pihak lain). Pilih \"Kesan Automatik\" jika anda tidak pasti bahasa apa yang akan anda tuturkan.",
     "yourLanguage": "Bahasa saya",
     "userAccount": "Akaun Pengguna",
     "userAccountTooltip": "Pengguna teknikal boleh menggunakan kunci API mereka sendiri. Akaun Pengguna direka untuk persediaan yang dipermudahkan.",
-    "signInRequired": "Daftar untuk menggunakan perkhidmatan terjemahan terbina dalam Sokuji — tiada kunci API diperlukan. Anda juga boleh terus menggunakan penyedia dan kunci anda sendiri.",
+    "signInRequired": "Daftar untuk menggunakan perkhidmatan terjemahan terbina dalam namdv-trans — tiada kunci API diperlukan. Anda juga boleh terus menggunakan penyedia dan kunci anda sendiri.",
     "targetLanguage": "Bahasa pihak lain",
     "microphone": "Mikrofon",
-    "microphoneDesc": "Pilih mikrofon untuk menangkap pertuturan anda. Bercakap dalam bahasa anda ke mikrofon ini, dan Sokuji akan menterjemah semua yang didengarinya dalam masa nyata.",
+    "microphoneDesc": "Pilih mikrofon untuk menangkap pertuturan anda. Bercakap dalam bahasa anda ke mikrofon ini, dan namdv-trans akan menterjemah semua yang didengarinya dalam masa nyata.",
     "swapLanguages": "Tukar bahasa",
     "textOnly": "Teks sahaja",
     "textOnlyDesc": "Terjemah ke teks sahaja — tiada output suara",
@@ -516,11 +516,11 @@
   },
   "providers": {
     "kizunaai_soniox": {
-      "name": "KizunaAI",
+      "name": "Cloud AI",
       "description": "60 bahasa, 3,600 pasangan · klon suara anda sendiri"
     },
     "kizunaai_qwen": {
-      "name": "KizunaAI",
+      "name": "Cloud AI",
       "description": "60 bahasa (29 dengan suara) · kongsi skrin anda supaya nama dan istilah tepat"
     },
     "openai": {
@@ -577,7 +577,7 @@
       "voiceSummaryCloneTheirs": "Suara pihak lain sendiri (diklon)",
       "keyRegion": "Wilayah kunci: {{region}}",
       "screenContext": "Konteks skrin",
-      "screenContextTooltip": "Membolehkan model melihat satu tetingkap, tab atau skrin yang anda pilih, supaya nama dan istilah padanya dikenali dan diterjemahkan seperti yang tertulis. Segala-galanya dalam kawasan itu dihantar sebagai gambar ke perkhidmatan Qwen Alibaba Cloud, di rantau sesi ini; Kizuna AI tidak pernah menerimanya. Selagi dihidupkan, ia menambah caj untuk setiap saat pertuturan — pada bil Alibaba Cloud anda jika menggunakan kunci sendiri, atau mengikut halaman harga akaun anda dengan akaun Kizuna AI; dalam mod Kedua-duanya, sesi setiap arah dicaj.",
+      "screenContextTooltip": "Membolehkan model melihat satu tetingkap, tab atau skrin yang anda pilih, supaya nama dan istilah padanya dikenali dan diterjemahkan seperti yang tertulis. Segala-galanya dalam kawasan itu dihantar sebagai gambar ke perkhidmatan Qwen Alibaba Cloud, di rantau sesi ini; Cloud AI tidak pernah menerimanya. Selagi dihidupkan, ia menambah caj untuk setiap saat pertuturan — pada bil Alibaba Cloud anda jika menggunakan kunci sendiri, atau mengikut halaman harga akaun anda dengan akaun Cloud AI; dalam mod Kedua-duanya, sesi setiap arah dicaj.",
       "screenContextPicked": "Model akan melihat: {{name}}",
       "screenContextStill": "Gambar semasa anda memilihnya",
       "screenContextPortal": "Sistem akan bertanya tetingkap atau skrin yang mana semasa sesi bermula.",
@@ -611,6 +611,10 @@
     "edge": {
       "name": "Edge",
       "note": "Percuma · dalam talian, perkhidmatan Microsoft"
+    },
+    "llm_api": {
+      "name": "LLM API",
+      "note": "Kunci anda sendiri · mana-mana perkhidmatan serasi OpenAI"
     }
   },
   "logsPanel": {
@@ -702,7 +706,7 @@
       "scopeLabel": "Sertakan",
       "scopeItemAria": "{{scope}} — {{line}}",
       "scopeEmpty": "Tiada yang dipilih",
-      "headerTitle": "Eksport perbualan Sokuji",
+      "headerTitle": "Eksport perbualan namdv-trans",
       "headerSessionStarted": "Sesi bermula",
       "headerExported": "Dieksport",
       "headerProvider": "Pembekal",
@@ -946,7 +950,7 @@
     "gpuSoftwareOnly": "Pecutan GPU tidak tersedia — berjalan pada CPU",
     "gpuUnavailable": "Pecutan GPU tidak tersedia",
     "gpuSlowWarning": "Model tempatan masih berfungsi, tetapi transkripsi dan terjemahan akan menjadi jauh lebih perlahan.",
-    "gpuWaylandRemedy": "Dalam sesi Wayland, Chromium tidak boleh menggunakan GPU untuk ini. Menjalankan Sokuji dengan --ozone-platform=x11 memulihkan pecutan.",
+    "gpuWaylandRemedy": "Dalam sesi Wayland, Chromium tidak boleh menggunakan GPU untuk ini. Menjalankan namdv-trans dengan --ozone-platform=x11 memulihkan pecutan.",
     "othersGroup": "Model lain",
     "requiresGpu": "Memerlukan GPU",
     "licenseConsent": {
@@ -957,7 +961,7 @@
       "viewLicense": "Lihat teks lesen penuh",
       "nonCommercial": "Lesen ini hanya membenarkan penggunaan bukan komersial — jangan gunakan model ini dalam mana-mana produk atau perkhidmatan komersial.",
       "restrictedTerms": "Ini bukan lesen sumber terbuka. Ia menetapkan syarat tentang cara model dan outputnya boleh digunakan — baca teks penuh sebelum anda bergantung padanya.",
-      "disclaimer": "Sokuji tidak bergabung dengan pengarang model dan tiada sebarang hubungan dengan mereka. Integrasi ini tidak rasmi dan disediakan sebagaimana adanya, tanpa sebarang jaminan.",
+      "disclaimer": "namdv-trans tidak bergabung dengan pengarang model dan tiada sebarang hubungan dengan mereka. Integrasi ini tidak rasmi dan disediakan sebagaimana adanya, tanpa sebarang jaminan.",
       "attribution": "Atribusi: {{attribution}}",
       "cancel": "Batal",
       "accept": "Saya faham — bukan komersial sahaja",
@@ -1039,25 +1043,25 @@
     "linuxMigrateTitle": "Versi baharu v{{version}} tersedia"
   },
   "audioSystem": {
-    "pactlMissingBody": "pactl (alat baris arahan PulseAudio) tidak dijumpai, jadi Sokuji tidak dapat menyediakan mikrofon/pembesar suara maya. Pasang, kemudian cuba semula:",
+    "pactlMissingBody": "pactl (alat baris arahan PulseAudio) tidak dijumpai, jadi namdv-trans tidak dapat menyediakan mikrofon/pembesar suara maya. Pasang, kemudian cuba semula:",
     "installCommand": "sudo apt install pulseaudio-utils",
-    "unavailableBody": "Sokuji tidak dapat menyediakan mikrofon/pembesar suara maya. Pastikan PulseAudio atau PipeWire sedang berjalan.",
+    "unavailableBody": "namdv-trans tidak dapat menyediakan mikrofon/pembesar suara maya. Pastikan PulseAudio atau PipeWire sedang berjalan.",
     "retry": "Cuba semula",
     "retrying": "Mencuba semula...",
-    "macDriverNotLoadedBody": "Mikrofon maya Sokuji telah dipasang, tetapi macOS belum memuatkannya, jadi aplikasi mesyuarat tidak dapat mendengar terjemahan anda. Baikinya; macOS akan meminta kata laluan pentadbir anda.",
-    "macRepairFailedBody": "Pembaikan tidak memulihkan mikrofon maya. Mulakan semula Mac anda, atau pasang semula Sokuji daripada pemasang .pkg.",
+    "macDriverNotLoadedBody": "Mikrofon maya namdv-trans telah dipasang, tetapi macOS belum memuatkannya, jadi aplikasi mesyuarat tidak dapat mendengar terjemahan anda. Baikinya; macOS akan meminta kata laluan pentadbir anda.",
+    "macRepairFailedBody": "Pembaikan tidak memulihkan mikrofon maya. Mulakan semula Mac anda, atau pasang semula namdv-trans daripada pemasang .pkg.",
     "repair": "Baiki",
     "repairing": "Membaiki...",
-    "macRepairPrompt": "Sokuji ingin membaiki mikrofon mayanya."
+    "macRepairPrompt": "namdv-trans ingin membaiki mikrofon mayanya."
   },
   "vbCable": {
     "title": "Biarkan pihak lain mendengar terjemahan",
-    "body": "Aplikasi mesyuarat menerima terjemahan yang dituturkan melalui mikrofon maya. Pada Windows, itulah VB-CABLE, pemacu percuma daripada VB-Audio. Semua yang lain dalam Sokuji berfungsi tanpanya.",
+    "body": "Aplikasi mesyuarat menerima terjemahan yang dituturkan melalui mikrofon maya. Pada Windows, itulah VB-CABLE, pemacu percuma daripada VB-Audio. Semua yang lain dalam namdv-trans berfungsi tanpanya.",
     "install": "Pasang VB-CABLE",
     "about": "Perihal VB-CABLE",
     "adminOnce": "Windows akan meminta kebenaran pentadbir sekali.",
     "installingTitle": "Memasang VB-CABLE…",
-    "installingBody": "Luluskan gesaan Windows, kemudian klik \"Install Driver\" dalam tetingkap VB-CABLE. Sokuji akan mengesannya sebaik sahaja dipasang.",
+    "installingBody": "Luluskan gesaan Windows, kemudian klik \"Install Driver\" dalam tetingkap VB-CABLE. namdv-trans akan mengesannya sebaik sahaja dipasang.",
     "installingBusy": "Memasang…",
     "failedTitle": "VB-CABLE tidak dipasang",
     "failedBody": "Pemasangan dibatalkan atau tidak selesai. Cuba lagi, atau pasang sendiri daripada laman web VB-Audio.",
@@ -1070,7 +1074,7 @@
     "storeStep3": "Klik \"Install Driver\", kemudian mulakan semula PC anda.",
     "openWebsite": "Buka laman web VB-Audio",
     "checkAgain": "Semak semula",
-    "picksUp": "Sokuji akan mengesannya secara automatik sebaik sahaja dipasang.",
+    "picksUp": "namdv-trans akan mengesannya secara automatik sebaik sahaja dipasang.",
     "notNow": "Bukan sekarang"
   },
   "subtitle": {
@@ -1169,7 +1173,7 @@
     "previewChargedToBalance": "Pratonton mensintesis klip pendek dan dicaj daripada baki akaun anda.",
     "previewFailed": "Tidak dapat menjana pratonton untuk suara ini.",
     "renameFailed": "Tidak dapat menamakan semula suara ini.",
-    "recordStartFailed": "Tidak dapat mula merakam. Pastikan mikrofon disambungkan dan Sokuji dibenarkan menggunakannya.",
+    "recordStartFailed": "Tidak dapat mula merakam. Pastikan mikrofon disambungkan dan namdv-trans dibenarkan menggunakannya.",
     "previewLanguageUnsupported": "Model ini tiada ayat contoh dalam bahasa yang boleh dituturkannya.",
     "previewNeedsBalance": "Tambah nilai baki anda untuk mendengar pratonton suara ini.",
     "previewNeedsSessionStopped": "Tamatkan sesi untuk mendengar pratonton suara ini.",
@@ -1277,10 +1281,10 @@
     }
   },
   "echoNotice": {
-    "ttsEcho": "Pembesar suara anda memulangkan suara terjemahan Sokuji ke mikrofon.",
+    "ttsEcho": "Pembesar suara anda memulangkan suara terjemahan namdv-trans ke mikrofon.",
     "meetingEcho": "Audio mesyuarat daripada pembesar suara anda sampai ke mikrofon.",
     "farEndEcho": "Peranti seorang peserta menggemakan terjemahan anda kembali ke mesyuarat.",
-    "selfCapture": "Sumber audio pihak lain sedang menangkap audio Sokuji sendiri.",
+    "selfCapture": "Sumber audio pihak lain sedang menangkap audio namdv-trans sendiri.",
     "routingLoop": "Peranti input yang dipilih menangkap terus main balik komputer ini.",
     "actionHeadphones": "Menggunakan fon kepala akan memutuskan gelung.",
     "actionAskRemote": "Minta peserta itu menggunakan fon kepala.",
@@ -1302,7 +1306,7 @@
     "clearAllKeepsPicks": "Pilihan anda disimpan dan akan kembali apabila model dimuat turun semula."
   },
   "setup": {
-    "title": "Sediakan Sokuji",
+    "title": "Sediakan namdv-trans",
     "stepOf": "Langkah {{current}} daripada {{total}}",
     "back": "Kembali",
     "next": "Seterusnya",
@@ -1312,7 +1316,7 @@
     "rerun": "Jalankan persediaan semula",
     "steps": {
       "language": {
-        "title": "Bahasa apa yang Sokuji patut tuturkan kepada anda?",
+        "title": "Bahasa apa yang namdv-trans patut tuturkan kepada anda?",
         "desc": "Ini ialah bahasa menu dan butang. Anda memilih bahasa untuk diterjemah kemudian.",
         "label": "Bahasa antara muka"
       },
@@ -1325,7 +1329,7 @@
       },
       "credentials": {
         "offlineTitle": "Tiada apa untuk dimasukkan",
-        "managedTitle": "Akaun Kizuna AI anda",
+        "managedTitle": "Akaun Cloud AI anda",
         "ownKeyTitle": "Kunci API anda"
       },
       "languagePair": {
@@ -1380,7 +1384,7 @@
       "offlineFlavor": "Enjin yang mana?",
       "managed": {
         "title": "Mula serta-merta",
-        "desc": "Kizuna AI menjalankan terjemahan untuk anda.",
+        "desc": "Cloud AI menjalankan terjemahan untuk anda.",
         "cost": "Daftar menggunakan alamat e-mel anda dan sahkannya — akaun yang disahkan mendapat kredit percubaan. Selepas itu, anda tambah nilai baki anda, dan terjemahan dikenakan bayaran mengikut penggunaan anda.",
         "options": {
           "kizunaai_soniox": "Transkripsi masa nyata, terjemahan pantas.",
@@ -1390,7 +1394,7 @@
       "own-key": {
         "title": "Saya mempunyai kunci API sendiri",
         "desc": "Bawa kunci anda sendiri daripada OpenAI, Gemini, Doubao (Volcengine) dan lain-lain.",
-        "cost": "Kunci anda kekal pada peranti ini dan sampai ke penyedia terus daripadanya. Anda ialah pelanggan mereka: anda membayar mereka untuk apa yang anda gunakan, dan tiada apa-apa yang melalui Kizuna AI."
+        "cost": "Kunci anda kekal pada peranti ini dan sampai ke penyedia terus daripadanya. Anda ialah pelanggan mereka: anda membayar mereka untuk apa yang anda gunakan, dan tiada apa-apa yang melalui Cloud AI."
       },
       "offline": {
         "title": "Tanpa kunci",
@@ -1425,11 +1429,11 @@
       "offlineNotice": "Model pengecaman dimuat turun selepas persediaan, daripada Tetapan → Model dan storan. Terjemahan menggunakan Bing dan pertuturan menggunakan Edge: tiada apa untuk dimuat turun dan tanpa akaun; teks untuk diterjemah dan terjemahan untuk dibacakan dihantar kepada Microsoft.",
       "pendingKey": "Anda boleh menambah kunci kemudian dalam Tetapan → Akaun dan kunci. Mula kekal dikunci sehingga kunci disahkan.",
       "pendingSignIn": "Anda boleh log masuk kemudian daripada butang Akaun. Mula kekal dikunci sehingga itu.",
-      "ownKeyDesc": "Kunci ini disimpan pada peranti ini sahaja, dan aplikasi menghubungi penyedia terus dari sini — ia tidak pernah sampai ke Kizuna AI. Anda membayar penyedia untuk apa yang anda gunakan.",
+      "ownKeyDesc": "Kunci ini disimpan pada peranti ini sahaja, dan aplikasi menghubungi penyedia terus dari sini — ia tidak pernah sampai ke Cloud AI. Anda membayar penyedia untuk apa yang anda gunakan.",
       "guide": "Cara mendapatkan kunci ini",
       "verifyEmail": "Log masuk berjaya. Buka pautan yang kami e-melkan kepada anda untuk mengesahkan alamat anda — kredit percubaan akan masuk sebaik sahaja anda berbuat demikian.",
       "onFile": "Kunci sudah disimpan — biarkan ini kosong untuk mengekalkannya.",
-      "offlineHardware": "Sokuji berjalan lancar dengan GPU dan VRAM yang mencukupi; dengan CPU sahaja ia jelas lebih perlahan.",
+      "offlineHardware": "namdv-trans berjalan lancar dengan GPU dan VRAM yang mencukupi; dengan CPU sahaja ia jelas lebih perlahan.",
       "openaiOneKey": "Satu kunci ini digunakan untuk OpenAI Realtime, Translate dan Live."
     },
     "summary": {
@@ -1456,7 +1460,7 @@
     "steps": {
       "welcome": {
         "title": "Anda sudah bersedia",
-        "content": "Sokuji telah dikonfigurasikan untuk senario anda. Berikut ialah tinjauan ringkas — ia mengambil masa kurang daripada seminit."
+        "content": "namdv-trans telah dikonfigurasikan untuk senario anda. Berikut ialah tinjauan ringkas — ia mengambil masa kurang daripada seminit."
       },
       "mode-picker": {
         "title": "Mod terjemahan",
@@ -1467,7 +1471,7 @@
       },
       "microphone": {
         "title": "Mikrofon anda",
-        "content": "Pertuturan anda masuk di sini. Lalai sistem sudah dipilih. Jangan pilih mikrofon maya Sokuji — itu untuk aplikasi mesyuarat anda."
+        "content": "Pertuturan anda masuk di sini. Lalai sistem sudah dipilih. Jangan pilih mikrofon maya namdv-trans — itu untuk aplikasi mesyuarat anda."
       },
       "monitor": {
         "title": "Dengar diri anda diterjemah",
@@ -1476,15 +1480,15 @@
       "output-routing": {
         "title": "Bagaimana pihak lain mendengar anda",
         "content": "Suara terjemahan anda pergi ke mikrofon maya; pilih ia sebagai mikrofon dalam aplikasi mesyuarat anda.",
-        "content_extension": "Dalam Google Meet, Zoom atau Teams, pilih \"Sokuji Virtual Microphone\" sebagai mikrofon anda. Sokuji menambahkannya secara automatik ke laman mesyuarat yang disokong.",
-        "content_electronLinux": "Sokuji telah mencipta mikrofon maya pada sistem ini. Pilih ia sebagai mikrofon dalam aplikasi mesyuarat anda.",
-        "content_electronOther": "Anda memerlukan kabel audio maya (contohnya VB-Cable). Hantar output Sokuji kepadanya, dan pilih ia sebagai mikrofon dalam aplikasi mesyuarat anda."
+        "content_extension": "Dalam Google Meet, Zoom atau Teams, pilih \"namdv-trans Virtual Microphone\" sebagai mikrofon anda. namdv-trans menambahkannya secara automatik ke laman mesyuarat yang disokong.",
+        "content_electronLinux": "namdv-trans telah mencipta mikrofon maya pada sistem ini. Pilih ia sebagai mikrofon dalam aplikasi mesyuarat anda.",
+        "content_electronOther": "Anda memerlukan kabel audio maya (contohnya VB-Cable). Hantar output namdv-trans kepadanya, dan pilih ia sebagai mikrofon dalam aplikasi mesyuarat anda."
       },
       "participant-source": {
         "title": "Suara pihak lain",
-        "content": "Sokuji mendengar pihak lain di sini.",
+        "content": "namdv-trans mendengar pihak lain di sini.",
         "content_electron": "Pilih aplikasi untuk diterjemah, atau semua audio sistem. Suara asal mereka terus dimainkan seperti biasa.",
-        "content_extension": "Sokuji menterjemah audio tab semasa. Suara asal mereka terus dimainkan seperti biasa."
+        "content_extension": "namdv-trans menterjemah audio tab semasa. Suara asal mereka terus dimainkan seperti biasa."
       },
       "subtitle": {
         "title": "Mod Sari Kata",
@@ -1534,7 +1538,7 @@
     "source_ended": "Sumber audio hilang (dicabut, ditutup atau dihentikan).",
     "still_stopping": "Sesi terakhir masih sedang dihentikan; cuba lagi sebentar lagi.",
     "connection_restored": "Sambungan terputus dan dipulihkan",
-    "session_in_use": "Tetingkap atau peranti lain sedang menggunakan akaun ini. Hentikan sesi di sana, atau jika Sokuji baru sahaja tertutup tanpa dijangka, cuba lagi dalam seminit.",
+    "session_in_use": "Tetingkap atau peranti lain sedang menggunakan akaun ini. Hentikan sesi di sana, atau jika namdv-trans baru sahaja tertutup tanpa dijangka, cuba lagi dalam seminit.",
     "previous_session_ending": "Sesi anda sebelum ini masih sedang ditamatkan. Sila cuba lagi dalam seminit.",
     "app_capture_lost_using_system_audio": "Tangkapan aplikasi terhenti, jadi semua audio sistem kini diterjemahkan.",
     "app_capture_monitor_missing": "Tangkapan aplikasi tidak bermula, jadi semua audio sistem kini diterjemahkan.",
@@ -1556,14 +1560,14 @@
     "translation_unavailable": "Tiada model terjemahan untuk arah ini: pertuturannya hanya ditranskripkan.",
     "local_models_missing": "Sila muat turun model yang diperlukan dalam Tetapan untuk bermula.",
     "no_microphone": "Konfigurasikan peranti untuk mod ini bagi bermula.",
-    "silent_no_permission": "Belum ada audio diterima daripada sumber yang dipilih. Jika ia sedang dimainkan tetapi tiada apa yang diterjemahkan, benarkan Sokuji di System Settings > Privacy & Security > System Audio Recording Only (macOS), kemudian mulakan sesi semula.",
+    "silent_no_permission": "Belum ada audio diterima daripada sumber yang dipilih. Jika ia sedang dimainkan tetapi tiada apa yang diterjemahkan, benarkan namdv-trans di System Settings > Privacy & Security > System Audio Recording Only (macOS), kemudian mulakan sesi semula.",
     "loopback_denied": "Audio pihak lain memerlukan kebenaran Rakaman Skrin untuk menangkap audio sistem.",
     "mic_lost_using_other": "Mikrofon “{{lost}}” terputus, jadi “{{device}}” digunakan sebagai ganti.",
     "mic_lost_waiting": "Mikrofon terputus. Terjemahan pertuturan anda akan bersambung apabila mikrofon disambungkan.",
     "mic_now_using": "Kini menggunakan mikrofon “{{device}}”.",
     "mic_in_use": "Mikrofon “{{device}}” sedang digunakan oleh {{apps}}. Tutup {{apps}} dan mula semula, atau pilih mikrofon lain.",
     "mic_unreadable": "Windows tidak dapat membuka mikrofon “{{device}}”. Mungkin apl lain sedang menggunakannya, atau pemacunya berhenti bertindak balas. Tutup apl yang menggunakannya atau sambungkan semula, kemudian mula semula.",
-    "mic_blocked": "Windows tidak membenarkan Sokuji menggunakan mikrofon. Hidupkan akses mikrofon untuk apl desktop dalam Tetapan › Privasi & keselamatan › Mikrofon, kemudian mula semula.",
+    "mic_blocked": "Windows tidak membenarkan namdv-trans menggunakan mikrofon. Hidupkan akses mikrofon untuk apl desktop dalam Tetapan › Privasi & keselamatan › Mikrofon, kemudian mula semula.",
     "speaker_tts_missing": "Terjemahan yang didengar pihak lain hanya dalam bentuk teks: tiada model suara yang bertutur dalam {{target}}.",
     "participant_tts_missing": "Terjemahan yang saya dengar hanya dalam bentuk teks: tiada model suara yang bertutur dalam {{target}}.",
     "participant_tts_over_budget": "Terjemahan yang saya dengar hanya dalam bentuk teks: memori tidak mencukupi untuk memuatkan model suara pihak lain juga.",
@@ -1576,11 +1580,13 @@
     "not_org_member_unnamed": "Anda bukan lagi ahli organisasi anda.",
     "org_wallet_frozen": "Akaun {{organization}} digantung. Hubungi pemiliknya, atau gunakan baki peribadi anda.",
     "org_wallet_frozen_unnamed": "Akaun organisasi digantung. Hubungi pemiliknya, atau gunakan baki peribadi anda.",
-    "org_wallet_frozen_owner": "Akaun {{organization}} digantung. Hubungi sokongan Sokuji, atau gunakan baki peribadi anda.",
-    "org_wallet_frozen_owner_unnamed": "Akaun organisasi digantung. Hubungi sokongan Sokuji, atau gunakan baki peribadi anda."
+    "org_wallet_frozen_owner": "Akaun {{organization}} digantung. Hubungi sokongan namdv-trans, atau gunakan baki peribadi anda.",
+    "org_wallet_frozen_owner_unnamed": "Akaun organisasi digantung. Hubungi sokongan namdv-trans, atau gunakan baki peribadi anda.",
+    "llm_translation_unconfigured": "Masukkan URL asas dan model API LLM anda dalam Tetapan untuk bermula.",
+    "translation_fallback": "API LLM anda lambat atau tidak menjawab, jadi buat masa ini terjemahan pantas dipaparkan."
   },
   "viewer": {
-    "title": "Sari kata Sokuji",
+    "title": "Sari kata namdv-trans",
     "connecting": "Menyambung…",
     "original": "Asal",
     "enter": {
@@ -1638,7 +1644,7 @@
     },
     "shortcuts": "+ − saiz teks · B kedua-dua bahasa · F skrin penuh · End ke terkini",
     "transcript": {
-      "header": "Sari kata Sokuji, disimpan {{time}}"
+      "header": "Sari kata namdv-trans, disimpan {{time}}"
     },
     "present": {
       "title": "Baca sari kata pada telefon atau komputer anda",
@@ -1651,7 +1657,7 @@
       "androidChrome": "Chrome di Android tidak dapat membukanya? Benarkan dalam Tetapan → Apl → Chrome → Kebenaran → Peranti berdekatan.",
       "watching": "Menonton: {{count}}",
       "fullscreen": "Skrin penuh",
-      "windowTitle": "Halaman projektor Sokuji",
+      "windowTitle": "Halaman projektor namdv-trans",
       "ended": "Perkongsian telah tamat"
     }
   },
@@ -1660,7 +1666,7 @@
     "buttonActive": "Berkongsi sari kata: {{count}} peranti menonton",
     "intro": "Benarkan orang dalam rangkaian yang sama membaca sari kata dan terjemahan di sini pada telefon atau komputer mereka.",
     "enable": "Kongsi sari kata",
-    "firewallNote": "Windows mungkin bertanya sama ada Sokuji boleh menggunakan rangkaian. Pilih “Rangkaian persendirian”.",
+    "firewallNote": "Windows mungkin bertanya sama ada namdv-trans boleh menggunakan rangkaian. Pilih “Rangkaian persendirian”.",
     "address": "Alamat",
     "copy": "Salin",
     "copied": "Disalin",
@@ -1683,7 +1689,7 @@
     "openPresent": "Buka halaman projektor",
     "stop": "Henti berkongsi",
     "stopNote": "Halaman penonton akan menunjukkan bahawa perkongsian telah tamat.",
-    "warnNoViewers": "Sudah dua minit dan belum ada peranti yang bersambung. Rangkaian ini mungkin menghalang peranti daripada saling berhubung (Wi‑Fi tetamu dan sesetengah rangkaian syarikat begitu), atau tembok api mungkin menyekat Sokuji. Pastikan semua orang berada dalam rangkaian yang sama dengan komputer ini, benarkan Sokuji pada rangkaian persendirian dalam Windows, atau gunakan hotspot telefon atau penghala anda sendiri.",
+    "warnNoViewers": "Sudah dua minit dan belum ada peranti yang bersambung. Rangkaian ini mungkin menghalang peranti daripada saling berhubung (Wi‑Fi tetamu dan sesetengah rangkaian syarikat begitu), atau tembok api mungkin menyekat namdv-trans. Pastikan semua orang berada dalam rangkaian yang sama dengan komputer ini, benarkan namdv-trans pada rangkaian persendirian dalam Windows, atau gunakan hotspot telefon atau penghala anda sendiri.",
     "warnAddressChanged": "Rangkaian telah berubah. Alamat kini {{address}}: hantar semula pautan atau buka semula halaman projektor.",
     "errorPortsBusy": "Tidak dapat mula berkongsi: port 7788–7797 semuanya sedang digunakan.",
     "errorListen": "Tidak dapat mula berkongsi: {{reason}}"
@@ -1703,7 +1709,7 @@
   "screenContext": {
     "picker": {
       "title": "Pilih perkara yang boleh dilihat oleh model",
-      "privacy": "Segala-galanya dalam kawasan yang anda pilih dihantar sebagai gambar ke perkhidmatan Qwen Alibaba Cloud, di rantau sesi ini — tiada apa-apa lagi daripada skrin anda. Kizuna AI tidak menerimanya.",
+      "privacy": "Segala-galanya dalam kawasan yang anda pilih dihantar sebagai gambar ke perkhidmatan Qwen Alibaba Cloud, di rantau sesi ini — tiada apa-apa lagi daripada skrin anda. Cloud AI tidak menerimanya.",
       "windows": "Tetingkap",
       "screens": "Skrin",
       "portal": "Pilih tetingkap atau skrin…",
@@ -1711,11 +1717,11 @@
       "none": "Tiada tetingkap atau skrin untuk dikongsi ditemui.",
       "minimizedHint": "Tetingkap yang diminimumkan tidak boleh dikongsi: pulihkan tetingkap, kemudian Segarkan.",
       "deniedTitle": "Kebenaran Rakaman Skrin diperlukan",
-      "deniedText": "macOS tidak membenarkan Sokuji melihat skrin. Ini juga berlaku apabila Sokuji dihidupkan dalam System Settings, jika kebenaran itu diberikan kepada versi yang lebih lama.",
+      "deniedText": "macOS tidak membenarkan namdv-trans melihat skrin. Ini juga berlaku apabila namdv-trans dihidupkan dalam System Settings, jika kebenaran itu diberikan kepada versi yang lebih lama.",
       "openSettings": "Buka Tetapan Sistem",
       "reask": "Minta macOS sekali lagi",
-      "askedText": "Benarkan Sokuji apabila macOS bertanya, atau hidupkannya dalam System Settings. macOS hanya menggunakan kebenaran itu selepas Sokuji dimulakan semula.",
-      "restart": "Mulakan semula Sokuji",
+      "askedText": "Benarkan namdv-trans apabila macOS bertanya, atau hidupkannya dalam System Settings. macOS hanya menggunakan kebenaran itu selepas namdv-trans dimulakan semula.",
+      "restart": "Mulakan semula namdv-trans",
       "refresh": "Segarkan",
       "cancel": "Mula tanpa konteks skrin",
       "nothingVisible": "Kawasan yang anda pilih tidak menunjukkan apa-apa sekarang. Pilih yang lain, atau mula tanpa konteks skrin.",
@@ -1850,7 +1856,8 @@
         "keyRefused": "Kunci ditolak",
         "keyNotVerified": "Kunci belum disahkan",
         "checkingKey": "Menyemak kunci…",
-        "notUsed": "Tidak digunakan kali ini"
+        "notUsed": "Tidak digunakan kali ini",
+        "needsSetup": "Perlu disediakan"
       },
       "speechModeHint": "Bila sepotong pertuturan dihantar untuk diterjemah; tetap semasa sesi",
       "hint": "Perkhidmatan mana yang membuat setiap peringkat",
@@ -1874,15 +1881,40 @@
       "wordsLeftOut": "Senarai perkataan: {{count}} entri yang melebihi had perkhidmatan ini ditinggalkan.",
       "wordsUnused": "Senarai perkataan: model ini tidak dapat menggunakannya.",
       "wordsLeftOut_one": "Senarai perkataan: {{count}} entri melebihi had perkhidmatan ini tidak dihantar.",
-      "notesKizunaPrice": "Anggaran Kizuna AI: nota langsung kira-kira {{live}} sejam, nota selepas sesi kira-kira {{after}} sejam, dibayar daripada baki yang membayar sesi anda.",
+      "notesKizunaPrice": "Anggaran Cloud AI: nota langsung kira-kira {{live}} sejam, nota selepas sesi kira-kira {{after}} sejam, dibayar daripada baki yang membayar sesi anda.",
       "notesNeedSignInOrKey": "Log masuk, atau tambah kunci OpenAI dalam “Akaun dan kunci”, supaya nota ditulis.",
       "jointCard": "{{stages}} berjalan melalui satu sambungan; kedua-duanya berubah bersama.",
-      "notesKizunaLine": "OpenAI menulis nota melalui Kizuna AI, dibayar daripada baki anda.",
+      "notesKizunaLine": "OpenAI menulis nota melalui Cloud AI, dibayar daripada baki anda.",
       "notesOpenAiLine": "Menulis nota dengan kunci OpenAI anda sendiri.",
       "notesNeedSignInOrChoose": "Log masuk, atau pilih OpenAI di sini, supaya nota ditulis.",
       "notesNeedSignInOrKeyAndChoose": "Log masuk, atau tambah kunci OpenAI dalam “Akaun dan kunci” dan pilih OpenAI di sini, supaya nota ditulis.",
       "speechNotUsed": "Kali ini tiada apa-apa yang dibacakan: terjemahan hanya dipaparkan sebagai teks.",
-      "speechHowToHear": "Untuk dibacakan, pilih “dengar” dalam ayat di atas."
+      "speechHowToHear": "Untuk dibacakan, pilih “dengar” dalam ayat di atas.",
+      "llm": {
+        "hint": "Mana-mana perkhidmatan dengan API chat completions yang serasi dengan OpenAI: OpenAI, OpenRouter, Groq, DeepSeek, Ollama, LM Studio… Kunci kekal pada peranti ini.",
+        "baseUrl": "URL asas",
+        "invalidUrl": "Masukkan URL yang bermula dengan https:// atau http://.",
+        "model": "Model",
+        "modelPlaceholder": "Model, cth. gpt-4o-mini",
+        "apiKey": "Kunci API",
+        "apiKeyPlaceholder": "Kunci API (biarkan kosong jika perkhidmatan tidak memerlukannya)",
+        "test": "Uji",
+        "save": "Simpan",
+        "testOk": "Berfungsi: “{{sample}}”",
+        "testFailed": "Tidak berfungsi: {{detail}}",
+        "accessDenied": "Disimpan, tetapi pelayar tidak membenarkan akses ke {{host}}: terjemahan mungkin ditolak.",
+        "quickDraft": "Terjemahan pantas dahulu",
+        "quickDraftHint": "Chrome menterjemah setiap ayat pada peranti ini serta-merta; terjemahan API LLM menggantikannya apabila tiba, dan terjemahan pantas kekal jika API LLM lambat atau gagal.",
+        "draftReady": "sedia",
+        "draftNeedsDownload": "perlu dimuat turun",
+        "draftUnavailable": "tidak ditawarkan oleh Chrome",
+        "draftUnsupported": "Pelayar ini tiada penterjemah pada peranti (perlu Chrome 138 atau lebih baharu): ayat yang terlepas oleh API LLM akan diterjemah oleh Bing.",
+        "draftDownloading": "Memuat turun… {{percent}}%",
+        "draftDownload": "Muat turun pek bahasa",
+        "thinkingBudget": "Bajet pemikiran (token)",
+        "thinkingBudgetPlaceholder": "Bajet pemikiran (token), kosongkan untuk tiada had",
+        "thinkingBudgetHint": "Mengehadkan berapa lama model penaakulan berfikir sebelum menjawab (thinking_token_budget vLLM). Nilai 64 mengekalkan kualiti terjemahan sekitar 1 saat setiap ayat; perkhidmatan yang tidak mengenali medan ini akan dipanggil semula tanpanya."
+      }
     },
     "display": {
       "surface": "Paparan mana",
@@ -1991,7 +2023,7 @@
     "foundInNotes": "Ditemui dalam nota",
     "foundInTitle": "Ditemui dalam tajuk",
     "unavailable": "Sejarah tidak dapat dibuka.",
-    "unavailableNewer": "Sejarah ini ditulis oleh versi Sokuji yang lebih baharu. Kemas kini Sokuji untuk membukanya.",
+    "unavailableNewer": "Sejarah ini ditulis oleh versi namdv-trans yang lebih baharu. Kemas kini namdv-trans untuk membukanya.",
     "failed": "Itu tidak berjaya. Cuba lagi.",
     "me": "Saya",
     "other": "Pihak lain",
@@ -2097,14 +2129,14 @@
       "no-answer": "Model nota tidak memberi jawapan.",
       "network": "Perkhidmatan nota tidak dapat dihubungi.",
       "refused": "Perkhidmatan menolak permintaan ({{status}}).",
-      "sign-in": "Log masuk ke Kizuna AI untuk menulis nota dengannya.",
-      "unavailable": "Nota oleh Kizuna AI belum tersedia.",
-      "no-balance": "Baki Kizuna AI anda sudah habis.",
-      "daily-limit": "Had hari ini untuk nota oleh Kizuna AI telah dicapai. Cuba lagi esok.",
-      "wallet-frozen": "Dompet Kizuna AI anda dibekukan.",
-      "not-member": "Anda bukan lagi ahli organisasi yang membayar Kizuna AI.",
-      "too-large": "Rekod ini terlalu panjang untuk Kizuna AI menulis nota daripadanya.",
-      "update-required": "Kemas kini Sokuji untuk menulis nota dengan Kizuna AI.",
+      "sign-in": "Log masuk ke Cloud AI untuk menulis nota dengannya.",
+      "unavailable": "Nota oleh Cloud AI belum tersedia.",
+      "no-balance": "Baki Cloud AI anda sudah habis.",
+      "daily-limit": "Had hari ini untuk nota oleh Cloud AI telah dicapai. Cuba lagi esok.",
+      "wallet-frozen": "Dompet Cloud AI anda dibekukan.",
+      "not-member": "Anda bukan lagi ahli organisasi yang membayar Cloud AI.",
+      "too-large": "Rekod ini terlalu panjang untuk Cloud AI menulis nota daripadanya.",
+      "update-required": "Kemas kini namdv-trans untuk menulis nota dengan Cloud AI.",
       "other": "Perkhidmatan nota menolak permintaan."
     },
     "notesLatestFailed": "Cubaan terakhir tidak dapat ditulis: {{reason}}",
@@ -2170,14 +2202,14 @@
       "eachSide": "Setiap pihak ke bahasa pihak lain",
       "asked": "Bahasa utama: {{main}} · Diterjemah ke: {{target}}",
       "askedEachSide": "Bahasa utama: {{main}} · Setiap pihak diterjemah ke bahasa pihak lain",
-      "serviceHosted": "Ditranskrip oleh Soniox melalui Kizuna AI, dibayar daripada baki anda.",
-      "serviceHostedOrg": "Ditranskrip oleh Soniox melalui Kizuna AI, dibayar daripada baki organisasi anda.",
+      "serviceHosted": "Ditranskrip oleh Soniox melalui Cloud AI, dibayar daripada baki anda.",
+      "serviceHostedOrg": "Ditranskrip oleh Soniox melalui Cloud AI, dibayar daripada baki organisasi anda.",
       "estimate": "Kira-kira {{price}}.",
-      "blockedSignIn": "Log masuk ke Kizuna AI untuk mentranskrip fail dengannya.",
-      "blockedNoBalance": "Baki Kizuna AI anda tidak mencukupi untuk transkripsi ini.",
-      "blockedFrozen": "Dompet Kizuna AI anda dibekukan.",
-      "blockedHostedTooLong": "Rakaman ini lebih panjang daripada yang Kizuna AI transkripsikan sekali gus ({{hours}} jam). Hubungi kami dan kami akan membantu:",
-      "blockedHostedUnavailable": "Transkripsi fail dengan Kizuna AI belum tersedia.",
+      "blockedSignIn": "Log masuk ke Cloud AI untuk mentranskrip fail dengannya.",
+      "blockedNoBalance": "Baki Cloud AI anda tidak mencukupi untuk transkripsi ini.",
+      "blockedFrozen": "Dompet Cloud AI anda dibekukan.",
+      "blockedHostedTooLong": "Rakaman ini lebih panjang daripada yang Cloud AI transkripsikan sekali gus ({{hours}} jam). Hubungi kami dan kami akan membantu:",
+      "blockedHostedUnavailable": "Transkripsi fail dengan Cloud AI belum tersedia.",
       "cancelCharged": "Soniox sudah mula mentranskrip: membatalkan sekarang tetap dicaj."
     },
     "transcriptStopped": "Sebahagian transkrip sesi ini tidak dapat disimpan: ia tidak dapat ditulis ke cakera.",
@@ -2192,9 +2224,9 @@
     "keptHereNotes": "Semasa nota dihidupkan, teks transkrip setiap sesi juga dihantar kepada {{service}} untuk menulisnya.",
     "notesModelOther": "Lain-lain",
     "notesModelName": "Nama model",
-    "notesExplainKizuna": "Bagi setiap sesi, teks ayatnya, nombornya, pihak dan penutur yang menyebutnya, serta ejaan dalam senarai perkataan anda melalui pelayan Kizuna AI ke OpenAI, yang menulis nota. Kizuna AI tidak menyimpan apa-apa daripadanya. Kosnya dibayar daripada baki yang membayar sesi anda. Tidak sekali-kali audio atau terjemahan.",
-    "liveExplainKizuna": "Semasa sesi, setiap 20 saat ayat baharu (teks, nombor, serta pihak dan penutur yang menyebutnya), nota setakat ini dan ejaan dalam senarai perkataan anda melalui pelayan Kizuna AI ke OpenAI, yang menulis nota. Kizuna AI tidak menyimpan apa-apa daripadanya. Kosnya dibayar daripada baki yang membayar sesi anda. Tidak sekali-kali audio atau terjemahan.",
-    "notesModelKizuna": "Kizuna AI menulis nota dengan {{model}}.",
+    "notesExplainKizuna": "Bagi setiap sesi, teks ayatnya, nombornya, pihak dan penutur yang menyebutnya, serta ejaan dalam senarai perkataan anda melalui pelayan Cloud AI ke OpenAI, yang menulis nota. Cloud AI tidak menyimpan apa-apa daripadanya. Kosnya dibayar daripada baki yang membayar sesi anda. Tidak sekali-kali audio atau terjemahan.",
+    "liveExplainKizuna": "Semasa sesi, setiap 20 saat ayat baharu (teks, nombor, serta pihak dan penutur yang menyebutnya), nota setakat ini dan ejaan dalam senarai perkataan anda melalui pelayan Cloud AI ke OpenAI, yang menulis nota. Cloud AI tidak menyimpan apa-apa daripadanya. Kosnya dibayar daripada baki yang membayar sesi anda. Tidak sekali-kali audio atau terjemahan.",
+    "notesModelKizuna": "Cloud AI menulis nota dengan {{model}}.",
     "copyConversation": "Salin perbualan",
     "saveConversationTxt": "Simpan perbualan (.txt)",
     "saveConversationJson": "Simpan perbualan (.json)",
@@ -2230,7 +2262,7 @@
     "notInHistory": "Nota langsung tidak disimpan, dan sesi ini tiada dalam Sejarah.",
     "notKeptOnly": "Nota langsung tidak disimpan.",
     "noBalance": "Baki anda telah habis; nota langsung berhenti.",
-    "stoppedByService": "Kizuna AI tidak dapat menulis nota langsung sekarang; nota berhenti.",
+    "stoppedByService": "Cloud AI tidak dapat menulis nota langsung sekarang; nota berhenti.",
     "costSoFar": "Nota langsung setakat ini: kira-kira {{cost}}",
     "lowBalance": "Baki anda rendah: tinggal {{balance}}.",
     "hide": "Sembunyikan nota langsung",

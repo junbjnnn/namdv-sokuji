@@ -4,7 +4,7 @@ import { meeting, seedHistory } from '../support/seed';
 import { expect, test } from '../support/test';
 
 /** Words that are names, not English left untranslated. */
-const NAMES = new Set(['Sokuji', 'Kizuna', 'AI', 'OpenAI', 'Soniox', 'KB', 'MB', 'GB', 'fake']);
+const NAMES = new Set(['namdv-trans', 'Kizuna', 'AI', 'OpenAI', 'Soniox', 'KB', 'MB', 'GB', 'fake']);
 
 /**
  * The words in Latin letters on the screen's own interface, leaving out what the user's records say (the seeded
@@ -43,8 +43,8 @@ for (const language of ['zh_CN', 'ja', 'ar']) {
   test(`History speaks ${language} throughout and fits the window`, async ({ launchApp }) => {
     const userData = newUserData();
     seedHistory(userData, [{ id: 'run-e2e-languages', startedAt: Date.now() - 3_600_000, durationMs: 60_000, sentences: meeting(6) }]);
-    const sokuji = await launchApp({ userData, seed: { storage: { ...baseStorage('fake'), i18nextLng: language } } });
-    const { page, app } = sokuji;
+    const namdvTrans = await launchApp({ userData, seed: { storage: { ...baseStorage('fake'), i18nextLng: language } } });
+    const { page, app } = namdvTrans;
     await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0].setContentSize(1000, 760));
     await page.waitForFunction(() => window.innerWidth === 1000);
     expect(await page.evaluate(() => document.documentElement.lang)).toBe(language.replace('_', '-'));
@@ -71,6 +71,6 @@ for (const language of ['zh_CN', 'ja', 'ar']) {
     await expect(page.locator('[role="menu"]')).toBeVisible();
     expect((await latinWords(page, '[role="menu"]', [])).filter((w) => !/^(txt|json|srt|vtt|md|opus)$/.test(w) && !NAMES.has(w))).toEqual([]);
     expect(await offTheWindow(page, '[role="menu"]')).toEqual([]);
-    expect(sokuji.errors).toEqual([]);
+    expect(namdvTrans.errors).toEqual([]);
   });
 }

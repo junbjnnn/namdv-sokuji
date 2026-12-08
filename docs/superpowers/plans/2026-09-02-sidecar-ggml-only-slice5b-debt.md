@@ -19,7 +19,7 @@ Ground truth (REQUIRED READING per task, all gitignored under `.superpowers/`):
 **Tech Stack:** unchanged.
 
 **Spec:** docs/superpowers/specs/2026-08-30-sidecar-ggml-only-design.md (§9 gates, §10
-row 5/6). Fleet: memory `sokuji-test-fleet` — Mac mini M4 `ssh 192.168.1.15`
+row 5/6). Fleet: memory `namdv-trans-test-fleet` — Mac mini M4 `ssh 192.168.1.15`
 (jiangzhuo; /opt/homebrew/bin cmake+ninja+python3), Windows `ssh jiang@192.168.1.13`
 (RTX 4070 SUPER), this box GB10 (Vulkan).
 
@@ -32,11 +32,11 @@ row 5/6). Fleet: memory `sokuji-test-fleet` — Mac mini M4 `ssh 192.168.1.15`
 - CPU numerics must not move: parity supertonic sample-exact, moss bit-exact stay green on
   the cpu lane after every native change.
 - Metal decisions: tiers restored per family ONLY after the CI macos-14 (M1/Apple7) lane
-  confirms — M4 passes are Apple9 evidence (memory: sokuji-test-fleet).
+  confirms — M4 passes are Apple9 evidence (memory: namdv-trans-test-fleet).
 - Worktree Bash guard: no heredocs / multi-env-prefix / complex pipelines — runner scripts
   under `/home/jiangzhuo/.claude/jobs/387091ff/tmp/`. Explicit-pathspec commits. Never
   `git stash`. Never push (controller pushes with approval). Remote boxes: scratch dirs
-  only (`~/sokuji-metal-fix/` on the Mac; `C:\Users\jiang\sokuji-vulkan-probe\` on Windows).
+  only (`~/namdv-trans-metal-fix/` on the Mac; `C:\Users\jiang\namdv-trans-vulkan-probe\` on Windows).
 - Machine test-time rule (from Q2): every timing row records `n_threads`; never run CPU
   timings at `n_threads = nproc`.
 
@@ -67,10 +67,10 @@ row 5/6). Fleet: memory `sokuji-test-fleet` — Mac mini M4 `ssh 192.168.1.15`
   must be inert on CPU).
 - [ ] **Step 2:** GPU test written (TDD: with SK_TEST_TTS_GPU=1 on GB10's vulkan stage it
   runs all five on Vulkan → 5 PASS; without the var → skipped).
-- [ ] **Step 3:** Mac: rsync the worktree's `native/` to `~/sokuji-metal-fix/native/`
+- [ ] **Step 3:** Mac: rsync the worktree's `native/` to `~/namdv-trans-metal-fix/native/`
   (excluding build/), rebuild the metal lane there (`native/ci/build.sh metal
   macosx_11_0_arm64`, PATH=/opt/homebrew/bin:$PATH, PYTHON=/opt/homebrew/bin/python3,
-  SK_TEST_* → the ~/sokuji-metal-probe models), then run the new GPU test with
+  SK_TEST_* → the ~/namdv-trans-metal-probe models), then run the new GPU test with
   SK_TEST_TTS_GPU=1 on Metal → expect 5/5 PASS (moss transcript may drift in wording —
   sampled family; assert markers not exact text). Record per-family Metal vs CPU synth.
 - [ ] **Step 4:** Commit —
@@ -197,5 +197,5 @@ row 5/6). Fleet: memory `sokuji-test-fleet` — Mac mini M4 `ssh 192.168.1.15`
   independent; 8, 9 anytime; 10 last.
 - Every native task ends with parity 9/3sk on the cpu lane using the Task-2 cache (or
   purged caches before Task 2 lands).
-- Mac/Windows access per memory `sokuji-test-fleet`; the Mac crash-reporter dialogs
+- Mac/Windows access per memory `namdv-trans-test-fleet`; the Mac crash-reporter dialogs
   during GPU-test aborts are expected noise (jiangzhuo informed).

@@ -53,17 +53,17 @@ const FAILURE_WORDS: Record<string, string> = {
   'not-json': 'The notes model did not answer in the expected form.',
   'no-answer': 'The notes model gave no answer.',
   network: 'The notes service could not be reached.',
-  // Kizuna AI's notes service (relayChat.ts): every reason it gives a code for has words of its own.
-  'sign-in': 'Sign in to Kizuna AI to write notes with it.',
-  unavailable: 'Notes by Kizuna AI are not available yet.',
-  'no-balance': 'Your Kizuna AI balance has run out.',
-  'daily-limit': 'Today\'s limit for notes by Kizuna AI is reached. Try again tomorrow.',
-  'wallet-frozen': 'Your Kizuna AI wallet is frozen.',
-  'not-member': 'You are no longer a member of the organization that pays for Kizuna AI.',
-  'too-large': 'This record is too long for Kizuna AI to write notes from.',
-  'update-required': 'Update Sokuji to write notes with Kizuna AI.',
+  // Cloud AI's notes service (relayChat.ts): every reason it gives a code for has words of its own.
+  'sign-in': 'Sign in to Cloud AI to write notes with it.',
+  unavailable: 'Notes by Cloud AI are not available yet.',
+  'no-balance': 'Your Cloud AI balance has run out.',
+  'daily-limit': 'Today\'s limit for notes by Cloud AI is reached. Try again tomorrow.',
+  'wallet-frozen': 'Your Cloud AI wallet is frozen.',
+  'not-member': 'You are no longer a member of the organization that pays for Cloud AI.',
+  'too-large': 'This record is too long for Cloud AI to write notes from.',
+  'update-required': 'Update namdv-trans to write notes with Cloud AI.',
 };
-/** The reasons the account can change: the failure leads there (the Kizuna AI row of Accounts and keys). */
+/** The reasons the account can change: the failure leads there (the Cloud AI row of Accounts and keys). */
 const ACCOUNT_REASONS = new Set(['notes:sign-in', 'notes:no-balance', 'notes:wallet-frozen', 'notes:not-member']);
 
 type Filter = 'all' | NoteKind;

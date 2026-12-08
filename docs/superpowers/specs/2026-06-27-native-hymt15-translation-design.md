@@ -3,7 +3,7 @@
 ## Problem
 
 The LOCAL_NATIVE (Electron sidecar) provider ships HY-MT2 (1.8B/7B) but not
-HY-MT1.5. PostHog usage (`translation_session_start`, project "sokuji") shows
+HY-MT1.5. PostHog usage (`translation_session_start`, project "namdv-trans") shows
 `hy-mt15-1.8b-translation` is a top local-translation choice — **96 users / 30
 days** via the WASM `local_inference` provider — yet the native provider can't
 offer it. The earlier assumption that HY-MT1.5 had no native runtime (it ships

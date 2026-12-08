@@ -1,12 +1,16 @@
 import { useModelStore } from '../../stores/modelStore';
 import { guardAstCrossStage } from '../../services/providers/astGuard';
 import { storedLocalStages } from '../../stores/lineUpStore';
+import { currentLlmConnection, useLlmTranslationStore } from '../../stores/llmTranslationStore';
+import { isLlmConnectionComplete } from '../../lib/llm-translation/connection';
 import type { CheckContext, CheckResult } from '../../lib/provider/types';
 import type { Selections } from '../../lib/local-inference/selection/types';
 import type { LocalInferenceSettings } from './settings';
 
 /** The mandatory direction lacks ASR or translation: the code for this check's "selected language pair" refusal. */
 export const LOCAL_MODELS_MISSING = 'local_models_missing';
+/** The line-up gives translation to the user's LLM API, and its base URL or model is not set. */
+export const LLM_TRANSLATION_UNCONFIGURED = 'llm_translation_unconfigured';
 
 /**
  * LocalInference's readiness check (spec: "Readiness is one check"). Ports
@@ -37,6 +41,14 @@ export async function checkLocalInference(
   }
 
   const stages = storedLocalStages();
+  // The user's LLM API translates every direction: without a URL and a model no session can translate.
+  if (stages?.translation === 'llm' && !isLlmConnectionComplete(await currentLlmConnection())) {
+    return {
+      ok: false,
+      reason: 'The LLM API chosen for translation has no base URL or model.',
+      code: LLM_TRANSLATION_UNCONFIGURED,
+    };
+  }
   const resolve = (src: string, tgt: string, selections: Selections) =>
     useModelStore.getState().resolve(src, tgt, selections, stages);
   // AST cross-stage guard (see astGuard.ts): `build` applies this same guard
@@ -78,7 +90,10 @@ export async function checkLocalInference(
 
 /** `check` reads the model store: a download, a delete or the store's first load can change its answer. */
 export function watchLocalInferenceReadiness(onChange: () => void): () => void {
-  return useModelStore.subscribe((s) => s.modelStatuses, () => onChange());
+  const models = useModelStore.subscribe((s) => s.modelStatuses, () => onChange());
+  // The LLM API's URL and model decide readiness while the line-up gives it translation.
+  const llm = useLlmTranslationStore.subscribe((s) => isLlmConnectionComplete(s.connection), () => onChange());
+  return () => { models(); llm(); };
 }
 
 /**

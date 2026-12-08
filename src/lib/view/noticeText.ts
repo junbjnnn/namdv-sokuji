@@ -42,7 +42,7 @@ export const NOTICE_WORDS: Readonly<Record<string, string>> = {
   still_stopping: 'The last session is still stopping; try again in a moment.',
   connection_restored: 'Connection lost and restored',
   // A managed lease refused a start, by what blocks the account (its 409's `blocker`).
-  session_in_use: 'Another window or device is using this account. Stop the session there, or if Sokuji just closed unexpectedly, try again in a minute.',
+  session_in_use: 'Another window or device is using this account. Stop the session there, or if namdv-trans just closed unexpectedly, try again in a minute.',
   previous_session_ending: 'Your previous session is still ending. Please try again in a minute.',
   // A managed lease or the start gate refused an organization-paid start, or a running session's organization ended it. `_owner` is the owner's
   // wording of the row, and `_unnamed` the sentence for a stale quota that no longer names the organization.
@@ -54,12 +54,12 @@ export const NOTICE_WORDS: Readonly<Record<string, string>> = {
   not_org_member_unnamed: "You're no longer in your organization.",
   org_wallet_frozen: "{{organization}}'s account is paused. Contact its owner, or use your own balance.",
   org_wallet_frozen_unnamed: "The organization's account is paused. Contact its owner, or use your own balance.",
-  org_wallet_frozen_owner: "{{organization}}'s account is paused. Contact Sokuji support, or use your own balance.",
-  org_wallet_frozen_owner_unnamed: "The organization's account is paused. Contact Sokuji support, or use your own balance.",
+  org_wallet_frozen_owner: "{{organization}}'s account is paused. Contact namdv-trans support, or use your own balance.",
+  org_wallet_frozen_owner_unnamed: "The organization's account is paused. Contact namdv-trans support, or use your own balance.",
   // The capture's degradations.
   app_capture_lost_using_system_audio: 'The app capture stopped, so all system audio is being translated instead.',
   app_capture_monitor_missing: "The app capture didn't start, so all system audio is being translated instead.",
-  silent_no_permission: 'No audio has come through from the selected source yet. If it is playing and nothing is translated, allow Sokuji under System Settings > Privacy & Security > System Audio Recording Only (macOS), then start the session again.',
+  silent_no_permission: 'No audio has come through from the selected source yet. If it is playing and nothing is translated, allow namdv-trans under System Settings > Privacy & Security > System Audio Recording Only (macOS), then start the session again.',
   loopback_denied: "Other's audio requires Screen Recording permission to capture system audio.",
   // The microphone's device changing under it (#593).
   mic_lost_using_other: 'The microphone “{{lost}}” went away, so “{{device}}” is being used instead.',
@@ -68,10 +68,11 @@ export const NOTICE_WORDS: Readonly<Record<string, string>> = {
   // A Windows microphone that would not open at Start (spec 2026-10-13 §3).
   mic_in_use: 'The microphone “{{device}}” is in use by {{apps}}. Close {{apps}} and start again, or choose another microphone.',
   mic_unreadable: 'Windows could not open the microphone “{{device}}”. Another app may be holding it, or its driver stopped responding. Close apps that use it or reconnect it, then start again.',
-  mic_blocked: 'Windows is not letting Sokuji use the microphone. Turn on microphone access for desktop apps in Settings › Privacy & security › Microphone, then start again.',
+  mic_blocked: 'Windows is not letting namdv-trans use the microphone. Turn on microphone access for desktop apps in Settings › Privacy & security › Microphone, then start again.',
   no_microphone: 'Configure devices for this mode to start.',
   // Readiness (a provider's check).
   local_models_missing: 'Please download the required models in Settings to start.',
+  llm_translation_unconfigured: 'Enter the base URL and model of your LLM API in Settings to start.',
   // The adapters' degradations (CLIENT_DIAGNOSTICS).
   parse_error: "A message from the provider couldn't be read; the session continues.",
   tts_degraded: 'Speech playback is degraded; the translated text still arrives.',
@@ -94,6 +95,7 @@ export const NOTICE_WORDS: Readonly<Record<string, string>> = {
   gpu_out_of_memory: 'GPU out of memory — the selected model is too large for your GPU. Please switch to a smaller model.',
   transcription_failed: 'Some speech could not be transcribed: {{detail}}',
   translation_failed: 'A translation failed: {{detail}}',
+  translation_fallback: 'Your LLM API was slow or did not answer, so a quicker translation is shown for now.',
   translation_unavailable: 'No translation model for this direction: its speech is transcribed only.',
   // A leg that should speak but cannot (#619).
   speaker_tts_missing: 'Translation the other side hears is text only: no speech model speaks {{target}}.',

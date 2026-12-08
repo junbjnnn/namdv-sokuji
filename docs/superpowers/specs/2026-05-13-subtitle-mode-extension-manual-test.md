@@ -8,10 +8,10 @@
 
 - Chrome ≥ 116 (or Edge stable on Chromium ≥ 116).
 - Test on macOS, Windows, Linux X11, and Linux Wayland.
-- Sokuji extension built and loaded:
+- namdv-trans extension built and loaded:
   1. From the worktree: `cd extension && npm install && npm run build`.
   2. Chrome → `chrome://extensions/` → enable Developer mode → "Load unpacked" → select `extension/dist/`.
-- A working AI provider configured in Sokuji (any of: OpenAI, Gemini, Kizuna AI, Palabra AI).
+- A working AI provider configured in namdv-trans (any of: OpenAI, Gemini, Kizuna AI, Palabra AI).
 - Access to a Google Meet test meeting (create one at meet.google.com/new).
 
 ## Smoke test (5 minutes)
@@ -19,7 +19,7 @@
 | # | Step | Expected |
 |---|---|---|
 | 1 | Open `https://meet.google.com/`. Join or create a meeting. | Meeting UI loads. |
-| 2 | Click the Sokuji extension icon → side panel opens. | Side panel renders the configuration UI. |
+| 2 | Click the namdv-trans extension icon → side panel opens. | Side panel renders the configuration UI. |
 | 3 | Configure a provider and click "Start session". | Session is active; conversation toolbar appears. |
 | 4 | Click the subtitle button (Captions icon) in the conversation toolbar. | A bilingual subtitle bar appears at the bottom-center of the Meet viewport. |
 | 5 | Speak into your microphone or play test audio. | Translation rows scroll into the subtitle bar in real time. |

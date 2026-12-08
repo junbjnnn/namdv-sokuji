@@ -323,7 +323,7 @@ These steps require human action in external systems. They cannot be automated.
 
 - [ ] **Step 1: Create project in SignPath**
   - Go to https://app.signpath.io
-  - Create new project with slug: `sokuji`
+  - Create new project with slug: `namdv-trans`
   - Repository URL: `https://github.com/kizuna-ai-lab/sokuji`
 
 - [ ] **Step 2: Link trusted build system**
@@ -342,7 +342,7 @@ These steps require human action in external systems. They cannot be automated.
   - Go to: Settings → Secrets and variables → Actions → Secrets tab
   - Name: `SIGNPATH_API_TOKEN`
   - Value: Generate from SignPath dashboard → User menu → API Tokens
-  - The token must have **submitter** role on the `sokuji` project
+  - The token must have **submitter** role on the `namdv-trans` project
 
 - [ ] **Step 2: Add SignPath repository variables**
   - Go to: Settings → Secrets and variables → Actions → Variables tab
@@ -351,7 +351,7 @@ These steps require human action in external systems. They cannot be automated.
   | Variable | Value |
   |----------|-------|
   | `SIGNPATH_ORGANIZATION_ID` | *(from SignPath dashboard → Organization settings)* |
-  | `SIGNPATH_PROJECT_SLUG` | `sokuji` |
+  | `SIGNPATH_PROJECT_SLUG` | `namdv-trans` |
   | `SIGNPATH_SIGNING_POLICY_SLUG` | `test-signing` |
 
   These are non-sensitive identifiers. Using variables (not secrets) so they're visible and easy to change. Phase 2 only requires changing `SIGNPATH_SIGNING_POLICY_SLUG` to `release-signing`.
@@ -372,8 +372,8 @@ git push origin v0.0.0-signing-test
   - Verify `release` job collects signed exe and nupkg in release assets
 
 - [ ] **Step 3: Verify the signed artifact**
-  - Download `SokujiSetup.exe` from the GitHub release
-  - On Windows, run: `Get-AuthenticodeSignature .\SokujiSetup.exe`
+  - Download `NamdvTransSetup.exe` from the GitHub release
+  - On Windows, run: `Get-AuthenticodeSignature .\NamdvTransSetup.exe`
   - Expected: `Status: Valid` with the test-signing certificate subject
 
 - [ ] **Step 4: Clean up test tag**

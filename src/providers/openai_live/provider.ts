@@ -35,7 +35,6 @@ export const openaiLiveProvider: Provider<LiveSettings, LiveCredentials, LiveCon
   platforms: ['electron', 'extension'],
   icon: OpenAIIcon,
   // The OpenAI setup guide: the same kind of key. Today's TUTORIAL_URLS value for OpenAI, as a literal (no import from src/services).
-  guideUrl: 'https://sokuji.kizuna.ai/docs/tutorials/openai-setup',
 
   settings: { key: 'openaiLive', defaults: LIVE_DEFAULTS, legacyKeys: LIVE_LEGACY_KEYS, migrate: migrateLiveSettings },
   Settings: LiveSettingsView,

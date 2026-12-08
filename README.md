@@ -1,5 +1,5 @@
 <p align="center">
-  <img width="200" src="https://github.com/kizuna-ai-lab/sokuji/raw/main/src/assets/logo.png" alt="Sokuji Logo">
+  <img width="200" src="https://github.com/kizuna-ai-lab/sokuji/raw/main/src/assets/logo.png" alt="namdv-trans Logo">
 </p>
 
 <h3 align="center">Real-time two-way speech translation for bilingual meetings — cloud or fully offline on your device</h3>
@@ -26,11 +26,11 @@
 
 ---
 
-## Why Sokuji?
+## Why namdv-trans?
 
-Built by [Kizuna AI Lab](https://github.com/kizuna-ai-lab) — we use AI to break language and accessibility barriers, creating genuine human connections. "Kizuna" (絆) means "bond" in Japanese, and Sokuji (即時) is our flagship tool to make real-time communication possible across any language.
+Built by [Kizuna AI Lab](https://github.com/kizuna-ai-lab) — we use AI to break language and accessibility barriers, creating genuine human connections. "Kizuna" (絆) means "bond" in Japanese, and namdv-trans (即時) is our flagship tool to make real-time communication possible across any language.
 
-Sokuji is a cross-platform live speech translation app for desktop and browser. It supports **Local Inference** — on-device ASR, translation, and TTS powered by WASM and WebGPU, with no API key required, no expensive GPU needed, fully offline, and completely private. It also integrates with cloud providers including OpenAI, Google Gemini, Palabra.ai, Kizuna AI, Doubao AST 2.0, Soniox, and OpenAI-compatible APIs.
+namdv-trans is a cross-platform live speech translation app for desktop and browser. It supports **Local Inference** — on-device ASR, translation, and TTS powered by WASM and WebGPU, with no API key required, no expensive GPU needed, fully offline, and completely private. It also integrates with cloud providers including OpenAI, Google Gemini, Palabra.ai, Kizuna AI, Doubao AST 2.0, Soniox, and OpenAI-compatible APIs.
 
 ---
 
@@ -38,7 +38,7 @@ Sokuji is a cross-platform live speech translation app for desktop and browser. 
 
 ```mermaid
 graph LR
-    A["🗣️ You speak<br/>(any language)"] --> B["🎙️ Sokuji"]
+    A["🗣️ You speak<br/>(any language)"] --> B["🎙️ namdv-trans"]
     B --> C{"Choose one"}
     C -->|"☁️ Cloud"| D["OpenAI · Gemini<br/>Palabra · Doubao..."]
     C -->|"🖥️ Local"| E["On-device AI<br/>ASR → Translate → TTS<br/>(fully offline, no GPU)"]
@@ -73,7 +73,7 @@ https://github.com/user-attachments/assets/f48e2bee-4cad-4b40-b551-8ba59fb5652a
 
 ## Install
 
-Sokuji is available as a **Desktop App** and a **Browser Extension** — same features, different reach.
+namdv-trans is available as a **Desktop App** and a **Browser Extension** — same features, different reach.
 
 | | Desktop App | Browser Extension |
 |---|---|---|
@@ -88,11 +88,11 @@ Download from the [Releases page](https://github.com/kizuna-ai-lab/sokuji/releas
 
 | Platform | Package |
 |----------|---------|
-| Windows | `Sokuji-x.y.z.Setup.exe` |
-| macOS (Apple Silicon) | `Sokuji-x.y.z-arm64.pkg` |
-| macOS (Intel) | `Sokuji-x.y.z-x64.pkg` |
-| Linux (Debian/Ubuntu x64) | `sokuji_x.y.z_amd64.deb` |
-| Linux (Debian/Ubuntu ARM64) | `sokuji_x.y.z_arm64.deb` |
+| Windows | `namdv-trans-x.y.z.Setup.exe` |
+| macOS (Apple Silicon) | `namdv-trans-x.y.z-arm64.pkg` |
+| macOS (Intel) | `namdv-trans-x.y.z-x64.pkg` |
+| Linux (Debian/Ubuntu x64) | `namdv_trans_x.y.z_amd64.deb` |
+| Linux (Debian/Ubuntu ARM64) | `namdv_trans_x.y.z_arm64.deb` |
 
 ### Browser Extension
 
@@ -108,7 +108,7 @@ Download from the [Releases page](https://github.com/kizuna-ai-lab/sokuji/releas
 <details>
 <summary>Install extension in Developer Mode</summary>
 
-1. Download `sokuji-extension.zip` from the [Releases page](https://github.com/kizuna-ai-lab/sokuji/releases)
+1. Download `namdv-trans-extension.zip` from the [Releases page](https://github.com/kizuna-ai-lab/sokuji/releases)
 2. Extract the zip file
 3. Go to `chrome://extensions/` and enable "Developer mode"
 4. Click "Load unpacked" and select the extracted folder
@@ -119,7 +119,7 @@ Download from the [Releases page](https://github.com/kizuna-ai-lab/sokuji/releas
 
 ```bash
 git clone https://github.com/kizuna-ai-lab/sokuji.git
-cd sokuji && npm install
+cd namdv-trans && npm install
 npm run electron:dev        # Development
 npm run electron:build      # Production
 ```
@@ -128,7 +128,7 @@ npm run electron:build      # Production
 
 ## Two-Way Translation for Bilingual Meetings
 
-Two people, two languages, one conversation. Sokuji auto-detects which
+Two people, two languages, one conversation. namdv-trans auto-detects which
 language is being spoken and translates it into the other — in both
 directions, in real time. Set Language A and Language B, capture system
 audio and microphone together, and everyone follows along.
@@ -147,7 +147,7 @@ audio and microphone together, and everyone follows along.
 
 ### Local Inference (Edge AI)
 
-Run everything on your device — no API keys, no internet once models are downloaded, no expensive GPU, complete privacy. Powered by WASM and WebGPU, Sokuji runs efficiently on any modern browser using your existing CPU and integrated graphics.
+Run everything on your device — no API keys, no internet once models are downloaded, no expensive GPU, complete privacy. Powered by WASM and WebGPU, namdv-trans runs efficiently on any modern browser using your existing CPU and integrated graphics.
 
 - **44 ASR models** (23 offline + 10 streaming + 11 WebGPU including Whisper, Cohere Transcribe, Voxtral, Granite Speech) covering 99+ languages
 - **75 translation models** — 69 Opus-MT language pairs + 6 multilingual LLMs (Qwen 2.5 / 3 / 3.5, Hunyuan-MT 1.5, TranslateGemma) with WebGPU

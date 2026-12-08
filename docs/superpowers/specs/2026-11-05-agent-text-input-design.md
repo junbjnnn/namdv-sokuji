@@ -4,7 +4,7 @@
 
 ## 1. What this is, and why
 
-When Sokuji reads a translation aloud on a local output (the speakers, or earbuds loud enough to leak) and a microphone is being transcribed at the same time, the microphone hears that speech. Soniox then recognises it as if someone said it. In a one-way session that is a stray line; in a two-way session (face-to-face, shared Both) the stray line is in the other person's language, so it is translated back and read aloud again: a loop.
+When namdv-trans reads a translation aloud on a local output (the speakers, or earbuds loud enough to leak) and a microphone is being transcribed at the same time, the microphone hears that speech. Soniox then recognises it as if someone said it. In a one-way session that is a stray line; in a two-way session (face-to-face, shared Both) the stray line is in the other person's language, so it is translated back and read aloud again: a loop.
 
 Soniox STT v6 (`stt-rt-v6`, already the app's model since #685) has *agent text input*: the client sends the text it is about to play, and the model keeps that playback out of recognition while it still hears a person who talks over it.
 

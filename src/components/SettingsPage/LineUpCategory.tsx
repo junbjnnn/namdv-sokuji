@@ -3,7 +3,7 @@
 // "Languages and line-up": the language pair, the speech mode, and one row per
 // stage choosing the provider that serves it (Plan 4's line-up). Which model or
 // setting a provider uses is that provider's own options, folded under the rows.
-// On the desktop a fourth card chooses who writes the notes: none, Kizuna AI
+// On the desktop a fourth card chooses who writes the notes: none, Cloud AI
 // (signed in, paid from the balance, through our relay), or OpenAI with the
 // user's own key.
 import { useWordList } from '../../lib/words/list';
@@ -40,6 +40,8 @@ import { SpeechSection } from '../Settings/sections/SpeechSection';
 import { EdgeVoices } from './EdgeVoices';
 import { asSonioxRegion, SONIOX_REGION_LABELS } from '../../lib/soniox/regions';
 import { LocalVoices } from './LocalVoices';
+import { LlmTranslationOptions } from './LlmTranslationOptions';
+import { useLlmConnectionComplete } from '../../stores/llmTranslationStore';
 import { providerTarget } from './accountRows';
 import type { AnyProvider } from '../../lib/provider/types';
 import type { CategoryBodyProps } from './SettingsPage';
@@ -89,6 +91,8 @@ export function LineUpCategory({ locked }: CategoryBodyProps) {
   const textOnly = useTextOnly();
   const lineUp = useLineUpStore((s) => s.lineUp);
   const entries = useProviderStore((s) => s.entries);
+  // The user's LLM API for translation: whether its URL and model are set.
+  const llmComplete = useLlmConnectionComplete();
   const readiness = useProviderStore((s) => s.readiness);
   const target = useSettingsNavigationTarget();
   const navigateToSettings = useNavigateToSettings();
@@ -115,7 +119,7 @@ export function LineUpCategory({ locked }: CategoryBodyProps) {
 
   const offered = useMemo(() => {
     const ids = new Set(providers.map((p) => p.id));
-    if (ids.has('local_inference')) { ids.add('bing'); ids.add('edge'); }
+    if (ids.has('local_inference')) { ids.add('bing'); ids.add('llm_api'); ids.add('edge'); }
     return ids;
   }, [providers]);
 
@@ -123,7 +127,7 @@ export function LineUpCategory({ locked }: CategoryBodyProps) {
 
   const optionsFor = (stage: RunStage): ProviderOptionModel[] => {
     void entries; // re-render when an entry loads, so the key state is current
-    return providers.flatMap((p) => (p.id === 'local_inference' ? [p.id, 'bing', 'edge'] : [p.id]))
+    return providers.flatMap((p) => (p.id === 'local_inference' ? [p.id, 'bing', 'llm_api', 'edge'] : [p.id]))
       .filter((id) => offered.has(id) && caps(id)?.stages.includes(stage))
       .map((id) => {
         const p = providers.find((x) => x.id === id);
@@ -134,7 +138,7 @@ export function LineUpCategory({ locked }: CategoryBodyProps) {
       });
   };
 
-  // The notes card: Kizuna AI wherever the hosted services are, usable signed in; OpenAI once it has a key. Either
+  // The notes card: Cloud AI wherever the hosted services are, usable signed in; OpenAI once it has a key. Either
   // stays listed while it is chosen, to show what it lacks. It always names one (owner, 2026-11-17: no "None"): with
   // none stored, the default; whether notes are written is the switches' call in History and notes.
   const openAi = providers.find((p) => p.id === 'openai');
@@ -156,8 +160,8 @@ export function LineUpCategory({ locked }: CategoryBodyProps) {
   // The notes' choices, as the other stages draw theirs; their lines say how each writes the notes.
   const notesOptions: ProviderOptionModel[] = [
     ...(kizunaOffered || kizunaChosen ? [{
-      id: KIZUNA_NOTES, name: 'Kizuna AI', icon: KizunaOpenAIIcon,
-      description: t('settingsPage.lineup.notesKizunaLine', 'OpenAI writes the notes through Kizuna AI, paid from your balance.'),
+      id: KIZUNA_NOTES, name: 'Cloud AI', icon: KizunaOpenAIIcon,
+      description: t('settingsPage.lineup.notesKizunaLine', 'OpenAI writes the notes through Cloud AI, paid from your balance.'),
       ...(kizunaBlocked ? { blocked: t('settingsPage.lineup.needsSignIn', 'needs a sign-in') } : {}),
     }] : []),
     ...(openAiKeyed || notesService === 'openai' ? [{
@@ -193,11 +197,11 @@ export function LineUpCategory({ locked }: CategoryBodyProps) {
   };
 
   // Each card's options (mock v19): the provider family serving the card's stage (Bing and Edge belong to this
-  // device's), and the stages that family serves; Bing has no options.
+  // device's), and the stages that family serves; Bing has no options, and the LLM API draws its own (stageBody).
   const familyOf = (id: string) => caps(id)?.family ?? id;
   const ownerOf = (stage: RunStage): string | null => {
     const id = lineUp?.[stage];
-    return !id || id === 'bing' ? null : familyOf(id);
+    return !id || id === 'bing' || id === 'llm_api' ? null : familyOf(id);
   };
   const servedBy = (owner: string) => RUN_STAGES.filter((s) => ownerOf(s) === owner);
   const optionsOf = (stage: RunStage) => {
@@ -294,6 +298,12 @@ export function LineUpCategory({ locked }: CategoryBodyProps) {
     const p = providers.find((x) => x.id === id) ?? (caps(id)?.family === 'local_inference' ? providers.find((x) => x.id === 'local_inference') : undefined);
     // Bing and Edge are online services of the local family: no key and no model.
     if (id === 'bing' || id === 'edge') return { ok: true, text: t('settingsPage.lineup.state.ready', 'Ready') };
+    // The user's LLM API: ready once its URL and model are saved (its key is checked by its own Test button).
+    if (id === 'llm_api') {
+      return llmComplete
+        ? { ok: true, text: t('settingsPage.lineup.state.ready', 'Ready') }
+        : { ok: false, text: t('settingsPage.lineup.state.needsSetup', 'Needs setup') };
+    }
     const missing = credentialsMissing(p, auth.signedIn);
     if (missing === 'key') return { ok: false, text: t('settingsPage.lineup.state.needsKey', 'Needs a key'), toAccount: true };
     if (missing === 'sign-in') return { ok: false, text: t('settingsPage.lineup.state.needsSignIn', 'Needs a sign-in'), toAccount: true };
@@ -327,7 +337,7 @@ export function LineUpCategory({ locked }: CategoryBodyProps) {
       : <em className={className}>{s.text}</em>;
   };
 
-  // The notes card's state: Kizuna AI's from the sign-in; OpenAI's is the OpenAI stage's own (stateTag), so a key that
+  // The notes card's state: Cloud AI's from the sign-in; OpenAI's is the OpenAI stage's own (stateTag), so a key that
   // is missing, rejected or not yet checked reads the same here as on a stage, and takes you to the key (review).
   const kizunaNotesState = auth.signedIn
     ? { ok: true, text: t('settingsPage.lineup.state.ready', 'Ready') }
@@ -469,6 +479,7 @@ export function LineUpCategory({ locked }: CategoryBodyProps) {
                 );
               })()}
               {movedLine(stage)}
+              {stage === 'translation' && id === 'llm_api' && <LlmTranslationOptions disabled={locked} />}
               {stageOptions(stage, id, stages)}
             </>
           ));
@@ -533,12 +544,12 @@ export function LineUpCategory({ locked }: CategoryBodyProps) {
               {rich && <button type="button"><selectedcontent /></button>}
               {notesOptions.map((m) => <ProviderOption key={m.id} model={m} rich={rich} />)}
             </select>
-            {/* Kizuna AI's prices where Kizuna AI writes the notes, not under OpenAI's own key (the owner, 2026-11-17). */}
+            {/* Cloud AI's prices where Cloud AI writes the notes, not under OpenAI's own key (the owner, 2026-11-17). */}
             {kizunaChosen && auth.signedIn && notesPricing && (
-              <p className="lineup-stage__joint">{t('settingsPage.lineup.notesKizunaPrice', 'Kizuna AI estimates: live notes about {{live}} an hour, notes after a session about {{after}} an hour, paid from the balance that pays for your sessions.', { live: perHour(notesPricing.liveUsdPerHour), after: perHour(notesPricing.afterSessionUsdPerHour) })}</p>
+              <p className="lineup-stage__joint">{t('settingsPage.lineup.notesKizunaPrice', 'Cloud AI estimates: live notes about {{live}} an hour, notes after a session about {{after}} an hour, paid from the balance that pays for your sessions.', { live: perHour(notesPricing.liveUsdPerHour), after: perHour(notesPricing.afterSessionUsdPerHour) })}</p>
             )}
             {!openAiKeyed && !kizunaOffered && <p className="lineup-stage__joint">{t('settingsPage.lineup.notesNeedKey', 'Add an OpenAI key in Accounts and keys to have notes written.')}</p>}
-            {/* Signed out where Kizuna AI writes the notes: chosen on purpose, adding a key does not change the choice, so
+            {/* Signed out where Cloud AI writes the notes: chosen on purpose, adding a key does not change the choice, so
                 the line says to choose OpenAI here too (review); by default, a key is enough. */}
             {kizunaOffered && !auth.signedIn && (lineUp?.summarisation === KIZUNA_NOTES
               ? <p className="lineup-stage__joint">{openAiKeyed

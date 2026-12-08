@@ -15,7 +15,7 @@ describe('OverlayPreview', () => {
     const channel = new MessageChannel();
     await act(async () => {
       // A plain event carrying what a MessageEvent would: jsdom's MessageEvent rejects Node's MessagePort.
-      window.dispatchEvent(Object.assign(new Event('message'), { data: { type: 'sokuji-subtitle:connect' }, ports: [channel.port2], origin: window.location.origin }));
+      window.dispatchEvent(Object.assign(new Event('message'), { data: { type: 'namdv-trans-subtitle:connect' }, ports: [channel.port2], origin: window.location.origin }));
     });
     channel.port1.postMessage({ type: 'subtitle:entries', entries: [{ kind: 'notice', id: 'n', leg: 'speaker', severity: 'warning', message: 'm', at: 0 }] });
     const view = await findByTestId('view');
@@ -24,11 +24,11 @@ describe('OverlayPreview', () => {
     channel.port1.close();
   });
 
-  it('posts sokuji-subtitle:ready to its parent once mounted', () => {
+  it('posts namdv-trans-subtitle:ready to its parent once mounted', () => {
     // jsdom: window.parent === window, so the ping lands on window itself.
     const postMessage = vi.spyOn(window, 'postMessage');
     render(<OverlayPreview />);
-    expect(postMessage).toHaveBeenCalledWith({ type: 'sokuji-subtitle:ready' }, window.location.origin);
+    expect(postMessage).toHaveBeenCalledWith({ type: 'namdv-trans-subtitle:ready' }, window.location.origin);
     postMessage.mockRestore();
   });
 });

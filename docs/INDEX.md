@@ -1,4 +1,4 @@
-# Sokuji Project Documentation Index
+# namdv-trans Project Documentation Index
 
 > **Live Speech Translation Application** - Real-time AI-powered translation using OpenAI, Google Gemini, and other AI providers
 >
@@ -45,7 +45,7 @@ npm run electron:build
 ### System Architecture
 ```
 ┌─────────────────────────────────────────────┐
-│           Sokuji Application               │
+│           namdv-trans Application               │
 ├─────────────────────────────────────────────┤
 │                                             │
 │  ┌─────────────┐      ┌─────────────────┐  │

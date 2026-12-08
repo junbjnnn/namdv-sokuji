@@ -25,7 +25,6 @@ export const qwenLiveTranslateProvider: Provider<QwenSettings, QwenCredentials, 
   kind: 'own-key',
   platforms: ['electron', 'extension'],
   icon: QwenIcon,
-  guideUrl: 'https://sokuji.kizuna.ai/docs/tutorials/qwen-setup',
 
   settings: { key: 'qwenLiveTranslate', defaults: QWEN_DEFAULTS, migrate: migrateQwenSettings },
   Settings: QwenSettingsView,

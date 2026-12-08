@@ -6,12 +6,12 @@ Status: approved 2026-10-13, implemented on `worktree-mic-in-use-holder`.
 
 On Windows a Start can fail with `The microphone could not be opened (NotReadableError); it may be in use by another application.` In the 30 days to 2026-10-13, 29 desktop users hit it, all on Windows (versions 0.40.3 to 0.43.4, no shared device, driver or OS build), and 6 of them never started a session. One user pressed Start eleven times over an hour and a half before it worked. Nothing told them which application held the microphone, or what else to try.
 
-Reproduced on the Windows test machine: an application that opens the microphone in WASAPI exclusive mode makes Sokuji's Start fail with exactly this error, and Start works again once it lets go.
+Reproduced on the Windows test machine: an application that opens the microphone in WASAPI exclusive mode makes namdv-trans's Start fail with exactly this error, and Start works again once it lets go.
 
 ## Facts this design rests on
 
 - **Chromium's mapping** (`chromium/chromium` main, present in Electron 44): `IAudioClient::Initialize` returning `AUDCLNT_E_DEVICE_IN_USE` becomes `NotReadableError` "Audio capture device already in use"; `E_ACCESSDENIED`, which is what Windows' microphone privacy switch produces, becomes **`NotAllowedError`** "System Permissions prevented access to audio capture device"; any other failure becomes `NotReadableError` "Failed to access audio capture device" (or "…was removed"). So a privacy block never reaches the "in use" sentence, and the DOMException's message separates "in use" from "driver or device".
-- **Who holds a device** (measured on the test machine, Windows 11 26200): WASAPI session enumeration on the capture endpoint (`IMMDeviceEnumerator` → `IAudioSessionManager2::GetSessionEnumerator` → `IAudioSessionControl2::GetProcessId` / `GetState`) lists the exclusive holder as an active session, and only while it holds the device. Shared-mode users are listed too (Sokuji's own capture appeared on another microphone). Run as PowerShell with inline C# it takes about 370 ms including PowerShell's start. The registry's `CapabilityAccessManager\ConsentStore\microphone`, which drives Windows' privacy indicator, never recorded the exclusive holder, so it is not used.
+- **Who holds a device** (measured on the test machine, Windows 11 26200): WASAPI session enumeration on the capture endpoint (`IMMDeviceEnumerator` → `IAudioSessionManager2::GetSessionEnumerator` → `IAudioSessionControl2::GetProcessId` / `GetState`) lists the exclusive holder as an active session, and only while it holds the device. Shared-mode users are listed too (namdv-trans's own capture appeared on another microphone). Run as PowerShell with inline C# it takes about 370 ms including PowerShell's start. The registry's `CapabilityAccessManager\ConsentStore\microphone`, which drives Windows' privacy indicator, never recorded the exclusive holder, so it is not used.
 - The device label Chromium reports is the endpoint's friendly name (`PKEY_Device_FriendlyName`), with ` (vvvv:pppp)` appended for some USB devices.
 
 ## Scope
@@ -23,7 +23,7 @@ Windows desktop only, and only the **first** open of the microphone at Start. A 
 ### 1. Which applications are using the device (Electron main)
 
 - New module `electron/mic-users-win.js`: runs one PowerShell process (`-NoProfile -NonInteractive -ExecutionPolicy Bypass -EncodedCommand`, `windowsHide`, killed after 4 s) whose inline C# lists, for every active capture endpoint, the active audio sessions: endpoint friendly name, process id, process name, and the executable's file description when readable. Output is JSON on UTF-8.
-- It keeps the endpoint whose friendly name equals the label with any trailing ` (xxxx:xxxx)` removed, drops process id 0 and every Sokuji process (`app.getAppMetrics()`), names each process by its file description, else `<name>.exe`, and removes duplicates.
+- It keeps the endpoint whose friendly name equals the label with any trailing ` (xxxx:xxxx)` removed, drops process id 0 and every namdv-trans process (`app.getAppMetrics()`), names each process by its file description, else `<name>.exe`, and removes duplicates.
 - It never throws. It answers `{ ok: true, users: string[] }` when the device was found (an empty list means nobody else), `{ ok: true, users: null }` when no endpoint matched the label, and `{ ok: false, error }` on any failure or timeout.
 - New IPC `list-microphone-users` (argument: the label), Windows only.
 
@@ -47,14 +47,14 @@ The status line already draws a start failure's code through `noticeText` and of
 
 | Code | English | Action |
 |---|---|---|
-| `mic_in_use` | `The microphone “{{device}}” is in use by {{apps}}. Close {{apps}} and start again, or choose another microphone.` | **Settings**: Sokuji's microphone section, to choose another microphone |
-| `mic_unreadable` | `Windows could not open the microphone “{{device}}”. Another app may be holding it, or its driver stopped responding. Close apps that use it or reconnect it, then start again.` | **Settings**: Sokuji's microphone section, to choose another microphone |
-| `mic_blocked` | `Windows is not letting Sokuji use the microphone. Turn on microphone access for desktop apps in Settings › Privacy & security › Microphone, then start again.` | **Open System Settings**: `ms-settings:privacy-microphone` |
+| `mic_in_use` | `The microphone “{{device}}” is in use by {{apps}}. Close {{apps}} and start again, or choose another microphone.` | **Settings**: namdv-trans's microphone section, to choose another microphone |
+| `mic_unreadable` | `Windows could not open the microphone “{{device}}”. Another app may be holding it, or its driver stopped responding. Close apps that use it or reconnect it, then start again.` | **Settings**: namdv-trans's microphone section, to choose another microphone |
+| `mic_blocked` | `Windows is not letting namdv-trans use the microphone. Turn on microphone access for desktop apps in Settings › Privacy & security › Microphone, then start again.` | **Open System Settings**: `ms-settings:privacy-microphone` |
 
 - New action kind `{ kind: 'windows-settings'; page: 'microphone-privacy' }`, dispatched by MainPanel to a new IPC `open-windows-settings`, labelled with the existing `audioPanel.openSystemSettings`.
 - No button for exclusive mode (R3): the classic Sound panel opens on a list of devices, two dialogs short of the "Allow applications to take exclusive control" box, and unticking it does not make the application holding the microphone let go; only closing that application does. Exclusive mode is advice for the help pages, not the status line.
 - No Retry button: Start sits directly under the status line.
-- The subtitle takeover keeps its rule (only Sokuji's own settings get a button there), so `mic_in_use` and `mic_unreadable` show one there and `mic_blocked` does not.
+- The subtitle takeover keeps its rule (only namdv-trans's own settings get a button there), so `mic_in_use` and `mic_unreadable` show one there and `mic_blocked` does not.
 
 ### 4. Telemetry
 

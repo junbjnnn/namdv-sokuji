@@ -2,7 +2,7 @@
 
 ## Overview
 
-The Audio Profile Notification feature provides users with Zoom-specific guidance on optimizing their audio settings for the best experience with Sokuji. This feature automatically displays helpful notifications when users visit Zoom web client.
+The Audio Profile Notification feature provides users with Zoom-specific guidance on optimizing their audio settings for the best experience with namdv-trans. This feature automatically displays helpful notifications when users visit Zoom web client.
 
 ## Supported Platforms
 
@@ -54,19 +54,19 @@ The feature is implemented in the Zoom-specific content script:
 
 The Zoom content script exposes debugging APIs for testing and troubleshooting:
 
-### Zoom Content Script (`window.sokujiZoomContent`)
+### Zoom Content Script (`window.namdvTransZoomContent`)
 ```javascript
 // Check current status (includes Zoom-specific info)
-window.sokujiZoomContent.getStatus()
+window.namdvTransZoomContent.getStatus()
 
 // Manually show notification
-window.sokujiZoomContent.showAudioProfileNotification()
+window.namdvTransZoomContent.showAudioProfileNotification()
 
 // Reset dismissal state
-window.sokujiZoomContent.resetAudioProfileNotificationDismissal()
+window.namdvTransZoomContent.resetAudioProfileNotificationDismissal()
 
 // Check microphone selection status
-window.sokujiZoomContent.checkMicrophoneSelection()
+window.namdvTransZoomContent.checkMicrophoneSelection()
 ```
 
 ### Available Status Information
@@ -89,16 +89,16 @@ Since no dedicated test page exists, testing can be performed directly on Zoom u
 
 ```javascript
 // Check current status
-window.sokujiZoomContent.getStatus()
+window.namdvTransZoomContent.getStatus()
 
 // Manually trigger notification
-window.sokujiZoomContent.showAudioProfileNotification()
+window.namdvTransZoomContent.showAudioProfileNotification()
 
 // Reset dismissal state to test again
-window.sokujiZoomContent.resetAudioProfileNotificationDismissal()
+window.namdvTransZoomContent.resetAudioProfileNotificationDismissal()
 
 // Check microphone selection (if audio menu is open)
-window.sokujiZoomContent.checkMicrophoneSelection()
+window.namdvTransZoomContent.checkMicrophoneSelection()
 ```
 
 ### Testing Scenarios

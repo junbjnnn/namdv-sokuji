@@ -159,7 +159,7 @@ describe('AudioDeviceSection echo cancellation', () => {
     expect(labels).toEqual(['settings.noiseSuppression', 'settings.echoCancellation']);
   });
 
-  it('names the browser instead of Sokuji outside the desktop app', () => {
+  it('names the browser instead of namdv-trans outside the desktop app', () => {
     echo.electron = false;
     echo.os = 'windows';
     renderMic();

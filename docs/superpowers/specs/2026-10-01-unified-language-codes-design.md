@@ -3,7 +3,7 @@
 **Date**: 2026-10-01
 **Status**: Draft — brainstormed with the user 2026-09-29 → 2026-10-01, awaiting review of this file
 **Base**: `main` at `af329e4c` (client contract Stage 1 + Stage 2 merged, #570/#571)
-**Scope**: sokuji only. Local Native (still on the legacy path, #578) is out of scope except where it
+**Scope**: namdv-trans only. Local Native (still on the legacy path, #578) is out of scope except where it
 shares a module that changes (§7).
 **Related**: issue #558 (Traditional Chinese / Taiwanese Mandarin); client contract spec
 `2026-09-22-client-contract-design.md` (the `languages` interface this changes).

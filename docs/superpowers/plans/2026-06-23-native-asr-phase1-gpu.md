@@ -12,7 +12,7 @@
 
 - **The GPU path already works on the dev box — no install.** RTX 4070 SUPER, ct2 4.8.0 sees it, system cuDNN 9 present. The env-gated real tests run with `SOKUJI_RUN_GPU=1`.
 - **Benchmark is lean and best-effort:** measure ONLY the resolved plan, ONE-TIME per `(fingerprint, model_id, backend, device, compute_type)` (cached), never raises (a failure just omits RTF), and runs in `init()` BEFORE streaming is wired (no concurrency with the live stream). Clip length `BENCH_SECONDS = 3.0`.
-- **Bench cache path:** `~/.cache/sokuji-sidecar/accel-bench.json`, overridable via `SOKUJI_BENCH_DIR` (tests point it at a tmp dir).
+- **Bench cache path:** `~/.cache/namdv-trans-sidecar/accel-bench.json`, overridable via `SOKUJI_BENCH_DIR` (tests point it at a tmp dir).
 - **CPU floor stays unconditional.** GPU tiers are added only to Whisper (CTranslate2). `sense-voice` (sherpa) stays CPU-only — no GPU path (Phase-0 finding).
 - **Backend/tier/device strings unchanged:** tier `"gpu-cuda"` → device `"cuda"`, `compute_type="float16"` for the GPU Whisper deployments.
 - **Run tests with** `.venv/bin/python -m pytest <paths> -q` from `sidecar/`. Baseline before this plan: 20 passed + env-gated skips.
@@ -117,7 +117,7 @@ git commit -m "feat(sidecar): gpu-cuda deployments for Whisper (resolver auto-se
 - Test: `sidecar/tests/test_accel.py`
 
 **Interfaces:**
-- Produces: `_bench_cache_path() -> str` (`<SOKUJI_BENCH_DIR or ~/.cache/sokuji-sidecar>/accel-bench.json`); `bench_load() -> dict` (best-effort, `{}` on any error); `bench_save(cache: dict) -> None` (best-effort, makedirs + atomic-ish write); `_bench_key(fingerprint, model_id, backend, device, compute_type) -> str` (the `"|"`-joined cache key).
+- Produces: `_bench_cache_path() -> str` (`<SOKUJI_BENCH_DIR or ~/.cache/namdv-trans-sidecar>/accel-bench.json`); `bench_load() -> dict` (best-effort, `{}` on any error); `bench_save(cache: dict) -> None` (best-effort, makedirs + atomic-ish write); `_bench_key(fingerprint, model_id, backend, device, compute_type) -> str` (the `"|"`-joined cache key).
 
 - [ ] **Step 1: Write the failing test** (append to `test_accel.py`)
 
@@ -153,7 +153,7 @@ Add `import json` and `import time` to the top imports, then append (after `load
 
 ```python
 def _bench_cache_path() -> str:
-    base = os.environ.get("SOKUJI_BENCH_DIR", os.path.expanduser("~/.cache/sokuji-sidecar"))
+    base = os.environ.get("SOKUJI_BENCH_DIR", os.path.expanduser("~/.cache/namdv-trans-sidecar"))
     return os.path.join(base, "accel-bench.json")
 
 
@@ -513,4 +513,4 @@ git commit -m "test(sidecar): env-gated GPU proof (whisper auto-cuda on 4070, cp
 
 - **Benchmark runs inline in `init()` before streaming** (not in a background thread): the live backend isn't thread-safe for a concurrent benchmark transcribe, and `init()` is already a blocking load step in this sidecar. Cost is a one-time ≤`3s × RTF` added to the *first* init per `(machine, model, plan)`; cached thereafter. On the 4070 that's ~0.2 s; the only slow case is a large Whisper on a CPU-only box (a non-recommended pairing), one-time. This avoids the concurrency hazard of benchmarking a streaming backend and keeps `rtf` available synchronously on `ready`.
 - **Demotion only fires from a populated cache** — the very first resolve has no RTF data and uses static tier ranking (GPU first). After the first benchmark, a proven-slow GPU plan is demoted on subsequent resolves. This matches §3c ("demote next time").
-- **`SOKUJI_BENCH_DIR`** lets tests isolate the cache; production uses `~/.cache/sokuji-sidecar/accel-bench.json`.
+- **`SOKUJI_BENCH_DIR`** lets tests isolate the cache; production uses `~/.cache/namdv-trans-sidecar/accel-bench.json`.

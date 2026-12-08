@@ -25,7 +25,7 @@
 - **Names kept verbatim.** "VB-CABLE", "VB-Audio" and "Install Driver" stay as written in every language. The device name `CABLE Output (VB-Audio Virtual Cable)` comes from `virtualMicrophoneName()` and is never in a catalog.
 - **Store channel.** It never installs: the renderer offers no install button and main's `install-vbcable` refuses.
 - **Fail closed.** An unreadable channel is `store`; an unreadable seen flag is "seen".
-- **Ready notice.** It has a × only, never auto-hides, is not persisted, and appears only after an install Sokuji started this session.
+- **Ready notice.** It has a × only, never auto-hides, is not persisted, and appears only after an install namdv-trans started this session.
 - **Running tests.** Use `npx vitest run <paths>` from the worktree root. The full suite has pre-existing unrelated failures, so judge only the files a task names, plus Task 9's list.
 
 ## Review Focus
@@ -59,7 +59,7 @@ import { resolveDistributionChannel, MARKER_FILE, STORE_MARKER } from './distrib
 
 const dirs = [];
 function tmp() {
-  const d = fs.mkdtempSync(path.join(os.tmpdir(), 'sokuji-dist-'));
+  const d = fs.mkdtempSync(path.join(os.tmpdir(), 'namdv-trans-dist-'));
   dirs.push(d);
   return d;
 }
@@ -70,7 +70,7 @@ const STORE = JSON.stringify(STORE_MARKER);
 /** A packaged app's resources folder and a userData folder, each with an optional marker. */
 function layout({ packaged, recorded } = {}) {
   const resourcesPath = tmp();
-  const userDataPath = path.join(tmp(), 'Sokuji');
+  const userDataPath = path.join(tmp(), 'namdv-trans');
   if (packaged !== undefined) fs.writeFileSync(path.join(resourcesPath, MARKER_FILE), packaged);
   if (recorded !== undefined) {
     fs.mkdirSync(userDataPath, { recursive: true });
@@ -168,7 +168,7 @@ function resolveDistributionChannel({ resourcesPath = process.resourcesPath, use
         fs.mkdirSync(userDataPath, { recursive: true });
         fs.writeFileSync(recorded, `${JSON.stringify(STORE_MARKER)}\n`);
       } catch (error) {
-        console.warn('[Sokuji] [Distribution] Could not record the Store channel:', error?.message);
+        console.warn('[namdv-trans] [Distribution] Could not record the Store channel:', error?.message);
       }
     }
     return 'store';
@@ -256,7 +256,7 @@ describe('installVBCable', () => {
     const d = deps({ installed: [false, false, true] });
     await expect(installVBCable(d)).resolves.toEqual({ ok: true });
     expect(d.fetchImpl).toHaveBeenCalledWith(VB_CABLE_ZIP_URL, { redirect: 'follow' });
-    const dir = `${TEMP}\\sokuji-vbcable`;
+    const dir = `${TEMP}\\namdv-trans-vbcable`;
     expect(d.scripts[0]).toBe(`Expand-Archive -LiteralPath '${dir}\\vbcable.zip' -DestinationPath '${dir}' -Force`);
     expect(d.scripts[1]).toContain(`Start-Process -FilePath '${dir}\\VBCABLE_Setup_x64.exe' -WorkingDirectory '${dir}' -Verb RunAs -Wait -ErrorAction Stop`);
     expect(d.scripts[1]).toContain(`exit ${UAC_CANCELLED_EXIT}`);
@@ -266,7 +266,7 @@ describe('installVBCable', () => {
   it('quotes a temp path that holds an apostrophe', async () => {
     const d = deps({ tempRoot: "C:\\Users\\O'Brien\\AppData\\Local\\Temp" });
     await installVBCable(d);
-    expect(d.scripts[0]).toContain("-LiteralPath 'C:\\Users\\O''Brien\\AppData\\Local\\Temp\\sokuji-vbcable\\vbcable.zip'");
+    expect(d.scripts[0]).toContain("-LiteralPath 'C:\\Users\\O''Brien\\AppData\\Local\\Temp\\namdv-trans-vbcable\\vbcable.zip'");
   });
 
   it('reads a declined administrator prompt as cancelled, by exit code, in any Windows language', async () => {
@@ -315,7 +315,7 @@ Replace the whole of `electron/vb-cable-installer.js` with:
 // The Microsoft Store's build never reaches this (main.js 'install-vbcable').
 //
 // The user still approves the administrator prompt and clicks "Install Driver"
-// in VB-Audio's own window; Sokuji only fetches the pack and starts its setup.
+// in VB-Audio's own window; namdv-trans only fetches the pack and starts its setup.
 const path = require('path').win32;
 const fsPromises = require('fs').promises;
 const { execFile } = require('child_process');
@@ -360,7 +360,7 @@ async function installVBCable({
 } = {}) {
   if (await isInstalled()) return { ok: true };
 
-  const dir = path.join(tempRoot, 'sokuji-vbcable');
+  const dir = path.join(tempRoot, 'namdv-trans-vbcable');
   try {
     await fs.mkdir(dir, { recursive: true });
     const zip = path.join(dir, 'vbcable.zip');
@@ -369,7 +369,7 @@ async function installVBCable({
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       await fs.writeFile(zip, Buffer.from(await response.arrayBuffer()));
     } catch (error) {
-      console.error('[Sokuji] [VB-CABLE Installer] Download failed:', error?.message);
+      console.error('[namdv-trans] [VB-CABLE Installer] Download failed:', error?.message);
       return { ok: false, reason: 'download-failed' };
     }
 
@@ -392,7 +392,7 @@ async function installVBCable({
     }
     return { ok: false, reason: 'not-detected' };
   } catch (error) {
-    console.error('[Sokuji] [VB-CABLE Installer] Installation failed:', error?.message, error?.stderr || '');
+    console.error('[namdv-trans] [VB-CABLE Installer] Installation failed:', error?.message, error?.stderr || '');
     return { ok: false, reason: 'failed' };
   } finally {
     await fs.rm(dir, { recursive: true, force: true }).catch(() => {});
@@ -540,7 +540,7 @@ Replace the whole `install-vbcable` handler (lines 878-899, comment included) wi
 ipcMain.handle('install-vbcable', async () => {
   if (process.platform !== 'win32') return { ok: false, reason: 'unsupported' };
   if (getDistributionChannel() !== 'website') return { ok: false, reason: 'not-offered' };
-  console.log('[Sokuji] [Main] VB-CABLE installation requested from renderer');
+  console.log('[namdv-trans] [Main] VB-CABLE installation requested from renderer');
   return require('./vb-cable-installer').installVBCable();
 });
 ```
@@ -815,7 +815,7 @@ Expected: FAIL with "Failed to resolve import ./vbCableStore".
 // src/stores/vbCableStore.ts
 //
 // VB-CABLE on Windows (spec 2026-10-17 §4): which build this is, an install
-// Sokuji started this session, and whether the one-time introduction was seen.
+// namdv-trans started this session, and whether the one-time introduction was seen.
 // The device's presence is not stored here: it is read from audioStore's list,
 // the same one the routing reads.
 import { create } from 'zustand';
@@ -829,7 +829,7 @@ import useAudioStore from './audioStore';
 export const VB_CABLE_INTRO_SEEN_KEY = 'audio.vbCableIntroSeen';
 
 export type DistributionChannel = 'website' | 'store';
-/** An install Sokuji started this session; `succeeded` is main's word, the device list may lag. */
+/** An install namdv-trans started this session; `succeeded` is main's word, the device list may lag. */
 export type VbCableAttempt = 'none' | 'running' | 'failed' | 'succeeded';
 
 export interface VbCableState {
@@ -946,12 +946,12 @@ Insert `vbCable` as a top-level object directly after `audioSystem` in `src/loca
 ```json
 "vbCable": {
   "title": "Let the other side hear the translation",
-  "body": "Meeting apps take the spoken translation through a virtual microphone. On Windows that is VB-CABLE, a free driver from VB-Audio. Everything else in Sokuji works without it.",
+  "body": "Meeting apps take the spoken translation through a virtual microphone. On Windows that is VB-CABLE, a free driver from VB-Audio. Everything else in namdv-trans works without it.",
   "install": "Install VB-CABLE",
   "about": "About VB-CABLE",
   "adminOnce": "Windows asks for administrator permission once.",
   "installingTitle": "Installing VB-CABLE…",
-  "installingBody": "Approve the Windows prompt, then click \"Install Driver\" in the VB-CABLE window. Sokuji picks it up as soon as it is installed.",
+  "installingBody": "Approve the Windows prompt, then click \"Install Driver\" in the VB-CABLE window. namdv-trans picks it up as soon as it is installed.",
   "installingBusy": "Installing…",
   "failedTitle": "VB-CABLE wasn't installed",
   "failedBody": "The installation was cancelled or didn't finish. Try again, or install it yourself from VB-Audio's website.",
@@ -964,7 +964,7 @@ Insert `vbCable` as a top-level object directly after `audioSystem` in `src/loca
   "storeStep3": "Click \"Install Driver\", then restart your PC.",
   "openWebsite": "Open VB-Audio website",
   "checkAgain": "Check again",
-  "picksUp": "Sokuji picks it up automatically once it is installed.",
+  "picksUp": "namdv-trans picks it up automatically once it is installed.",
   "notNow": "Not now"
 }
 ```
@@ -974,12 +974,12 @@ And in `src/locales/zh_CN/translation.json`, at the same place:
 ```json
 "vbCable": {
   "title": "让对方听到翻译",
-  "body": "会议软件通过虚拟麦克风接收翻译语音。在 Windows 上，这需要 VB-CABLE——VB-Audio 提供的免费驱动。不装它，Sokuji 的其他功能照常可用。",
+  "body": "会议软件通过虚拟麦克风接收翻译语音。在 Windows 上，这需要 VB-CABLE——VB-Audio 提供的免费驱动。不装它，namdv-trans 的其他功能照常可用。",
   "install": "安装 VB-CABLE",
   "about": "了解 VB-CABLE",
   "adminOnce": "Windows 会请求一次管理员权限。",
   "installingTitle": "正在安装 VB-CABLE…",
-  "installingBody": "请在 Windows 的提示中点“是”，然后在 VB-CABLE 的窗口里点 “Install Driver”。装好后 Sokuji 会立刻识别。",
+  "installingBody": "请在 Windows 的提示中点“是”，然后在 VB-CABLE 的窗口里点 “Install Driver”。装好后 namdv-trans 会立刻识别。",
   "installingBusy": "正在安装…",
   "failedTitle": "VB-CABLE 没有装上",
   "failedBody": "安装被取消，或者没有完成。可以重试，也可以去 VB-Audio 官网自己安装。",
@@ -992,7 +992,7 @@ And in `src/locales/zh_CN/translation.json`, at the same place:
   "storeStep3": "点 “Install Driver”，然后重启电脑。",
   "openWebsite": "打开 VB-Audio 官网",
   "checkAgain": "重新检测",
-  "picksUp": "装好后 Sokuji 会自动识别。",
+  "picksUp": "装好后 namdv-trans 会自动识别。",
   "notNow": "以后再说"
 }
 ```
@@ -1241,7 +1241,7 @@ function Notice({ title, showTitle, live, children }: { title: string; showTitle
  * VB-CABLE's state on Windows, in one place (spec 2026-10-17 §4): the offer
  * while it is missing (an install in the website's build, a link in the
  * Store's), the install's progress or failure, and the ready line after an
- * install Sokuji started. Nothing otherwise.
+ * install namdv-trans started. Nothing otherwise.
  */
 const VbCableNotice: React.FC<VbCableNoticeProps> = ({ variant, onNotNow }) => {
   const { t } = useTranslation();
@@ -1520,7 +1520,7 @@ describe('SpeechOutputSection — VB-CABLE on Windows (spec 2026-10-17 §4)', ()
     expect(screen.queryByTestId('vbcable-row')).toBeNull();
   });
 
-  it('not on macOS, where the virtual microphone is Sokuji\'s own', () => {
+  it('not on macOS, where the virtual microphone is namdv-trans\'s own', () => {
     env.os = 'mac';
     useAudioStore.setState({ devicesLoaded: true, audioMonitorDevices: [SPEAKERS], selectedMonitorDevice: SPEAKERS });
     mount();

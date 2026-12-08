@@ -1167,15 +1167,15 @@ describe('openSystemAudio — opening', () => {
   it("records a PipeWire tap through its monitor device, found by label", async () => {
     const s = setup({
       sourceId: 'app:7',
-      answer: { success: true, monitorLabel: 'Sokuji Capture' },
-      devices: [{ kind: 'audioinput', label: 'Monitor of Sokuji Capture', deviceId: 'mon-1' }],
+      answer: { success: true, monitorLabel: 'namdv-trans Capture' },
+      devices: [{ kind: 'audioinput', label: 'Monitor of namdv-trans Capture', deviceId: 'mon-1' }],
     });
     await openSystemAudio(s.settings, live(), s.deps);
     expect(s.device.begun).toEqual([{ deviceId: 'mon-1' }]);
   });
 
   it("widens to whole-system capture, visibly, when the tap's monitor never appears", async () => {
-    const s = setup({ sourceId: 'app:7', answer: { success: true, monitorLabel: 'Sokuji Capture' } });
+    const s = setup({ sourceId: 'app:7', answer: { success: true, monitorLabel: 'namdv-trans Capture' } });
     const degraded = vi.fn();
     const source = await openSystemAudio(s.settings, live(), s.deps);
     // Raised while it opened, held by the core for the first listener (the leg's).
@@ -1378,7 +1378,7 @@ interface ConnectAnswer {
 }
 
 const SILENT_MESSAGE =
-  'No audio has come through from the selected source yet: it may be silent, or Sokuji may lack permission to record it.';
+  'No audio has come through from the selected source yet: it may be silent, or namdv-trans may lack permission to record it.';
 
 export async function openSystemAudio(
   settings: SystemAudioSettings,
@@ -2102,7 +2102,7 @@ describe('createEchoWatch', () => {
     fake.hooks().onDiagnostic?.('rho=0.1');
     watch.setDiagnostics(true);
     fake.hooks().onDiagnostic?.('rho=0.2');
-    expect(info.mock.calls.map(([line]) => line)).toEqual(['[Sokuji] [EchoMonitor] rho=0.2']);
+    expect(info.mock.calls.map(([line]) => line)).toEqual(['[namdv-trans] [EchoMonitor] rho=0.2']);
     info.mockRestore();
   });
 });
@@ -2160,7 +2160,7 @@ export function createEchoWatch(
     onChange: (state) => listener?.(state),
     // Opt-in (the `sokuji.echoDiagnostics` flag), once a second: information, not a failure.
     onDiagnostic: (line) => {
-      if (diagnostics) console.info(`[Sokuji] [EchoMonitor] ${line}`);
+      if (diagnostics) console.info(`[namdv-trans] [EchoMonitor] ${line}`);
     },
   });
 

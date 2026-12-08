@@ -530,7 +530,7 @@ describe('SpeechOutputSection — VB-CABLE on Windows (spec 2026-10-17 §4)', ()
     expect(screen.queryByTestId('vbcable-row')).toBeNull();
   });
 
-  it('not on macOS, where the virtual microphone is Sokuji\'s own', () => {
+  it('not on macOS, where the virtual microphone is namdv-trans\'s own', () => {
     env.os = 'mac';
     useAudioStore.setState({ devicesLoaded: true, audioMonitorDevices: [SPEAKERS], selectedMonitorDevice: SPEAKERS });
     mount();

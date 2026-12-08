@@ -16,7 +16,7 @@
 - Never push, never force-push, never rebase. Pushing to the contributor's fork is jiangzhuo's decision, taken separately.
 - English-only comments. Conventional commits. Every commit message ends with `Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>`.
 - Record failures with `reportError` / `reportWarning` from `src/lib/diagnostics/report.ts`; add no `console.error` / `console.warn` (`consoleLedger.consistency.test.ts` counts them).
-- Filename, always: `sokuji-conversation-<YYYYMMDD-HHMMSS>.txt` (local time). Never derived from content.
+- Filename, always: `namdv-trans-conversation-<YYYYMMDD-HHMMSS>.txt` (local time). Never derived from content.
 - Setting: store field `autoSaveOnStop`, persisted key `settings.common.autoSaveOnStop` (already on the branch from the PR; keep it).
 - IPC channel names: `transcript:save` (invoke), `app:close-ready` (invoke), `app:close-requested` (main → renderer).
 - Close/quit handshake timeout: 5000 ms. Saved toast: 6000 ms. Failed toast: 8000 ms.
@@ -308,10 +308,10 @@ EOF
       const row = (ts: number | undefined, label: string, text: string) =>
         `[${hms(ts!)}] ${`${label}:`.padEnd(15, ' ')}${text}`;
 
-      expect(filename).toBe('sokuji-conversation-20260918-153000.txt');
+      expect(filename).toBe('namdv-trans-conversation-20260918-153000.txt');
       expect(mime).toBe('text/plain;charset=utf-8');
       expect(content).toBe([
-        'Sokuji conversation export',
+        'namdv-trans conversation export',
         'Generated: 2026-09-18 15:30:00',
         'Provider: openai',
         "My Language: EN → Other's Language: JA",
@@ -380,7 +380,7 @@ describe('buildExportPayload / buildTxtExport', () => {
 
   it('names the file after the time only', () => {
     const { filename } = buildTxtExport(input, i18n);
-    expect(filename).toMatch(/^sokuji-conversation-\d{8}-\d{6}\.txt$/);
+    expect(filename).toMatch(/^namdv-trans-conversation-\d{8}-\d{6}\.txt$/);
     expect(filename).not.toContain('hello');
   });
 });
@@ -388,8 +388,8 @@ describe('buildExportPayload / buildTxtExport', () => {
 describe('exportFilename', () => {
   it('stamps local time and the extension', () => {
     const ts = new Date(2026, 8, 18, 9, 5, 7).getTime();
-    expect(exportFilename('txt', ts)).toBe('sokuji-conversation-20260918-090507.txt');
-    expect(exportFilename('json', ts)).toBe('sokuji-conversation-20260918-090507.json');
+    expect(exportFilename('txt', ts)).toBe('namdv-trans-conversation-20260918-090507.txt');
+    expect(exportFilename('json', ts)).toBe('namdv-trans-conversation-20260918-090507.json');
   });
 });
 ```
@@ -423,7 +423,7 @@ export function buildTxtI18n(t: Translate): TxtI18n {
     speakerYou: t('mainPanel.export.speakerYou', 'Me'),
     speakerOther: t('mainPanel.export.speakerOther', 'Other'),
     translationSuffix: t('mainPanel.export.translationSuffix', '(trans)'),
-    headerTitle: t('mainPanel.export.headerTitle', 'Sokuji conversation export'),
+    headerTitle: t('mainPanel.export.headerTitle', 'namdv-trans conversation export'),
     headerGenerated: t('mainPanel.export.headerGenerated', 'Generated'),
     headerProvider: t('mainPanel.export.headerProvider', 'Provider'),
     headerModels: t('mainPanel.export.headerModels', 'Models'),
@@ -473,7 +473,7 @@ export function buildExportPayload(input: ExportInput): { messages: NormalizedMe
 
 /** The name every export uses: the time, never the content. */
 export function exportFilename(extension: 'txt' | 'json', now: number = Date.now()): string {
-  return `sokuji-conversation-${formatTimestampForFilename(now)}.${extension}`;
+  return `namdv-trans-conversation-${formatTimestampForFilename(now)}.${extension}`;
 }
 
 /** The .txt file, header included, and its name. */
@@ -795,11 +795,11 @@ const nodeRequire = createRequire(import.meta.url);
 const { saveTranscript, setupTranscriptSaveHandler } = nodeRequire('./transcript-save.js');
 
 let dir;
-beforeEach(() => { dir = mkdtempSync(join(tmpdir(), 'sokuji-transcript-')); });
+beforeEach(() => { dir = mkdtempSync(join(tmpdir(), 'namdv-trans-transcript-')); });
 afterEach(() => { rmSync(dir, { recursive: true, force: true }); });
 
 const NOW = new Date(2026, 8, 18, 15, 30, 5);
-const NAME = 'sokuji-conversation-20260918-153005';
+const NAME = 'namdv-trans-conversation-20260918-153005';
 
 describe('saveTranscript', () => {
   it('writes the text under a name it generates from the time', async () => {
@@ -847,7 +847,7 @@ describe('the transcript:save handler', () => {
     expect(res.ok).toBe(true);
     expect(res.dir).toBe(dir);
     expect(readdirSync(dir)).toHaveLength(1);
-    expect(readdirSync(dir)[0]).toMatch(/^sokuji-conversation-\d{8}-\d{6}\.txt$/);
+    expect(readdirSync(dir)[0]).toMatch(/^namdv-trans-conversation-\d{8}-\d{6}\.txt$/);
   });
 });
 ```
@@ -880,7 +880,7 @@ function timestamp(date) {
 const MAX_SUFFIX = 99;
 
 /**
- * Write `content` as sokuji-conversation-<stamp>.txt in `dir`, adding " (1)",
+ * Write `content` as namdv-trans-conversation-<stamp>.txt in `dir`, adding " (1)",
  * " (2)", … when that name is taken. Exclusive create, so it never overwrites.
  * Resolves { ok: true, path, dir } or { ok: false, error }; never rejects.
  */
@@ -888,7 +888,7 @@ async function saveTranscript({ dir, content, now = new Date() }) {
   if (typeof content !== 'string') {
     return { ok: false, error: 'Transcript content must be a string' };
   }
-  const base = `sokuji-conversation-${timestamp(now)}`;
+  const base = `namdv-trans-conversation-${timestamp(now)}`;
   for (let n = 0; n <= MAX_SUFFIX; n += 1) {
     const name = n === 0 ? `${base}.txt` : `${base} (${n}).txt`;
     const filePath = path.join(dir, name);
@@ -1050,7 +1050,7 @@ describe('autoSaveTranscript', () => {
   });
 
   it('desktop: hands main the full conversation text only, then offers the folder', async () => {
-    invoke.mockResolvedValueOnce({ ok: true, path: '/home/u/Downloads/sokuji-conversation-20260918-153000.txt', dir: '/home/u/Downloads' });
+    invoke.mockResolvedValueOnce({ ok: true, path: '/home/u/Downloads/namdv-trans-conversation-20260918-153000.txt', dir: '/home/u/Downloads' });
 
     expect(await autoSaveTranscript(CONVERSATION, notify)).toBe('saved');
 
@@ -1064,7 +1064,7 @@ describe('autoSaveTranscript', () => {
     expect(payload.content).not.toContain('some lines were left out');
 
     const [text, opts] = showToast.mock.calls[0];
-    expect(text).toBe('Conversation saved: sokuji-conversation-20260918-153000.txt');
+    expect(text).toBe('Conversation saved: namdv-trans-conversation-20260918-153000.txt');
     expect(opts).toMatchObject({ variant: 'success', durationMs: 6000 });
     opts.action.onClick();
     expect(invoke).toHaveBeenLastCalledWith('open-directory', '/home/u/Downloads');
@@ -1075,7 +1075,7 @@ describe('autoSaveTranscript', () => {
     expect(await autoSaveTranscript(CONVERSATION, notify)).toBe('saved');
     const [content, filename, mime] = downloadFile.mock.calls[0];
     expect(content).toContain('THEIR-TRANSLATION');
-    expect(filename).toMatch(/^sokuji-conversation-\d{8}-\d{6}\.txt$/);
+    expect(filename).toMatch(/^namdv-trans-conversation-\d{8}-\d{6}\.txt$/);
     expect(mime).toBe('text/plain;charset=utf-8');
     expect(showToast).not.toHaveBeenCalled();
   });
@@ -1458,9 +1458,9 @@ Replace the participant leg body with:
             participantFinal = participantClient.getConversationItems();
             participantClient.reset();
             participantClientRef.current = null;
-            console.info('[Sokuji] [MainPanel] Disconnected participant client');
+            console.info('[namdv-trans] [MainPanel] Disconnected participant client');
           } catch (error) {
-            console.warn('[Sokuji] [MainPanel] Error disconnecting participant client:', error);
+            console.warn('[namdv-trans] [MainPanel] Error disconnecting participant client:', error);
           }
         },
 ```
@@ -2607,7 +2607,7 @@ Run: `npx tsc --noEmit -p . 2>&1 | grep -c "src/components/MainPanel/MainPanel.t
 Run: `grep -rn "pendingAutoSaveRef\|deriveAutoSaveTitle\|simpleConfig.autoSaveOnStop" src electron` → Expected: no output.
 Run: `git diff 80bc11b9 --stat -- src/components/MainPanel/MainPanel.tsx` and confirm MainPanel imports nothing from `utils/conversationExport` (`grep -n "conversationExport" src/components/MainPanel/MainPanel.tsx` → no output).
 
-- [ ] **Step 4: Render every locale (menu row + subtitle-bar child window height).** Follow the headless-Chromium + CDP recipe in memory `sokuji-ui-decisions-by-rendering`: `npm run dev` from the worktree (restart it after edits — memory `sokuji-worktree-vite-stale-transforms`), open the app, start nothing, open the Export menu, and for each of the 30 locales screenshot the menu. Check that the row's label fits on at most two lines within the menu's width, and measure `.export-menu`'s `scrollHeight` in a 240px-wide container: if it exceeds 182, raise `height={182}` in `ExportButton.tsx` to that value and commit `fix(export): child-window menu height fits the auto-save row`.
+- [ ] **Step 4: Render every locale (menu row + subtitle-bar child window height).** Follow the headless-Chromium + CDP recipe in memory `namdv-trans-ui-decisions-by-rendering`: `npm run dev` from the worktree (restart it after edits — memory `namdv-trans-worktree-vite-stale-transforms`), open the app, start nothing, open the Export menu, and for each of the 30 locales screenshot the menu. Check that the row's label fits on at most two lines within the menu's width, and measure `.export-menu`'s `scrollHeight` in a 240px-wide container: if it exceeds 182, raise `height={182}` in `ExportButton.tsx` to that value and commit `fix(export): child-window menu height fits the auto-save row`.
 
 - [ ] **Step 5: Real-environment checks — run them, or list what was not run in the report.**
 
@@ -2616,7 +2616,7 @@ Run: `git diff 80bc11b9 --stat -- src/components/MainPanel/MainPanel.tsx` and co
 | Desktop on this GB10 box: `npm run electron:dev` in the worktree | Toolbar visible before a session; Clear disabled; toggle on; start a session, say something, Stop → toast "Conversation saved: …"; the file is in `~/Downloads`; "Show in folder" opens it |
 | same | Start a session, speak, close the window mid-session → the window closes after a moment; the file is in `~/Downloads` |
 | same | Start, then Cancel during Start → no file |
-| Mac mini M4 (memory `sokuji-test-fleet`) | Cmd+Q mid-session → file written, app quits, no leftover virtual devices |
+| Mac mini M4 (memory `namdv-trans-test-fleet`) | Cmd+Q mid-session → file written, app quits, no leftover virtual devices |
 | Chrome extension (`npm run build` + load `extension/`) | Stop → download bubble; a stop caused by a network drop (no click) → note whether Chrome's limiter prompts |
 | A live Both session | The other party mid-sentence at Stop → their last line is in the file |
 

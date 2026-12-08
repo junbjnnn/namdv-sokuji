@@ -24,9 +24,9 @@ export interface LiveNotesView {
   history: 'pending' | 'kept' | 'notKept' | 'unknown';
   /** Full notes are being written for the session (decided when History closed it). */
   fullNotes: boolean;
-  /** Kizuna AI stopped the live notes for the account (`relayChat`'s code: no-balance, daily-limit…), or null. */
+  /** Cloud AI stopped the live notes for the account (`relayChat`'s code: no-balance, daily-limit…), or null. */
   stopped: string | null;
-  /** What this session's live notes have used so far (Kizuna AI reports it). */
+  /** What this session's live notes have used so far (Cloud AI reports it). */
   used: NotesUsed;
   /** The balance after the last live notes call, in µUSD; null until one is known. */
   balanceMicroUsd: number | null;
@@ -43,7 +43,7 @@ export interface LiveNotesActions {
   /** History closed the session: whether it kept it (null: not known), and whether full notes are being written for it. */
   closed(recordId: string, o: { kept: boolean | null; fullNotes: boolean }): void;
   turnedOff(recordId: string): void;
-  /** Kizuna AI refused for the account: the loop stopped for good. */
+  /** Cloud AI refused for the account: the loop stopped for good. */
   stoppedFor(recordId: string, why: string): void;
   /** An update's usage, added to the session's. */
   addUsage(recordId: string, usage: NotesUsage): void;

@@ -10,17 +10,17 @@ design follows): https://claude.ai/artifact/L4XdZhs5iXK4AY7gdMMv4U
 
 ## 1. Goal
 
-One person runs Sokuji on a desktop computer. Other people on the same network open a page in a
+One person runs namdv-trans on a desktop computer. Other people on the same network open a page in a
 browser, on a phone or a laptop, and read the live conversation: captions and translations, as the
-Sokuji user sees them. Two settings, same feature:
+namdv-trans user sees them. Two settings, same feature:
 
 - **A talk or meetup.** One speaker, tens of listeners. The QR code is projected; phones scan it,
   laptops type the address. Listeners may first need to be told which Wi‑Fi to join.
-- **An office or meeting room.** One colleague runs Sokuji, a few others watch on their own
+- **An office or meeting room.** One colleague runs namdv-trans, a few others watch on their own
   laptops or phones. Everyone is already on the company network; the link goes into the team chat,
   or people scan the QR code on that colleague's screen. No projector, no Wi‑Fi step.
 
-Throughout this document **host** means the person running Sokuji and sharing, and **viewer** means
+Throughout this document **host** means the person running namdv-trans and sharing, and **viewer** means
 a person watching on another device.
 
 ## 2. Decisions
@@ -55,7 +55,7 @@ Settled in brainstorming; each was a choice between listed alternatives.
 7. **Viewers can save the transcript in v1, only when the host allows it.** When the host has not
    allowed it, the save action does not exist on the viewer page: no disabled row, no "the host has
    not enabled this" text.
-8. **The Wi‑Fi hint is optional, off by default, and typed by the host.** Sokuji never reads stored
+8. **The Wi‑Fi hint is optional, off by default, and typed by the host.** namdv-trans never reads stored
    Wi‑Fi passwords or the network name: a stored password needs administrator rights on Windows
    (`netsh … key=clear` shows an empty Key Content otherwise) and a keychain prompt on macOS;
    802.1X company networks have no shared password; projecting a company password is inappropriate.
@@ -65,7 +65,7 @@ Settled in brainstorming; each was a choice between listed alternatives.
    differently.
 9. **Nothing about sharing is persisted.** "Allow saving", the Wi‑Fi hint switch, the Wi‑Fi name
    and password, and whether the Windows firewall note was seen live in memory and are gone when
-   Sokuji quits. Sharing is off at every launch.
+   namdv-trans quits. Sharing is off at every launch.
 10. **Analytics on the host side only**: two events, sharing started and sharing ended (§7.5), with
     no content in them. The viewer page sends nothing to anyone.
 11. **The UI uses the app's existing components and styles**, on the host panel and on the viewer
@@ -243,7 +243,7 @@ and whenever any of it changes; `ended` as above.
 
 ### 5.1 Entering
 
-- Title "Sokuji 字幕" (no event name in v1); under it the pair, e.g. "日本語 ⇄ 中文".
+- Title "namdv-trans 字幕" (no event name in v1); under it the pair, e.g. "日本語 ⇄ 中文".
 - "我看" with three choices, single-select rows in the app's option-row style: the source language,
   双语, the target language. Preselected: the browser language if it matches one side of the pair
   (`navigator.languages`, matched on the base subtag), otherwise 双语.
@@ -297,7 +297,7 @@ Keyboard (desktop): `+` / `-` font size, `B` toggles both, `F` fullscreen, `End`
 
 ### 5.5 States
 
-Shown in the top status text and in the document title (`● 直播中 · Sokuji 字幕` and so on).
+Shown in the top status text and in the document title (`● 直播中 · namdv-trans 字幕` and so on).
 
 | State | Condition | Page |
 |---|---|---|
@@ -364,7 +364,7 @@ holds off a laptop's display sleep on Windows and macOS is not known and is on t
 - One sentence: "让同一个网络里的人用手机或电脑看这里的字幕和译文".
 - A `ToggleSwitch` "开启分享".
 - On Windows only, until the first successful start in this run of the app: "开启后 Windows 可能会问
-  是否允许 Sokuji 访问网络，请选『专用网络』。"
+  是否允许 namdv-trans 访问网络，请选『专用网络』。"
 
 **On**
 - QR code on the left. On the right the address (monospace) with a "复制" button; the clipboard
@@ -381,7 +381,7 @@ holds off a laptop's display sleep on Windows and macOS is not known and is on t
 **Messages** (`StatusMessage`, shown only while their condition holds)
 - Warning, after 2 minutes with no device ever connected: "开了 2 分钟，还没有设备连上。这个网络可能把
   设备互相隔离了（访客 Wi‑Fi、部分公司网络会这样），也可能是防火墙拦住了。可以试试：确认大家和这台电脑连的是
-  同一个网络；在 Windows 上允许 Sokuji 访问专用网络；或者改用手机热点、自带的路由器。" It disappears once a
+  同一个网络；在 Windows 上允许 namdv-trans 访问专用网络；或者改用手机热点、自带的路由器。" It disappears once a
   device connects.
 - Warning, when the selected address went away: "网络变了，地址已经换成 <address>，请重新发链接或重新投屏。"
 - Error, when the server cannot start: "没能开启分享：端口 7788–7797 都被占用了。" or "没能开启分享：<reason>".
@@ -389,7 +389,7 @@ holds off a laptop's display sleep on Windows and macOS is not known and is on t
 
 ### 7.3 Present window
 
-- A normal, resizable `BrowserWindow` titled "Sokuji 投屏", loading the loopback `/present` URL.
+- A normal, resizable `BrowserWindow` titled "namdv-trans 投屏", loading the loopback `/present` URL.
 - "打开投屏页" focuses it if it is already open. Ending sharing closes it.
 - The Wi‑Fi hint values go to main with `caption-share:set-wifi` whenever the host edits them
   (`null` while the hint is off) and reach the page through the present stream; they are never
@@ -434,7 +434,7 @@ Host side only, through `useAnalytics().trackEvent` and two new entries in `Anal
   `main.js:630`), or when the main window's renderer reloads or crashes (its publisher and in-memory
   settings are gone, so the server must not run on). Ending sends `ended` to every stream, then
   closes the server and the present window.
-- **Firewalls.** Listening on `0.0.0.0` makes Windows Defender Firewall ask once whether Sokuji may
+- **Firewalls.** Listening on `0.0.0.0` makes Windows Defender Firewall ask once whether namdv-trans may
   accept connections; the panel's note (§7.2) prepares the host. On macOS the application firewall,
   when enabled, may ask too. Company machines may have firewall rules managed by IT that the host
   cannot change; the 2-minute warning names the firewall as a cause.
@@ -510,7 +510,7 @@ Test-first, as the repo works.
   address and by a link pasted into chat.
 - Windows: the firewall prompt on the first start, and what happens when it is refused. macOS and
   Linux: starting sharing.
-- Changing networks while sharing; quitting Sokuji; reloading the main window.
+- Changing networks while sharing; quitting namdv-trans; reloading the main window.
 - Keep-awake on a phone and on a laptop (Windows and macOS).
 - The present window dragged to a second display and made fullscreen.
 - A guest Wi‑Fi with client isolation: the 2-minute warning.

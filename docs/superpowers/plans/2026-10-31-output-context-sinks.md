@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Sokuji's three real outlets play through one `AudioContext` each, so `echoCancellation: true` removes Sokuji's own speech on Windows, macOS and Linux.
+**Goal:** namdv-trans's three real outlets play through one `AudioContext` each, so `echoCancellation: true` removes namdv-trans's own speech on Windows, macOS and Linux.
 
 **Architecture:** A new `contextSink.ts` implements the graph's existing `SinkElement` on an `AudioContext` fed by the stream each outlet's bus already ends in. `appAudio.ts` hands that sink to the outlets and keeps an `<audio>` element for the virtual bus. Each sink watches its own context for a vanished device (#246).
 
@@ -532,7 +532,7 @@ Ask to push `fix/output-context-sinks` to `kizuna-ai-lab/sokuji` and open a PR i
 
 - [ ] **Step 3: Digital check in the real app**
 
-On BigBlack, with the output on CABLE Input and the microphone on CABLE Output: in "Sokuji only", the translation does not come back into the transcript. In "All sounds" as well. On LittleSilver the same with SokujiVirtualAudio, which covers Electron on macOS, and on LittleBlack with the null sink and `module-remap-source` setup in `notes/sokuji.md`. Nothing is audible in these runs.
+On BigBlack, with the output on CABLE Input and the microphone on CABLE Output: in "namdv-trans only", the translation does not come back into the transcript. In "All sounds" as well. On LittleSilver the same with SokujiVirtualAudio, which covers Electron on macOS, and on LittleBlack with the null sink and `module-remap-source` setup in `notes/namdv-trans.md`. Nothing is audible in these runs.
 
 - [ ] **Step 4: Owner's checks**
 

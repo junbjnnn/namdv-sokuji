@@ -54,7 +54,7 @@ test(`@real a ${MINUTES}-minute Soniox session hears and translates speech befor
   test.skip(!KEY, 'E2E_SONIOX_KEY is not set');
   test.setTimeout(SESSION_MS + 5 * 60_000);
   const clips = SENTENCES.map((s) => clip(s.file));
-  const sokuji = await launchApp({
+  const namdvTrans = await launchApp({
     seed: {
       storage: {
         ...baseStorage('soniox'),
@@ -65,7 +65,7 @@ test(`@real a ${MINUTES}-minute Soniox session hears and translates speech befor
       },
     },
   });
-  const { page, userData } = sokuji;
+  const { page, userData } = namdvTrans;
 
   try {
     // The key goes in the way a user puts it in: Settings, Accounts and keys, Soniox.
@@ -77,8 +77,8 @@ test(`@real a ${MINUTES}-minute Soniox session hears and translates speech befor
     await expect(page.locator('.soniox-key__line')).toContainText(/Key works · Belongs to /, { timeout: 60_000 });
     await page.keyboard.press('Escape');
     // Finding the key's region asks every region, and the ones the key does not belong to refuse it: those refusals are expected.
-    expect(sokuji.errors.filter((e) => !/status of 401/.test(e))).toEqual([]);
-    sokuji.errors.length = 0;
+    expect(namdvTrans.errors.filter((e) => !/status of 401/.test(e))).toEqual([]);
+    namdvTrans.errors.length = 0;
 
     await expect(mainAction(page)).toBeEnabled({ timeout: 30_000 });
     await mainAction(page).click();
@@ -112,8 +112,8 @@ test(`@real a ${MINUTES}-minute Soniox session hears and translates speech befor
     await mainAction(page).click();
     await expect(mainAction(page)).toBeEnabled({ timeout: 60_000 });
     const ranMs = elapsed();
-    expect(sokuji.errors).toEqual([]);
-    await sokuji.close();
+    expect(namdvTrans.errors).toEqual([]);
+    await namdvTrans.close();
 
     expect(readHistory(userData)).toHaveLength(1);
     const [record] = readHistory(userData);
@@ -148,7 +148,7 @@ test(`@real a ${MINUTES}-minute Soniox session hears and translates speech befor
   } finally {
     // The app keeps the key in its settings: whatever happened, it does not stay on disk. The rest of a failed
     // run's directory (the history, the recording) is left to be looked at.
-    await sokuji.kill();
+    await namdvTrans.kill();
     fs.rmSync(path.join(userData, 'Local Storage'), { recursive: true, force: true });
   }
 });

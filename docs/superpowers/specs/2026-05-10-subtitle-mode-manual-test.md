@@ -61,7 +61,7 @@ Companion to `2026-05-10-subtitle-mode-design.md`.
 
 ## Known platform caveats
 
-- Linux Wayland: alwaysOnTop behavior depends on the compositor (KWin / Mutter / Sway). If the subtitle bar doesn't stay in front of other apps when 📌 is active, that's a Wayland-level limitation — not a sokuji bug.
+- Linux Wayland: alwaysOnTop behavior depends on the compositor (KWin / Mutter / Sway). If the subtitle bar doesn't stay in front of other apps when 📌 is active, that's a Wayland-level limitation — not a namdv-trans bug.
 - Linux X11: transparency may not work on legacy desktop environments without compositing enabled.
 - macOS Stage Manager / Mission Control may treat the always-on-top window inconsistently across spaces.
 

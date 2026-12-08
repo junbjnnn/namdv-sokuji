@@ -11,8 +11,8 @@ const EXCHANGE_EVERY_MS = 3_000;
 // for what only shows with time: every sentence kept, a recording as long as the meeting, memory that settles.
 test(`@long a ${MINUTES}-minute session keeps every sentence and its whole recording, and memory settles`, async ({ launchApp }) => {
   test.setTimeout(SESSION_MS + 5 * 60_000);
-  const sokuji = await launchApp({ seed: { storage: { ...baseStorage('fake'), 'settings.fake.script': 'long' } } });
-  const { page, userData } = sokuji;
+  const namdvTrans = await launchApp({ seed: { storage: { ...baseStorage('fake'), 'settings.fake.script': 'long' } } });
+  const { page, userData } = namdvTrans;
   // What the page still holds after a collection: the script heap in use, and the page process as the system
   // counts it. Collected first, on purpose: left alone, the process grows by several MB a minute with garbage the
   // engine has no reason yet to collect, which says nothing about what the app keeps. (`performance.memory` is no
@@ -22,7 +22,7 @@ test(`@long a ${MINUTES}-minute session keeps every sentence and its whole recor
   const memoryMb = async () => {
     await cdp.send('HeapProfiler.collectGarbage');
     const heap = await cdp.send('Runtime.getHeapUsage');
-    const process = await sokuji.app.evaluate(({ app }) => app.getAppMetrics().filter((p) => p.type === 'Tab').reduce((sum, p) => sum + p.memory.workingSetSize, 0) / 1024);
+    const process = await namdvTrans.app.evaluate(({ app }) => app.getAppMetrics().filter((p) => p.type === 'Tab').reduce((sum, p) => sum + p.memory.workingSetSize, 0) / 1024);
     return { heap: Math.round(heap.usedSize / 1_048_576), process: Math.round(process) };
   };
 
@@ -43,7 +43,7 @@ test(`@long a ${MINUTES}-minute session keeps every sentence and its whole recor
   await mainAction(page).click();
   await expect(mainAction(page)).toBeEnabled({ timeout: 60_000 });
   const ranMs = Date.now() - startedAt;
-  expect(sokuji.errors).toEqual([]);
+  expect(namdvTrans.errors).toEqual([]);
 
   // The record opens and plays near its end.
   await page.getByRole('button', { name: 'History', exact: true }).click();
@@ -56,7 +56,7 @@ test(`@long a ${MINUTES}-minute session keeps every sentence and its whole recor
   await expect.poll(() => page.evaluate(() => (document.querySelector('.record-player audio') as HTMLAudioElement).currentTime * 1000), { timeout: 15_000 })
     .toBeGreaterThan(length - 19_000);
   await player.getByRole('button', { name: 'Pause' }).click();
-  await sokuji.close();
+  await namdvTrans.close();
 
   const [record] = readHistory(userData);
   expect(readHistory(userData)).toHaveLength(1);

@@ -6,7 +6,7 @@
  * vendor changelog promised. Soniox announced v2 as "fully compatible ... simply
  * replace the model name" (GA 2026-08-11, v1 removed 2026-08-31), but v2 drops
  * seven voices that v1 served — Claire, Elise, Jack, Maya, Meera, Noah, Sofia —
- * and rejects them with HTTP 400. Sokuji had the model id copied into five
+ * and rejects them with HTTP 400. namdv-trans had the model id copied into five
  * modules and the default voice into four, so a rename-per-call-site migration
  * had five chances to miss one.
  *
@@ -20,7 +20,7 @@
  *
  *  - BYOK: the name reaches the wire, Soniox answers 400, and the session
  *    degrades to subtitles the way any other TTS failure does.
- *  - Managed (Kizuna AI): MainPanel reads it as a cloned voice and runs the
+ *  - Managed (Cloud AI): MainPanel reads it as a cloned voice and runs the
  *    managed-voice preparation path first.
  *  - Settings: once the list has loaded SonioxVoiceSection resets it to
  *    the default voice (it shows as "Custom voice", never selectable, until
@@ -43,7 +43,7 @@
 type VoiceOption = { name: string; value: string };
 import { SONIOX_VOICE_ROSTER } from './sonioxVoiceRoster';
 
-/** The only TTS model id Sokuji sends. Every call site imports this one. */
+/** The only TTS model id namdv-trans sends. Every call site imports this one. */
 export const SONIOX_TTS_MODEL = 'tts-rt-v2';
 
 /**

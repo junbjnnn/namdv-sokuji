@@ -1766,7 +1766,7 @@ describe('history', () => {
   function storePort() {
     const nodeRequire = createRequire(import.meta.url);
     const { openHistory } = nodeRequire('../../electron/history-store.js');
-    const dir = mkdtempSync(join(tmpdir(), 'sokuji-capture-'));
+    const dir = mkdtempSync(join(tmpdir(), 'namdv-trans-capture-'));
     const store = openHistory({ dir });
     const call = (method: string) => async (a: unknown) => store[method](a);
     const port = Object.fromEntries(['openRecord', 'putLeg', 'createTranscript', 'putSegments', 'putNotices', 'appendSentences', 'reviseSentences', 'closeRecord']

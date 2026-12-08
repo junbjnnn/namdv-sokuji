@@ -1,5 +1,5 @@
 /**
- * Kizuna AI's lease on a managed Soniox session (Stage 2 Kizuna Soniox;
+ * Cloud AI's lease on a managed Soniox session (Stage 2 Kizuna Soniox;
  * survey §1.2–1.7, §2.4–2.5). `acquire` buys the session's keys from our
  * backend — one STT key per transcription stream, the TTS key of the same
  * side, each bound to its own client reference — and hands each leg its

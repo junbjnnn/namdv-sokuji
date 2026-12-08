@@ -11,7 +11,7 @@
     "autoDetect": "自動検出",
     "signIn": "サインイン",
     "signUp": "サインアップ",
-    "signInRequired": "<signInLink>サインインまたはサインアップ</signInLink>すると、APIキーなしでKizuna AIを利用できます。",
+    "signInRequired": "<signInLink>サインインまたはサインアップ</signInLink>すると、APIキーなしでCloud AIを利用できます。",
     "dismiss": "閉じる",
     "none": "なし",
     "retry": "再試行",
@@ -62,12 +62,12 @@
     },
     "echoCancellation": "エコーキャンセル",
     "echoCancellationTooltip": {
-      "app": "Sokuji のみ — マイクが拾った Sokuji の翻訳音声を除去します。マイクが BlackHole などの仮想オーディオデバイスの場合はこちらを選んでください。",
+      "app": "namdv-trans のみ — マイクが拾った namdv-trans の翻訳音声を除去します。マイクが BlackHole などの仮想オーディオデバイスの場合はこちらを選んでください。",
       "browser": "ブラウザのみ — マイクが拾ったこのブラウザの音（会議のタブを含む）を除去します。マイクが他のアプリの音を運ぶ BlackHole などの仮想オーディオデバイスの場合はこちらを選んでください。",
       "all": "すべての音 — 会議アプリなど、他のアプリがスピーカーから再生する音も除去します。マイクとして使う仮想オーディオデバイスはまさにその音を運ぶため、無音になります。"
     },
     "echoCancellationMode": {
-      "app": "Sokuji のみ",
+      "app": "namdv-trans のみ",
       "browser": "ブラウザのみ",
       "all": "すべての音"
     },
@@ -234,7 +234,7 @@
     "simpleMode": "クイック",
     "sonioxSharedSession": "「両方」モードでセッションを共有",
     "sonioxSharedSessionTooltip": "「両方」モードでは、1 つの Soniox セッションを共有することも、方向ごとに別々のセッションを使うこともできます。\n\n有効:1 つのセッションで両者を翻訳し、声を自動的に区別します——コストと遅延が低くなります。\n\n無効:方向ごとに別々のセッションを使用します——2 人が同時に話すときに安定しますが、コストは約 2 倍になります。\n\n「両方」モードにのみ影響します。",
-    "sonioxSharedSessionManagedCost": "Kizuna AI はどちらにも対応しています。無効にすると 2 つのセッションを同時に実行します。1 分あたりの費用が約 2 倍になるため、セッションの残り時間はおよそ半分になり、開始にはより多くの残高が必要です。",
+    "sonioxSharedSessionManagedCost": "Cloud AI はどちらにも対応しています。無効にすると 2 つのセッションを同時に実行します。1 分あたりの費用が約 2 倍になるため、セッションの残り時間はおよそ半分になり、開始にはより多くの残高が必要です。",
     "sonioxEndpointTuning": "発話終了検出の調整",
     "sonioxEndpointSensitivity": "発話終了検出の感度",
     "sonioxEndpointSensitivityTooltip": "どの程度の根拠でポーズを発話の終わりと判定するかです。値が高いほど弱い根拠でも区切り（速い反面、早すぎる切断が増える）、低いほど強い根拠を求めます。待ち時間は下の最大ポーズ時間が上限になります。0 が Soniox のデフォルトです。",
@@ -250,7 +250,7 @@
     "sonioxVoiceCloneTitle": "音声を複製",
     "sonioxVoiceCloneReview": "アップロードする前に、クリップを聞いて音声に名前を付けてください。",
     "sonioxVoiceCloneReviewNoName": "アップロードする前に、クリップを聞いてください。",
-    "sonioxManagedCloneNotice": "この録音はKizuna AIに送信され、音声を作成するためSonioxに渡されます。当社のサーバーには保存されません — この端末上にのみ保存され、後で音声を再構築できるようにします。",
+    "sonioxManagedCloneNotice": "この録音はCloud AIに送信され、音声を作成するためSonioxに渡されます。当社のサーバーには保存されません — この端末上にのみ保存され、後で音声を再構築できるようにします。",
     "sonioxVoiceNamePlaceholder": "新しく複製する音声の名前（任意）",
     "sonioxVoiceDefaultName": "マイ音声 {{n}}",
     "sonioxManagedVoiceName": "マイ音声",
@@ -368,9 +368,9 @@
     "virtualMicrophone": "仮想マイク",
     "virtualMicrophoneNotice": "仮想マイクについて",
     "iUnderstand": "理解しました",
-    "virtualMicWarningTitle": "これはSokujiによって作成された仮想マイクです。",
+    "virtualMicWarningTitle": "これはnamdv-transによって作成された仮想マイクです。",
     "virtualMicWarningText1": "このデバイスをここで選択しないでください。代わりに、ビデオ会議アプリケーション（Google Meet、Zoom、Microsoft Teamsなど）でこの仮想マイクを使用して、リアルタイム音声翻訳出力を受信してください。",
-    "virtualMicWarningText2": "Sokujiが正常に動作するには、リストから実際の物理マイクを選択してください。",
+    "virtualMicWarningText2": "namdv-transが正常に動作するには、リストから実際の物理マイクを選択してください。",
     "realVoicePassthrough": "原音パススルー",
     "passthroughManagedByPushToTranslate": "プッシュトゥトランスレートでは原音声の直通が自動で管理されます。キーを押していない間は100%の音量で直通し、押している間は録音・翻訳が行われ直通しません。",
     "speechTitle": "音声",
@@ -410,7 +410,7 @@
     "screenRecordingDeniedNotice": "権限が必要です",
     "screenRecordingDeniedTitle": "画面録画の権限が拒否されました",
     "screenRecordingDeniedText1": "相手の音声にはシステムオーディオをキャプチャするために画面録画の権限が必要です。",
-    "screenRecordingDeniedText2": "システム環境設定 > プライバシーとセキュリティ > 画面録画 で Sokuji を有効にしてください。",
+    "screenRecordingDeniedText2": "システム環境設定 > プライバシーとセキュリティ > 画面録画 で namdv-trans を有効にしてください。",
     "screenRecordingDeniedText3": "権限を有効にした後、アプリを再起動してください。",
     "turnOnMicrophone": "マイクをオンにする",
     "turnOffMicrophone": "マイクをオフにする",
@@ -427,9 +427,9 @@
     "participantFellBackToSystemAudio": "選択したアプリケーションのキャプチャが停止したため、代わりにシステム音声全体が翻訳されています。範囲を絞り直すには、アプリケーションをもう一度選択してください。",
     "loopbackMicNotice": "ループバック入力の注意",
     "loopbackMicWarningTitle": "この入力はこのコンピューターの再生音を再取り込みします。",
-    "loopbackMicWarningText1": "「ステレオミキサー」や「Monitor of ...」のようなループバック入力は、システム自身の音声出力を録音します。Sokuji の翻訳音声を含むセッションでは、Sokuji が自分自身を聞き取り、ループ状に翻訳してしまいます。",
+    "loopbackMicWarningText1": "「ステレオミキサー」や「Monitor of ...」のようなループバック入力は、システム自身の音声出力を録音します。namdv-trans の翻訳音声を含むセッションでは、namdv-trans が自分自身を聞き取り、ループ状に翻訳してしまいます。",
     "loopbackMicWarningText2": "意図的なルーティングの場合に備えてデバイスは選択されたままにしますが、通常の利用では物理マイクを選んでください。",
-    "participantNoAudioYet": "選択したソースからまだ音声が届いていません。再生中なのに翻訳されない場合は、システム設定 > プライバシーとセキュリティ > システムオーディオ録音のみ で Sokuji を許可し（macOS）、セッションをもう一度開始してください。",
+    "participantNoAudioYet": "選択したソースからまだ音声が届いていません。再生中なのに翻訳されない場合は、システム設定 > プライバシーとセキュリティ > システムオーディオ録音のみ で namdv-trans を許可し（macOS）、セッションをもう一度開始してください。",
     "audioCaptureUnprovenNotice": "まだ音声を取得できていません",
     "audioCaptureUnprovenTitle": "選択したソースからまだ音声が届いていません",
     "audioCaptureUnprovenText1": "ソースが再生中なのに翻訳されない場合、macOS が無音を返している可能性があります。アプリの音声を取得するには「システムオーディオ録音のみ」の権限が必要で、権限がないとエラーは出ず、無音になるだけです。",
@@ -473,7 +473,7 @@
     "verificationEmailFailed": "認証メールの送信に失敗しました。もう一度お試しください",
     "alreadyVerified": "メールは既に認証されています！",
     "cooldownMessage": "{{seconds}}秒お待ちください",
-    "checkYourEmail": "認証メールを送信しました。受信トレイで認証を完了して戻ってきてください — Sokujiが自動的に検知します。",
+    "checkYourEmail": "認証メールを送信しました。受信トレイで認証を完了して戻ってきてください — namdv-transが自動的に検知します。",
     "emailVerifiedToast": "メール認証済み",
     "sessionExpired": "セッションの有効期限が切れました。もう一度サインインしてください。",
     "forgotPassword": "パスワードをお忘れですか？",
@@ -493,20 +493,20 @@
     "backToSignIn": "サインインに戻る",
     "forgotPasswordError": "認証コードの送信に失敗しました。もう一度お試しください。",
     "resetPasswordError": "パスワードのリセットに失敗しました。もう一度お試しください。",
-    "signedOut": "Kizuna AIの内蔵翻訳サービスを利用するにはサインインしてください。"
+    "signedOut": "Cloud AIの内蔵翻訳サービスを利用するにはサインインしてください。"
   },
   "simpleConfig": {
     "interfaceLanguage": "インターフェース言語",
-    "interfaceLanguageDesc": "これはSokujiのメニューとボタンの言語を変更します。翻訳可能な言語には影響しません。",
+    "interfaceLanguageDesc": "これはnamdv-transのメニューとボタンの言語を変更します。翻訳可能な言語には影響しません。",
     "translationLanguages": "翻訳言語",
     "translationLanguagesDesc": "話す言語（自分の言語）と翻訳を聞きたい言語（相手の言語）を選択します。自分がどの言語を話すか不明な場合は「自動検出」を選択してください。",
     "yourLanguage": "自分の言語",
     "userAccount": "ユーザーアカウント",
     "userAccountTooltip": "技術的な知識と独自のAPIキーをお持ちのユーザーは、ログインの有無に関わらず独自のAPIキーを使用できます。ユーザーアカウントは、複雑な設定なしで簡単にセットアップしたい新規ユーザー向けに設計されています。",
-    "signInRequired": "サインアップすると、APIキーなしでSokuji内蔵の翻訳サービスを利用できます。これまで通り、自分のプロバイダーとAPIキーを使い続けることもできます。",
+    "signInRequired": "サインアップすると、APIキーなしでnamdv-trans内蔵の翻訳サービスを利用できます。これまで通り、自分のプロバイダーとAPIキーを使い続けることもできます。",
     "targetLanguage": "相手の言語",
     "microphone": "マイクロフォン",
-    "microphoneDesc": "音声を取り込むマイクを選択してください。このマイクに向かってあなたの言語で話すと、Sokujiがリアルタイムで聞こえるすべてを翻訳します。",
+    "microphoneDesc": "音声を取り込むマイクを選択してください。このマイクに向かってあなたの言語で話すと、namdv-transがリアルタイムで聞こえるすべてを翻訳します。",
     "swapLanguages": "言語を入れ替え",
     "textOnly": "テキストのみ",
     "textOnlyDesc": "テキストのみに翻訳 — 音声出力なし",
@@ -516,11 +516,11 @@
   },
   "providers": {
     "kizunaai_soniox": {
-      "name": "KizunaAI",
+      "name": "Cloud AI",
       "description": "60言語、3,600の言語ペア · 自分の声をクローン"
     },
     "kizunaai_qwen": {
-      "name": "KizunaAI",
+      "name": "Cloud AI",
       "description": "60 言語（音声は 29 言語）· 画面を共有すると名前や用語がより正確に"
     },
     "openai": {
@@ -577,7 +577,7 @@
       "voiceSummaryCloneTheirs": "相手自身の声（複製）",
       "keyRegion": "キーのリージョン：{{region}}",
       "screenContext": "画面​コンテキスト",
-      "screenContextTooltip": "選んだウィンドウ・タブ・画面のどれか一つを、モデルが見られるようにします。そこに表示されている名前や用語を、表記どおりに認識して翻訳できます。その領域内のすべての内容は、画像としてこのセッションのリージョンにある Alibaba Cloud の Qwen サービスに送信されます。Kizuna AI がそれらを受け取ることはありません。オンの間、発話の毎秒ぶんの料金が加算されます。ご自身のキーでは Alibaba Cloud の請求に、Kizuna AI アカウントではアカウントの料金ページのとおりに加算されます。「両方」モードでは方向ごとのセッションに課金されます。",
+      "screenContextTooltip": "選んだウィンドウ・タブ・画面のどれか一つを、モデルが見られるようにします。そこに表示されている名前や用語を、表記どおりに認識して翻訳できます。その領域内のすべての内容は、画像としてこのセッションのリージョンにある Alibaba Cloud の Qwen サービスに送信されます。Cloud AI がそれらを受け取ることはありません。オンの間、発話の毎秒ぶんの料金が加算されます。ご自身のキーでは Alibaba Cloud の請求に、Cloud AI アカウントではアカウントの料金ページのとおりに加算されます。「両方」モードでは方向ごとのセッションに課金されます。",
       "screenContextPicked": "モデルが見る範囲：{{name}}",
       "screenContextStill": "選んだ時点の画像",
       "screenContextPortal": "セッション開始時に、ウィンドウまたは画面をシステムが尋ねます。",
@@ -611,6 +611,10 @@
     "edge": {
       "name": "Edge",
       "note": "無料 · オンライン、Microsoft のサービス"
+    },
+    "llm_api": {
+      "name": "LLM API",
+      "note": "自分のキー · OpenAI 互換のサービス"
     }
   },
   "logsPanel": {
@@ -702,7 +706,7 @@
       "scopeLabel": "含める",
       "scopeItemAria": "{{scope}} — {{line}}",
       "scopeEmpty": "何も選択されていません",
-      "headerTitle": "Sokuji 会話エクスポート",
+      "headerTitle": "namdv-trans 会話エクスポート",
       "headerSessionStarted": "セッション開始",
       "headerExported": "エクスポート日時",
       "headerProvider": "プロバイダー",
@@ -946,7 +950,7 @@
     "gpuSoftwareOnly": "GPU アクセラレーションを利用できません — CPU で実行中",
     "gpuUnavailable": "GPU アクセラレーションを利用できません",
     "gpuSlowWarning": "ローカルモデルは動作しますが、文字起こしと翻訳は明らかに遅くなります。",
-    "gpuWaylandRemedy": "Wayland セッションでは Chromium が GPU を利用できません。--ozone-platform=x11 を付けて Sokuji を起動すると高速化が戻ります。",
+    "gpuWaylandRemedy": "Wayland セッションでは Chromium が GPU を利用できません。--ozone-platform=x11 を付けて namdv-trans を起動すると高速化が戻ります。",
     "othersGroup": "その他のモデル",
     "requiresGpu": "GPUが必要です",
     "licenseConsent": {
@@ -957,7 +961,7 @@
       "viewLicense": "ライセンス全文を表示",
       "nonCommercial": "このライセンスは非商用利用のみを許可しています。商用の製品やサービスでこのモデルを使用しないでください。",
       "restrictedTerms": "これはオープンソースライセンスではありません。モデルとその出力の使い方に条件が付いています。利用を前提にする前に全文をお読みください。",
-      "disclaimer": "Sokuji はモデルの作者と提携しておらず、いかなる関係もありません。この統合は非公式であり、現状のまま、いかなる保証もなく提供されます。",
+      "disclaimer": "namdv-trans はモデルの作者と提携しておらず、いかなる関係もありません。この統合は非公式であり、現状のまま、いかなる保証もなく提供されます。",
       "attribution": "帰属表示:{{attribution}}",
       "cancel": "キャンセル",
       "accept": "理解しました — 非商用のみ",
@@ -1039,25 +1043,25 @@
     "linuxMigrateTitle": "新しいバージョン v{{version}} が利用できます"
   },
   "audioSystem": {
-    "pactlMissingBody": "pactl（PulseAudio のコマンドラインツール）が見つからなかったため、Sokuji は仮想マイク/スピーカーを設定できませんでした。インストールしてから再試行してください：",
+    "pactlMissingBody": "pactl（PulseAudio のコマンドラインツール）が見つからなかったため、namdv-trans は仮想マイク/スピーカーを設定できませんでした。インストールしてから再試行してください：",
     "installCommand": "sudo apt install pulseaudio-utils",
-    "unavailableBody": "Sokuji は仮想マイク/スピーカーを設定できませんでした。PulseAudio または PipeWire が実行されていることを確認してください。",
+    "unavailableBody": "namdv-trans は仮想マイク/スピーカーを設定できませんでした。PulseAudio または PipeWire が実行されていることを確認してください。",
     "retry": "再試行",
     "retrying": "再試行中...",
-    "macDriverNotLoadedBody": "Sokuji の仮想マイクはインストールされていますが、macOS に読み込まれていないため、会議アプリに翻訳が届きません。修復すると、macOS が管理者パスワードを求めます。",
-    "macRepairFailedBody": "修復しても仮想マイクが表示されませんでした。Mac を再起動するか、.pkg インストーラーから Sokuji を再インストールしてください。",
+    "macDriverNotLoadedBody": "namdv-trans の仮想マイクはインストールされていますが、macOS に読み込まれていないため、会議アプリに翻訳が届きません。修復すると、macOS が管理者パスワードを求めます。",
+    "macRepairFailedBody": "修復しても仮想マイクが表示されませんでした。Mac を再起動するか、.pkg インストーラーから namdv-trans を再インストールしてください。",
     "repair": "修復",
     "repairing": "修復中...",
-    "macRepairPrompt": "Sokuji が仮想マイクを修復しようとしています。"
+    "macRepairPrompt": "namdv-trans が仮想マイクを修復しようとしています。"
   },
   "vbCable": {
     "title": "相手に翻訳を聞かせる",
-    "body": "会議アプリは、音声の翻訳を仮想マイク経由で受け取ります。Windows では VB-Audio の無料ドライバー VB-CABLE がその役割を担います。これがなくても、Sokuji のほかの機能はそのまま使えます。",
+    "body": "会議アプリは、音声の翻訳を仮想マイク経由で受け取ります。Windows では VB-Audio の無料ドライバー VB-CABLE がその役割を担います。これがなくても、namdv-trans のほかの機能はそのまま使えます。",
     "install": "VB-CABLE をインストール",
     "about": "VB-CABLE について",
     "adminOnce": "Windows が一度だけ管理者の許可を求めます。",
     "installingTitle": "VB-CABLE をインストールしています…",
-    "installingBody": "Windows の確認画面で許可してから、VB-CABLE のウィンドウで「Install Driver」をクリックしてください。インストールが終わると Sokuji がすぐに認識します。",
+    "installingBody": "Windows の確認画面で許可してから、VB-CABLE のウィンドウで「Install Driver」をクリックしてください。インストールが終わると namdv-trans がすぐに認識します。",
     "installingBusy": "インストール中…",
     "failedTitle": "VB-CABLE はインストールされませんでした",
     "failedBody": "インストールがキャンセルされたか、完了しませんでした。もう一度試すか、VB-Audio のウェブサイトからご自身でインストールしてください。",
@@ -1070,7 +1074,7 @@
     "storeStep3": "「Install Driver」をクリックしてから、PC を再起動します。",
     "openWebsite": "VB-Audio のウェブサイトを開く",
     "checkAgain": "もう一度確認",
-    "picksUp": "インストールされると Sokuji が自動で認識します。",
+    "picksUp": "インストールされると namdv-trans が自動で認識します。",
     "notNow": "今はしない"
   },
   "subtitle": {
@@ -1169,7 +1173,7 @@
     "previewChargedToBalance": "試聴すると短いサンプルが合成され、アカウントの残高から差し引かれます。",
     "previewFailed": "この音声のプレビューを合成できませんでした。",
     "renameFailed": "この音声の名前を変更できませんでした。",
-    "recordStartFailed": "録音を開始できませんでした。マイクが接続され、Sokuji にマイクの使用が許可されているか確認してください。",
+    "recordStartFailed": "録音を開始できませんでした。マイクが接続され、namdv-trans にマイクの使用が許可されているか確認してください。",
     "previewLanguageUnsupported": "このモデルには、話せる言語のサンプル文がありません。",
     "previewNeedsBalance": "この音声を試聴するには残高をチャージしてください。",
     "previewNeedsSessionStopped": "この音声を試聴するにはセッションを終了してください。",
@@ -1277,10 +1281,10 @@
     }
   },
   "echoNotice": {
-    "ttsEcho": "スピーカーから出た Sokuji の翻訳音声がマイクに回り込んでいます。",
+    "ttsEcho": "スピーカーから出た namdv-trans の翻訳音声がマイクに回り込んでいます。",
     "meetingEcho": "スピーカーから出た会議の音声がマイクに届いています。",
     "farEndEcho": "参加者のデバイスがあなたの翻訳を会議にエコーとして返しています。",
-    "selfCapture": "相手の音声ソースが Sokuji 自身の音声を取り込んでいます。",
+    "selfCapture": "相手の音声ソースが namdv-trans 自身の音声を取り込んでいます。",
     "routingLoop": "選択中の入力デバイスがこのコンピューターの再生音を直接取り込んでいます。",
     "actionHeadphones": "ヘッドホンを使うとループを断ち切れます。",
     "actionAskRemote": "その参加者にヘッドホンの使用を依頼してください。",
@@ -1302,7 +1306,7 @@
     "clearAllKeepsPicks": "選択内容は保存され、モデルを再度ダウンロードすると復元されます。"
   },
   "setup": {
-    "title": "Sokuji のセットアップ",
+    "title": "namdv-trans のセットアップ",
     "stepOf": "ステップ {{current}} / {{total}}",
     "back": "戻る",
     "next": "次へ",
@@ -1312,7 +1316,7 @@
     "rerun": "セットアップをやり直す",
     "steps": {
       "language": {
-        "title": "Sokuji の表示言語は？",
+        "title": "namdv-trans の表示言語は？",
         "desc": "メニューやボタンの言語です。翻訳する言語は後で選びます。",
         "label": "表示言語"
       },
@@ -1325,7 +1329,7 @@
       },
       "credentials": {
         "offlineTitle": "入力は不要です",
-        "managedTitle": "Kizuna AI アカウント",
+        "managedTitle": "Cloud AI アカウント",
         "ownKeyTitle": "API キー"
       },
       "languagePair": {
@@ -1380,7 +1384,7 @@
       "offlineFlavor": "どのエンジンを使いますか？",
       "managed": {
         "title": "すぐに始める",
-        "desc": "翻訳は Kizuna AI 側で実行します。",
+        "desc": "翻訳は Cloud AI 側で実行します。",
         "cost": "メールアドレスで登録し、届いたメールで認証してください。認証すると試用クレジットが付きます。以降は残高をチャージし、使った分だけの課金です。",
         "options": {
           "kizunaai_soniox": "リアルタイムで文字起こし、翻訳も速い。",
@@ -1390,7 +1394,7 @@
       "own-key": {
         "title": "自分の API キーがある",
         "desc": "OpenAI、Gemini、Doubao（火山エンジン）などの API キーをご自分で用意します。",
-        "cost": "キーはこの端末にだけ保存され、提供元へはこの端末から直接つながります。お客様は提供元の利用者として、使った分を提供元に直接お支払いいただきます。Kizuna AI は経由しません。"
+        "cost": "キーはこの端末にだけ保存され、提供元へはこの端末から直接つながります。お客様は提供元の利用者として、使った分を提供元に直接お支払いいただきます。Cloud AI は経由しません。"
       },
       "offline": {
         "title": "キー不要",
@@ -1426,10 +1430,10 @@
       "pendingKey": "キーは後で「設定 → アカウントとキー」から追加できます。検証が通るまで開始できません。",
       "pendingSignIn": "後でアカウントボタンからサインインできます。それまで開始できません。",
       "verifyEmail": "サインイン済みです。お送りしたメールのリンクを開いて認証してください。認証すると試用クレジットが付きます。",
-      "ownKeyDesc": "このキーはこの端末にだけ保存され、提供元へはこの端末から直接接続します。Kizuna AI に渡ることはありません。利用料は提供元にお支払いいただきます。",
+      "ownKeyDesc": "このキーはこの端末にだけ保存され、提供元へはこの端末から直接接続します。Cloud AI に渡ることはありません。利用料は提供元にお支払いいただきます。",
       "guide": "キーの取得方法",
       "onFile": "キーは保存済みです。空欄のままにすると、そのまま使われます。",
-      "offlineHardware": "GPU と十分な VRAM があれば Sokuji は快適に動きます。CPU のみでは明らかに遅くなります。",
+      "offlineHardware": "GPU と十分な VRAM があれば namdv-trans は快適に動きます。CPU のみでは明らかに遅くなります。",
       "openaiOneKey": "このキー 1 つで OpenAI Realtime・Translate・Live のすべてに使えます。"
     },
     "summary": {
@@ -1456,7 +1460,7 @@
     "steps": {
       "welcome": {
         "title": "セットアップ完了",
-        "content": "Sokuji はあなたのシナリオに合わせて設定されました。1 分足らずで画面を案内します。"
+        "content": "namdv-trans はあなたのシナリオに合わせて設定されました。1 分足らずで画面を案内します。"
       },
       "mode-picker": {
         "title": "翻訳モード",
@@ -1467,7 +1471,7 @@
       },
       "microphone": {
         "title": "あなたのマイク",
-        "content": "あなたの声はここから入ります。システム既定のデバイスが選ばれています。Sokuji 仮想マイクは選ばないでください——それは会議アプリ用です。"
+        "content": "あなたの声はここから入ります。システム既定のデバイスが選ばれています。namdv-trans 仮想マイクは選ばないでください——それは会議アプリ用です。"
       },
       "monitor": {
         "title": "翻訳された自分の声を聞く",
@@ -1476,13 +1480,13 @@
       "output-routing": {
         "title": "相手にはどう聞こえるか",
         "content": "翻訳音声は仮想マイクに送られます。会議アプリでそれをマイクとして選んでください。",
-        "content_extension": "Google Meet、Zoom、Teams で「Sokuji Virtual Microphone」をマイクに選んでください。対応する会議サイトには Sokuji が自動で追加します。",
-        "content_electronLinux": "Sokuji がこのシステムに仮想マイクを作成しました。会議アプリでそれをマイクに選んでください。",
-        "content_electronOther": "仮想オーディオケーブル（例：VB-Cable）が必要です。Sokuji の出力をそこへ送り、会議アプリでそれをマイクに選んでください。"
+        "content_extension": "Google Meet、Zoom、Teams で「namdv-trans Virtual Microphone」をマイクに選んでください。対応する会議サイトには namdv-trans が自動で追加します。",
+        "content_electronLinux": "namdv-trans がこのシステムに仮想マイクを作成しました。会議アプリでそれをマイクに選んでください。",
+        "content_electronOther": "仮想オーディオケーブル（例：VB-Cable）が必要です。namdv-trans の出力をそこへ送り、会議アプリでそれをマイクに選んでください。"
       },
       "participant-source": {
         "title": "相手の声",
-        "content": "Sokuji はここで相手の声を聞きます。",
+        "content": "namdv-trans はここで相手の声を聞きます。",
         "content_electron": "翻訳するアプリ、またはシステム音声全体を選びます。相手の元の声はそのまま流れます。",
         "content_extension": "現在のタブの音声を翻訳します。相手の元の声はそのまま流れます。"
       },
@@ -1534,7 +1538,7 @@
     "source_ended": "音声ソースがなくなりました（取り外し、終了、または停止）。",
     "still_stopping": "前回のセッションはまだ停止処理中です。しばらくしてから再試行してください。",
     "connection_restored": "接続が中断されましたが、復旧しました",
-    "session_in_use": "別のウィンドウまたはデバイスがこのアカウントを使用しています。そちらでセッションを停止するか、Sokuji が予期せず終了した直後の場合は、1 分ほどしてから再試行してください。",
+    "session_in_use": "別のウィンドウまたはデバイスがこのアカウントを使用しています。そちらでセッションを停止するか、namdv-trans が予期せず終了した直後の場合は、1 分ほどしてから再試行してください。",
     "previous_session_ending": "前回のセッションはまだ終了処理中です。1 分ほどしてから再試行してください。",
     "app_capture_lost_using_system_audio": "アプリのキャプチャが停止したため、代わりにシステム音声全体が翻訳されています。",
     "app_capture_monitor_missing": "アプリのキャプチャが開始しなかったため、代わりにシステム音声全体が翻訳されています。",
@@ -1556,14 +1560,14 @@
     "translation_unavailable": "この方向の翻訳モデルがありません: その発話は文字起こしのみされます。",
     "local_models_missing": "開始するには設定で必要なモデルをダウンロードしてください。",
     "no_microphone": "このモードを開始するにはデバイスを設定してください。",
-    "silent_no_permission": "選択したソースからまだ音声が届いていません。再生中なのに翻訳されない場合は、システム設定 > プライバシーとセキュリティ > システムオーディオ録音のみ で Sokuji を許可し（macOS）、セッションをもう一度開始してください。",
+    "silent_no_permission": "選択したソースからまだ音声が届いていません。再生中なのに翻訳されない場合は、システム設定 > プライバシーとセキュリティ > システムオーディオ録音のみ で namdv-trans を許可し（macOS）、セッションをもう一度開始してください。",
     "loopback_denied": "相手の音声にはシステムオーディオをキャプチャするために画面録画の権限が必要です。",
     "mic_lost_using_other": "マイク「{{lost}}」が切断されたため、代わりに「{{device}}」を使用しています。",
     "mic_lost_waiting": "マイクが切断されました。マイクが接続されると、あなたの音声の翻訳を自動的に再開します。",
     "mic_now_using": "マイク「{{device}}」を使用しています。",
     "mic_in_use": "マイク「{{device}}」は{{apps}}が使用中です。{{apps}}を終了してからもう一度開始するか、別のマイクを選んでください。",
     "mic_unreadable": "Windows がマイク「{{device}}」を開けませんでした。ほかのアプリが使用中か、ドライバーが応答していない可能性があります。マイクを使っているアプリを終了するか、マイクを接続し直してから、もう一度開始してください。",
-    "mic_blocked": "Windows の設定により、Sokuji がマイクを使用できません。設定 › プライバシーとセキュリティ › マイク で、デスクトップ アプリのマイクへのアクセスをオンにしてから、もう一度開始してください。",
+    "mic_blocked": "Windows の設定により、namdv-trans がマイクを使用できません。設定 › プライバシーとセキュリティ › マイク で、デスクトップ アプリのマイクへのアクセスをオンにしてから、もう一度開始してください。",
     "speaker_tts_missing": "相手に聞こえる翻訳は文字のみです: {{target}}を話せる音声モデルがありません。",
     "participant_tts_missing": "自分に聞こえる翻訳は文字のみです: {{target}}を話せる音声モデルがありません。",
     "participant_tts_over_budget": "自分に聞こえる翻訳は文字のみです: 相手側の音声モデルも読み込むにはメモリが足りません。",
@@ -1576,11 +1580,13 @@
     "not_org_member_unnamed": "所属していた組織のメンバーではなくなりました。",
     "org_wallet_frozen": "{{organization}} のアカウントは一時停止されています。オーナーにお問い合わせいただくか、ご自身の残高をご利用ください。",
     "org_wallet_frozen_unnamed": "組織のアカウントは一時停止されています。オーナーにお問い合わせいただくか、ご自身の残高をご利用ください。",
-    "org_wallet_frozen_owner": "{{organization}} のアカウントは一時停止されています。Sokuji サポートにお問い合わせいただくか、ご自身の残高をご利用ください。",
-    "org_wallet_frozen_owner_unnamed": "組織のアカウントは一時停止されています。Sokuji サポートにお問い合わせいただくか、ご自身の残高をご利用ください。"
+    "org_wallet_frozen_owner": "{{organization}} のアカウントは一時停止されています。namdv-trans サポートにお問い合わせいただくか、ご自身の残高をご利用ください。",
+    "org_wallet_frozen_owner_unnamed": "組織のアカウントは一時停止されています。namdv-trans サポートにお問い合わせいただくか、ご自身の残高をご利用ください。",
+    "llm_translation_unconfigured": "開始するには、設定で LLM API のベース URL とモデルを入力してください。",
+    "translation_fallback": "LLM API の応答が遅いか応答がないため、一時的に簡易翻訳を表示しています。"
   },
   "viewer": {
-    "title": "Sokuji 字幕",
+    "title": "namdv-trans 字幕",
     "connecting": "接続中…",
     "original": "原文",
     "enter": {
@@ -1638,7 +1644,7 @@
     },
     "shortcuts": "+ − 文字サイズ · B 両方の言語 · F 全画面 · End 最新に戻る",
     "transcript": {
-      "header": "Sokuji 字幕（{{time}} 保存）"
+      "header": "namdv-trans 字幕（{{time}} 保存）"
     },
     "present": {
       "title": "お手元のスマートフォンやパソコンで字幕をご覧ください",
@@ -1651,7 +1657,7 @@
       "androidChrome": "Android の Chrome で開けない場合は、「設定 → アプリ → Chrome → 権限 → 付近のデバイス」で許可してください。",
       "watching": "閲覧中：{{count}}",
       "fullscreen": "全画面表示",
-      "windowTitle": "Sokuji 投影ページ",
+      "windowTitle": "namdv-trans 投影ページ",
       "ended": "共有は終了しました"
     }
   },
@@ -1660,7 +1666,7 @@
     "buttonActive": "字幕を共有中：{{count}} 台が閲覧中",
     "intro": "同じネットワークにいる人が、ここの字幕と訳文を自分のスマートフォンやパソコンで読めるようになります。",
     "enable": "字幕を共有する",
-    "firewallNote": "Windows から Sokuji のネットワーク利用を許可するか確認される場合があります。「プライベート ネットワーク」を選んでください。",
+    "firewallNote": "Windows から namdv-trans のネットワーク利用を許可するか確認される場合があります。「プライベート ネットワーク」を選んでください。",
     "address": "アドレス",
     "copy": "コピー",
     "copied": "コピーしました",
@@ -1683,7 +1689,7 @@
     "openPresent": "投影ページを開く",
     "stop": "共有を終了",
     "stopNote": "閲覧者のページには、共有が終了したことが表示されます。",
-    "warnNoViewers": "2 分経ちましたが、まだ接続した端末がありません。このネットワークでは端末同士が通信できないようになっている（ゲスト Wi‑Fi や一部の社内ネットワークなど）か、ファイアウォールが Sokuji をブロックしている可能性があります。全員がこのパソコンと同じネットワークにつながっているか確認する、Windows でプライベート ネットワークでの Sokuji の通信を許可する、あるいはスマートフォンのテザリングや自前のルーターを使う、といった方法を試してください。",
+    "warnNoViewers": "2 分経ちましたが、まだ接続した端末がありません。このネットワークでは端末同士が通信できないようになっている（ゲスト Wi‑Fi や一部の社内ネットワークなど）か、ファイアウォールが namdv-trans をブロックしている可能性があります。全員がこのパソコンと同じネットワークにつながっているか確認する、Windows でプライベート ネットワークでの namdv-trans の通信を許可する、あるいはスマートフォンのテザリングや自前のルーターを使う、といった方法を試してください。",
     "warnAddressChanged": "ネットワークが変わり、アドレスが {{address}} になりました。リンクを送り直すか、投影ページを開き直してください。",
     "errorPortsBusy": "共有を開始できませんでした：ポート 7788–7797 はすべて使用中です。",
     "errorListen": "共有を開始できませんでした：{{reason}}"
@@ -1703,7 +1709,7 @@
   "screenContext": {
     "picker": {
       "title": "モデルに見せる範囲を選択",
-      "privacy": "選んだ範囲の中にあるものはすべて、このセッションのリージョンにある Alibaba Cloud の Qwen サービスへ画像として送信されます。画面のそれ以外の部分は送信されません。Kizuna AI はこの画像を受け取りません。",
+      "privacy": "選んだ範囲の中にあるものはすべて、このセッションのリージョンにある Alibaba Cloud の Qwen サービスへ画像として送信されます。画面のそれ以外の部分は送信されません。Cloud AI はこの画像を受け取りません。",
       "windows": "ウィンドウ",
       "screens": "画面",
       "portal": "ウィンドウまたは画面を選択…",
@@ -1711,11 +1717,11 @@
       "none": "共有できるウィンドウや画面が見つかりませんでした。",
       "minimizedHint": "最小化したウィンドウは共有できません。ウィンドウを元に戻してから「更新」を押してください。",
       "deniedTitle": "画面録画の権限が必要です",
-      "deniedText": "macOS が Sokuji に画面を見せていません。システム設定で Sokuji がオンになっていても、その許可が以前のバージョンに与えられたものだと同じことが起こります。",
+      "deniedText": "macOS が namdv-trans に画面を見せていません。システム設定で namdv-trans がオンになっていても、その許可が以前のバージョンに与えられたものだと同じことが起こります。",
       "openSettings": "システム設定を開く",
       "reask": "macOS にもう一度確認する",
-      "askedText": "macOS に尋ねられたら Sokuji を許可するか、システム設定でオンにしてください。macOS は Sokuji を再起動するまで許可を反映しません。",
-      "restart": "Sokuji を再起動",
+      "askedText": "macOS に尋ねられたら namdv-trans を許可するか、システム設定でオンにしてください。macOS は namdv-trans を再起動するまで許可を反映しません。",
+      "restart": "namdv-trans を再起動",
       "refresh": "更新",
       "cancel": "画面コンテキストなしで開始",
       "nothingVisible": "選んだ範囲には今何も表示されていません。別の範囲を選ぶか、画面コンテキストなしで開始してください。",
@@ -1850,7 +1856,8 @@
         "keyRefused": "キーが受け付けられません",
         "keyNotVerified": "キー未確認",
         "checkingKey": "キーを確認しています…",
-        "notUsed": "今回は使わない"
+        "notUsed": "今回は使わない",
+        "needsSetup": "設定が必要"
       },
       "speechModeHint": "ひと区切りの発話をいつ翻訳に送るか。セッション中は変えられません",
       "hint": "各段階をどのサービスが担当するか",
@@ -1874,15 +1881,40 @@
       "wordsLeftOut": "単語リスト：このサービスの上限を超える {{count}} 件は送られません。",
       "wordsUnused": "単語リスト：このモデルでは使えません。",
       "wordsLeftOut_one": "単語リスト：このサービスの上限を超える {{count}} 件は送られません。",
-      "notesKizunaPrice": "Kizuna AI の目安：ライブメモは 1 時間あたり約 {{live}}、会議後のメモは 1 時間あたり約 {{after}}。セッションの料金を払う残高から支払われます。",
+      "notesKizunaPrice": "Cloud AI の目安：ライブメモは 1 時間あたり約 {{live}}、会議後のメモは 1 時間あたり約 {{after}}。セッションの料金を払う残高から支払われます。",
       "notesNeedSignInOrKey": "メモを書くには、サインインするか、「アカウントとキー」で OpenAI のキーを追加してください。",
       "jointCard": "{{stages}}は1つの接続で動きます。一緒に切り替わります。",
-      "notesKizunaLine": "Kizuna AI 経由で OpenAI がメモを書きます。料金は残高から支払われます。",
+      "notesKizunaLine": "Cloud AI 経由で OpenAI がメモを書きます。料金は残高から支払われます。",
       "notesOpenAiLine": "あなた自身の OpenAI キーでメモを書きます。",
       "notesNeedSignInOrChoose": "メモを書くには、サインインするか、ここで OpenAI を選んでください。",
       "notesNeedSignInOrKeyAndChoose": "メモを書くには、サインインするか、「アカウントとキー」で OpenAI のキーを追加して、ここで OpenAI を選んでください。",
       "speechNotUsed": "今回は訳を読み上げず、文字だけを表示します。",
-      "speechHowToHear": "読み上げるには、上の文で「聞く」を選んでください。"
+      "speechHowToHear": "読み上げるには、上の文で「聞く」を選んでください。",
+      "llm": {
+        "hint": "OpenAI 互換の chat completions API を持つサービス: OpenAI, OpenRouter, Groq, DeepSeek, Ollama, LM Studio…キーはこのデバイスにだけ保存されます。",
+        "baseUrl": "ベース URL",
+        "invalidUrl": "https:// または http:// で始まる URL を入力してください。",
+        "model": "モデル",
+        "modelPlaceholder": "モデル（例: gpt-4o-mini）",
+        "apiKey": "API キー",
+        "apiKeyPlaceholder": "API キー（不要なサービスでは空欄）",
+        "test": "テスト",
+        "save": "保存",
+        "testOk": "動作しました:「{{sample}}」",
+        "testFailed": "動作しませんでした: {{detail}}",
+        "accessDenied": "保存しましたが、ブラウザが {{host}} へのアクセスを許可しませんでした。翻訳が拒否される場合があります。",
+        "quickDraft": "簡易翻訳を先に表示",
+        "quickDraftHint": "Chrome が各文をこのデバイス上ですぐに翻訳し、LLM API の翻訳が届くと置き換えます。LLM API が遅い・失敗した場合は簡易翻訳が残ります。",
+        "draftReady": "準備完了",
+        "draftNeedsDownload": "ダウンロードが必要",
+        "draftUnavailable": "Chrome が非対応",
+        "draftUnsupported": "このブラウザにはオンデバイス翻訳がありません（Chrome 138 以降が必要）。LLM API が間に合わない文は Bing で翻訳します。",
+        "draftDownloading": "ダウンロード中… {{percent}}%",
+        "draftDownload": "言語パックをダウンロード",
+        "thinkingBudget": "思考予算（トークン）",
+        "thinkingBudgetPlaceholder": "思考予算（トークン）、空欄なら制限なし",
+        "thinkingBudgetHint": "推論モデルが回答前に考える量を制限します（vLLM の thinking_token_budget）。64 なら 1 文あたり約 1 秒で翻訳品質を保てます。このフィールドに対応しないサービスには、外して再送します。"
+      }
     },
     "display": {
       "surface": "どの表示",
@@ -1991,7 +2023,7 @@
     "foundInNotes": "メモ内で見つかりました",
     "foundInTitle": "タイトル内で見つかりました",
     "unavailable": "履歴を開けませんでした。",
-    "unavailableNewer": "この履歴は新しいバージョンの Sokuji で書かれています。開くには Sokuji を更新してください。",
+    "unavailableNewer": "この履歴は新しいバージョンの namdv-trans で書かれています。開くには namdv-trans を更新してください。",
     "failed": "うまくいきませんでした。もう一度お試しください。",
     "me": "自分",
     "other": "相手",
@@ -2097,14 +2129,14 @@
       "no-answer": "メモのモデルから答えがありませんでした。",
       "network": "メモのサービスに接続できませんでした。",
       "refused": "サービスが要求を拒否しました（{{status}}）。",
-      "sign-in": "Kizuna AI でメモを書くには、Kizuna AI にサインインしてください。",
-      "unavailable": "Kizuna AI のメモはまだ利用できません。",
-      "no-balance": "Kizuna AI の残高がなくなりました。",
-      "daily-limit": "今日の Kizuna AI のメモの上限に達しました。明日もう一度お試しください。",
-      "wallet-frozen": "Kizuna AI のウォレットは凍結されています。",
-      "not-member": "Kizuna AI の料金を支払う組織のメンバーではなくなりました。",
-      "too-large": "この記録は長すぎるため、Kizuna AI ではメモを書けません。",
-      "update-required": "Kizuna AI でメモを書くには、Sokuji を更新してください。",
+      "sign-in": "Cloud AI でメモを書くには、Cloud AI にサインインしてください。",
+      "unavailable": "Cloud AI のメモはまだ利用できません。",
+      "no-balance": "Cloud AI の残高がなくなりました。",
+      "daily-limit": "今日の Cloud AI のメモの上限に達しました。明日もう一度お試しください。",
+      "wallet-frozen": "Cloud AI のウォレットは凍結されています。",
+      "not-member": "Cloud AI の料金を支払う組織のメンバーではなくなりました。",
+      "too-large": "この記録は長すぎるため、Cloud AI ではメモを書けません。",
+      "update-required": "Cloud AI でメモを書くには、namdv-trans を更新してください。",
       "other": "メモのサービスがリクエストを拒否しました。"
     },
     "notesLatestFailed": "最新の試みは書けませんでした：{{reason}}",
@@ -2170,14 +2202,14 @@
       "eachSide": "それぞれ相手の言語へ",
       "asked": "主な言語：{{main}} · 翻訳先：{{target}}",
       "askedEachSide": "主な言語：{{main}} · それぞれ相手の言語へ翻訳",
-      "serviceHosted": "Kizuna AI 経由で Soniox が文字起こしします。料金は残高から支払われます。",
-      "serviceHostedOrg": "Kizuna AI 経由で Soniox が文字起こしします。料金は組織の残高から支払われます。",
+      "serviceHosted": "Cloud AI 経由で Soniox が文字起こしします。料金は残高から支払われます。",
+      "serviceHostedOrg": "Cloud AI 経由で Soniox が文字起こしします。料金は組織の残高から支払われます。",
       "estimate": "約 {{price}}。",
-      "blockedSignIn": "Kizuna AI でファイルを文字起こしするには、Kizuna AI にサインインしてください。",
-      "blockedNoBalance": "Kizuna AI の残高がこの文字起こしには足りません。",
-      "blockedFrozen": "Kizuna AI のウォレットは凍結されています。",
-      "blockedHostedTooLong": "この録音は、Kizuna AI が一度に文字起こしできる長さ（{{hours}} 時間）を超えています。ご連絡いただければお手伝いします：",
-      "blockedHostedUnavailable": "Kizuna AI でのファイルの文字起こしはまだ利用できません。",
+      "blockedSignIn": "Cloud AI でファイルを文字起こしするには、Cloud AI にサインインしてください。",
+      "blockedNoBalance": "Cloud AI の残高がこの文字起こしには足りません。",
+      "blockedFrozen": "Cloud AI のウォレットは凍結されています。",
+      "blockedHostedTooLong": "この録音は、Cloud AI が一度に文字起こしできる長さ（{{hours}} 時間）を超えています。ご連絡いただければお手伝いします：",
+      "blockedHostedUnavailable": "Cloud AI でのファイルの文字起こしはまだ利用できません。",
       "cancelCharged": "Soniox がすでに文字起こし中です。今キャンセルしても料金はかかります。"
     },
     "transcriptStopped": "このセッションの文字起こしの一部を保存できませんでした。ディスクに書き込めませんでした。",
@@ -2192,9 +2224,9 @@
     "keptHereNotes": "メモがオンの間は、各セッションの文字起こしのテキストもメモを書くために {{service}} に送られます。",
     "notesModelOther": "その他",
     "notesModelName": "モデル名",
-    "notesExplainKizuna": "セッションごとに、文の本文、その番号、どちら側のどの話者が話したか、単語リストの表記が、Kizuna AI のサーバーを経由して OpenAI に送られ、OpenAI がメモを書きます。Kizuna AI はどれも保存しません。料金はセッションの料金を払う残高から支払われます。音声と翻訳は送られません。",
-    "liveExplainKizuna": "セッション中、20 秒ごとに新しい文（本文、番号、どちら側のどの話者が話したか）、ここまでのメモ、単語リストの表記が、Kizuna AI のサーバーを経由して OpenAI に送られ、OpenAI がメモを書きます。Kizuna AI はどれも保存しません。料金はセッションの料金を払う残高から支払われます。音声と翻訳は送られません。",
-    "notesModelKizuna": "Kizuna AI は {{model}} でメモを書きます。",
+    "notesExplainKizuna": "セッションごとに、文の本文、その番号、どちら側のどの話者が話したか、単語リストの表記が、Cloud AI のサーバーを経由して OpenAI に送られ、OpenAI がメモを書きます。Cloud AI はどれも保存しません。料金はセッションの料金を払う残高から支払われます。音声と翻訳は送られません。",
+    "liveExplainKizuna": "セッション中、20 秒ごとに新しい文（本文、番号、どちら側のどの話者が話したか）、ここまでのメモ、単語リストの表記が、Cloud AI のサーバーを経由して OpenAI に送られ、OpenAI がメモを書きます。Cloud AI はどれも保存しません。料金はセッションの料金を払う残高から支払われます。音声と翻訳は送られません。",
+    "notesModelKizuna": "Cloud AI は {{model}} でメモを書きます。",
     "copyConversation": "会話をコピー",
     "saveConversationTxt": "会話を保存 (.txt)",
     "saveConversationJson": "会話を保存 (.json)",
@@ -2230,7 +2262,7 @@
     "notInHistory": "ライブメモは保存されません。このセッションは履歴にもありません。",
     "notKeptOnly": "ライブメモは保存されません。",
     "noBalance": "残高がなくなったため、ライブメモを停止しました。",
-    "stoppedByService": "Kizuna AI は今ライブメモを書けないため、停止しました。",
+    "stoppedByService": "Cloud AI は今ライブメモを書けないため、停止しました。",
     "costSoFar": "ここまでのライブメモ：約 {{cost}}",
     "lowBalance": "残高が少なくなっています：残り {{balance}}。",
     "hide": "ライブメモを隠す",

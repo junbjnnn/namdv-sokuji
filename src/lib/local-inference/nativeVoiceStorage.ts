@@ -61,7 +61,7 @@ async function migrateFromLegacyStore(db: IDBPDatabase): Promise<void> {
         }
         await tx.done;
         await legacy.clear(LEGACY_STORE);
-        console.info(`[Sokuji] [NativeVoiceStorage] migrated ${records.length} voice(s) out of the shared models DB`);
+        console.info(`[namdv-trans] [NativeVoiceStorage] migrated ${records.length} voice(s) out of the shared models DB`);
       }
     } finally {
       legacy.close();

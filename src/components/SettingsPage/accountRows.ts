@@ -20,14 +20,14 @@ export function providerOfTarget(target: string | null | undefined): string | nu
   return target && target.startsWith(PREFIX) && target.length > PREFIX.length ? target.slice(PREFIX.length) : null;
 }
 
-/** The row that holds a provider's key or sign-in: the hosted services are Kizuna AI's sign-in. */
+/** The row that holds a provider's key or sign-in: the hosted services are Cloud AI's sign-in. */
 export function accountKeyOf(providerId: string): string {
   if (OPENAI_IDS.includes(providerId)) return 'openai';
   if (caps(providerId)?.account === 'kizuna') return 'kizuna';
   return providerId;
 }
 
-/** A row's anchor: its element's id is `<anchor>-section`. Kizuna AI's keeps the one the account links already use. */
+/** A row's anchor: its element's id is `<anchor>-section`. Cloud AI's keeps the one the account links already use. */
 export function accountAnchor(key: string): string {
   return key === 'kizuna' ? 'user-account' : `account-${key}`;
 }

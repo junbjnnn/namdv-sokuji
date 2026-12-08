@@ -210,7 +210,7 @@ def resolve(model_id: str, override: str = "auto") -> list[Plan]:
 
 **Benchmark/cache**: on a plan's first successful load, run one fixed ~5 s clip
 through `transcribe`, measure RTF, write to
-`~/.cache/sokuji-sidecar/accel-bench.json` keyed by
+`~/.cache/namdv-trans-sidecar/accel-bench.json` keyed by
 `(fingerprint, model_id, backend, device, compute_type)`. Feeds the UI ("≈4×
 real-time") and demotes a GPU plan that benchmarks slower than the CPU floor.
 One-time per machine+model+plan, never on the hot path, only the chosen plan

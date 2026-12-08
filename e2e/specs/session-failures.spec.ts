@@ -10,8 +10,8 @@ const withFake = (settings: Record<string, string>) => ({ seed: { storage: { ...
 
 test('a session the service ends mid-run says so, keeps what was said, and a new one starts', async ({ launchApp }) => {
   // The long script says a sentence every 3 s from 0.5 s; the service fails at 6 s.
-  const sokuji = await launchApp(withFake({ 'settings.fake.script': 'long', 'settings.fake.failAfterMs': '6000' }));
-  const { page, userData } = sokuji;
+  const namdvTrans = await launchApp(withFake({ 'settings.fake.script': 'long', 'settings.fake.failAfterMs': '6000' }));
+  const { page, userData } = namdvTrans;
 
   await expect(mainAction(page)).toBeEnabled({ timeout: 30_000 });
   await mainAction(page).click();
@@ -31,8 +31,8 @@ test('a session the service ends mid-run says so, keeps what was said, and a new
   await expect(page.getByText('The weather is nice today.').first()).toBeVisible({ timeout: 15_000 });
   await mainAction(page).click();
   await expect(mainAction(page)).toHaveText(/Start Session/, { timeout: 30_000 });
-  expect(sokuji.errors).toEqual([]);
-  await sokuji.close();
+  expect(namdvTrans.errors).toEqual([]);
+  await namdvTrans.close();
 
   const stored = readHistory(userData);
   expect(stored).toHaveLength(2);
@@ -49,8 +49,8 @@ test('a session the service ends mid-run says so, keeps what was said, and a new
 
 test('a connection that drops and comes back shows Reconnecting, goes on, and stays one record', async ({ launchApp }) => {
   // The reconnect script: a sentence at 0.5 s, the transport drops at 3 s and is back at 4.5 s, another sentence at 5 s.
-  const sokuji = await launchApp(withFake({ 'settings.fake.script': 'reconnect' }));
-  const { page, userData } = sokuji;
+  const namdvTrans = await launchApp(withFake({ 'settings.fake.script': 'reconnect' }));
+  const { page, userData } = namdvTrans;
 
   await expect(mainAction(page)).toBeEnabled({ timeout: 30_000 });
   await mainAction(page).click();
@@ -67,8 +67,8 @@ test('a connection that drops and comes back shows Reconnecting, goes on, and st
 
   await mainAction(page).click();
   await expect(mainAction(page)).toHaveText(/Start Session/, { timeout: 30_000 });
-  expect(sokuji.errors).toEqual([]);
-  await sokuji.close();
+  expect(namdvTrans.errors).toEqual([]);
+  await namdvTrans.close();
 
   const stored = readHistory(userData);
   expect(stored).toHaveLength(1);
@@ -79,8 +79,8 @@ test('a connection that drops and comes back shows Reconnecting, goes on, and st
 });
 
 test('a session that cannot start says why, stays startable, and leaves no empty record', async ({ launchApp }) => {
-  const sokuji = await launchApp(withFake({ 'settings.fake.startThrows': 'true' }));
-  const { page, userData } = sokuji;
+  const namdvTrans = await launchApp(withFake({ 'settings.fake.startThrows': 'true' }));
+  const { page, userData } = namdvTrans;
 
   await expect(mainAction(page)).toBeEnabled({ timeout: 30_000 });
   await mainAction(page).click();
@@ -89,8 +89,8 @@ test('a session that cannot start says why, stays startable, and leaves no empty
   await expect(mainAction(page)).toHaveText(/Start Session/);
   await expect(mainAction(page)).toBeEnabled();
   // The runner logs the refused start as an error; nothing else may go wrong.
-  expect(sokuji.errors.filter((error) => !error.includes('The session did not start: The fake failed to start'))).toEqual([]);
-  await sokuji.close();
+  expect(namdvTrans.errors.filter((error) => !error.includes('The session did not start: The fake failed to start'))).toEqual([]);
+  await namdvTrans.close();
 
   expect(readHistory(userData)).toEqual([]);
 });
@@ -100,11 +100,11 @@ for (const { knob, reason } of [
   { knob: 'settings.fake.requireKey', reason: 'Enter your API key in Settings before starting.' },
 ]) {
   test(`a service that is not ready keeps Start off and says why (${knob.split('.').pop()})`, async ({ launchApp }) => {
-    const sokuji = await launchApp(withFake({ [knob]: 'true' }));
-    const { page } = sokuji;
+    const namdvTrans = await launchApp(withFake({ [knob]: 'true' }));
+    const { page } = namdvTrans;
 
     await expect(page.getByText(reason).first()).toBeVisible({ timeout: 30_000 });
     await expect(mainAction(page)).toBeDisabled();
-    expect(sokuji.errors).toEqual([]);
+    expect(namdvTrans.errors).toEqual([]);
   });
 }

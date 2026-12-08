@@ -17,6 +17,8 @@ export const CAPS: readonly ProviderCaps[] = [
   endToEnd('kizunaai_qwen', 'kizuna'),
   { id: 'local_inference', stages: ALL, binds: [], family: 'local_inference', account: 'none' },
   { id: 'bing', stages: ['translation'], binds: [], family: 'local_inference', account: 'none' },
+  // The user's own OpenAI-compatible LLM API: its URL, model and key are set in the translation card, not in Accounts.
+  { id: 'llm_api', stages: ['translation'], binds: [], family: 'local_inference', account: 'none' },
   { id: 'edge', stages: ['speech'], binds: [], family: 'local_inference', account: 'none' },
   { id: 'soniox', stages: ALL, binds: [JOINT], family: 'soniox', account: 'key' },
   endToEnd('gemini', 'key'),
@@ -56,7 +58,7 @@ export function familyDefaults(family: string): Pick<LineUp, RunStage> {
   return { transcription: family, translation: family, speech: family };
 }
 
-/** Today's default for a new user: Kizuna AI where the build offers it, otherwise the free set. */
+/** Today's default for a new user: Cloud AI where the build offers it, otherwise the free set. */
 export function defaultLineUp(o: { managedOffered: boolean }): LineUp {
   return { ...familyDefaults(o.managedOffered ? 'kizunaai_soniox' : 'local_inference'), summarisation: null };
 }

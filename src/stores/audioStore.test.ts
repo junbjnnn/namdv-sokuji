@@ -23,9 +23,9 @@ beforeEach(() => {
 
 // Regression test: on a machine with no physical microphone, the only
 // enumerated "audioinput" device can be a virtual/loopback one — notably
-// Sokuji's own "Sokuji_Virtual_Mic", the monitor of Sokuji's own virtual
+// namdv-trans's own "Sokuji_Virtual_Mic", the monitor of namdv-trans's own virtual
 // speaker (electron/pulseaudio-utils.js). Auto-selecting it as the mic feeds
-// Sokuji's own TTS output back into ASR as "user speech", producing an
+// namdv-trans's own TTS output back into ASR as "user speech", producing an
 // infinite transcribe -> translate -> speak loop. The fallback must never
 // pick a virtual device, even when it's the only one available.
 describe('pickDefaultInputDevice', () => {
@@ -49,8 +49,8 @@ describe('pickDefaultInputDevice', () => {
   });
 
   // OS loopback inputs ("Stereo Mix", sink monitors) re-capture what the
-  // machine is playing — Sokuji's own TTS included — so they are as bad an
-  // automatic choice as Sokuji's own virtual devices. They carry
+  // machine is playing — namdv-trans's own TTS included — so they are as bad an
+  // automatic choice as namdv-trans's own virtual devices. They carry
   // isVirtual: false (they are real OS devices and stay manually selectable,
   // with a warning); the auto-pick exclusion goes by label.
   it('never auto-picks an OS loopback-style input over a real mic', () => {

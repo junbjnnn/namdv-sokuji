@@ -80,7 +80,7 @@ and add:
 ```ts
 describe('scope, header and metadata', () => {
   const header = {
-    labels: { title: 'Sokuji conversation export', generated: 'Generated', provider: 'Provider', models: 'Models', source: 'My Language', target: "Other's Language", narrowed: 'Note: narrowed.' },
+    labels: { title: 'namdv-trans conversation export', generated: 'Generated', provider: 'Provider', models: 'Models', source: 'My Language', target: "Other's Language", narrowed: 'Note: narrowed.' },
     meta: { exportedAt: 0, appVersion: '1.2.3', provider: 'fake', models: { asr: 'a1', translation: '', tts: 't1' } },
     formatDateTime: (ms: number) => `<${ms}>`,
   };
@@ -95,7 +95,7 @@ describe('scope, header and metadata', () => {
   it('starts a file with the header: provider, models, the speaker pair, and the narrowed note only when narrowed', () => {
     const full = renderTranscriptTxt(entries, legs, { ...options, header });
     expect(full.split('\n').slice(0, 6)).toEqual([
-      'Sokuji conversation export',
+      'namdv-trans conversation export',
       'Generated: <0>',
       'Provider: fake',
       'Models: asr=a1, tts=t1',
@@ -363,7 +363,7 @@ describe('conversationExporter', () => {
   it("copies without a header and writes a file with one, from the run's own provider and models", () => {
     expect(exporter().text(FULL_SCOPE, false)).toBe('[10:00:05] Me\n  今日は天気がいいですね。\n  → 今天天气很好。\n');
     expect(exporter().text(FULL_SCOPE, true)).toBe([
-      'Sokuji conversation export',
+      'namdv-trans conversation export',
       'Generated: 2026-09-24 10:01:00',
       'Provider: fake',
       'Models: asr=a, tts=t',
@@ -470,7 +470,7 @@ export function exportWords(t: (key: string, defaultValue: string) => string): E
       noSource: t('mainPanel.export.noSource', '(no source)'),
     },
     header: {
-      title: t('mainPanel.export.headerTitle', 'Sokuji conversation export'),
+      title: t('mainPanel.export.headerTitle', 'namdv-trans conversation export'),
       generated: t('mainPanel.export.headerGenerated', 'Generated'),
       provider: t('mainPanel.export.headerProvider', 'Provider'),
       models: t('mainPanel.export.headerModels', 'Models'),
@@ -611,8 +611,8 @@ describe('ExportMenuButton', () => {
     fireEvent.click(action('Download as .txt'));
     open();
     fireEvent.click(action('Download as .json'));
-    expect(downloadFile.mock.calls[0]).toEqual(['FILE-TEXT', expect.stringMatching(/^sokuji-conversation-\d{8}-\d{6}\.txt$/), 'text/plain;charset=utf-8']);
-    expect(downloadFile.mock.calls[1]).toEqual(['{"groups":[]}', expect.stringMatching(/^sokuji-conversation-\d{8}-\d{6}\.json$/), 'application/json']);
+    expect(downloadFile.mock.calls[0]).toEqual(['FILE-TEXT', expect.stringMatching(/^namdv-trans-conversation-\d{8}-\d{6}\.txt$/), 'text/plain;charset=utf-8']);
+    expect(downloadFile.mock.calls[1]).toEqual(['{"groups":[]}', expect.stringMatching(/^namdv-trans-conversation-\d{8}-\d{6}\.json$/), 'application/json']);
   });
 
   it('passes a cleared checkbox on as a narrower scope', () => {
@@ -857,10 +857,10 @@ describe('autoSaveConversation', () => {
   it('saves the whole conversation, header first, one block per exchange', async () => {
     expect(await autoSaveConversation(legs, info, { showToast })).toBe('saved');
     const [content, filename, mime] = downloadFile.mock.calls[0];
-    expect(content).toMatch(/^Sokuji conversation export\nGenerated: /);
+    expect(content).toMatch(/^namdv-trans conversation export\nGenerated: /);
     expect(content).toContain('Provider: fake\nModels: asr=fake\n');
     expect(content).toMatch(/\[\d{2}:\d{2}:\d{2}\] Me\n  今日は天気がいいですね。公園に行きましょう。\n  → 今天天气很好。我们去公园吧。\n/);
-    expect(filename).toMatch(/^sokuji-conversation-\d{8}-\d{6}\.txt$/);
+    expect(filename).toMatch(/^namdv-trans-conversation-\d{8}-\d{6}\.txt$/);
     expect(mime).toBe('text/plain;charset=utf-8');
   });
 
@@ -874,10 +874,10 @@ describe('autoSaveConversation', () => {
 
   it("desktop: hands the text to the main process and offers the folder, as today's auto-save does", async () => {
     electron = true;
-    invoke.mockResolvedValueOnce({ ok: true, path: '/home/u/Downloads/sokuji-conversation-20260924-100100.txt', dir: '/home/u/Downloads' });
+    invoke.mockResolvedValueOnce({ ok: true, path: '/home/u/Downloads/namdv-trans-conversation-20260924-100100.txt', dir: '/home/u/Downloads' });
     expect(await autoSaveConversation(legs, info, { showToast })).toBe('saved');
     expect(invoke).toHaveBeenCalledWith('transcript:save', { content: expect.stringContaining('今天天气很好。我们去公园吧。') });
-    expect(showToast.mock.calls[0][0]).toBe('Conversation saved: sokuji-conversation-20260924-100100.txt');
+    expect(showToast.mock.calls[0][0]).toBe('Conversation saved: namdv-trans-conversation-20260924-100100.txt');
   });
 
   it('reports a failed save and tells the user how to save by hand', async () => {
@@ -1284,7 +1284,7 @@ async function waitForFiles(dir, count, ms) {
 
 function check(label, text, failures) {
   const want = [
-    ['the header title', text.startsWith('Sokuji conversation export\n')],
+    ['the header title', text.startsWith('namdv-trans conversation export\n')],
     ['the provider', text.includes('\nProvider: fake\n')],
     ['the models', text.includes('\nModels: asr=fake, translation=fake, tts=fake\n')],
     ['the block', BLOCK.test(text)],

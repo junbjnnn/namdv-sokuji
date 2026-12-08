@@ -1,6 +1,6 @@
 // src/lib/notes/notesPricing.ts
 //
-// The notes written by Kizuna AI cost the payer per call; the backend's public pricing table publishes what an hour of
+// The notes written by Cloud AI cost the payer per call; the backend's public pricing table publishes what an hour of
 // meeting costs, live and after the session, as estimates (already including our margin). The notes card shows them.
 import { useEffect, useState } from 'react';
 import { getApiUrl } from '../../utils/environment';

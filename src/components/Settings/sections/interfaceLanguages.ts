@@ -1,6 +1,6 @@
 // src/components/Settings/sections/interfaceLanguages.ts
 //
-// The languages Sokuji's own menus and buttons can be shown in — not the
+// The languages namdv-trans's own menus and buttons can be shown in — not the
 // languages it can translate between, which is a separate and far more
 // frequently changed setting.
 //

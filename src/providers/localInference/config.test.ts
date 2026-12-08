@@ -39,18 +39,22 @@ vi.mock('../../stores/modelStore', () => ({
 
 /** Per-model manifest stub: only the fields `build`/`admit` read. Absent id: a
  *  plain offline ASR entry, no AST capability. */
-let mockManifest: Record<string, { type?: string; asrEngine?: string; astLanguages?: unknown; asrWorkerType?: string; ttsConfig?: { defaultSid?: number } }> = {};
+let mockManifest: Record<string, { type?: string; asrEngine?: string; astLanguages?: unknown; asrWorkerType?: string; multilingual?: boolean; isCloudModel?: boolean; ttsConfig?: { defaultSid?: number } }> = {};
 /** Per-model memory size in MB, summed by the mocked `estimateModelMemoryByDevice`. */
 let mockSizes: Record<string, number> = {};
+/** Per-model WebGPU VRAM size in MB, summed by the mocked `estimateModelMemoryByDevice`. */
+let mockVramSizes: Record<string, number> = {};
 
 vi.mock('../../lib/local-inference/modelManifest', () => ({
   getManifestEntry: (id: string) => mockManifest[id] ?? { type: 'asr' },
   estimateModelMemoryByDevice: (ids: ReadonlyArray<string | undefined | null>) => {
     let ramMb = 0;
+    let vramMb = 0;
     for (const id of ids) {
       if (id && mockSizes[id] != null) ramMb += mockSizes[id];
+      if (id && mockVramSizes[id] != null) vramMb += mockVramSizes[id];
     }
-    return { vramMb: 0, ramMb };
+    return { vramMb, ramMb };
   },
 }));
 
@@ -109,6 +113,7 @@ beforeEach(() => {
   mockDeviceFeatures = [];
   mockManifest = {};
   mockSizes = {};
+  mockVramSizes = {};
   mockResolve.mockClear();
   localStorage.clear();
 });
@@ -128,12 +133,12 @@ describe('buildLocalInference', () => {
 
   it("adds the word list and the session background to the translator's prompt, leaving how the transcript is wrapped as it was", () => {
     resolved({ 'ja>en': { asr: 'sherpa-ja', translation: 'opus-ja-en', tts: 'piper-en' } });
-    const words = { entries: [{ written: 'キズナAI', translation: 'Kizuna AI' }, { written: 'Sokuji' }], background: 'A weekly sync.' };
+    const words = { entries: [{ written: 'キズナAI', translation: 'Kizuna AI' }, { written: 'namdv-trans' }], background: 'A weekly sync.' };
     const c = buildLocalInference(ctx({ source: 'ja', target: 'en' }), settings({ useTemplateMode: true }), shared({ words })) as LocalInferenceConfig;
     const t = c.translation as { instructions: string; wrapTranscript: boolean };
     expect(t.wrapTranscript).toBe(true);
     expect(t.instructions.startsWith(buildDefaultLocalPrompt('ja', 'en'))).toBe(true);
-    expect(t.instructions).toContain('Keep these names and terms as written: キズナAI, Sokuji.');
+    expect(t.instructions).toContain('Keep these names and terms as written: キズナAI, namdv-trans.');
     expect(t.instructions).toContain('Translate these as given: キズナAI → Kizuna AI.');
     expect(t.instructions).toContain('About this session: A weekly sync.');
     const plain = buildLocalInference(ctx({ source: 'ja', target: 'en' }), settings({ useTemplateMode: true }), shared()) as LocalInferenceConfig;
@@ -337,6 +342,29 @@ describe('describeLocalInference / admitLocalInference', () => {
     budget(1_000);
     sizes({ a: 500, t: 300, x: 300 });
     expect(admitLocalInference({ speaker: cfg({ asr: 'a', translation: 't', tts: 'x' }) })).toMatchObject({ code: 'memory_exceeded' });
+  });
+
+  it('counts WebGPU VRAM against the unified device memory budget when debug:vram-budget is unset', () => {
+    budget(4_000);
+    mockVramSizes = { 'gpu-asr': 2_500, 'gpu-mt': 2_000 };
+    expect(admitLocalInference({ speaker: cfg({ asr: 'gpu-asr', translation: 'gpu-mt' }) })).toMatchObject({ code: 'memory_exceeded' });
+
+    // Explicit discrete-VRAM override checks VRAM and RAM independently.
+    localStorage.setItem('debug:vram-budget', '5000');
+    expect(admitLocalInference({ speaker: cfg({ asr: 'gpu-asr', translation: 'gpu-mt' }) })).toBe(true);
+  });
+
+  it('counts a shared multilingual local translation model and local TTS model once in Both mode', () => {
+    budget(3_000);
+    mockManifest = {
+      'multi-mt': { type: 'translation', multilingual: true },
+      'local-tts': { type: 'tts' },
+    };
+    mockVramSizes = { 'gpu-asr': 800, 'multi-mt': 1_000 };
+    sizes({ 'local-tts': 300 });
+    // Total with sharing: 800*2 + 1000*1 + 300*1 = 2900 <= 3000 (without sharing it would be 4200 > 3000).
+    const c = cfg({ asr: 'gpu-asr', translation: 'multi-mt', tts: 'local-tts' });
+    expect(admitLocalInference({ speaker: c, participant: c })).toBe(true);
   });
 });
 

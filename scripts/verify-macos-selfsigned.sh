@@ -18,7 +18,7 @@ fi
 WORK="$(mktemp -d)"
 KEYCHAIN="$WORK/verify.keychain"
 KC_PASS="verify-$$"
-CERT_CN="Sokuji Self-Signed Test"
+CERT_CN="namdv-trans Self-Signed Test"
 PASS=0
 FAIL=0
 # Populated before the search list is touched, so cleanup can put it back.
@@ -37,7 +37,7 @@ cleanup() {
     security list-keychains -d user -s ${ORIG_KEYCHAINS[@]+"${ORIG_KEYCHAINS[@]}"} 2>/dev/null
   fi
   security delete-keychain "$KEYCHAIN" 2>/dev/null
-  sudo rm -rf "/Applications/.sokuji-verify-$$" 2>/dev/null
+  sudo rm -rf "/Applications/.namdv-trans-verify-$$" 2>/dev/null
   rm -rf "$WORK"
 }
 trap cleanup EXIT
@@ -72,7 +72,7 @@ echo "[5] self-signed identity in a fresh keychain"
 
 openssl req -x509 -newkey rsa:2048 -sha256 -days 7300 -nodes \
   -keyout "$WORK/key.pem" -out "$WORK/cert.pem" \
-  -subj "/CN=$CERT_CN/O=Sokuji Verify" \
+  -subj "/CN=$CERT_CN/O=namdv-trans Verify" \
   -addext "basicConstraints=critical,CA:false" \
   -addext "keyUsage=critical,digitalSignature" \
   -addext "extendedKeyUsage=critical,codeSigning" >/dev/null 2>&1 \
@@ -228,7 +228,7 @@ fi
 # have chmod'd 555 reproduces a root-owned 755 bundle exactly, with no sudo and
 # nothing destructive. The real root-owned case is checked too when sudo is
 # available without a password.
-TESTDIR="/Applications/.sokuji-verify-$$"
+TESTDIR="/Applications/.namdv-trans-verify-$$"
 if mkdir -p "$TESTDIR/Contents" 2>/dev/null; then
   chmod 555 "$TESTDIR"
   note "test bundle is $(stat -f '%Sp %Su:%Sg' "$TESTDIR") (write-disabled for us)"
@@ -245,7 +245,7 @@ fi
 
 # The genuine root-owned case, only if sudo needs no password.
 if sudo -n true 2>/dev/null; then
-  RTEST="/Applications/.sokuji-verify-root-$$"
+  RTEST="/Applications/.namdv-trans-verify-root-$$"
   sudo mkdir -p "$RTEST/Contents" && sudo chown -R root:wheel "$RTEST" && sudo chmod -R 755 "$RTEST"
   if mv "$RTEST" "${RTEST}-moved" 2>/dev/null; then
     ok "a root-owned bundle CAN be renamed by an admin — no chown needed"

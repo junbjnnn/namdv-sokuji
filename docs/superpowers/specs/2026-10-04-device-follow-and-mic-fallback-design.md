@@ -5,7 +5,7 @@ Issue: kizuna-ai-lab/sokuji#593. Builds on `23aa94df` (branch `worktree-mac-repa
 
 ## Problem
 
-Sokuji reads the audio device lists once: at startup (`src/routes/Home.tsx:21`) and when the user clicks a settings refresh button. Nothing follows the OS after that. Two visible failures come from it:
+namdv-trans reads the audio device lists once: at startup (`src/routes/Home.tsx:21`) and when the user clicks a settings refresh button. Nothing follows the OS after that. Two visible failures come from it:
 
 - **A virtual device that comes back is not used.** After the macOS banner's Repair (#594) or Linux's Retry brings the virtual device back, the translation reaches it only after a restart, because the virtual sink is found by label in the stale list (`appAudio.ts:67`, `virtualSpeaker.ts`). `23aa94df` patched this one case by refreshing when the audio-system status recovers.
 - **A microphone that goes away ends the whole run** (#593). The track's `ended` ends the source (`core.ts:98-108`), and any ended source ends the run (`run.ts:462-463`, `legEnded` 562-566), participant leg included. A failed mid-run device switch does the same (`mic.ts:119`). Field triggers: Bluetooth blips (and Windows moving a headset to its hands-free profile when its mic opens), loose USB mics and webcams, driver resets after sleep.
@@ -15,7 +15,7 @@ The existing full refresh (`audioStore.refreshDevices`, `audioStore.ts:336-552`)
 ## Goals
 
 1. After Repair or Retry brings the virtual device back, the translation reaches it without a restart.
-2. When the microphone in use goes away mid-run, the run continues: Sokuji moves to another real microphone and says which.
+2. When the microphone in use goes away mid-run, the run continues: namdv-trans moves to another real microphone and says which.
 3. The device lists in Settings follow plugging and unplugging.
 4. With no real microphone at all, the run stays up and waits; the participant leg keeps translating.
 5. The same behaviour on Windows, macOS, Linux and the browser extension: everything below lives in the shared renderer code.
