@@ -349,7 +349,9 @@
     "voiceTheyHear": "הקול שהצד השני שומע",
     "voiceIHear": "הקול שאני שומע",
     "voiceIHearSame": "זהה לקול שהצד השני שומע, ולכן {{voice}} יקריא במקומו.",
-    "voiceCustom": "קול מותאם אישית"
+    "voiceCustom": "קול מותאם אישית",
+    "shareUsageData": "Share usage data",
+    "shareUsageDataTooltip": "Send anonymous usage counts (which screens and features are used, never audio or transcripts)."
   },
   "simpleSettings": {
     "autoAuthenticated": "אומת אוטומטית דרך החשבון שלך",

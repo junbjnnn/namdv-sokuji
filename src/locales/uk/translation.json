@@ -349,7 +349,9 @@
     "voiceTheyHear": "Голос, який чує співрозмовник",
     "voiceIHear": "Голос, який чую я",
     "voiceIHearSame": "Це той самий голос, який чує співрозмовник, тому замість нього читає {{voice}}.",
-    "voiceCustom": "Користувацький голос"
+    "voiceCustom": "Користувацький голос",
+    "shareUsageData": "Share usage data",
+    "shareUsageDataTooltip": "Send anonymous usage counts (which screens and features are used, never audio or transcripts)."
   },
   "simpleSettings": {
     "autoAuthenticated": "Автоматично автентифіковано через ваш обліковий запис",

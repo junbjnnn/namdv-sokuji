@@ -349,7 +349,9 @@
     "voiceTheyHear": "صدایی که طرف مقابل می‌شنود",
     "voiceIHear": "صدایی که من می‌شنوم",
     "voiceIHearSame": "همان صدایی است که طرف مقابل می‌شنود، پس به‌جای آن {{voice}} می‌خواند.",
-    "voiceCustom": "صدای سفارشی"
+    "voiceCustom": "صدای سفارشی",
+    "shareUsageData": "Share usage data",
+    "shareUsageDataTooltip": "Send anonymous usage counts (which screens and features are used, never audio or transcripts)."
   },
   "simpleSettings": {
     "autoAuthenticated": "به طور خودکار از طریق حساب کاربری شما احراز هویت شده",

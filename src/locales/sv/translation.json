@@ -349,7 +349,9 @@
     "voiceTheyHear": "Röst som motparten hör",
     "voiceIHear": "Röst som jag hör",
     "voiceIHearSame": "Samma röst som motparten hör, så {{voice}} läser i stället.",
-    "voiceCustom": "Anpassad röst"
+    "voiceCustom": "Anpassad röst",
+    "shareUsageData": "Share usage data",
+    "shareUsageDataTooltip": "Send anonymous usage counts (which screens and features are used, never audio or transcripts)."
   },
   "simpleSettings": {
     "autoAuthenticated": "Automatiskt autentiserad via ditt konto",

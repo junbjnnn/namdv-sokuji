@@ -349,7 +349,9 @@
     "voiceTheyHear": "เสียงที่อีกฝ่ายได้ยิน",
     "voiceIHear": "เสียงที่ฉันได้ยิน",
     "voiceIHearSame": "เป็นเสียงเดียวกับที่อีกฝ่ายได้ยิน จึงใช้ {{voice}} อ่านแทน",
-    "voiceCustom": "เสียงที่กำหนดเอง"
+    "voiceCustom": "เสียงที่กำหนดเอง",
+    "shareUsageData": "Share usage data",
+    "shareUsageDataTooltip": "Send anonymous usage counts (which screens and features are used, never audio or transcripts)."
   },
   "simpleSettings": {
     "autoAuthenticated": "ตรวจสอบสิทธิ์อัตโนมัติผ่านบัญชีของคุณ",

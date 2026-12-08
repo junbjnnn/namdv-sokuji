@@ -349,7 +349,9 @@
     "voiceTheyHear": "অপর পক্ষ যে কণ্ঠ শোনে",
     "voiceIHear": "আমি যে কণ্ঠ শুনি",
     "voiceIHearSame": "অপর পক্ষ যে কণ্ঠ শোনে সেটির মতোই, তাই এর বদলে {{voice}} পড়বে।",
-    "voiceCustom": "কাস্টম কণ্ঠ"
+    "voiceCustom": "কাস্টম কণ্ঠ",
+    "shareUsageData": "Share usage data",
+    "shareUsageDataTooltip": "Send anonymous usage counts (which screens and features are used, never audio or transcripts)."
   },
   "simpleSettings": {
     "autoAuthenticated": "আপনার অ্যাকাউন্টের মাধ্যমে স্বয়ংক্রিয়ভাবে প্রমাণীকৃত",

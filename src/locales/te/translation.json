@@ -349,7 +349,9 @@
     "voiceTheyHear": "అవతలి వైపు వినే వాయిస్",
     "voiceIHear": "నేను వినే వాయిస్",
     "voiceIHearSame": "అవతలి వైపు వినే వాయిస్ ఇదే, కాబట్టి దీనికి బదులుగా {{voice}} చదువుతుంది.",
-    "voiceCustom": "అనుకూల వాయిస్"
+    "voiceCustom": "అనుకూల వాయిస్",
+    "shareUsageData": "Share usage data",
+    "shareUsageDataTooltip": "Send anonymous usage counts (which screens and features are used, never audio or transcripts)."
   },
   "simpleSettings": {
     "autoAuthenticated": "మీ ఖాతా ద్వారా స్వయంచాలకంగా ప్రామాణీకరించబడింది",

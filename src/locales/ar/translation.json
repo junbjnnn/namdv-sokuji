@@ -349,7 +349,9 @@
     "voiceTheyHear": "الصوت الذي يسمعه الطرف الآخر",
     "voiceIHear": "الصوت الذي أسمعه",
     "voiceIHearSame": "هو نفس الصوت الذي يسمعه الطرف الآخر، لذا يقرأ {{voice}} بدلًا منه.",
-    "voiceCustom": "صوت مخصص"
+    "voiceCustom": "صوت مخصص",
+    "shareUsageData": "Share usage data",
+    "shareUsageDataTooltip": "Send anonymous usage counts (which screens and features are used, never audio or transcripts)."
   },
   "simpleSettings": {
     "autoAuthenticated": "تمت المصادقة تلقائيًا عبر حسابك",

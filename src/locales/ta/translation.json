@@ -349,7 +349,9 @@
     "voiceTheyHear": "எதிர்த்தரப்பு கேட்கும் குரல்",
     "voiceIHear": "நான் கேட்கும் குரல்",
     "voiceIHearSame": "எதிர்த்தரப்பு கேட்கும் குரலே இது, எனவே அதற்குப் பதிலாக {{voice}} வாசிக்கும்.",
-    "voiceCustom": "தனிப்பயன் குரல்"
+    "voiceCustom": "தனிப்பயன் குரல்",
+    "shareUsageData": "Share usage data",
+    "shareUsageDataTooltip": "Send anonymous usage counts (which screens and features are used, never audio or transcripts)."
   },
   "simpleSettings": {
     "autoAuthenticated": "உங்கள் கணக்கு மூலம் தானாக அங்கீகரிக்கப்பட்டது",

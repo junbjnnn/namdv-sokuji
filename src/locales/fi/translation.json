@@ -349,7 +349,9 @@
     "voiceTheyHear": "Ääni, jonka toinen osapuoli kuulee",
     "voiceIHear": "Ääni, jonka kuulen",
     "voiceIHearSame": "Sama kuin ääni, jonka toinen osapuoli kuulee, joten sen sijaan lukee {{voice}}.",
-    "voiceCustom": "Mukautettu ääni"
+    "voiceCustom": "Mukautettu ääni",
+    "shareUsageData": "Share usage data",
+    "shareUsageDataTooltip": "Send anonymous usage counts (which screens and features are used, never audio or transcripts)."
   },
   "simpleSettings": {
     "autoAuthenticated": "Automaattisesti todennettu tilisi kautta",

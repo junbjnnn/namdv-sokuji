@@ -1,0 +1,83 @@
+// Content the user may copy (#919). `body` makes interface text unselectable
+// (src/index.scss); everything here opts back in. Buttons inside any of these
+// stay unselectable (also index.scss), so a copied sentence doesn't carry
+// button labels along with it.
+
+// The conversation: what was said, its translation, and system rows such as
+// a connection error, plus caption-bar lines.
+.row-text,
+.sys-row__text,
+.subtitle-stream__line {
+  user-select: text;
+}
+
+// Live notes while a session runs, and the notes saved with a record.
+.live-notes__title,
+.live-notes__topic,
+.live-notes__line,
+.record-notes__title,
+.record-notes__by,
+.record-notes__overview,
+.record-notes__summary,
+.record-notes__point,
+.record-notes__who,
+.record-notes__latest,
+.record-notes__state p {
+  user-select: text;
+}
+
+// A record in History: sentences, translations, metadata, and import errors.
+.record-row__speaker,
+.record-row__text,
+.record-row__translation,
+.record-sentence__original,
+.history-row__meta,
+.record-page__asked,
+.record-page__result,
+.record-edit-toast > span,
+.record-player__error,
+.history-page__error,
+.history-file__line,
+.history-file__blocked {
+  user-select: text;
+}
+
+// The logs panel.
+.log-entry,
+.event-details {
+  user-select: text;
+}
+
+// Error messages, wherever they show.
+.banner__text,
+.status-line__text,
+.subtitle-idle__error,
+.error-message,
+.validation-message,
+.quota-error,
+.soniox-key__note,
+.lineup-stage__refusal,
+.model-card__error-message,
+.engine-section__row--error,
+.sentence-segmentation__pack-error,
+.voice-capture-error,
+.local-voices__note--error,
+.end-of-turn__error,
+.readings-download--failed .readings-download__text {
+  user-select: text;
+}
+
+// A command to paste into a terminal (ModelImportModal.tsx).
+.import-cmd__term pre {
+  user-select: text;
+}
+
+// Support / diagnostic copyable values: email, version, model names, caption-share URL, changelog.
+.user-email,
+.general-row__value,
+.version-info,
+.changelog,
+.model-card__name,
+.caption-share-panel__address code {
+  user-select: text;
+}

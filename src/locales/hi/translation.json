@@ -349,7 +349,9 @@
     "voiceTheyHear": "सामने वाले को सुनाई देने वाली आवाज़",
     "voiceIHear": "मुझे सुनाई देने वाली आवाज़",
     "voiceIHearSame": "यह वही आवाज़ है जो सामने वाले को सुनाई देती है, इसलिए इसकी जगह {{voice}} पढ़ेगी।",
-    "voiceCustom": "कस्टम आवाज़"
+    "voiceCustom": "कस्टम आवाज़",
+    "shareUsageData": "Share usage data",
+    "shareUsageDataTooltip": "Send anonymous usage counts (which screens and features are used, never audio or transcripts)."
   },
   "simpleSettings": {
     "autoAuthenticated": "आपके खाते के माध्यम से स्वचालित रूप से प्रमाणित",

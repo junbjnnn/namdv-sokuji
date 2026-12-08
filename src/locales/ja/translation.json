@@ -349,7 +349,9 @@
     "voiceTheyHear": "相手に聞こえる音声",
     "voiceIHear": "自分に聞こえる音声",
     "voiceIHearSame": "相手に聞こえる音声と同じため、代わりに {{voice}} が読み上げます。",
-    "voiceCustom": "カスタム音声"
+    "voiceCustom": "カスタム音声",
+    "shareUsageData": "利用状況データを共有",
+    "shareUsageDataTooltip": "使用された画面や機能の匿名カウントのみを送信します（音声や文字起こし内容は送信されません）。"
   },
   "simpleSettings": {
     "autoAuthenticated": "アカウントで自動的に認証されました",

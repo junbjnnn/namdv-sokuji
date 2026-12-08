@@ -349,7 +349,9 @@
     "voiceTheyHear": "상대방에게 들리는 음성",
     "voiceIHear": "내가 듣는 음성",
     "voiceIHearSame": "상대방에게 들리는 음성과 같아서 대신 {{voice}} 음성으로 읽습니다.",
-    "voiceCustom": "사용자 정의 음성"
+    "voiceCustom": "사용자 정의 음성",
+    "shareUsageData": "Share usage data",
+    "shareUsageDataTooltip": "Send anonymous usage counts (which screens and features are used, never audio or transcripts)."
   },
   "simpleSettings": {
     "autoAuthenticated": "계정을 통해 자동으로 인증됨",

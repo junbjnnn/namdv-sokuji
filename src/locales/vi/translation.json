@@ -349,7 +349,9 @@
     "voiceTheyHear": "Giọng bên kia nghe",
     "voiceIHear": "Giọng tôi nghe",
     "voiceIHearSame": "Trùng với giọng bên kia nghe, nên {{voice}} sẽ đọc thay.",
-    "voiceCustom": "Giọng tùy chỉnh"
+    "voiceCustom": "Giọng tùy chỉnh",
+    "shareUsageData": "Chia sẻ dữ liệu sử dụng",
+    "shareUsageDataTooltip": "Gửi thống kê ẩn danh về màn hình và tính năng được dùng (không bao giờ gửi âm thanh hay nội dung cuộc họp)."
   },
   "simpleSettings": {
     "autoAuthenticated": "Tự động xác thực qua tài khoản của bạn",

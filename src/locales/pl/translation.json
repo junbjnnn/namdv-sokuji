@@ -349,7 +349,9 @@
     "voiceTheyHear": "Głos, który słyszy druga strona",
     "voiceIHear": "Głos, który słyszę",
     "voiceIHearSame": "To ten sam głos, który słyszy druga strona, więc zamiast niego czyta {{voice}}.",
-    "voiceCustom": "Niestandardowy głos"
+    "voiceCustom": "Niestandardowy głos",
+    "shareUsageData": "Share usage data",
+    "shareUsageDataTooltip": "Send anonymous usage counts (which screens and features are used, never audio or transcripts)."
   },
   "simpleSettings": {
     "autoAuthenticated": "Automatycznie uwierzytelniono za pomocą konta",

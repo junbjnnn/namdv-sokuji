@@ -349,7 +349,9 @@
     "voiceTheyHear": "Stem die de ander hoort",
     "voiceIHear": "Stem die ik hoor",
     "voiceIHearSame": "Dezelfde stem als die de ander hoort, dus leest {{voice}} in plaats daarvan.",
-    "voiceCustom": "Aangepaste stem"
+    "voiceCustom": "Aangepaste stem",
+    "shareUsageData": "Share usage data",
+    "shareUsageDataTooltip": "Send anonymous usage counts (which screens and features are used, never audio or transcripts)."
   },
   "simpleSettings": {
     "autoAuthenticated": "Automatisch geauthenticeerd via uw account",

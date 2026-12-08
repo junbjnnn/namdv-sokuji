@@ -349,7 +349,9 @@
     "voiceTheyHear": "對方聽到的聲音",
     "voiceIHear": "我聽到的聲音",
     "voiceIHearSame": "與對方聽到的聲音相同，朗讀時改用 {{voice}}。",
-    "voiceCustom": "自訂聲音"
+    "voiceCustom": "自訂聲音",
+    "shareUsageData": "Share usage data",
+    "shareUsageDataTooltip": "Send anonymous usage counts (which screens and features are used, never audio or transcripts)."
   },
   "simpleSettings": {
     "autoAuthenticated": "已通過您的帳戶自動認證",

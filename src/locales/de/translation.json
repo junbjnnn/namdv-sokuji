@@ -349,7 +349,9 @@
     "voiceTheyHear": "Stimme, die das Gegenüber hört",
     "voiceIHear": "Stimme, die ich höre",
     "voiceIHearSame": "Dieselbe Stimme, die das Gegenüber hört, daher liest stattdessen {{voice}}.",
-    "voiceCustom": "Benutzerdefinierte Stimme"
+    "voiceCustom": "Benutzerdefinierte Stimme",
+    "shareUsageData": "Share usage data",
+    "shareUsageDataTooltip": "Send anonymous usage counts (which screens and features are used, never audio or transcripts)."
   },
   "simpleSettings": {
     "autoAuthenticated": "Automatisch über Ihr Konto authentifiziert",

@@ -349,7 +349,9 @@
     "voiceTheyHear": "Boses na naririnig ng kabilang panig",
     "voiceIHear": "Boses na naririnig ko",
     "voiceIHearSame": "Kapareho ng boses na naririnig ng kabilang panig, kaya {{voice}} ang babasa sa halip.",
-    "voiceCustom": "Custom na boses"
+    "voiceCustom": "Custom na boses",
+    "shareUsageData": "Share usage data",
+    "shareUsageDataTooltip": "Send anonymous usage counts (which screens and features are used, never audio or transcripts)."
   },
   "simpleSettings": {
     "autoAuthenticated": "Awtomatikong na-authenticate sa pamamagitan ng iyong account",

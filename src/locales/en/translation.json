@@ -349,7 +349,9 @@
       "theySpeak": "they speak",
       "mirror": "They speak {{their}} → I read {{mine}}",
       "mirrorHear": "They speak {{their}} → I hear {{mine}}"
-    }
+    },
+    "shareUsageData": "Share usage data",
+    "shareUsageDataTooltip": "Send anonymous usage counts (which screens and features are used, never audio or transcripts)."
   },
   "simpleSettings": {
     "autoAuthenticated": "Automatically authenticated via your account",

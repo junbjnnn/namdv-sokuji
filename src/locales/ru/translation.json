@@ -349,7 +349,9 @@
     "voiceTheyHear": "Голос, который слышит собеседник",
     "voiceIHear": "Голос, который слышу я",
     "voiceIHearSame": "Это тот же голос, который слышит собеседник, поэтому вместо него читает {{voice}}.",
-    "voiceCustom": "Пользовательский голос"
+    "voiceCustom": "Пользовательский голос",
+    "shareUsageData": "Share usage data",
+    "shareUsageDataTooltip": "Send anonymous usage counts (which screens and features are used, never audio or transcripts)."
   },
   "simpleSettings": {
     "autoAuthenticated": "Автоматически аутентифицирован через вашу учетную запись",

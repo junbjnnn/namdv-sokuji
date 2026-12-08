@@ -2,6 +2,7 @@
 
 // Import PostHog from installed package
 import PostHog from 'posthog-js-lite';
+import { attachUsageSharingClient, followUsageSharingSetting } from '../src/lib/usageSharing';
 import { deriveEnabledSites } from './platforms';
 import { deriveSiteInfo, deriveSiteGroups } from './platformIcons';
 
@@ -37,6 +38,8 @@ function initializePostHog() {
       debug: isDevelopment(),
       persistence: 'localStorage',
       autocapture: true,
+      defaultOptIn: false,
+      preloadFeatureFlags: false,
       captureHistoryEvents: false // Not needed for popup
     });
     
@@ -53,6 +56,9 @@ function initializePostHog() {
       posthogInstance.optOut();
       console.debug('[namdv-trans] [Popup] PostHog initialized in development mode - capturing is opt-out by default');
     }
+
+    attachUsageSharingClient(posthogInstance);
+    followUsageSharingSetting(chrome.storage.sync, chrome.storage.onChanged, 'sync', 'settings.common.shareUsageData');
     
     console.debug('[namdv-trans] [Popup] PostHog initialized');
   } catch (error) {

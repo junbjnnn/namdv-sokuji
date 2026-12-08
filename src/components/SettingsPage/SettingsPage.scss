@@ -1,5 +1,9 @@
 @use '../Settings/shared/variables' as vars;
 
+// A wide window (#936): every category's content is one column at most this wide, centred in the space
+// right of the navigation, so a full-screen window no longer leaves half of itself empty.
+$settings-column: 900px;
+
 // The settings page: on a wide desktop window the navigation beside the content; otherwise one at a time.
 .settings-page {
   display: flex;
@@ -148,6 +152,26 @@
     &:hover { border-color: vars.$color-primary; color: vars.$text-primary; }
     &:focus-visible { @include vars.focus-ring; }
   }
+}
+
+// The settings page in its wide form (#936). The narrow form (side panel, windows under 768px) and the history list,
+// which shares the page's classes, keep the rules above.
+.settings-page--wide:not(.history-list) {
+  .settings-page__content {
+    scrollbar-gutter: stable;
+    header { max-width: $settings-column + 2 * 28px; margin-inline: auto; }
+  }
+  .settings-page__body { max-width: $settings-column + 2 * 28px; margin-inline: auto; }
+  .general-list,
+  .display-category__rows {
+    padding: 0 12px;
+    border: 1px solid vars.$border-subtle;
+    border-radius: 8px;
+    background: vars.$bg-surface;
+  }
+  .general-list > :last-child { border-bottom: none; }
+  .display-category__rows > :first-child { border-top: none; }
+  .general-list > .general-row.highlight::after { inset: 2px -6px; }
 }
 
 // Languages and line-up, as the mock draws them (v18): the pair, the speech mode and its summary box, then one
