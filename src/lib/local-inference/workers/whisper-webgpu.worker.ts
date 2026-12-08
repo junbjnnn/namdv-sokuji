@@ -23,6 +23,7 @@ import {FrameProcessor, Message} from '@ricky0123/vad-web';
 import {resolveVadThresholds} from './_shared/vad-thresholds';
 import {resolveMaxSpeechFrames} from './_shared/max-speech-frames';
 import {CapPauseTracker} from './_shared/vad-cap-cut';
+import {computeAudioEnergy, isAsrHallucination, isSilentAudio} from './_shared/asr-hallucination-guard';
 import {SileroInput, SILERO_INPUT_SAMPLES} from './_shared/silero-input';
 import {openTurnLink, type TurnLink} from './_shared/turn-gate';
 import type {FrameProcessorEvent} from '@ricky0123/vad-web/dist/frame-processor';
@@ -321,13 +322,11 @@ function scheduleWhisper(audio: Float32Array, startSample: number, end: SegmentE
 /** Run Whisper on one completed speech segment and post its result. Reports its own errors. */
 async function runWhisperSegment(audio: Float32Array, startSample: number, end: SegmentEnd): Promise<void> {
   if (!transcriber) return;
+  const energy = computeAudioEnergy(audio);
+  if (isSilentAudio(energy)) return;
 
   const durationMs = Math.round((audio.length / VAD_SAMPLE_RATE) * 1000);
-
-  // Compute RMS energy for diagnostic purposes
-  let sumSq = 0;
-  for (let i = 0; i < audio.length; i++) sumSq += audio[i] * audio[i];
-  const rms = Math.sqrt(sumSq / audio.length);
+  const rms = energy.rms;
   vadLog('WHISPER_INPUT samples=', audio.length, 'dur=', durationMs, 'ms rms=', rms.toFixed(5));
 
   const startTime = performance.now();
@@ -350,7 +349,7 @@ async function runWhisperSegment(audio: Float32Array, startSample: number, end: 
     vadLog('WHISPER_OUTPUT text=', JSON.stringify(text), 'dur=', durationMs,
       'ms recog=', recognitionTimeMs, 'ms rms=', rms.toFixed(5));
 
-    if (text) {
+    if (text && !isAsrHallucination(text)) {
       post({
         type: 'result',
         text,

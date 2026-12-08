@@ -19,13 +19,9 @@ describe('curated model picker catalog (<= 1.5 GB, en / vi / ja)', () => {
     }
   });
 
-  it('keeps lightweight en/vi/ja models including Qwen3-ASR 0.6B, Whisper, HY-MT 1.5, and cloud options', () => {
+  it('keeps lightweight en/vi/ja models including Qwen3-ASR 0.6B, HY-MT 1.5, and cloud options', () => {
     for (const id of [
       'qwen3-asr-0.6b-webgpu',
-      'whisper-small-webgpu',
-      'whisper-large-v3-turbo-webgpu',
-      'moonshine-base-ja-quant',
-      'moonshine-base-vi-quant',
       'hy-mt15-1.8b-translation',
       'qwen2.5-0.5b-translation',
       'opus-mt-en-vi',
@@ -41,10 +37,17 @@ describe('curated model picker catalog (<= 1.5 GB, en / vi / ja)', () => {
     }
   });
 
-  it('excludes non-en/vi/ja models and unrelated secondary-en models', () => {
+  it('excludes Moonshine Base, Whisper, non-en/vi/ja, and unrelated secondary-en models', () => {
     for (const id of [
-      'moonshine-tiny-ko-quant',
+      'moonshine-base-vi-quant',
+      'moonshine-base-ja-quant',
       'moonshine-base-zh-quant',
+      'moonshine-tiny-ko-quant',
+      'whisper-tiny',
+      'whisper-tiny-webgpu',
+      'whisper-base-webgpu',
+      'whisper-small-webgpu',
+      'whisper-large-v3-turbo-webgpu',
       'zipformer-ru-int8',
       'wenetspeech-yue-int8',
       'nemo-parakeet-tdt-int8',
@@ -59,8 +62,8 @@ describe('curated model picker catalog (<= 1.5 GB, en / vi / ja)', () => {
 
   it('guarantees every kept local model is within MAX_PICKER_MODEL_MB', () => {
     const kept = MODEL_MANIFEST.filter((m) => isModelInPickerCatalog(m));
-    expect(kept.length).toBeGreaterThan(20);
-    expect(kept.length).toBeLessThan(65);
+    expect(kept.length).toBeGreaterThan(15);
+    expect(kept.length).toBeLessThan(60);
     expect(MAX_PICKER_MODEL_MB).toBe(1_500);
   });
 });

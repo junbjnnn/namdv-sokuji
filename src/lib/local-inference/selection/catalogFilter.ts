@@ -28,10 +28,14 @@ const EXCLUDED_MODEL_IDS = new Set([
   'punct-zh-fireredpunc',
 ]);
 
+/** Model families excluded from the curated picker (Moonshine Base & Whisper). */
+const EXCLUDED_MODEL_PREFIXES = ['moonshine-base-', 'whisper-'] as const;
+
 /** Whether a manifest entry belongs in the curated `<= 1.5 GB`, `en / vi / ja` picker catalog. */
 export function isModelInPickerCatalog(entry: ModelManifestEntry, deviceFeatures: string[] = []): boolean {
   if (entry.isCloudModel) return true;
   if (EXCLUDED_MODEL_IDS.has(entry.id)) return false;
+  if (EXCLUDED_MODEL_PREFIXES.some((prefix) => entry.id.startsWith(prefix))) return false;
 
   const sizeMb = getModelSizeMb(entry, deviceFeatures);
   if (sizeMb > MAX_PICKER_MODEL_MB) return false;

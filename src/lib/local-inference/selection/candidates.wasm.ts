@@ -37,7 +37,8 @@ export function wasmCandidates(ctx: WasmCandidateCtx): CandidateSource {
     ready: Boolean(m.isCloudModel) || ctx.modelStatuses[m.id] === 'downloaded',
     hardwareOk: deviceReady(m, ctx.webgpuAvailable),
     needsKey: false,
-    autoEligible,
+    // Never auto-pick retired Moonshine Base or Whisper models even if previously downloaded.
+    autoEligible: autoEligible && !m.id.startsWith('moonshine-base-') && !m.id.startsWith('whisper-'),
     // WASM chooses its variant from device features; a stored pin is honoured
     // only while that variant key still exists on this entry AND this
     // machine can actually run it (isVariantEligible — same requiredFeatures

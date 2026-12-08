@@ -25,6 +25,7 @@ import { FrameProcessor, Message } from '@ricky0123/vad-web';
 import type { FrameProcessorEvent } from '@ricky0123/vad-web/dist/frame-processor';
 import { resolveVadThresholds } from './_shared/vad-thresholds';
 import { resolveMaxSpeechFrames } from './_shared/max-speech-frames';
+import { computeAudioEnergy, isAsrHallucination, isSilentAudio } from './_shared/asr-hallucination-guard';
 import { SileroInput, SILERO_INPUT_SAMPLES } from './_shared/silero-input';
 import { openTurnLink, type TurnLink } from './_shared/turn-gate';
 
@@ -188,6 +189,7 @@ function scheduleTranscription(audio: Float32Array, end: SegmentEnd): Promise<vo
       try { await previousTranscription; } catch { /* already reported */ }
     }
     if (!transcriber) return;
+    if (isSilentAudio(computeAudioEnergy(audio))) return;
 
     const durationMs = Math.round((audio.length / VAD_SAMPLE_RATE) * 1000);
     const startTime = performance.now();
@@ -222,7 +224,7 @@ function scheduleTranscription(audio: Float32Array, end: SegmentEnd): Promise<vo
       const recognitionTimeMs = Math.round(performance.now() - startTime);
       const text = (Array.isArray(result) ? result[0].text : result.text).trim();
 
-      if (text) {
+      if (text && !isAsrHallucination(text)) {
         post({
           type: 'result',
           text,

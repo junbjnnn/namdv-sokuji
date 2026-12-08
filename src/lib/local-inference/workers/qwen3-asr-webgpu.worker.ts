@@ -28,6 +28,7 @@ import type { FrameProcessorEvent } from '@ricky0123/vad-web/dist/frame-processo
 import { resolveVadThresholds } from './_shared/vad-thresholds';
 import { resolveMaxSpeechFrames } from './_shared/max-speech-frames';
 import { CapPauseTracker } from './_shared/vad-cap-cut';
+import { computeAudioEnergy, isAsrHallucination, isSilentAudio } from './_shared/asr-hallucination-guard';
 import { SileroInput, SILERO_INPUT_SAMPLES } from './_shared/silero-input';
 import { openTurnLink, type TurnLink } from './_shared/turn-gate';
 import { logMel, type MelFilterbank } from './_shared/log-mel';
@@ -286,6 +287,9 @@ async function transcribeSegment(audio: Float32Array, startSample: number, end: 
   const m = model;
   if (!m) return;
 
+  // Drop near-silent noise/hum before invoking the GPU encoder to avoid silence hallucinations.
+  if (!warmup && isSilentAudio(computeAudioEnergy(audio))) return;
+
   const durationMs = Math.round((audio.length / VAD_SAMPLE_RATE) * 1000);
   const startTime = performance.now();
 
@@ -325,7 +329,7 @@ async function transcribeSegment(audio: Float32Array, startSample: number, end: 
     const text = m.decoder.decode(textIds).trim();
     const recognitionTimeMs = Math.round(performance.now() - startTime);
 
-    if (!warmup && text) {
+    if (!warmup && text && !isAsrHallucination(text)) {
       post({
         type: 'result',
         text,

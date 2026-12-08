@@ -18,6 +18,7 @@ import { fillIn, type Punctuator } from '../../lib/conversation/fillIn';
 import type { ClientDiagnosticCode } from '../../lib/diagnostics/clientDiagnostics';
 import { describeCause } from '../../lib/diagnostics/describeCause';
 import { getManifestEntry } from '../../lib/local-inference/modelManifest';
+import { isAsrHallucination } from '../../lib/local-inference/workers/_shared/asr-hallucination-guard';
 import type { TranslationResult } from '../../lib/local-inference/engine/TranslationEngine';
 import { countSkeleton } from '../../lib/segmentation/sealCursor';
 import { gateChars, type SealedChunk } from '../../lib/segmentation/SentenceStream';
@@ -776,7 +777,7 @@ class LocalSession implements AdapterSession {
   private final(result: AsrResult): void {
     if (this.ended) return;
     const text = result.text.trim();
-    if (!text) {
+    if (!text || isAsrHallucination(text)) {
       this.cut?.reset();
       this.abandonUtterance();
       return;
