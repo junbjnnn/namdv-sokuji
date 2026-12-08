@@ -2268,5 +2268,16 @@
     "showAlone": "실시간 메모만 보기",
     "show": "실시간 메모 보기",
     "showWriting": "실시간 메모 보기(계속 작성 중)"
+  },
+  "conversation": {
+    "trSource": {
+      "drafting": "Quick…",
+      "draft": "Quick",
+      "llmTip": "Translated by LLM API",
+      "bingTip": "Fallback translation by Bing",
+      "draftingTip": "Quick draft (waiting for LLM API)",
+      "draftTip": "Quick translation fallback (Chrome)",
+      "localTip": "Translated by local model"
+    }
   }
 }

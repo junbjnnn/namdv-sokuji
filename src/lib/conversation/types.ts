@@ -1,4 +1,4 @@
-import type { Heard, Side, SegmentTiming, TextRange } from '../contract/adapter';
+import type { Heard, Side, SegmentTiming, TextRange, TranslationSource } from '../contract/adapter';
 
 export type LegName = 'speaker' | 'participant';
 /** `${session}:${leg}:${n}` */
@@ -35,6 +35,8 @@ export interface Segment {
   person?: string;
   /** Stated by the adapter only; inference lives in L2. */
   origin?: string;
+  /** Which translation engine produced this segment's current text (draft, llm, bing, local). */
+  translationSource?: TranslationSource;
   speech: readonly Speech[];
 }
 

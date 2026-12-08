@@ -1,4 +1,4 @@
-import type { Side } from '../contract/adapter';
+import type { Side, TranslationSource } from '../contract/adapter';
 import type { Languages, LegName, SegmentId } from '../conversation/types';
 
 /** A drawn line: a stretch of one segment's text, carrying what a surface draws. */
@@ -21,6 +21,8 @@ export interface Row {
   language?: string;
   /** The segment's person (`Segment.person`), when the adapter labels people. */
   person?: string;
+  /** Which translation engine produced this row's current text. */
+  translationSource?: TranslationSource;
 }
 
 export type Pairing = 'stated' | 'inferred' | 'none';

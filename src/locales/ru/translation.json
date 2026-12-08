@@ -2268,5 +2268,16 @@
     "showAlone": "Показать только заметки в реальном времени",
     "show": "Показать заметки в реальном времени",
     "showWriting": "Показать заметки в реальном времени (продолжают писаться)"
+  },
+  "conversation": {
+    "trSource": {
+      "drafting": "Quick…",
+      "draft": "Quick",
+      "llmTip": "Translated by LLM API",
+      "bingTip": "Fallback translation by Bing",
+      "draftingTip": "Quick draft (waiting for LLM API)",
+      "draftTip": "Quick translation fallback (Chrome)",
+      "localTip": "Translated by local model"
+    }
   }
 }

@@ -77,6 +77,7 @@ export function cutSegment(seg: Segment, settings: CutSettings): Row[] {
     final: seg.final,
     ...(seg.language !== undefined ? { language: seg.language } : {}),
     ...(seg.person !== undefined ? { person: seg.person } : {}),
+    ...(seg.translationSource !== undefined ? { translationSource: seg.translationSource } : {}),
   }));
 }
 

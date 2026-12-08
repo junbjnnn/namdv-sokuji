@@ -16,6 +16,8 @@ export const SAMPLE_RATE = 24000;
 
 export type Lang = string;
 export type Side = 'source' | 'translation';
+/** Which translation engine produced a translation segment's current text. */
+export type TranslationSource = 'draft' | 'llm' | 'bing' | 'local';
 /** An adapter-local counter naming a segment; never reused within one session. */
 export type Ref = number;
 /** UTF-16 code-unit offsets into a segment's text: [start, end). */
@@ -123,7 +125,7 @@ export interface AdapterEvents {
   segmentOpened(e: { ref: Ref; side: Side; origin?: string; person?: string }): void;
   /** Always the whole text; a snapshot, never a delta. A defined `person` replaces the segment's. */
   /** `heard`: when its words were heard, if the adapter knows; a defined one replaces the segment's. */
-  segmentText(e: { ref: Ref; text: string; timing?: SegmentTiming; language?: string; person?: string; heard?: Heard }): void;
+  segmentText(e: { ref: Ref; text: string; timing?: SegmentTiming; language?: string; person?: string; heard?: Heard; translationSource?: TranslationSource }): void;
   segmentClosed(e: { ref: Ref; origin?: string }): void;
   /** `ref` absent: attributable to no segment (plays, pairs with nothing).
    *  `range` absent: this segment's audio, which characters unknown.

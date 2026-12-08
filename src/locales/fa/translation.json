@@ -2268,5 +2268,16 @@
     "showAlone": "فقط یادداشت زنده را نشان بده",
     "show": "نمایش یادداشت زنده",
     "showWriting": "نمایش یادداشت زنده (همچنان در حال نوشتن)"
+  },
+  "conversation": {
+    "trSource": {
+      "drafting": "Quick…",
+      "draft": "Quick",
+      "llmTip": "Translated by LLM API",
+      "bingTip": "Fallback translation by Bing",
+      "draftingTip": "Quick draft (waiting for LLM API)",
+      "draftTip": "Quick translation fallback (Chrome)",
+      "localTip": "Translated by local model"
+    }
   }
 }

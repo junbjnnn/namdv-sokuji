@@ -3,7 +3,7 @@
  * segments: identity, time, the growth trace, audio attached by ref, notices.
  * Knows nothing about the other leg.
  */
-import type { Heard, SegmentTiming, TextRange } from '../contract/adapter';
+import type { Heard, SegmentTiming, TextRange, TranslationSource } from '../contract/adapter';
 import type { Clock } from '../contract/clock';
 import type { AdapterEvent } from '../contract/events';
 import { CLIENT_DIAGNOSTICS } from '../diagnostics/clientDiagnostics';
@@ -83,7 +83,7 @@ export class Conversation {
   private dispatch(event: AdapterEvent): void {
     switch (event.kind) {
       case 'segmentOpened': return this.open(event.payload.ref, event.payload.side, event.payload.origin, event.payload.person);
-      case 'segmentText': return this.text(event.payload.ref, event.payload.text, event.payload.timing, event.payload.language, event.payload.person, event.payload.heard);
+      case 'segmentText': return this.text(event.payload.ref, event.payload.text, event.payload.timing, event.payload.language, event.payload.person, event.payload.heard, event.payload.translationSource);
       case 'segmentClosed': return this.close(event.payload.ref, event.payload.origin);
       case 'audio': return this.audio(event.payload.ref, event.payload.range, event.payload.pcm, event.payload.voice);
       case 'speechRanges': return this.ranges(event.payload.ref, event.payload.ranges);
@@ -214,17 +214,18 @@ export class Conversation {
     this.touch();
   }
 
-  private text(ref: number, text: string, timing?: SegmentTiming, language?: string, person?: string, heard?: Heard): void {
+  private text(ref: number, text: string, timing?: SegmentTiming, language?: string, person?: string, heard?: Heard, translationSource?: TranslationSource): void {
     this.unfilled.delete(ref);
     const i = this.indexByRef.get(ref);
     if (i === undefined) return this.violation(`text for ref ${ref} before it opened`);
     const seg = this.segments[i];
     if (seg.text === text && sameTiming(seg.timing, timing ?? seg.timing) && (language ?? seg.language) === seg.language
-      && (person ?? seg.person) === seg.person && sameHeard(seg.heard, heard ?? seg.heard)) return;
-    // A timing-, language-, person- or heard-only snapshot is not growth: a mark there
+      && (person ?? seg.person) === seg.person && sameHeard(seg.heard, heard ?? seg.heard)
+      && (translationSource ?? seg.translationSource) === seg.translationSource) return;
+    // A timing-, language-, person-, heard- or source-only snapshot is not growth: a mark there
     // would read as the end of a pause to L2's cut.
     const revision = seg.final;
-    this.replaceText(i, text, { timing, language, person, heard, mark: seg.text !== text });
+    this.replaceText(i, text, { timing, language, person, heard, translationSource, mark: seg.text !== text });
     if (revision) this.clampRanges(i);
   }
 
@@ -331,7 +332,7 @@ export class Conversation {
   // ---- hooks ----
 
   /** Replaces a segment's text, re-anchoring its speech ranges and extending the growth trace. */
-  private replaceText(i: number, text: string, o: { timing?: SegmentTiming; language?: string; person?: string; heard?: Heard; mark: boolean }): void {
+  private replaceText(i: number, text: string, o: { timing?: SegmentTiming; language?: string; person?: string; heard?: Heard; translationSource?: TranslationSource; mark: boolean }): void {
     const seg = this.segments[i];
     const ranges = reanchorRanges(seg.text, text, seg.speech.map((s) => s.range));
     const speech = seg.speech.map((s, k) => (ranges[k] === s.range ? s : { ...s, range: ranges[k] }));
@@ -342,9 +343,11 @@ export class Conversation {
     const marks = o.mark ? pushMark(remapped, this.opts.clock.now(), text.length) : remapped;
     // A stated `heard` is about the new text; the one kept is re-anchored as the marks are when the text was rewritten.
     const heard = o.heard ?? (seg.heard && !grew ? reanchorHeard(seg.text, text, seg.heard) : seg.heard);
+    const translationSource = o.translationSource ?? seg.translationSource;
     this.replace(i, {
       ...seg, text, timing: o.timing ?? seg.timing, language: o.language ?? seg.language, person: o.person ?? seg.person, marks, speech,
       ...(heard ? { heard } : {}),
+      ...(translationSource !== undefined ? { translationSource } : {}),
     });
   }
 

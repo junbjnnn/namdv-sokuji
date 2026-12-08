@@ -471,4 +471,18 @@ describe('ConversationList — draft to final motion', () => {
     const { container } = render(<ConversationList {...props({ items: [openSource] })} />);
     expect(container.querySelector('.is-draft')).toBeNull();
   });
+
+  it('shows per-row translation source badge for draft, LLM, and Bing fallback rows', () => {
+    const draftRow = rowItem({ row: row({ text: 'Tạm', end: 3, final: false, translationSource: 'draft' }) });
+    const { container, rerender } = render(<ConversationList {...props({ items: [draftRow] })} />);
+    expect(container.querySelector('.tr-source-tag--draft.is-draft')?.textContent).toBe('Quick…');
+
+    const llmRow = rowItem({ row: row({ text: 'Chính xác', end: 9, final: true, translationSource: 'llm' }) });
+    rerender(<ConversationList {...props({ items: [llmRow] })} />);
+    expect(container.querySelector('.tr-source-tag--llm')?.textContent).toBe('LLM');
+
+    const bingRow = rowItem({ row: row({ text: 'Fallback', end: 8, final: true, translationSource: 'bing' }) });
+    rerender(<ConversationList {...props({ items: [bingRow] })} />);
+    expect(container.querySelector('.tr-source-tag--bing')?.textContent).toBe('Bing');
+  });
 });

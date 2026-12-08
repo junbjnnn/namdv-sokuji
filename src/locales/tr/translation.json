@@ -2268,5 +2268,16 @@
     "showAlone": "Yalnızca canlı notları göster",
     "show": "Canlı notları göster",
     "showWriting": "Canlı notları göster (hâlâ yazılıyor)"
+  },
+  "conversation": {
+    "trSource": {
+      "drafting": "Quick…",
+      "draft": "Quick",
+      "llmTip": "Translated by LLM API",
+      "bingTip": "Fallback translation by Bing",
+      "draftingTip": "Quick draft (waiting for LLM API)",
+      "draftTip": "Quick translation fallback (Chrome)",
+      "localTip": "Translated by local model"
+    }
   }
 }

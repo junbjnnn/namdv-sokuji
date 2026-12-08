@@ -134,6 +134,37 @@
   }
 }
 
+.tr-source-tag {
+  flex-shrink: 0;
+  font-size: 9px;
+  font-weight: 600;
+  line-height: 1;
+  padding: 2px 5px;
+  border-radius: 3px;
+  letter-spacing: 0.03em;
+  margin-top: 3px;
+  border: 1px solid vars.$border-subtle;
+  color: vars.$text-muted;
+  background: vars.$bg-bar;
+
+  &--llm {
+    color: tk.$color-primary;
+    border-color: color-mix(in srgb, tk.$color-primary 40%, transparent);
+    background: color-mix(in srgb, tk.$color-primary 12%, transparent);
+  }
+
+  &--draft,
+  &--bing {
+    color: vars.$color-warning;
+    border-color: vars.$color-warning-border;
+    background: vars.$color-warning-bg;
+  }
+
+  &.is-draft {
+    animation: draft-badge-pulse 1.6s ease-in-out infinite;
+  }
+}
+
 .row-text {
   overflow-wrap: anywhere;
   transition: opacity 220ms ease-out, min-height 220ms ease-out;

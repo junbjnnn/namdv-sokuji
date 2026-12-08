@@ -2268,5 +2268,16 @@
     "showAlone": "ライブメモだけを表示",
     "show": "ライブメモを表示",
     "showWriting": "ライブメモを表示（書き続けています）"
+  },
+  "conversation": {
+    "trSource": {
+      "drafting": "仮訳…",
+      "draft": "仮訳",
+      "llmTip": "LLM API による翻訳",
+      "bingTip": "Bing によるフォールバック翻訳",
+      "draftingTip": "仮訳（LLM API の応答待ち）",
+      "draftTip": "Chrome の簡易翻訳フォールバック",
+      "localTip": "ローカルモデルによる翻訳"
+    }
   }
 }

@@ -2268,5 +2268,16 @@
     "showAlone": "Chỉ hiện ghi chú trực tiếp",
     "show": "Hiện ghi chú trực tiếp",
     "showWriting": "Hiện ghi chú trực tiếp (vẫn đang được viết)"
+  },
+  "conversation": {
+    "trSource": {
+      "drafting": "Nhanh…",
+      "draft": "Nhanh",
+      "llmTip": "Dịch bởi LLM API",
+      "bingTip": "Dịch dự phòng bởi Bing",
+      "draftingTip": "Bản dịch nhanh (đang chờ LLM API)",
+      "draftTip": "Dịch nhanh dự phòng (Chrome)",
+      "localTip": "Dịch bởi model cục bộ"
+    }
   }
 }

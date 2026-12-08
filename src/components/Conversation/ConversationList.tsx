@@ -271,6 +271,28 @@ const RowBubble = memo(function RowBubble({ item, upTo, replaySlot, canReplay, r
     { language: lang.toUpperCase(), target: languages.target.toUpperCase() },
   );
 
+  const trSource = isTranslation ? row.translationSource : undefined;
+  const trSourceLabel = trSource === 'llm'
+    ? 'LLM'
+    : trSource === 'bing'
+      ? 'Bing'
+      : trSource === 'draft'
+        ? (isDraft ? t('conversation.trSource.drafting', 'Quick…') : t('conversation.trSource.draft', 'Quick'))
+        : trSource === 'local'
+          ? 'Local'
+          : null;
+  const trSourceTitle = trSource === 'llm'
+    ? t('conversation.trSource.llmTip', 'Translated by LLM API')
+    : trSource === 'bing'
+      ? t('conversation.trSource.bingTip', 'Fallback translation by Bing')
+      : trSource === 'draft'
+        ? (isDraft
+          ? t('conversation.trSource.draftingTip', 'Quick draft (waiting for LLM API)')
+          : t('conversation.trSource.draftTip', 'Quick translation fallback (Chrome)'))
+        : trSource === 'local'
+          ? t('conversation.trSource.localTip', 'Translated by local model')
+          : undefined;
+
   return (
     <div className={`conversation-row source-${leg} ${item.header ? 'with-header' : 'grouped'} ${compact ? 'compact' : 'expanded'}`}>
       {!compact && item.header && (
@@ -293,6 +315,15 @@ const RowBubble = memo(function RowBubble({ item, upTo, replaySlot, canReplay, r
         )}
         {!compact && (
           <span className={`lang-badge ${isTranslation ? 'tr' : 'src'} source-${leg}${isDraft ? ' is-draft' : ''}`}>{lang.toUpperCase()}</span>
+        )}
+        {trSourceLabel && (
+          <span
+            className={`tr-source-tag tr-source-tag--${trSource}${isDraft ? ' is-draft' : ''}`}
+            title={trSourceTitle}
+            aria-label={trSourceTitle}
+          >
+            {trSourceLabel}
+          </span>
         )}
         <span ref={textElRef} className={`row-text ${isTranslation ? 'tr' : 'src'}${isDraft ? ' is-draft' : ''}`}>
           {/* One inline flow, so a surface can lay the row out as a box and pin its tail (the subtitle list, #652). */}

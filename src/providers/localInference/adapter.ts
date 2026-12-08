@@ -9,6 +9,7 @@ import {
   type HeardPiece,
   type Ref,
   type StartRequest,
+  type TranslationSource,
 } from '../../lib/contract/adapter';
 import type { LegName } from '../../lib/conversation/types';
 import { createSentClock, type SentClock } from '../../lib/contract/sentClock';
@@ -862,7 +863,7 @@ class LocalSession implements AdapterSession {
       if (!text || this.ended) return null;
       const ref = this.nextRef++;
       this.emit('segmentOpened', { ref, side: 'translation', origin: job.origin });
-      this.emit('segmentText', { ref, text });
+      this.emit('segmentText', { ref, text, translationSource: 'draft' });
       this.frame('in', 'local.translation.draft', { sourceText: job.text, draft: text });
       return { ref, text };
     }).catch(() => null);
@@ -893,14 +894,19 @@ class LocalSession implements AdapterSession {
    */
   private async run(job: Job): Promise<void> {
     try {
-      const translatedText = await this.translated(job);
+      const result = await this.translated(job);
       const drafted = job.drafted ? await job.drafted : null;
-      const text = translatedText ?? drafted?.text;
+      const text = result?.text ?? drafted?.text;
       if (text === undefined || this.ended) return;
+      const source = result?.source ?? (drafted ? 'draft' : undefined);
       const ref = drafted?.ref ?? this.nextRef++;
       if (!drafted) this.emit('segmentOpened', { ref, side: 'translation', origin: job.origin });
       try {
-        if (text !== drafted?.text) this.emit('segmentText', { ref, text });
+        // Always emit when a finalized engine answer lands so the UI updates the
+        // translation source badge (e.g. draft -> llm) even if the text is identical.
+        if (result || text !== drafted?.text) {
+          this.emit('segmentText', { ref, text, ...(source ? { translationSource: source } : {}) });
+        }
         await this.speak(ref, text);
       } finally {
         this.emit('segmentClosed', { ref, origin: job.origin });
@@ -918,10 +924,10 @@ class LocalSession implements AdapterSession {
    * stays unpaired), a failed one (`translation_failed`), or a session that
    * ended meanwhile.
    */
-  private async translated(job: Job): Promise<string | undefined> {
+  private async translated(job: Job): Promise<{ text: string; source?: TranslationSource } | undefined> {
     const { translation } = this;
     const tr = this.config.translation;
-    if (!translation || tr.kind !== 'engine') return job.text;
+    if (!translation || tr.kind !== 'engine') return { text: job.text };
     // A ternary, not a call unconditionally awaited: with punctuation off (the
     // common case) this takes no `await` at all, so `translation.translate()`
     // below still runs in the same microtask as the job's enqueue — every
@@ -967,7 +973,12 @@ class LocalSession implements AdapterSession {
       wrapTranscript: tr.wrapTranscript,
       modelId: tr.modelId,
     });
-    return result.translatedText;
+    const source: TranslationSource | undefined = tr.modelId === 'llm-api'
+      ? (result.fallback ? 'bing' : 'llm')
+      : tr.modelId === 'bing'
+        ? 'bing'
+        : undefined;
+    return { text: result.translatedText, ...(source ? { source } : {}) };
   }
 
   /**

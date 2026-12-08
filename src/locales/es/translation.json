@@ -2268,5 +2268,16 @@
     "showAlone": "Mostrar solo las notas en directo",
     "show": "Mostrar las notas en directo",
     "showWriting": "Mostrar las notas en directo (se siguen escribiendo)"
+  },
+  "conversation": {
+    "trSource": {
+      "drafting": "Quick…",
+      "draft": "Quick",
+      "llmTip": "Translated by LLM API",
+      "bingTip": "Fallback translation by Bing",
+      "draftingTip": "Quick draft (waiting for LLM API)",
+      "draftTip": "Quick translation fallback (Chrome)",
+      "localTip": "Translated by local model"
+    }
   }
 }
