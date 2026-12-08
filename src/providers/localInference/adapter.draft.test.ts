@@ -128,4 +128,29 @@ describe('the quick draft before the LLM API translation', () => {
     expect(translations(t.log)).toEqual([['Anh em kiểm tra Gevanni giúp nhé.']]);
     expect(checkConformance(t.log, context)).toEqual([]);
   });
+
+  it('tags translationSource as draft -> llm on success, and bing on LLM fallback', async () => {
+    const t = await open(true);
+    t.asr.final('結合テスト');
+    await settle();
+    const trEvents = () => t.log.filter((e) => e.kind === 'segmentText' && e.payload.translationSource !== undefined)
+      .map((e) => (e.kind === 'segmentText' ? { text: e.payload.text, src: e.payload.translationSource } : null));
+    expect(trEvents()).toEqual([{ text: 'draft:結合テスト', src: 'draft' }]);
+
+    t.translation.answer('Kiểm thử tích hợp.');
+    await settle();
+    expect(trEvents()).toEqual([
+      { text: 'draft:結合テスト', src: 'draft' },
+      { text: 'Kiểm thử tích hợp.', src: 'llm' },
+    ]);
+
+    t.asr.final('会議');
+    await settle();
+    t.translation.answer('Cuộc họp.', { fallback: { reason: 'timeout' } });
+    await settle();
+    expect(trEvents().slice(-2)).toEqual([
+      { text: 'draft:会議', src: 'draft' },
+      { text: 'Cuộc họp.', src: 'bing' },
+    ]);
+  });
 });

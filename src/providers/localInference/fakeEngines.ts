@@ -89,9 +89,9 @@ export class FakeTranslation implements TranslationLike {
     return request.promise;
   }
   /** Answers the oldest request still waiting. */
-  answer(translatedText: string): void {
+  answer(translatedText: string, extra?: Partial<TranslationResult>): void {
     const request = this.pending.shift();
-    request?.resolve({ sourceText: '', translatedText, inferenceTimeMs: 5 });
+    request?.resolve({ sourceText: '', translatedText, inferenceTimeMs: 5, ...extra });
   }
   reject(error: unknown): void { this.pending.shift()?.reject(error); }
   /** A failure no request carries (TranslationEngine.onError). */

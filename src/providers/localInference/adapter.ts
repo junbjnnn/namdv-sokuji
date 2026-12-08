@@ -974,9 +974,9 @@ class LocalSession implements AdapterSession {
       wrapTranscript: tr.wrapTranscript,
       modelId: tr.modelId,
     });
-    const source: TranslationSource | undefined = tr.modelId === 'llm-api'
+    const source: TranslationSource | undefined = tr.modelId === 'llm-api-translator'
       ? (result.fallback ? 'bing' : 'llm')
-      : tr.modelId === 'bing'
+      : tr.modelId === 'bing-translator'
         ? 'bing'
         : undefined;
     return { text: result.translatedText, ...(source ? { source } : {}) };
