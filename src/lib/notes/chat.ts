@@ -123,6 +123,14 @@ export function chatBody(model: string, r: Pick<ChatRequest, 'system' | 'user' |
   });
 }
 
+/** Strip optional reasoning tags (`<think>…</think>`) and markdown JSON fences before parsing. */
+function cleanJsonContent(raw: string): string {
+  let s = raw.replace(/<think>[\s\S]*?<\/think>/gi, '').trim();
+  const fenced = /^```(?:json)?\s*\n?([\s\S]*?)\n?```$/i.exec(s);
+  if (fenced) s = fenced[1].trim();
+  return s;
+}
+
 /** The model's answer from a chat completion response: always a JSON object, or a ChatError. */
 export async function answerOf(response: Response): Promise<object> {
   let content: unknown;
@@ -134,7 +142,7 @@ export async function answerOf(response: Response): Promise<object> {
   if (typeof content !== 'string') throw new ChatError('The notes model gave no answer', { code: 'no-answer' });
   let parsed: unknown;
   try {
-    parsed = JSON.parse(content);
+    parsed = JSON.parse(cleanJsonContent(content));
   } catch {
     throw new ChatError('The notes model answered with something other than JSON', { code: 'not-json' });
   }
@@ -147,14 +155,17 @@ export async function answerOf(response: Response): Promise<object> {
 export function openAiChat(o: { baseUrl: string; apiKey: string; model: string; fetch?: typeof fetch }): ChatPort {
   const send = o.fetch ?? ((input: RequestInfo | URL, init?: RequestInit) => fetch(input, init));
   const url = `${o.baseUrl.replace(/\/+$/, '')}/chat/completions`;
+  const key = o.apiKey.trim();
 
   return async (r) => {
     const { signal, onAnswered } = r;
     const body = chatBody(o.model, r);
+    const headers: Record<string, string> = { 'Content-Type': 'application/json' };
+    if (key) headers.Authorization = `Bearer ${key}`;
     for (let waited = 0; ; ) {
       const response = await send(url, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${o.apiKey}` },
+        headers,
         body,
         signal,
       });

@@ -128,4 +128,19 @@ describe('the notes chat', () => {
     await openAiChat({ ...base, fetch })({ system: 'S', prompt: 'whole-meeting', promptVersion: 2, user: {}, effort: 'none', maxTokens: 1, signal: new AbortController().signal, onAnswered: (info) => seen.push(info) });
     expect(seen).toEqual([{ requestId: 'req_123' }]);
   });
+
+  it('strips reasoning tags and markdown fences from OpenAI-compatible JSON answers', async () => {
+    const fetch = vi.fn(async () => answer(200, {
+      choices: [{ message: { content: '<think>planning</think>\n```json\n{"title":"Họp dự án"}\n```' } }],
+    }));
+    const result = await ask(openAiChat({ ...base, fetch }));
+    expect(result).toEqual({ title: 'Họp dự án' });
+  });
+
+  it('omits Authorization header when BYOK apiKey is empty', async () => {
+    const fetch = vi.fn(async () => answer(200, content({ ok: true })));
+    await ask(openAiChat({ ...base, apiKey: '  ', fetch }));
+    const [, init] = fetch.mock.calls[0] as unknown as [string, RequestInit];
+    expect((init.headers as Record<string, string>).Authorization).toBeUndefined();
+  });
 });

@@ -6,7 +6,7 @@
 // 2026-11-17; B-30, B-40). The choice is kept on this computer for the next session. With no notes panel there is only
 // the conversation, whatever was chosen.
 import { create } from 'zustand';
-import { isElectron } from '../../../utils/environment';
+import { isElectron, isExtension } from '../../../utils/environment';
 import { useLiveNotesSetting } from '../../../stores/settingsStore';
 import { useLiveNotes } from './liveStore';
 
@@ -52,7 +52,7 @@ export const useLiveNotesLayout = create<{ layout: LiveNotesLayout; setLayout(la
 export function useLiveNotesPresent(): boolean {
   const { recordId, state, running, off } = useLiveNotes();
   const liveOn = useLiveNotesSetting();
-  if (!isElectron()) return false;
+  if (!isElectron() && !isExtension()) return false;
   if (liveOn) return true;
   return Boolean((state || running || off) && (recordId || state));
 }

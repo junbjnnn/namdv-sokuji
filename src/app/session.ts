@@ -46,7 +46,7 @@ import { createKaraoke, type KaraokeState } from '../lib/view/karaoke';
 import { presentProviders } from '../providers/registry';
 import { useProviderStore } from '../stores/providerStore';
 import useSettingsStore from '../stores/settingsStore';
-import { getEnvironment, isElectron } from '../utils/environment';
+import { getEnvironment, isElectron, isExtension } from '../utils/environment';
 import { trackBusy } from './busy';
 import { createAppPunctuation, type AppPunctuation } from './punctuation';
 import { createBrowserNetwork } from './network';
@@ -246,7 +246,7 @@ export function createAppSession(options: AppSessionOptions = {}): AppSession {
   const closedByApp = new Set<string>();
 
   // Live notes (stage 4): a loop per record while its session runs, fed the sentences as the record numbers them.
-  const liveFactory = options.liveNotes === undefined ? (isElectron() ? createLiveNotes : null) : options.liveNotes;
+  const liveFactory = options.liveNotes === undefined ? (isElectron() || isExtension() ? createLiveNotes : null) : options.liveNotes;
   type LiveLoop = Pick<LiveNotes, 'sentences' | 'stop' | 'dispose'> & Partial<Pick<LiveNotes, 'quiet'>>;
   /**
    * A record's live notes: its loop once the notes service is read (`loading` until then); `stopped` at Stop, `gone`
@@ -473,6 +473,59 @@ export function createAppSession(options: AppSessionOptions = {}): AppSession {
       void historyWriter.settled().then(() => { cancel(); resolve(); });
     });
   };
+
+  // Extension mode (no Electron SQLite History): feed finalized conversation sentences
+  // directly into Live Notes so BYOK LLM can write live meeting notes in Chrome.
+  if (!historyWriter && liveFactory) {
+    let extRecordId: string | null = null;
+    let extStartedAt = 0;
+    let extNextN = 1;
+    const extEmitted = new Set<string>();
+
+    const syncExtSentences = () => {
+      if (!extRecordId) return;
+      const handed: LiveSentence[] = [];
+      for (const leg of runner.conversation.snapshot()) {
+        for (const seg of leg.segments) {
+          if (seg.side !== 'source' || !seg.final || seg.text.trim() === '' || extEmitted.has(seg.id)) continue;
+          extEmitted.add(seg.id);
+          const startMs = Math.max(0, Math.round(seg.openedAt - extStartedAt));
+          const endMs = Math.max(startMs, Math.round(clock.now() - extStartedAt));
+          handed.push({
+            n: extNextN++,
+            segmentId: seg.id,
+            side: leg.leg === 'speaker' ? 'mine' : 'other',
+            sideCertain: true,
+            track: leg.leg === 'speaker' ? 'microphone' : 'other',
+            speaker: seg.person ?? '1',
+            startMs,
+            endMs,
+            text: seg.text.trim(),
+            language: seg.language ?? leg.languages.source,
+            timeKind: 'speech',
+            fromOpen: false,
+          });
+        }
+      }
+      if (handed.length > 0) onLiveSentences(extRecordId, handed);
+    };
+
+    runner.state.subscribe((now, before) => {
+      if (now.phase === 'starting' && before.phase === 'idle') {
+        extRecordId = `ext-${clock.now()}`;
+        extStartedAt = clock.now();
+        extNextN = 1;
+        extEmitted.clear();
+      } else if (now.phase === 'idle' && before.phase !== 'idle' && extRecordId) {
+        syncExtSentences();
+        const id = extRecordId;
+        extRecordId = null;
+        endLive(id, false);
+        useLiveNotes.getState().closed(id, { kept: false, fullNotes: false });
+      }
+    });
+    runner.conversation.subscribe(() => syncExtSentences());
+  }
 
   // The screen context lives as long as its run (spec 2026-10-22 §3.1): every way back to idle lets it go — a stop, a
   // leg's end, a start refused or failed, `abandon()` — not only the runs that went live, which alone reach `onRunEnded`.

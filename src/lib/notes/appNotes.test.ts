@@ -13,6 +13,7 @@ vi.mock('../../providers/registry', async (importOriginal) => {
 });
 import i18n from '../../locales';
 import { useLineUpStore } from '../../stores/lineUpStore';
+import { useLlmTranslationStore } from '../../stores/llmTranslationStore';
 import { useProviderStore } from '../../stores/providerStore';
 import useSettingsStore from '../../stores/settingsStore';
 import { notesChatFromStores, notesLanguageOf } from './appNotes';
@@ -26,6 +27,7 @@ const soniox = { transcription: 'soniox', translation: 'soniox', speech: 'soniox
 beforeEach(() => {
   desktop.hosted = false;
   useLineUpStore.setState({ lineUp: { ...soniox, summarisation: 'openai' }, stored: true });
+  useLlmTranslationStore.setState({ connection: { baseUrl: '', model: '', apiKey: '' }, loaded: true });
   useProviderStore.setState({ entries: { openai: { settings: {}, credentials: { apiKey: ' sk-test ' }, pair: { source: 'en', target: 'ja' } } } as never });
   useSettingsStore.setState({ notesModel: 'gpt-6-luna' } as never);
 });
@@ -116,6 +118,26 @@ describe('the notes service from the stores', () => {
     useLineUpStore.setState({ lineUp: { ...soniox, summarisation: 'openai' }, stored: true });
     useProviderStore.setState({ entries: { openai: { settings: {}, credentials: { apiKey: '' }, pair: { source: 'en', target: 'ja' } } } as never });
     expect(await notesChatFromStores()).toBeNull();
+  });
+
+  it('falls back to the configured BYOK LLM endpoint when OpenAI has no key', async () => {
+    useProviderStore.setState({ entries: { openai: { settings: {}, credentials: { apiKey: '' }, pair: { source: 'vi', target: 'ja' } } } as never });
+    useLlmTranslationStore.setState({
+      connection: { baseUrl: 'https://llm.internal.example/v1', model: 'inkling-2-mini', apiKey: 'byok-secret' },
+      loaded: true,
+    });
+    const fetch = vi.fn(async () => new Response(JSON.stringify({ choices: [{ message: { content: '{}' } }] })));
+    vi.stubGlobal('fetch', fetch);
+    try {
+      const service = await notesChatFromStores();
+      expect(service?.model).toBe('inkling-2-mini');
+      await service!.chat({ system: 'S', prompt: 'live-update', promptVersion: 2, user: {}, effort: 'none', maxTokens: 10, signal: new AbortController().signal });
+      const [url, init] = fetch.mock.calls[0] as unknown as [string, RequestInit];
+      expect(url).toBe('https://llm.internal.example/v1/chat/completions');
+      expect((init.headers as Record<string, string>).Authorization).toBe('Bearer byok-secret');
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
 });
 

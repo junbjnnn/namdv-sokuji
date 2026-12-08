@@ -11,9 +11,10 @@
 // notes are written. Live notes are never kept (ruling 16).
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Check, Copy } from 'lucide-react';
 import { useLiveNotesLayout, useLiveNotesPresent } from '../../lib/notes/live/livePanel';
 import { useLiveNotes } from '../../lib/notes/live/liveStore';
-import { LIVE_FULL } from '../../lib/notes/live/state';
+import { LIVE_FULL, type LiveState } from '../../lib/notes/live/state';
 import type { NoteKind } from '../../lib/notes/write';
 import { useLineUpStore } from '../../stores/lineUpStore';
 import { KIZUNA_NOTES, notesServiceOf } from '../../lib/notes/notesService';
@@ -26,6 +27,21 @@ import { LIVE_NOTES_MIN_PX, liveNotesWidthWithin, readLiveNotesWidth, writeLiveN
 import { LIVE_NOTES_MIN_HEIGHT_PX, liveNotesHeightWithin, readLiveNotesHeight, writeLiveNotesHeight } from './liveNotesHeight';
 import { useNarrowWindow } from '../../lib/notes/live/useNarrowWindow';
 import './LiveNotesPanel.scss';
+
+/** Formats live notes as clean chat-friendly Markdown for Slack, Teams, or Backlog (#831). */
+export function formatLiveNotesForChat(state: LiveState, kindWord: Record<NoteKind, string>): string {
+  const lines: string[] = [];
+  if (state.title) lines.push(`# ${state.title}`, '');
+  for (const topic of state.topics) {
+    lines.push(`## ${topic.title}`);
+    for (const p of topic.points) {
+      const tags = p.kinds.length > 0 ? ` [${p.kinds.map((k) => kindWord[k]).join(', ')}]` : '';
+      lines.push(`- ${p.text}${tags}`);
+    }
+    lines.push('');
+  }
+  return lines.join('\n').trim();
+}
 
 export interface LiveNotesPanelProps {
   /** Opens History at the record the notes are of. */
@@ -128,6 +144,9 @@ export function LiveNotesPanel({ onOpenHistory }: LiveNotesPanelProps) {
     () => [state, hint, off, stopped, ended, history, fullNotes, used, balanceMicroUsd, hosted, pricing],
     [state, hint, off, stopped, ended, history, fullNotes, used, balanceMicroUsd, hosted, pricing],
   );
+  const [copied, setCopied] = useState(false);
+  const copyTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(() => () => { if (copyTimer.current) clearTimeout(copyTimer.current); }, []);
   if (!present) return null;
   const shownWidth = liveNotesWidthWithin(preview ?? kept, row);
   const sizedHeight = previewHeight ?? keptHeight;
@@ -141,6 +160,14 @@ export function LiveNotesPanel({ onOpenHistory }: LiveNotesPanelProps) {
   const topics = state?.topics ?? [];
   const last = topics[topics.length - 1];
   const openTopic = running && last && last.points.length < LIVE_FULL ? last : null;
+  const copyNotes = () => {
+    if (!state || topics.length === 0 || !navigator.clipboard?.writeText) return;
+    void navigator.clipboard.writeText(formatLiveNotesForChat(state, kindWord)).then(() => {
+      setCopied(true);
+      if (copyTimer.current) clearTimeout(copyTimer.current);
+      copyTimer.current = setTimeout(() => setCopied(false), 1800);
+    }, () => {});
+  };
 
   return (
     <>
@@ -196,7 +223,21 @@ export function LiveNotesPanel({ onOpenHistory }: LiveNotesPanelProps) {
       hidden={!shown}
       style={{ '--live-notes-width': `${shownWidth}px`, ...(shownHeight !== null && { '--live-notes-height': `${shownHeight}px` }) } as CSSProperties}
     >
-      <div className="live-notes__head">{t('liveNotes.title', 'Live notes')}</div>
+      <div className="live-notes__head">
+        <span>{t('liveNotes.title', 'Live notes')}</span>
+        {topics.length > 0 && (
+          <button
+            type="button"
+            className="live-notes__copy"
+            onClick={copyNotes}
+            aria-label={copied ? t('captionShare.copied', 'Copied') : t('captionShare.copy', 'Copy')}
+            title={copied ? t('captionShare.copied', 'Copied') : t('captionShare.copy', 'Copy')}
+          >
+            {copied ? <Check size={12} /> : <Copy size={12} />}
+            <span>{copied ? t('captionShare.copied', 'Copied') : t('captionShare.copy', 'Copy')}</span>
+          </button>
+        )}
+      </div>
       {/* A new session's notes start at the top, following: the panel stays up between sessions while live notes are on. */}
       <LiveNotesBody key={recordId ?? ''} shown={shown} content={followed} empty={!state}>
         {hint && <p className="live-notes__line" role="status">{t('liveNotes.hint', 'Live notes could not be updated. They will try again.')}</p>}
@@ -224,8 +265,8 @@ export function LiveNotesPanel({ onOpenHistory }: LiveNotesPanelProps) {
             </ul>
           </section>
         ))}
-        {/* What follows waits for History's answer: whether it kept the session, and whether full notes are written. */}
-        {ended && recordId && history !== 'pending' && (
+        {/* What follows waits for History's answer on desktop: whether it kept the session, and whether full notes are written. */}
+        {isElectron() && ended && recordId && history !== 'pending' && (
           <div className="live-notes__end">
             <p className="live-notes__line">
               {history === 'notKept'

@@ -17,8 +17,10 @@ import { useProviderStore } from '../../stores/providerStore';
 import useSettingsStore from '../../stores/settingsStore';
 import { currentAuth } from '../../app/currentAuth';
 import { useAccountStore } from '../../stores/accountStore';
-import { getBackendUrl } from '../../utils/environment';
+import { getBackendUrl, isExtension } from '../../utils/environment';
 import { accountPayer } from '../session/payerChoice';
+import { isLlmConnectionComplete, normalizeBaseUrl } from '../llm-translation/connection';
+import { currentLlmConnection } from '../../stores/llmTranslationStore';
 import { openAiChat, type ChatPort } from './chat';
 import { relayChat, RELAY_NOTES_MODEL } from './relayChat';
 import { createNotesRunner, type NotesLanguage, type NotesRunner } from './runner';
@@ -27,14 +29,32 @@ export const OPENAI_BASE_URL = 'https://api.openai.com/v1';
 
 export { KIZUNA_NOTES } from './notesService';
 
+async function byokLlmChat(): Promise<{ chat: ChatPort; model: string } | null> {
+  try {
+    const conn = await currentLlmConnection();
+    if (!isLlmConnectionComplete(conn)) return null;
+    const baseUrl = normalizeBaseUrl(conn.baseUrl);
+    if (!baseUrl) return null;
+    const model = conn.model.trim();
+    return { chat: openAiChat({ baseUrl, apiKey: conn.apiKey, model }), model };
+  } catch {
+    return null;
+  }
+}
+
 /**
  * The notes service the line-up chose, for the meeting `sessionRef` (a record id); null when it chose none, the key is
- * missing, or Cloud AI was chosen while signed out.
+ * missing, or Cloud AI was chosen while signed out. In the Chrome extension (or as a fallback when no OpenAI/Cloud AI
+ * credentials are configured), reuses the user's BYOK OpenAI-compatible LLM endpoint.
  */
 export async function notesChatFromStores(
   sessionRef?: string,
   o: { onBalance?(microUsd: number): void } = {},
 ): Promise<{ chat: ChatPort; model: string } | null> {
+  if (isExtension()) {
+    const byok = await byokLlmChat();
+    if (byok) return byok;
+  }
   const lineUp = useLineUpStore.getState().lineUp;
   // With no service chosen the default may depend on whether OpenAI has a key: read it first, loaded if it is not yet,
   // but only then (review): where Cloud AI can write the notes it is the default whatever the key holds, and a failed
@@ -55,10 +75,10 @@ export async function notesChatFromStores(
     });
     return { chat, model: RELAY_NOTES_MODEL };
   }
-  if (service !== 'openai') return null;
+  if (service !== 'openai') return byokLlmChat();
   if (!useProviderStore.getState().entries.openai) await useProviderStore.getState().load(openaiProvider);
   const apiKey = String(useProviderStore.getState().entries.openai?.credentials.apiKey ?? '').trim();
-  if (!apiKey) return null;
+  if (!apiKey) return byokLlmChat();
   const model = useSettingsStore.getState().notesModel;
   return { chat: openAiChat({ baseUrl: OPENAI_BASE_URL, apiKey, model }), model };
 }

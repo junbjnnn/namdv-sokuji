@@ -16,9 +16,27 @@
 
   &[hidden] { display: none; }
   &__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: vars.$space-2;
     padding: vars.$space-3 vars.$space-3 0;
     font-size: vars.$font-caption;
     color: vars.$text-tertiary;
+  }
+  &__copy {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 6px;
+    border: 1px solid vars.$border-subtle;
+    border-radius: vars.$radius-sm;
+    background: transparent;
+    color: vars.$text-secondary;
+    font-size: 11px;
+    cursor: pointer;
+    &:hover { color: vars.$text-primary; background: vars.$bg-control; }
+    &:focus-visible { outline: vars.$focus-ring-width solid vars.$focus-ring-color; }
   }
   &__body {
     display: flex;
