@@ -16,7 +16,8 @@ import {
 } from '../../llm-translation/connection';
 import { BingTranslatorClient } from '../../bing-translator';
 import { isSupportedByBing } from '../../bing-translator/languageMap';
-import { buildMeetingPrompt, termsNote, type PromptWords } from '../../llm-translation/prompt';
+import { buildMeetingPrompt, CONTEXT_TAGS_RULE, summaryNote, termsNote, type PromptWords } from '../../llm-translation/prompt';
+import { collapseAsrRepetition, formatTranslationInput, LlmSessionContext, maybeRefreshRollingSummary } from '../../llm-translation/context';
 
 type InMessage =
   | { type: 'init'; sourceLang: string; targetLang: string; llm?: LlmWorkerOptions }
@@ -57,6 +58,8 @@ let inflight = new AbortController();
 let bing: BingTranslatorClient | null = null;
 /** Until when sentences skip the LLM API after a failure (performance.now() time). */
 let llmSkippedUntil = 0;
+/** Session-scoped sliding window + background rolling summary; cleared on init and dispose. */
+const sessionContext = new LlmSessionContext();
 
 /** Bing's translation, or null when Bing cannot translate this pair or failed too. */
 async function viaBing(text: string, src: string, tgt: string): Promise<string | null> {
@@ -88,8 +91,10 @@ ctx.onmessage = async (event: MessageEvent<InMessage>) => {
       words = msg.llm.words;
       sourceLang = msg.sourceLang;
       targetLang = msg.targetLang;
+      inflight.abort();
       inflight = new AbortController();
       llmSkippedUntil = 0;
+      sessionContext.reset();
       post({ type: 'ready', device: 'cloud', loadTimeMs: performance.now() - start });
       break;
     }
@@ -101,11 +106,22 @@ ctx.onmessage = async (event: MessageEvent<InMessage>) => {
       }
       const src = msg.sourceLang ?? sourceLang;
       const tgt = msg.targetLang ?? targetLang;
+      // Collapse runaway ASR repetition loops ("設定、設定、設定…") before building prompt or sending to LLM.
+      const cleanText = collapseAsrRepetition(msg.text);
+      const recentTurns = sessionContext.recentTurns(src, tgt);
+      const recentSources = sessionContext.recentSources(src, tgt);
+      const summary = sessionContext.summary;
+      const hasContext = recentTurns.length > 0;
+      const userContent = formatTranslationInput(cleanText, recentTurns);
       // The default prompt (Simple mode: `wrapTranscript`) gives way to the meeting prompt, built for this sentence with
-      // the terms it mentions; the user's own prompt (Advanced mode) is kept, with those terms after it.
+      // the rolling summary and active terms; the user's own prompt (Advanced mode) is kept, with those lines after it.
       const own = !msg.wrapTranscript && msg.systemPrompt?.trim() ? msg.systemPrompt : null;
-      const terms = own ? termsNote(msg.text, tgt, words) : '';
-      const systemPrompt = own ? (terms ? `${own}\n\n${terms}` : own) : buildMeetingPrompt(src, tgt, msg.text, words);
+      const addendum = own
+        ? [hasContext ? CONTEXT_TAGS_RULE : '', summaryNote(summary), termsNote(cleanText, tgt, words, recentSources)].filter(Boolean).join('\n')
+        : '';
+      const systemPrompt = own
+        ? (addendum ? `${own}\n\n${addendum}` : own)
+        : buildMeetingPrompt(src, tgt, cleanText, words, { summary, recentSources, hasContext });
       const start = performance.now();
       const done = (translatedText: string, fallback?: { to: 'bing'; reason: LlmErrorKind | 'cooldown' }) => post({
         type: 'result', id: msg.id, sourceText: msg.text, translatedText, inferenceTimeMs: performance.now() - start, systemPrompt,
@@ -119,28 +135,51 @@ ctx.onmessage = async (event: MessageEvent<InMessage>) => {
           post({ type: 'error', id: msg.id, error: '[llm:cooldown] The LLM API failed moments ago; it is tried again shortly.' });
           return;
         }
-        const text = await viaBing(msg.text, src, tgt);
+        const text = await viaBing(cleanText, src, tgt);
         if (signal.aborted) return;
-        if (text) { done(text, { to: 'bing', reason: 'cooldown' }); return; }
+        if (text) {
+          sessionContext.record({ source: cleanText, translation: text, sourceLang: src, targetLang: tgt });
+          done(text, { to: 'bing', reason: 'cooldown' });
+          return;
+        }
       }
       try {
         const translatedText = await translateWithLlm(connection, {
           systemPrompt,
-          userContent: msg.text,
+          userContent,
           signal,
           timeoutMs: LLM_REQUEST_TIMEOUT_MS,
           thinkingBudget,
           onReasoningFieldsRefused: () => { thinkingBudget = undefined; },
         });
         llmSkippedUntil = 0;
+        sessionContext.record({ source: cleanText, translation: translatedText, sourceLang: src, targetLang: tgt });
         done(translatedText);
+        // Non-blocking background summary refresh: failures stay isolated and never trip Pass 1 fallback.
+        void maybeRefreshRollingSummary({
+          connection,
+          context: sessionContext,
+          sourceLang: src,
+          targetLang: tgt,
+          background: words?.background,
+          signal,
+          thinkingBudget,
+          onReasoningFieldsRefused: () => { thinkingBudget = undefined; },
+        });
       } catch (err) {
         if (signal.aborted) return;
         const kind: LlmErrorKind = err instanceof LlmTranslateError ? err.kind : 'unknown';
-        llmSkippedUntil = performance.now() + LLM_FALLBACK_COOLDOWN_MS;
-        const text = fallback === 'bing' ? await viaBing(msg.text, src, tgt) : null;
+        // An empty reply (noise/garbled utterance or reasoning cutoff) does not mean the server is down.
+        if (kind !== 'empty') {
+          llmSkippedUntil = performance.now() + LLM_FALLBACK_COOLDOWN_MS;
+        }
+        const text = fallback === 'bing' ? await viaBing(cleanText, src, tgt) : null;
         if (signal.aborted) return;
-        if (text) { done(text, { to: 'bing', reason: kind }); return; }
+        if (text) {
+          sessionContext.record({ source: cleanText, translation: text, sourceLang: src, targetLang: tgt });
+          done(text, { to: 'bing', reason: kind });
+          return;
+        }
         const raw = err instanceof Error ? err.message : String(err);
         post({ type: 'error', id: msg.id, error: `[llm:${kind}] ${raw}` });
       }
@@ -150,6 +189,7 @@ ctx.onmessage = async (event: MessageEvent<InMessage>) => {
     case 'dispose': {
       inflight.abort();
       connection = null;
+      sessionContext.reset();
       post({ type: 'disposed' });
       break;
     }

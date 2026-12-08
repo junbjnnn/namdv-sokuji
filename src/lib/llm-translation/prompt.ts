@@ -17,14 +17,32 @@ export interface PromptWords {
   background: string;
 }
 
+/** Optional session context folded into a sentence's meeting prompt. */
+export interface MeetingPromptOptions {
+  /** Compact background rolling summary of what the meeting has covered so far. */
+  summary?: string;
+  /** Recent source utterances (from the sliding window) so active glossary terms stay in scope. */
+  recentSources?: readonly string[];
+  /** Whether `<context>…</context><translate>…</translate>` tags wrap the user message. */
+  hasContext?: boolean;
+  /** @deprecated Alias for `hasContext`. */
+  hasHistory?: boolean;
+}
+
 const name = (code: string) => LANG_NAMES[code] || englishLanguageName(code);
 /** A translation's head, without the explanation in parentheses some entries carry ("Gevanni (hạ tầng chung…)"). */
 const head = (t: string) => t.replace(/\s*[(（].*[)）]\s*$/, '').trim();
 const formsOf = (e: WordEntry) => [e.written, ...(e.heardAs ? e.heardAs.split(HEARD_AS_SEPARATOR).map((x) => x.trim()).filter(Boolean) : [])];
 
-/** The term lines for the entries this sentence mentions, each with the form to write in the target language. */
-export function relevantTerms(text: string, target: string, entries: readonly WordEntry[]): string[] {
-  const low = text.toLowerCase();
+/** The term lines for the entries this sentence (or recent context sentences) mentions, each with the form to write in the target language. */
+export function relevantTerms(
+  text: string,
+  target: string,
+  entries: readonly WordEntry[],
+  recentSources?: readonly string[],
+): string[] {
+  const combined = recentSources?.length ? `${recentSources.join('\n')}\n${text}` : text;
+  const low = combined.toLowerCase();
   const has = (form: string) => form.length > 1 && low.includes(form.toLowerCase());
   const lines: string[] = [];
   for (const e of entries) {
@@ -43,24 +61,47 @@ function context(background: string): string {
   return first.length > 160 ? `${first.slice(0, 160)}…` : first;
 }
 
+/** The rolling summary line, appended after static instructions (for prefix-cache stability) when present. */
+export function summaryNote(summary?: string): string {
+  const clean = summary?.replace(/\s+/g, ' ').trim() ?? '';
+  return clean ? `Topic so far: ${clean}` : '';
+}
+
+/** Instruction line telling the model to read `<context>` for reference only and translate `<translate>`. */
+export const CONTEXT_TAGS_RULE = 'Use <context> for reference only; translate only <translate>.';
+
 /** The system prompt for one sentence of a live meeting. */
-export function buildMeetingPrompt(source: string, target: string, text: string, words?: PromptWords): string {
+export function buildMeetingPrompt(
+  source: string,
+  target: string,
+  text: string,
+  words?: PromptWords,
+  options?: MeetingPromptOptions,
+): string {
   const ctx = words?.background ? context(words.background) : '';
   const register = target === 'vi' ? ' Use a polite, neutral business register (tôi/chúng tôi, never tớ/mình).'
     : target === 'ja' ? ' Use polite business Japanese (です/ます).' : '';
-  const terms = words ? relevantTerms(text, target, words.entries) : [];
+  const contextHint = (options?.hasContext ?? options?.hasHistory) ? ` ${CONTEXT_TAGS_RULE}` : '';
+  const topic = summaryNote(options?.summary);
+  const terms = words ? relevantTerms(text, target, words.entries, options?.recentSources) : [];
   return `Live meeting subtitles${ctx ? ` (${ctx})` : ''}, ${name(source)}→${name(target)}. `
     + 'The text is raw speech recognition: translate its meaning naturally, drop fillers and repeats.'
     + `${register} Write numbers and units the way ${name(target)} writes them (20万円 → 200.000 yên).`
     + ' If part of the speech is garbled or repeated noise, translate only what is clear and never add meaning;'
     + ' if nothing is clear, reply with nothing. Never add notes, apologies or comments.'
-    + ` Reply with the ${name(target)} text only.`
+    + `${contextHint} Reply with the ${name(target)} text only.`
+    + (topic ? `\n${topic}` : '')
     + (terms.length ? `\nTerms: ${terms.join('; ')}.` : '');
 }
 
 /** The terms line alone, appended to the user's own prompt (Advanced mode) instead of the meeting prompt. */
-export function termsNote(text: string, target: string, words?: PromptWords): string {
-  const terms = words ? relevantTerms(text, target, words.entries) : [];
+export function termsNote(
+  text: string,
+  target: string,
+  words?: PromptWords,
+  recentSources?: readonly string[],
+): string {
+  const terms = words ? relevantTerms(text, target, words.entries, recentSources) : [];
   return terms.length ? `Terms: ${terms.join('; ')}.` : '';
 }
 

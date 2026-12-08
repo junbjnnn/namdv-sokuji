@@ -1,0 +1,163 @@
+{
+  "name": "ja-vi-meeting-context-24",
+  "source": "ja",
+  "target": "vi",
+  "background": "Cuộc họp hằng tuần giữa Mynavi (Nhật) và TechTus (Việt Nam) về nền tảng app di động chung myppli và hạ tầng Gevanni.",
+  "entries": [
+    { "written": "Gevanni", "translation": "Gevanni (hạ tầng chung của Mynavi)", "heardAs": "ジェバンニ, ジェバニー, ジュバニー" },
+    { "written": "myppli", "translation": "myppli (nền tảng app chung)", "heardAs": "マイプリ, マイアプリ" },
+    { "written": "TechTus", "translation": "TechTus", "heardAs": "テクタス" },
+    { "written": "結合テスト", "translation": "kiểm thử tích hợp" },
+    { "written": "プッシュ通知", "translation": "thông báo đẩy" },
+    { "written": "ステージング環境", "translation": "môi trường staging", "heardAs": "ステ環境" },
+    { "written": "本番リリース", "translation": "phát hành production" },
+    { "written": "Figma", "translation": "Figma", "heardAs": "フィグマ" },
+    { "written": "認証基盤", "translation": "hệ thống xác thực" }
+  ],
+  "segments": [
+    {
+      "id": 1,
+      "text": "はい、おはようございます。えーっと、今日も定例を始めたいと思います。",
+      "note": "opening",
+      "expectedTerms": []
+    },
+    {
+      "id": 2,
+      "text": "まず最初に、ジェバニーの認証基盤の移行スケジュールについて共有します。",
+      "note": "introduces Gevanni + 認証基盤",
+      "expectedTerms": ["Gevanni", "xác thực"]
+    },
+    {
+      "id": 3,
+      "text": "元々来週の月曜日からステ環境で結合テストを始める予定だったんですが。",
+      "note": "split sentence part 1 + heardAs ステ環境",
+      "expectedTerms": ["staging", "kiểm thử tích hợp"]
+    },
+    {
+      "id": 4,
+      "text": "あちらのインフラ側の作業が少し遅れていて、水曜日スタートに変更になりました。",
+      "note": "context-dependent: あちら = Gevanni / Mynavi infra; subject omitted",
+      "expectedTerms": []
+    },
+    {
+      "id": 5,
+      "text": "それに伴って、テクタスさん側の確認期間も二日ほど後ろにずらしても大丈夫でしょうか。",
+      "note": "context-dependent: それ = schedule shift from Mon to Wed",
+      "expectedTerms": ["TechTus"]
+    },
+    {
+      "id": 6,
+      "text": "はい、問題ありません。ただ、本番リリース日自体は変えない認識で合っていますか。",
+      "note": "pronoun / confirmation referring to Gevanni migration",
+      "expectedTerms": ["production"]
+    },
+    {
+      "id": 7,
+      "text": "そうです、今のところ月末のままで維持したいと思っています。",
+      "note": "context-dependent: そうです / 月末のまま refers to production release date",
+      "expectedTerms": []
+    },
+    {
+      "id": 8,
+      "text": "わかりました。じゃあそちらは来週水曜までに準備を整えておきます。",
+      "note": "context-dependent: そちら = staging integration test on Gevanni",
+      "expectedTerms": []
+    },
+    {
+      "id": 9,
+      "text": "次に二つ目の議題ですが、マイプリのプッシュ通知が届かない不具合の件です。",
+      "note": "topic shift #2 (around summary refresh #1): myppli push notification bug",
+      "expectedTerms": ["myppli", "thông báo đẩy"]
+    },
+    {
+      "id": 10,
+      "text": "iOS版だけで再現していて、Androidでは普通に動いているんですよね。",
+      "note": "context-dependent: omitted subject (push notification bug on myppli)",
+      "expectedTerms": []
+    },
+    {
+      "id": 11,
+      "text": "原因を調べたところ、バックグラウンド時のトークン更新が走っていないケースがありました。",
+      "note": "technical detail continuing bug discussion",
+      "expectedTerms": []
+    },
+    {
+      "id": 12,
+      "text": "えー、あー、その、えっと、その件なんですけど。",
+      "note": "heavy fillers + pronoun その件",
+      "expectedTerms": []
+    },
+    {
+      "id": 13,
+      "text": "修正パッチはもう上がっていて、今日の夕方にはステ環境で確認できる見込みです。",
+      "note": "context-dependent: 修正パッチ for iOS token refresh bug",
+      "expectedTerms": ["staging"]
+    },
+    {
+      "id": 14,
+      "text": "ありがとうございます。あと、通知設定画面の文言変更もフィグマに反映しました。",
+      "note": "introduces Figma UI copy change",
+      "expectedTerms": ["Figma"]
+    },
+    {
+      "id": 15,
+      "text": "まだ見ていないので、午後一で確認してコメント入れますね。",
+      "note": "context-dependent: omitted object (Figma screen copy update)",
+      "expectedTerms": []
+    },
+    {
+      "id": 16,
+      "text": "できれば明日の午前中までに確定してもらえると助かります。",
+      "note": "context-dependent: omitted object (the wording in Figma)",
+      "expectedTerms": []
+    },
+    {
+      "id": 17,
+      "text": "最後にお金と工数の話なんですが、外部負荷テストの追加費用が20万円ほどかかります。",
+      "note": "topic shift #3 (around summary refresh #2) + number/unit rule 20万円",
+      "expectedTerms": ["200.000"]
+    },
+    {
+      "id": 18,
+      "text": "それは先ほど話したジェバニー移行の分も含まれていますか。",
+      "note": "long-range callback to topic #1 (turn 2-8, outside 4-turn sliding window!)",
+      "expectedTerms": ["Gevanni"]
+    },
+    {
+      "id": 19,
+      "text": "はい、そちらも込みでの見積もりになっています。",
+      "note": "context-dependent: そちら = Gevanni migration",
+      "expectedTerms": []
+    },
+    {
+      "id": 20,
+      "text": "ただ、さっきのiOSの件が長引くとテスト開始がさらに一週間ほど遅れるリスクがあります。",
+      "note": "long-range callback to topic #2 (turn 9-13, outside 4-turn sliding window!)",
+      "expectedTerms": []
+    },
+    {
+      "id": 21,
+      "text": "承知しました。では先ほどの修正が今日中に通るかを最優先で見守りましょう。",
+      "note": "cross-turn + long-range reference: 先ほどの修正 = iOS push token fix",
+      "expectedTerms": []
+    },
+    {
+      "id": 22,
+      "text": "ちなみにマイアプリ側のリリースノートの下書きは誰が担当しますか。",
+      "note": "heardAs マイアプリ → myppli",
+      "expectedTerms": ["myppli"]
+    },
+    {
+      "id": 23,
+      "text": "それは私の方で金曜日の昼までにドラフトを作って共有します。",
+      "note": "context-dependent: それ = myppli release notes draft",
+      "expectedTerms": []
+    },
+    {
+      "id": 24,
+      "text": "ありがとうございます。では今日はこれで終了にしましょう。お疲れ様でした。",
+      "note": "closing",
+      "expectedTerms": []
+    }
+  ]
+}

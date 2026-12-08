@@ -20,6 +20,25 @@ describe('a translation through the user\'s LLM API', () => {
     ]);
   });
 
+  it('prepends sliding-window history messages between system and the latest user utterance', async () => {
+    const fetchImpl = vi.fn(async () => json(200, { choices: [{ message: { content: 'Vấn đề đó đổi sang thứ Ba.' } }] }));
+    await translateWithLlm(conn, {
+      systemPrompt: 'Translate.',
+      history: [
+        { role: 'user', content: 'ジェバニーのリリースについてです。' },
+        { role: 'assistant', content: 'Về việc phát hành Gevanni.' },
+      ],
+      userContent: 'それは火曜日に変わりました。',
+    }, fetchImpl as unknown as typeof fetch);
+    const body = JSON.parse(String((fetchImpl.mock.calls[0] as unknown as [string, RequestInit])[1].body));
+    expect(body.messages).toEqual([
+      { role: 'system', content: 'Translate.' },
+      { role: 'user', content: 'ジェバニーのリリースについてです。' },
+      { role: 'assistant', content: 'Về việc phát hành Gevanni.' },
+      { role: 'user', content: 'それは火曜日に変わりました。' },
+    ]);
+  });
+
   it('sends no Authorization header without a key (a local server)', async () => {
     const fetchImpl = vi.fn(async () => json(200, { choices: [{ message: { content: 'ok' } }] }));
     await translateWithLlm({ ...conn, apiKey: '' }, req, fetchImpl as unknown as typeof fetch);
@@ -96,6 +115,58 @@ describe('the reasoning budget', () => {
     const second = JSON.parse(String((fetchImpl.mock.calls[1] as unknown as [string, RequestInit])[1].body));
     expect(second.thinking_token_budget).toBeUndefined();
     expect(second.reasoning_effort).toBeUndefined();
+  });
+
+  it('retries once with a wider reasoning budget when a capped model stops with empty content on a real utterance', async () => {
+    const fetchImpl = vi.fn()
+      .mockResolvedValueOnce(json(200, { choices: [{ message: { content: null } }] }))
+      .mockResolvedValueOnce(json(200, { choices: [{ message: { content: 'Vâng, tôi hiểu rồi.' } }] }));
+    const out = await translateWithLlm(
+      conn,
+      { systemPrompt: 'Translate.', userContent: 'わかりました。じゃあそちらは来週水曜までに準備します。', thinkingBudget: 64 },
+      fetchImpl as unknown as typeof fetch,
+    );
+    expect(out).toBe('Vâng, tôi hiểu rồi.');
+    expect(fetchImpl).toHaveBeenCalledTimes(2);
+    const first = JSON.parse(String((fetchImpl.mock.calls[0] as unknown as [string, RequestInit])[1].body));
+    const second = JSON.parse(String((fetchImpl.mock.calls[1] as unknown as [string, RequestInit])[1].body));
+    expect(first.thinking_token_budget).toBe(64);
+    expect(second.thinking_token_budget).toBe(128);
+  });
+
+  it('does not retry when the model replied with a bracketed noise remark or on a very short utterance', async () => {
+    const remarkFetch = vi.fn().mockResolvedValue(json(200, { choices: [{ message: { content: '（無音）' } }] }));
+    await expect(
+      translateWithLlm(
+        conn,
+        { systemPrompt: 'Translate.', userContent: 'これはテスト用の十分長い文章です。', thinkingBudget: 64 },
+        remarkFetch as unknown as typeof fetch,
+      ),
+    ).rejects.toMatchObject({ kind: 'empty' });
+    expect(remarkFetch).toHaveBeenCalledTimes(1);
+
+    const shortFetch = vi.fn().mockResolvedValue(json(200, { choices: [{ message: { content: null } }] }));
+    await expect(
+      translateWithLlm(
+        conn,
+        { systemPrompt: 'Translate.', userContent: 'えーっと', thinkingBudget: 64 },
+        shortFetch as unknown as typeof fetch,
+      ),
+    ).rejects.toMatchObject({ kind: 'empty' });
+    expect(shortFetch).toHaveBeenCalledTimes(1);
+    const shortWrappedFetch = vi.fn().mockResolvedValue(json(200, { choices: [{ message: { content: null } }] }));
+    await expect(
+      translateWithLlm(
+        conn,
+        {
+          systemPrompt: 'Translate.',
+          userContent: '<context>\n- ジェバニーの移行について → Về việc chuyển đổi Gevanni\n</context>\n<translate>\nえーっと\n</translate>',
+          thinkingBudget: 64,
+        },
+        shortWrappedFetch as unknown as typeof fetch,
+      ),
+    ).rejects.toMatchObject({ kind: 'empty' });
+    expect(shortWrappedFetch).toHaveBeenCalledTimes(1);
   });
 
   it('sends no reasoning fields without a budget', async () => {

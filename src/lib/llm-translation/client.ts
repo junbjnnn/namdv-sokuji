@@ -16,8 +16,15 @@ export class LlmTranslateError extends Error {
   }
 }
 
+export interface ChatMessage {
+  role: 'user' | 'assistant';
+  content: string;
+}
+
 export interface LlmTranslateRequest {
   systemPrompt: string;
+  /** Optional prior turns (user/assistant pairs) giving the model sliding conversation context. */
+  history?: readonly ChatMessage[];
   /** The user message: the transcript, wrapped or not as the prompt expects. */
   userContent: string;
   signal?: AbortSignal;
@@ -34,6 +41,22 @@ interface ChatCompletionBody {
   error?: { message?: unknown } | string;
 }
 
+/** Reasoning budget used on the single retry when a capped-reasoning model stops with empty content. */
+const EMPTY_RETRY_MIN_BUDGET = 128;
+/** Minimum non-whitespace length of a real utterance worth retrying after an empty capped-reasoning reply. */
+const EMPTY_RETRY_MIN_CHARS = 8;
+
+/** Counts non-whitespace chars of the actual utterance (unwrapping `<translate>…</translate>` when context tags are present). */
+function utteranceChars(userContent: string): number {
+  const match = userContent.match(/<translate>\s*([\s\S]*?)\s*<\/translate>/);
+  return (match ? match[1] : userContent).replace(/\s+/g, '').length;
+}
+
+class EmptyContentError extends LlmTranslateError {
+  constructor(readonly retryable: boolean) {
+    super('empty', 'The LLM API answered without a translation.');
+  }
+}
 /** A reasoning model's thoughts, when the service leaves them in the content. */
 const THINK_BLOCK = /<think>[\s\S]*?<\/think>/gi;
 
@@ -76,9 +99,23 @@ export async function translateWithLlm(
       return await send(connection, request, headers, controller.signal, fetchImpl, request.thinkingBudget);
     } catch (err) {
       // A service that does not know the reasoning fields (OpenAI's own API) answers 400: once more without them.
-      if (request.thinkingBudget === undefined || !(err instanceof LlmTranslateError) || !err.message.startsWith('HTTP 400')) throw err;
-      request.onReasoningFieldsRefused?.();
-      return await send(connection, request, headers, controller.signal, fetchImpl, undefined);
+      if (request.thinkingBudget !== undefined && err instanceof LlmTranslateError && err.message.startsWith('HTTP 400')) {
+        request.onReasoningFieldsRefused?.();
+        return await send(connection, request, headers, controller.signal, fetchImpl, undefined);
+      }
+      // A reasoning model capped at a small thinking budget (e.g. 64 tokens on vLLM/Gemma-4) occasionally hits the cap
+      // and stops with `content: null` on a real utterance: retry once within the same timeout with a wider budget.
+      if (
+        request.thinkingBudget !== undefined
+        && err instanceof EmptyContentError
+        && err.retryable
+        && utteranceChars(request.userContent) >= EMPTY_RETRY_MIN_CHARS
+        && !controller.signal.aborted
+      ) {
+        const widerBudget = Math.max(request.thinkingBudget * 2, EMPTY_RETRY_MIN_BUDGET);
+        return await send(connection, request, headers, controller.signal, fetchImpl, widerBudget);
+      }
+      throw err;
     }
   } catch (err) {
     if (timedOut) throw late();
@@ -112,6 +149,7 @@ async function send(
         stream: false,
         messages: [
           { role: 'system', content: request.systemPrompt },
+          ...(request.history ?? []),
           { role: 'user', content: request.userContent },
         ],
       }),
@@ -131,7 +169,9 @@ async function send(
     throw new LlmTranslateError(kindOfStatus(response.status), `HTTP ${response.status}${said ? `: ${said}` : ''}`);
   }
   const content = body?.choices?.[0]?.message?.content;
-  const text = typeof content === 'string' ? withoutRemark(content.replace(THINK_BLOCK, '').trim()) : '';
-  if (!text) throw new LlmTranslateError('empty', 'The LLM API answered without a translation.');
+  const raw = typeof content === 'string' ? content.replace(THINK_BLOCK, '').trim() : '';
+  if (!raw) throw new EmptyContentError(true);
+  const text = withoutRemark(raw);
+  if (!text) throw new EmptyContentError(false);
   return text;
 }

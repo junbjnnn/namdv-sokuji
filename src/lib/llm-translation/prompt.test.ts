@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildMeetingPrompt, relevantTerms, termsNote, withoutRemark } from './prompt';
+import { buildMeetingPrompt, relevantTerms, summaryNote, termsNote, withoutRemark } from './prompt';
 
 const entries = [
   { written: 'Gevanni', translation: 'Gevanni (hạ tầng chung của Mynavi)', heardAs: 'ジェバンニ, ジェバニー, gê van ni' },
@@ -39,6 +39,20 @@ describe('the per-sentence meeting prompt', () => {
   it("gives the user's own prompt the terms line alone", () => {
     expect(termsNote('Figmaで作ります', 'vi', words)).toBe('Terms: Figma → Figma.');
     expect(termsNote('こんにちは', 'vi', words)).toBe('');
+  });
+
+  it('keeps recently mentioned glossary terms active and appends rolling summary before terms', () => {
+    const prompt = buildMeetingPrompt('ja', 'vi', 'それは来週でお願いします', words, {
+      summary: 'Đang chốt lịch kiểm thử Gevanni cho sprint tới.',
+      recentSources: ['ジェバニーの結合テストについて確認します'],
+      hasHistory: true,
+    });
+    expect(prompt).toContain('Use <context> for reference only; translate only <translate>.');
+    expect(prompt).toContain('\nTopic so far: Đang chốt lịch kiểm thử Gevanni cho sprint tới.');
+    expect(prompt).toContain('\nTerms: ジェバニー (= Gevanni) → Gevanni; 結合テスト → kiểm thử tích hợp.');
+    expect(prompt.indexOf('Topic so far:')).toBeLessThan(prompt.indexOf('Terms:'));
+    expect(summaryNote('  Line 1\nLine 2  ')).toBe('Topic so far: Line 1 Line 2');
+    expect(summaryNote('   ')).toBe('');
   });
 
   it('takes a reply that is only a bracketed remark on noise as no translation', () => {
