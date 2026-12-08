@@ -22,6 +22,7 @@ import {initTransformersEnv} from './_shared/transformers-env';
 import {FrameProcessor, Message} from '@ricky0123/vad-web';
 import {resolveVadThresholds} from './_shared/vad-thresholds';
 import {resolveMaxSpeechFrames} from './_shared/max-speech-frames';
+import {CapPauseTracker} from './_shared/vad-cap-cut';
 import {SileroInput, SILERO_INPUT_SAMPLES} from './_shared/silero-input';
 import {openTurnLink, type TurnLink} from './_shared/turn-gate';
 import type {FrameProcessorEvent} from '@ricky0123/vad-web/dist/frame-processor';
@@ -88,6 +89,8 @@ let turnLink: TurnLink | null = null;
 // Max speech duration cap (not built into FrameProcessor)
 let maxSpeechFrames = 625; // ~20s at 32ms/frame
 let speechFramesSinceStart = 0;
+let vadNegativeThreshold = 0.15;
+let capPauseTracker: CapPauseTracker | null = null;
 
 // The longest segment this engine is handed, pre-speech pad included.
 // WhisperFeatureExtractor reads the first 480000 samples (30 s) and drops the
@@ -157,6 +160,7 @@ async function initVad(config?: WhisperAsrInitMessage['vadConfig'], vadModelUrl?
   // Map config values (seconds) to FrameProcessor options (ms).
   // Defaults match @ricky0123/vad-web for proven reliability.
   const { positive: positiveSpeechThreshold, negative: negativeSpeechThreshold } = resolveVadThresholds(config);
+  vadNegativeThreshold = negativeSpeechThreshold;
   const redemptionMs = (config?.minSilenceDuration ?? 1.4) * 1000;
   const minSpeechMs = (config?.minSpeechDuration ?? 0.4) * 1000;
   const preSpeechPadMs = (config?.preSpeechPadDuration ?? 0.8) * 1000;
@@ -164,6 +168,7 @@ async function initVad(config?: WhisperAsrInitMessage['vadConfig'], vadModelUrl?
   maxSpeechFrames = resolveMaxSpeechFrames(config?.maxSpeechDuration, preSpeechPadMs, {
     maxSegmentSamples: WHISPER_MAX_SEGMENT_SAMPLES,
   });
+  capPauseTracker = new CapPauseTracker(maxSpeechFrames);
 
   frameProcessor = new FrameProcessor(
     vadInfer,
@@ -399,12 +404,16 @@ async function feedAudio(samples: Int16Array, sampleRate: number): Promise<void>
 
           case Message.SpeechStart:
             speechFramesSinceStart = 0;
+            capPauseTracker?.reset();
             post({ type: 'speech_start' });
             vadLog('SPEECH_START');
             break;
 
           case Message.SpeechEnd:
             speechFramesSinceStart = 0;
+            capPauseTracker?.reset();
+            // Reset Silero recurrent state on silence end so quiet speakers after a loud speaker are not missed (#910).
+            vadResetStates();
             vadLog('SPEECH_END dur=',
               Math.round((ev.audio.length / VAD_SAMPLE_RATE) * 1000), 'ms');
             // Fire-and-forget: awaiting here would hold `processingVad` for the whole decode
@@ -415,6 +424,8 @@ async function feedAudio(samples: Int16Array, sampleRate: number): Promise<void>
 
           case Message.VADMisfire: {
             speechFramesSinceStart = 0;
+            capPauseTracker?.reset();
+            vadResetStates();
             // Kept when it follows a Smart end inside the wait Normal would have spanned.
             const rescued = turnLink?.rescue();
             if (rescued) void scheduleWhisper(rescued, segmentStartSample(totalSamplesFed, rescued), { endedBy: 'kept' });
@@ -428,14 +439,17 @@ async function feedAudio(samples: Int16Array, sampleRate: number): Promise<void>
       if (smartTurnProbability !== null) {
         const endEvents: FrameProcessorEvent[] = [];
         frameProcessor.endSegment((ev) => endEvents.push(ev));
+        capPauseTracker?.reset();
+        vadResetStates();
         for (const ev of endEvents) {
           if (ev.msg === Message.SpeechEnd) void scheduleWhisper(ev.audio, segmentStartSample(totalSamplesFed, ev.audio), { endedBy: 'smart', smartTurnProbability });
         }
       }
 
-      // Max speech duration cap (not built into FrameProcessor)
+      // Max speech duration cap: cut at the quietest pause in the trailing lookback window (#893).
       if (frameProcessor.speaking) {
         speechFramesSinceStart++;
+        capPauseTracker?.push(speechProbability);
         if (speechFramesSinceStart >= maxSpeechFrames) {
           vadLog('MAX_DURATION flush frames=', speechFramesSinceStart);
           // See the SpeechEnd case above: fire-and-forget so no audio is dropped at the cap.
@@ -443,14 +457,27 @@ async function feedAudio(samples: Int16Array, sampleRate: number): Promise<void>
           frameProcessor.endSegment((ev) => endEvents.push(ev));
           for (const ev of endEvents) {
             if (ev.msg === Message.SpeechEnd) {
-              void scheduleWhisper(ev.audio, segmentStartSample(totalSamplesFed, ev.audio), { endedBy: 'cap' });
+              const { head, tail } = capPauseTracker
+                ? capPauseTracker.splitAtPause(ev.audio, vadNegativeThreshold)
+                : { head: ev.audio, tail: new Float32Array(0) };
+              if (tail.length > 0) {
+                const requeued = new Float32Array(tail.length + audioBuffer.length);
+                requeued.set(tail);
+                requeued.set(audioBuffer, tail.length);
+                audioBuffer = requeued;
+                totalSamplesFed -= tail.length;
+              }
+              void scheduleWhisper(head, segmentStartSample(totalSamplesFed, head), { endedBy: 'cap' });
             }
           }
+          capPauseTracker?.reset();
+          vadResetStates();
           turnLink?.reset();
           speechFramesSinceStart = 0;
         }
       } else {
         speechFramesSinceStart = 0;
+        capPauseTracker?.reset();
       }
     }
   } finally {
