@@ -1910,10 +1910,7 @@
         "draftUnavailable": "Chrome ei tarjoa",
         "draftUnsupported": "Tässä selaimessa ei ole laitteella toimivaa kääntäjää (Chrome 138 tai uudempi): Bing kääntää lauseet, jotka LLM-rajapinta ohittaa.",
         "draftDownloading": "Ladataan… {{percent}} %",
-        "draftDownload": "Lataa kielipaketit",
-        "thinkingBudget": "Ajattelubudjetti (tokenit)",
-        "thinkingBudgetPlaceholder": "Ajattelubudjetti (tokenit), tyhjä = ei rajaa",
-        "thinkingBudgetHint": "Rajoittaa, kuinka kauan päättelevä malli miettii ennen vastausta (vLLM:n thinking_token_budget). 64 pitää käännöslaadun noin 1 sekunnissa lausetta kohti; palvelulta, joka ei tunne kenttää, pyydetään uudelleen ilman sitä."
+        "draftDownload": "Lataa kielipaketit"
       }
     },
     "display": {

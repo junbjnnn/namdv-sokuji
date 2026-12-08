@@ -3,7 +3,7 @@ import type { SessionContext } from '../../lib/contract/adapter';
 import type { LegName } from '../../lib/conversation/types';
 import { storedLocalStages } from '../../stores/lineUpStore';
 import { useLlmTranslationStore } from '../../stores/llmTranslationStore';
-import { LLM_TRANSLATOR_MODEL_ID, type LlmWorkerOptions } from '../../lib/llm-translation/connection';
+import { DEFAULT_THINKING_BUDGET, LLM_TRANSLATOR_MODEL_ID, type LlmWorkerOptions } from '../../lib/llm-translation/connection';
 import type { ProviderRefusal, SharedSettings } from '../../lib/provider/types';
 import { useModelStore } from '../../stores/modelStore';
 import { guardAstCrossStage } from '../../services/providers/astGuard';
@@ -164,7 +164,7 @@ export function buildLocalInference(
       translation = { kind: 'engine', modelId, instructions: own, wrapTranscript };
       translation.llm = {
         ...llm.connection,
-        ...(llm.thinkingBudget !== null ? { thinkingBudget: llm.thinkingBudget } : {}),
+        thinkingBudget: DEFAULT_THINKING_BUDGET,
         words: {
           entries: (shared.words?.entries ?? []).slice(0, limit.entries),
           background: (shared.words?.background ?? '').trim().slice(0, limit.backgroundChars),

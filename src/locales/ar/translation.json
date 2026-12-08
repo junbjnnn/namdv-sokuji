@@ -1910,10 +1910,7 @@
         "draftUnavailable": "غير متاح في Chrome",
         "draftUnsupported": "لا يحتوي هذا المتصفح على مترجم على الجهاز (Chrome 138 أو أحدث): يترجم Bing الجمل التي تفوت LLM API.",
         "draftDownloading": "جارٍ التنزيل… {{percent}}%",
-        "draftDownload": "تنزيل حزم اللغات",
-        "thinkingBudget": "ميزانية التفكير (رموز)",
-        "thinkingBudgetPlaceholder": "ميزانية التفكير (رموز)، اتركها فارغة لعدم التقييد",
-        "thinkingBudgetHint": "تحدّ من مدة تفكير نموذج الاستدلال قبل الإجابة (thinking_token_budget في vLLM). القيمة 64 تحافظ على جودة الترجمة بنحو ثانية لكل جملة؛ والخدمة التي لا تعرف هذا الحقل يُعاد طلبها بدونه."
+        "draftDownload": "تنزيل حزم اللغات"
       }
     },
     "display": {

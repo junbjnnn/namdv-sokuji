@@ -1910,10 +1910,7 @@
         "draftUnavailable": "Chrome-এ নেই",
         "draftUnsupported": "এই ব্রাউজারে ডিভাইসে চলা অনুবাদক নেই (Chrome 138 বা নতুন দরকার): LLM API যে বাক্য মিস করবে, সেগুলো Bing অনুবাদ করবে।",
         "draftDownloading": "ডাউনলোড হচ্ছে… {{percent}}%",
-        "draftDownload": "ভাষা প্যাক ডাউনলোড করুন",
-        "thinkingBudget": "চিন্তার বাজেট (টোকেন)",
-        "thinkingBudgetPlaceholder": "চিন্তার বাজেট (টোকেন), সীমা না রাখতে খালি রাখুন",
-        "thinkingBudgetHint": "রিজনিং মডেল উত্তর দেওয়ার আগে কতক্ষণ ভাববে তা সীমিত করে (vLLM-এর thinking_token_budget)। 64 দিলে প্রতি বাক্যে প্রায় 1 সেকেন্ডে অনুবাদের মান বজায় থাকে; যে সেবা এই ফিল্ড চেনে না, তাকে এটি বাদ দিয়ে আবার ডাকা হয়।"
+        "draftDownload": "ভাষা প্যাক ডাউনলোড করুন"
       }
     },
     "display": {

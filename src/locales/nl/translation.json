@@ -1910,10 +1910,7 @@
         "draftUnavailable": "niet aangeboden door Chrome",
         "draftUnsupported": "Deze browser heeft geen vertaler op het apparaat (Chrome 138 of nieuwer): zinnen die de LLM-API mist, vertaalt Bing.",
         "draftDownloading": "Downloaden… {{percent}}%",
-        "draftDownload": "Taalpakketten downloaden",
-        "thinkingBudget": "Denkbudget (tokens)",
-        "thinkingBudgetPlaceholder": "Denkbudget (tokens), leeg voor geen limiet",
-        "thinkingBudgetHint": "Beperkt hoe lang een redeneermodel nadenkt voor het antwoordt (thinking_token_budget van vLLM). 64 houdt de vertaalkwaliteit op ongeveer 1 s per zin; een dienst die het veld niet kent, wordt opnieuw gevraagd zonder."
+        "draftDownload": "Taalpakketten downloaden"
       }
     },
     "display": {

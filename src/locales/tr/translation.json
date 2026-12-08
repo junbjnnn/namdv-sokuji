@@ -1910,10 +1910,7 @@
         "draftUnavailable": "Chrome sunmuyor",
         "draftUnsupported": "Bu tarayıcıda cihaz üzerinde çevirmen yok (Chrome 138 veya üzeri gerekir): LLM API’nin kaçırdığı cümleleri Bing çevirir.",
         "draftDownloading": "İndiriliyor… %{{percent}}",
-        "draftDownload": "Dil paketlerini indir",
-        "thinkingBudget": "Düşünme bütçesi (token)",
-        "thinkingBudgetPlaceholder": "Düşünme bütçesi (token), sınırsız için boş bırakın",
-        "thinkingBudgetHint": "Akıl yürüten bir modelin yanıttan önce ne kadar düşüneceğini sınırlar (vLLM’in thinking_token_budget alanı). 64, cümle başına ~1 sn’de çeviri kalitesini korur; bu alanı tanımayan bir hizmete istek alan olmadan yeniden gönderilir."
+        "draftDownload": "Dil paketlerini indir"
       }
     },
     "display": {

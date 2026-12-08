@@ -1910,10 +1910,7 @@
         "draftUnavailable": "Chrome में उपलब्ध नहीं",
         "draftUnsupported": "इस ब्राउज़र में डिवाइस पर अनुवादक नहीं है (Chrome 138 या नया चाहिए): LLM API से छूटे वाक्यों का अनुवाद Bing करेगा।",
         "draftDownloading": "डाउनलोड हो रहा है… {{percent}}%",
-        "draftDownload": "भाषा पैक डाउनलोड करें",
-        "thinkingBudget": "सोच बजट (टोकन)",
-        "thinkingBudgetPlaceholder": "सोच बजट (टोकन), सीमा न रखने के लिए खाली छोड़ें",
-        "thinkingBudgetHint": "रीज़निंग मॉडल जवाब से पहले कितना सोचे, इसे सीमित करता है (vLLM का thinking_token_budget)। 64 पर हर वाक्य लगभग 1 सेकंड में अनुवाद की गुणवत्ता बनी रहती है; जो सेवा यह फ़ील्ड नहीं जानती, उसे इसके बिना दोबारा बुलाया जाता है।"
+        "draftDownload": "भाषा पैक डाउनलोड करें"
       }
     },
     "display": {

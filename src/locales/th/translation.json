@@ -1910,10 +1910,7 @@
         "draftUnavailable": "Chrome ไม่รองรับ",
         "draftUnsupported": "เบราว์เซอร์นี้ไม่มีตัวแปลบนอุปกรณ์ (ต้องใช้ Chrome 138 ขึ้นไป) ประโยคที่ LLM API แปลไม่ทันจะใช้ Bing แปล",
         "draftDownloading": "กำลังดาวน์โหลด… {{percent}}%",
-        "draftDownload": "ดาวน์โหลดชุดภาษา",
-        "thinkingBudget": "งบการคิด (โทเค็น)",
-        "thinkingBudgetPlaceholder": "งบการคิด (โทเค็น) เว้นว่างหากไม่จำกัด",
-        "thinkingBudgetHint": "จำกัดว่าโมเดลแบบใช้เหตุผลจะคิดนานแค่ไหนก่อนตอบ (thinking_token_budget ของ vLLM) ค่า 64 ช่วยคงคุณภาพการแปลที่ราว 1 วินาทีต่อประโยค บริการที่ไม่รู้จักฟิลด์นี้จะถูกเรียกซ้ำโดยไม่ส่งฟิลด์นี้"
+        "draftDownload": "ดาวน์โหลดชุดภาษา"
       }
     },
     "display": {

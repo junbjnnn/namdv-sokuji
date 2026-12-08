@@ -8,7 +8,7 @@
 import { useEffect, useState, type ChangeEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { translateWithLlm, LlmTranslateError } from '../../lib/llm-translation/client';
-import { LLM_REQUEST_TIMEOUT_MS, normalizeBaseUrl, originPattern, type LlmConnection } from '../../lib/llm-translation/connection';
+import { DEFAULT_THINKING_BUDGET, LLM_REQUEST_TIMEOUT_MS, normalizeBaseUrl, originPattern, type LlmConnection } from '../../lib/llm-translation/connection';
 import { buildMeetingPrompt } from '../../lib/llm-translation/prompt';
 import { useLlmTranslationStore } from '../../stores/llmTranslationStore';
 import { useProviderStore } from '../../stores/providerStore';
@@ -38,14 +38,6 @@ function chromePermissions(): ChromePermissions | null {
 export function LlmTranslationOptions({ disabled }: { disabled: boolean }) {
   const { t } = useTranslation();
   const stored = useLlmTranslationStore((s) => s.connection);
-  const thinkingBudget = useLlmTranslationStore((s) => s.thinkingBudget);
-  const [budgetDraft, setBudgetDraft] = useState(thinkingBudget === null ? '' : String(thinkingBudget));
-  useEffect(() => { setBudgetDraft(thinkingBudget === null ? '' : String(thinkingBudget)); }, [thinkingBudget]);
-  /** Empty: not sent (a service without the field); otherwise a whole number of tokens, at least 1. */
-  const saveBudget = () => {
-    const n = Math.round(Number(budgetDraft));
-    useLlmTranslationStore.getState().setThinkingBudget(budgetDraft.trim() === '' || !Number.isFinite(n) || n < 1 ? null : n);
-  };
   const loaded = useLlmTranslationStore((s) => s.loaded);
   const pair = useProviderStore((s) => s.entries.local_inference?.pair);
   const [draft, setDraft] = useState<LlmConnection>(stored);
@@ -97,7 +89,7 @@ export function LlmTranslationOptions({ disabled }: { disabled: boolean }) {
           systemPrompt: buildMeetingPrompt('en', target, SAMPLE),
           userContent: SAMPLE,
           timeoutMs: LLM_REQUEST_TIMEOUT_MS,
-          ...(thinkingBudget !== null ? { thinkingBudget } : {}),
+          thinkingBudget: DEFAULT_THINKING_BUDGET,
         },
       );
       setStatus({ state: 'ok', text: t('settingsPage.lineup.llm.testOk', 'It works: “{{sample}}”', { sample: text }) });
@@ -159,22 +151,6 @@ export function LlmTranslationOptions({ disabled }: { disabled: boolean }) {
       </div>
       {status.state === 'ok' && <div className="validation-message success">{status.text}</div>}
       {status.state === 'error' && <div className="validation-message error">{status.text}</div>}
-      <div className="api-key-input-group">
-        <input
-          type="number"
-          min={1}
-          className="api-key-input"
-          value={budgetDraft}
-          onChange={(e) => setBudgetDraft(e.target.value)}
-          onBlur={saveBudget}
-          placeholder={t('settingsPage.lineup.llm.thinkingBudgetPlaceholder', 'Thinking budget (tokens), empty to leave the model alone')}
-          aria-label={t('settingsPage.lineup.llm.thinkingBudget', 'Thinking budget (tokens)')}
-          disabled={disabled}
-        />
-      </div>
-      <p className="lineup-stage__unused">
-        {t('settingsPage.lineup.llm.thinkingBudgetHint', 'Caps how long a reasoning model thinks before it answers (vLLM’s thinking_token_budget). 64 keeps translation quality at about 1 s a sentence; a service that does not know the field is asked again without it.')}
-      </p>
       <QuickDraftOptions disabled={disabled} />
     </div>
   );

@@ -1910,10 +1910,7 @@
         "draftUnavailable": "tidak tersedia di Chrome",
         "draftUnsupported": "Browser ini tidak punya penerjemah di perangkat (perlu Chrome 138 atau lebih baru): kalimat yang terlewat oleh API LLM diterjemahkan oleh Bing.",
         "draftDownloading": "Mengunduh… {{percent}}%",
-        "draftDownload": "Unduh paket bahasa",
-        "thinkingBudget": "Anggaran berpikir (token)",
-        "thinkingBudgetPlaceholder": "Anggaran berpikir (token), kosongkan agar tidak dibatasi",
-        "thinkingBudgetHint": "Membatasi seberapa lama model penalaran berpikir sebelum menjawab (thinking_token_budget di vLLM). Nilai 64 menjaga kualitas terjemahan sekitar 1 detik per kalimat; layanan yang tidak mengenal kolom ini akan dipanggil ulang tanpanya."
+        "draftDownload": "Unduh paket bahasa"
       }
     },
     "display": {

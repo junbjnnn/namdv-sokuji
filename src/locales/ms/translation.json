@@ -1910,10 +1910,7 @@
         "draftUnavailable": "tidak ditawarkan oleh Chrome",
         "draftUnsupported": "Pelayar ini tiada penterjemah pada peranti (perlu Chrome 138 atau lebih baharu): ayat yang terlepas oleh API LLM akan diterjemah oleh Bing.",
         "draftDownloading": "Memuat turun… {{percent}}%",
-        "draftDownload": "Muat turun pek bahasa",
-        "thinkingBudget": "Bajet pemikiran (token)",
-        "thinkingBudgetPlaceholder": "Bajet pemikiran (token), kosongkan untuk tiada had",
-        "thinkingBudgetHint": "Mengehadkan berapa lama model penaakulan berfikir sebelum menjawab (thinking_token_budget vLLM). Nilai 64 mengekalkan kualiti terjemahan sekitar 1 saat setiap ayat; perkhidmatan yang tidak mengenali medan ini akan dipanggil semula tanpanya."
+        "draftDownload": "Muat turun pek bahasa"
       }
     },
     "display": {

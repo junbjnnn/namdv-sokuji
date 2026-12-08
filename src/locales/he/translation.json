@@ -1910,10 +1910,7 @@
         "draftUnavailable": "לא זמין ב-Chrome",
         "draftUnsupported": "בדפדפן הזה אין מתרגם במכשיר (נדרש Chrome 138 ומעלה): משפטים שה-LLM API מפספס יתורגמו על ידי Bing.",
         "draftDownloading": "מוריד… {{percent}}%",
-        "draftDownload": "הורדת חבילות השפה",
-        "thinkingBudget": "תקציב חשיבה (טוקנים)",
-        "thinkingBudgetPlaceholder": "תקציב חשיבה (טוקנים), ריק = ללא הגבלה",
-        "thinkingBudgetHint": "מגביל כמה זמן מודל הסקה חושב לפני שהוא עונה (thinking_token_budget של vLLM). הערך 64 שומר על איכות התרגום בכשנייה למשפט; שירות שאינו מכיר את השדה ייקרא שוב בלעדיו."
+        "draftDownload": "הורדת חבילות השפה"
       }
     },
     "display": {

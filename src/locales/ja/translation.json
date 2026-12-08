@@ -1910,10 +1910,7 @@
         "draftUnavailable": "Chrome が非対応",
         "draftUnsupported": "このブラウザにはオンデバイス翻訳がありません（Chrome 138 以降が必要）。LLM API が間に合わない文は Bing で翻訳します。",
         "draftDownloading": "ダウンロード中… {{percent}}%",
-        "draftDownload": "言語パックをダウンロード",
-        "thinkingBudget": "思考予算（トークン）",
-        "thinkingBudgetPlaceholder": "思考予算（トークン）、空欄なら制限なし",
-        "thinkingBudgetHint": "推論モデルが回答前に考える量を制限します（vLLM の thinking_token_budget）。64 なら 1 文あたり約 1 秒で翻訳品質を保てます。このフィールドに対応しないサービスには、外して再送します。"
+        "draftDownload": "言語パックをダウンロード"
       }
     },
     "display": {

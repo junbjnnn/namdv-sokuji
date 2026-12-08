@@ -11,7 +11,7 @@
 
 import { translateWithLlm, LlmTranslateError, type LlmErrorKind } from '../../llm-translation/client';
 import {
-  isLlmConnectionComplete, LLM_FALLBACK_COOLDOWN_MS, LLM_REQUEST_TIMEOUT_MS, type LlmConnection, type LlmFallback,
+  DEFAULT_THINKING_BUDGET, isLlmConnectionComplete, LLM_FALLBACK_COOLDOWN_MS, LLM_REQUEST_TIMEOUT_MS, type LlmConnection, type LlmFallback,
   type LlmWorkerOptions,
 } from '../../llm-translation/connection';
 import { BingTranslatorClient } from '../../bing-translator';
@@ -87,7 +87,7 @@ ctx.onmessage = async (event: MessageEvent<InMessage>) => {
       }
       connection = msg.llm;
       fallback = msg.llm.fallback ?? 'bing';
-      thinkingBudget = msg.llm.thinkingBudget;
+      thinkingBudget = msg.llm.thinkingBudget ?? DEFAULT_THINKING_BUDGET;
       words = msg.llm.words;
       sourceLang = msg.sourceLang;
       targetLang = msg.targetLang;

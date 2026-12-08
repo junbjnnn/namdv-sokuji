@@ -1910,10 +1910,7 @@
         "draftUnavailable": "Chrome không hỗ trợ",
         "draftUnsupported": "Trình duyệt này không có bộ dịch trên máy (cần Chrome 138 trở lên): câu nào LLM API bỏ lỡ sẽ do Bing dịch.",
         "draftDownloading": "Đang tải… {{percent}}%",
-        "draftDownload": "Tải gói ngôn ngữ",
-        "thinkingBudget": "Giới hạn suy luận (token)",
-        "thinkingBudgetPlaceholder": "Giới hạn suy luận (token), để trống nếu không giới hạn",
-        "thinkingBudgetHint": "Giới hạn thời gian model suy luận trước khi trả lời (thinking_token_budget của vLLM). Mức 64 giữ chất lượng dịch với khoảng 1 giây mỗi câu; dịch vụ không hỗ trợ trường này sẽ được gọi lại mà không kèm nó."
+        "draftDownload": "Tải gói ngôn ngữ"
       }
     },
     "display": {

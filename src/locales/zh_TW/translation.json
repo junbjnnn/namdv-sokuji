@@ -1910,10 +1910,7 @@
         "draftUnavailable": "Chrome 不支援",
         "draftUnsupported": "此瀏覽器沒有裝置端翻譯（需要 Chrome 138 或更新版本）：LLM API 未及時翻譯的句子將由 Bing 翻譯。",
         "draftDownloading": "正在下載… {{percent}}%",
-        "draftDownload": "下載語言套件",
-        "thinkingBudget": "思考預算（token）",
-        "thinkingBudgetPlaceholder": "思考預算（token），留空則不限制",
-        "thinkingBudgetHint": "限制推理模型回答前的思考量（vLLM 的 thinking_token_budget）。設為 64 可在每句約 1 秒內維持翻譯品質；不支援此欄位的服務會移除它後重新請求。"
+        "draftDownload": "下載語言套件"
       }
     },
     "display": {

@@ -1910,10 +1910,7 @@
         "draftUnavailable": "von Chrome nicht angeboten",
         "draftUnsupported": "Dieser Browser hat keinen Übersetzer auf dem Gerät (Chrome 138 oder neuer): Sätze, die die LLM-API verpasst, übersetzt stattdessen Bing.",
         "draftDownloading": "Wird heruntergeladen … {{percent}} %",
-        "draftDownload": "Sprachpakete herunterladen",
-        "thinkingBudget": "Denkbudget (Tokens)",
-        "thinkingBudgetPlaceholder": "Denkbudget (Tokens), leer lassen für keine Begrenzung",
-        "thinkingBudgetHint": "Begrenzt, wie lange ein Reasoning-Modell vor der Antwort nachdenkt (thinking_token_budget von vLLM). 64 hält die Übersetzungsqualität bei etwa 1 s pro Satz; ein Dienst, der das Feld nicht kennt, wird ohne es erneut angefragt."
+        "draftDownload": "Sprachpakete herunterladen"
       }
     },
     "display": {

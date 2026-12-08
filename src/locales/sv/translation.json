@@ -1910,10 +1910,7 @@
         "draftUnavailable": "erbjuds inte av Chrome",
         "draftUnsupported": "Den här webbläsaren saknar översättare på enheten (Chrome 138 eller senare): meningar som LLM-API:et missar översätts av Bing.",
         "draftDownloading": "Laddar ned… {{percent}} %",
-        "draftDownload": "Ladda ned språkpaketen",
-        "thinkingBudget": "Tankebudget (tokens)",
-        "thinkingBudgetPlaceholder": "Tankebudget (tokens), tomt för ingen gräns",
-        "thinkingBudgetHint": "Begränsar hur länge en resonerande modell tänker innan den svarar (vLLM:s thinking_token_budget). 64 håller översättningskvaliteten på cirka 1 s per mening; en tjänst som inte känner fältet tillfrågas igen utan det."
+        "draftDownload": "Ladda ned språkpaketen"
       }
     },
     "display": {

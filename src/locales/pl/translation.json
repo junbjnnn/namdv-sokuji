@@ -1910,10 +1910,7 @@
         "draftUnavailable": "niedostępne w Chrome",
         "draftUnsupported": "Ta przeglądarka nie ma tłumacza na urządzeniu (Chrome 138 lub nowszy): zdania pominięte przez API LLM przetłumaczy Bing.",
         "draftDownloading": "Pobieranie… {{percent}}%",
-        "draftDownload": "Pobierz pakiety językowe",
-        "thinkingBudget": "Budżet myślenia (tokeny)",
-        "thinkingBudgetPlaceholder": "Budżet myślenia (tokeny), puste = bez limitu",
-        "thinkingBudgetHint": "Ogranicza, jak długo model rozumujący myśli przed odpowiedzią (thinking_token_budget w vLLM). 64 utrzymuje jakość tłumaczenia przy ok. 1 s na zdanie; usługę, która nie zna tego pola, pytamy ponownie bez niego."
+        "draftDownload": "Pobierz pakiety językowe"
       }
     },
     "display": {

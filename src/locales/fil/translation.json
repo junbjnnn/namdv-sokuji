@@ -1910,10 +1910,7 @@
         "draftUnavailable": "hindi inaalok ng Chrome",
         "draftUnsupported": "Walang on-device na tagasalin ang browser na ito (Chrome 138 o mas bago): ang mga pangungusap na hindi naabutan ng LLM API ay isasalin ng Bing.",
         "draftDownloading": "Dina-download… {{percent}}%",
-        "draftDownload": "I-download ang mga language pack",
-        "thinkingBudget": "Budget sa pag-iisip (token)",
-        "thinkingBudgetPlaceholder": "Budget sa pag-iisip (token), iwanang blangko para walang limitasyon",
-        "thinkingBudgetHint": "Nililimitahan kung gaano katagal mag-iisip ang reasoning model bago sumagot (thinking_token_budget ng vLLM). Sa 64, napapanatili ang kalidad ng salin sa mga 1 segundo bawat pangungusap; tatawagan muli nang wala nito ang serbisyong hindi kilala ang field."
+        "draftDownload": "I-download ang mga language pack"
       }
     },
     "display": {

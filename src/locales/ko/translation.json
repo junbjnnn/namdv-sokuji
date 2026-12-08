@@ -1910,10 +1910,7 @@
         "draftUnavailable": "Chrome 미지원",
         "draftUnsupported": "이 브라우저에는 기기 내 번역기가 없습니다(Chrome 138 이상 필요). LLM API가 놓친 문장은 Bing이 번역합니다.",
         "draftDownloading": "다운로드 중… {{percent}}%",
-        "draftDownload": "언어 팩 다운로드",
-        "thinkingBudget": "사고 예산(토큰)",
-        "thinkingBudgetPlaceholder": "사고 예산(토큰), 비워 두면 제한 없음",
-        "thinkingBudgetHint": "추론 모델이 답하기 전에 생각하는 양을 제한합니다(vLLM의 thinking_token_budget). 64면 문장당 약 1초로 번역 품질을 유지합니다. 이 필드를 모르는 서비스에는 빼고 다시 요청합니다."
+        "draftDownload": "언어 팩 다운로드"
       }
     },
     "display": {

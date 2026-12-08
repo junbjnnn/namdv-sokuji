@@ -7,7 +7,7 @@
  */
 import { create } from 'zustand';
 import { subscribeWithSelector } from 'zustand/middleware';
-import { DEFAULT_THINKING_BUDGET, EMPTY_LLM_CONNECTION, isLlmConnectionComplete, type LlmConnection } from '../lib/llm-translation/connection';
+import { EMPTY_LLM_CONNECTION, isLlmConnectionComplete, type LlmConnection } from '../lib/llm-translation/connection';
 import { ServiceFactory } from '../services/ServiceFactory';
 import { persistSetting } from '../services/persistSetting';
 
@@ -18,17 +18,13 @@ const KEYS: Record<keyof LlmConnection, string> = {
 };
 
 const QUICK_DRAFT_KEY = 'settings.llmTranslation.quickDraft';
-const THINKING_BUDGET_KEY = 'settings.llmTranslation.thinkingBudget';
 
 interface LlmTranslationStore {
   connection: LlmConnection;
   /** Show Chrome's on-device translation at once, replaced by the LLM API's when it arrives (extension only). */
   quickDraft: boolean;
-  /** Tokens the model may reason before it answers (vLLM `thinking_token_budget`); null: not sent. */
-  thinkingBudget: number | null;
   loaded: boolean;
   setQuickDraft(on: boolean): void;
-  setThinkingBudget(tokens: number | null): void;
   load(): Promise<void>;
   /** Writes the fields given, in memory and in storage. */
   save(patch: Partial<LlmConnection>): Promise<void>;
@@ -39,13 +35,7 @@ const asString = (v: unknown): string => (typeof v === 'string' ? v : '');
 export const useLlmTranslationStore = create<LlmTranslationStore>()(subscribeWithSelector((set, get) => ({
   connection: EMPTY_LLM_CONNECTION,
   quickDraft: true,
-  thinkingBudget: DEFAULT_THINKING_BUDGET,
   loaded: false,
-
-  setThinkingBudget(tokens) {
-    set({ thinkingBudget: tokens });
-    void persistSetting(THINKING_BUDGET_KEY, tokens);
-  },
 
   setQuickDraft(on) {
     set({ quickDraft: on });
@@ -54,17 +44,15 @@ export const useLlmTranslationStore = create<LlmTranslationStore>()(subscribeWit
 
   async load() {
     const settings = ServiceFactory.getSettingsService();
-    const [baseUrl, model, apiKey, quickDraft, thinkingBudget] = await Promise.all([
+    const [baseUrl, model, apiKey, quickDraft] = await Promise.all([
       settings.getSetting<unknown>(KEYS.baseUrl, ''),
       settings.getSetting<unknown>(KEYS.model, ''),
       settings.getSetting<unknown>(KEYS.apiKey, ''),
       settings.getSetting<unknown>(QUICK_DRAFT_KEY, true),
-      settings.getSetting<unknown>(THINKING_BUDGET_KEY, DEFAULT_THINKING_BUDGET),
     ]);
     set({
       connection: { baseUrl: asString(baseUrl), model: asString(model), apiKey: asString(apiKey) },
       quickDraft: quickDraft !== false,
-      thinkingBudget: typeof thinkingBudget === 'number' && thinkingBudget >= 1 ? Math.round(thinkingBudget) : null,
       loaded: true,
     });
   },
