@@ -33,7 +33,8 @@ import { logMel, type MelFilterbank } from './_shared/log-mel';
 import { createBpeDecoder, type BpeDecoder } from './_shared/bpe-decoder';
 import {
   audioTokenCount,
-  buildPromptIds,
+  buildConstrainedPrompt,
+  detectBranchLanguage,
   normalizeLangForPrefix,
   splitGenerated,
   type Qwen3AsrPromptConfig,
@@ -204,6 +205,7 @@ interface LoadedModel {
   decoderStep: InferenceSession;
   encoderMelType: string;
   forceLang: string | undefined;
+  candidateLanguages: string[] | undefined;
 }
 
 let model: LoadedModel | null = null;
@@ -295,7 +297,7 @@ async function transcribeSegment(audio: Float32Array, startSample: number, end: 
     }
     const afF32 = af.type === 'float16' ? f16ToF32(af.data as Uint16Array) : (af.data as Float32Array);
 
-    const { ids, audioStart, forced } = buildPromptIds(nAudio, m.cfg, m.forceLang);
+    const { ids, audioStart, forced, branches } = buildConstrainedPrompt(nAudio, m.cfg, m.candidateLanguages, m.forceLang);
     const promptEmbeds = new Float32Array(ids.length * m.hidden);
     for (let i = 0; i < ids.length; i++) embedRowInto(m, ids[i], promptEmbeds, i * m.hidden);
     promptEmbeds.set(afF32.subarray(0, nAudio * m.hidden), audioStart * m.hidden);
@@ -310,14 +312,24 @@ async function transcribeSegment(audio: Float32Array, startSample: number, end: 
         return row;
       },
     };
-    const gen = await greedyDecode(deps, promptEmbeds, ids.length, m.hidden, m.eos, m.cfg.prompt.max_new_tokens);
+    const prefixBranches = branches.length > 0 ? branches.map((b) => b.suffix) : undefined;
+    const gen = await greedyDecode(deps, promptEmbeds, ids.length, m.hidden, m.eos, m.cfg.prompt.max_new_tokens, prefixBranches);
 
+    const detectedLanguage = branches.length > 0 ? detectBranchLanguage(gen.ids, branches) : m.forceLang;
     const { textIds } = splitGenerated(gen.ids, m.cfg);
     const text = m.decoder.decode(textIds).trim();
     const recognitionTimeMs = Math.round(performance.now() - startTime);
 
     if (!warmup && text) {
-      post({ type: 'result', text, startSample, durationMs, recognitionTimeMs, ...end });
+      post({
+        type: 'result',
+        text,
+        startSample,
+        durationMs,
+        recognitionTimeMs,
+        ...(detectedLanguage ? { detectedLanguage } : {}),
+        ...end,
+      });
     }
     void forced;
   } catch (err) {
@@ -498,6 +510,7 @@ async function handleInit(msg: Qwen3AsrInitMessage): Promise<void> {
       decoderStep,
       encoderMelType: inputTypesOf(encoder).mel ?? 'float32',
       forceLang: normalizeLangForPrefix(msg.language, cfg),
+      candidateLanguages: msg.candidateLanguages,
     };
 
     // WebGPU warmup: compile the shaders on 1 s of silence so the first utterance is not slow.

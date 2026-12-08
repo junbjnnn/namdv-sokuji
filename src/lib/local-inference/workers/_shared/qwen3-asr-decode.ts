@@ -125,6 +125,38 @@ export function argmax(a: ArrayLike<number>): number {
   return best;
 }
 
+/** Picks the next token, restricting early steps to `prefixBranches` until one branch completes. */
+export function pickConstrainedToken(
+  logits: ArrayLike<number>,
+  generated: readonly number[],
+  prefixBranches?: readonly (readonly number[])[],
+): number {
+  if (!prefixBranches || prefixBranches.length === 0) return argmax(logits);
+  const step = generated.length;
+  const allowed = new Set<number>();
+  for (const branch of prefixBranches) {
+    let matches = true;
+    for (let i = 0; i < step; i++) {
+      if (branch[i] !== generated[i]) { matches = false; break; }
+    }
+    if (!matches) continue;
+    // Once a branch prefix is complete, decode freely for the utterance text.
+    if (branch.length === step) return argmax(logits);
+    if (step < branch.length) allowed.add(branch[step]);
+  }
+  if (allowed.size === 0) return argmax(logits);
+  let best = -1;
+  let bestScore = -Infinity;
+  for (const id of allowed) {
+    const score = logits[id];
+    if (best === -1 || score > bestScore) {
+      best = id;
+      bestScore = score;
+    }
+  }
+  return best;
+}
+
 export async function greedyDecode(
   deps: DecodeDeps,
   promptEmbeds: Float32Array,
@@ -132,6 +164,7 @@ export async function greedyDecode(
   hidden: number,
   eos: Set<number>,
   maxTokens: number,
+  prefixBranches?: readonly (readonly number[])[],
 ): Promise<DecodeResult> {
   const embType = deps.init.inputTypes.input_embeds ?? 'float32';
   const stepEmbType = deps.step.inputTypes.input_embeds ?? embType;
@@ -145,7 +178,7 @@ export async function greedyDecode(
     input_embeds: embFeed(promptEmbeds, embType, [1, promptLen, hidden]),
     position_ids: posFeed(0, promptLen),
   });
-  let next = argmax(logitsAsF32(out.logits));
+  let next = pickConstrainedToken(logitsAsF32(out.logits), [], prefixBranches);
   const prefillMs = performance.now() - t0;
   const ids = [next];
   let pastK = out.present_keys;
@@ -165,7 +198,7 @@ export async function greedyDecode(
       pastV.dispose?.();
       pastK = o.present_keys;
       pastV = o.present_values;
-      next = argmax(logitsAsF32(o.logits));
+      next = pickConstrainedToken(logitsAsF32(o.logits), ids, prefixBranches);
       ids.push(next);
       pos++;
       steps++;

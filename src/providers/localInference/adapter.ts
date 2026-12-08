@@ -16,6 +16,7 @@ import { framePayload } from '../../lib/contract/framePayload';
 import { fillIn, type Punctuator } from '../../lib/conversation/fillIn';
 import type { ClientDiagnosticCode } from '../../lib/diagnostics/clientDiagnostics';
 import { describeCause } from '../../lib/diagnostics/describeCause';
+import { getManifestEntry } from '../../lib/local-inference/modelManifest';
 import type { TranslationResult } from '../../lib/local-inference/engine/TranslationEngine';
 import { countSkeleton } from '../../lib/segmentation/sealCursor';
 import { gateChars, type SealedChunk } from '../../lib/segmentation/SentenceStream';
@@ -64,6 +65,8 @@ interface Job {
   origin: string;
   /** Punctuate the text before translating: per-final and typed-text jobs under a sentences display; never a seal. */
   fill: boolean;
+  /** Detected ISO language when ASR ran bilingual auto-detect (e.g. Qwen3-ASR `ja` | `vi`); matches `target` → passthrough. */
+  detectedLanguage?: string;
   /** The quick draft's segment, opened as the job was queued (`openDraft`); null when no draft could be made. */
   drafted?: Promise<{ ref: Ref; text: string } | null>;
 }
@@ -416,10 +419,16 @@ class LocalSession implements AdapterSession {
       stage: 'asr',
       model: config.asr.modelId,
       load: () => {
+        const isQwen3Asr = getManifestEntry(config.asr.modelId)?.asrEngine === 'qwen3-asr';
         const options: AsrInit = {
           vadConfig: config.vad,
           language: source,
           translateTo: config.translation.kind === 'ast' ? target : undefined,
+          // Bilingual constrained auto-detect (source + target, e.g. ja | vi) for Qwen3-ASR so a meeting stream
+          // containing both languages transcribes each utterance in its own language instead of mis-decoding target as source.
+          ...(isQwen3Asr && source !== target && config.translation.kind !== 'ast'
+            ? { candidateLanguages: [source, target] }
+            : {}),
           // Exactly one layer may cut (ruling 10): the worker's own sentence endpoint stays on unless the stream shape seals.
           punctuationEndpoint: this.cut === null,
         };
@@ -812,7 +821,7 @@ class LocalSession implements AdapterSession {
     const heard = span ? heardIn(text, span) : undefined;
     if (text !== segment.text || heard) this.emit('segmentText', { ref: segment.ref, text, ...(heard ? { heard } : {}) });
     this.emit('segmentClosed', { ref: segment.ref, origin: segment.origin });
-    if (kind === 'engine') this.enqueue({ text, origin: segment.origin, fill });
+    if (kind === 'engine') this.enqueue({ text, origin: segment.origin, fill, detectedLanguage: result.detectedLanguage });
   }
 
   /** Closes the open source segment with the text it has, and queues nothing for it. */
@@ -832,7 +841,9 @@ class LocalSession implements AdapterSession {
   }
 
   private enqueue(job: Job): void {
-    if (this.draftOn) job.drafted = this.openDraft(job);
+    const alreadyTarget = job.detectedLanguage !== undefined
+      && job.detectedLanguage.toLowerCase() === this.request.context.direction.target.toLowerCase();
+    if (this.draftOn && !alreadyTarget) job.drafted = this.openDraft(job);
     this.jobs.push(job);
     if (!this.processing) void this.drain();
   }
@@ -911,6 +922,11 @@ class LocalSession implements AdapterSession {
     const { translation } = this;
     const tr = this.config.translation;
     if (!translation || tr.kind !== 'engine') return job.text;
+    // Bilingual ASR detected an utterance already spoken in the target language (e.g. Vietnamese in a ja→vi meeting):
+    // pass it straight into the target-language transcript stream at 0 ms with no redundant translation.
+    if (job.detectedLanguage && job.detectedLanguage.toLowerCase() === this.request.context.direction.target.toLowerCase()) {
+      return job.text;
+    }
     // A ternary, not a call unconditionally awaited: with punctuation off (the
     // common case) this takes no `await` at all, so `translation.translate()`
     // below still runs in the same microtask as the job's enqueue — every

@@ -94,7 +94,10 @@ export interface WhisperAsrInitMessage {
  * the model repo's prompt_config.json, and `language` (when not 'auto') forces the model's
  * `language <Name><asr_text>` prefix.
  */
-export type Qwen3AsrInitMessage = WhisperAsrInitMessage;
+export interface Qwen3AsrInitMessage extends WhisperAsrInitMessage {
+  /** Optional 2+ candidate ISO codes (e.g. `['ja', 'vi']`) for constrained bilingual auto-detect. */
+  candidateLanguages?: string[];
+}
 
 export type AsrWorkerInMessage = AsrInitMessage | WhisperAsrInitMessage | VoxtralAsrInitMessage | Voxtral3BAsrInitMessage | CohereTranscribeAsrInitMessage | GraniteSpeechInitMessage | AsrAudioMessage | AsrDisposeMessage;
 
@@ -131,6 +134,8 @@ export interface AsrResultMessage extends Partial<SegmentEnd> {
   durationMs: number;
   /** Time taken for recognition in milliseconds */
   recognitionTimeMs: number;
+  /** Detected ISO language code when running in multi-language auto-detect mode (e.g. 'ja' | 'vi'). */
+  detectedLanguage?: string;
 }
 
 export interface AsrErrorMessage {

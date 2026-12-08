@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { argmax, f16ToF32, f32ToF16, f32ToF16Fallback, greedyDecode, type DecodeDeps, type RunnableSession, type RunnableTensor } from './qwen3-asr-decode';
+import { argmax, f16ToF32, f32ToF16, f32ToF16Fallback, greedyDecode, pickConstrainedToken, type DecodeDeps, type RunnableSession, type RunnableTensor } from './qwen3-asr-decode';
 
 const HIDDEN = 4;
 const VOCAB = 10;
@@ -84,6 +84,19 @@ describe('greedyDecode', () => {
     expect(call).toBeDefined();
     expect(call![1]).toBeInstanceOf(Uint16Array);
     expect(Array.from(f16ToF32(call![1] as Uint16Array))).toEqual([0.5, -1, 2, 0]);
+  });
+
+  it('constrains early decode steps strictly to candidate language branches, then decodes freely', () => {
+    // Token 9 has highest raw logit (e.g. Chinese), but only branches [2, 5] (ja) and [3, 5] (vi) are allowed.
+    const logitsStep0 = new Float32Array([0, 0, 1.2, 2.5, 0, 0, 0, 0, 0, 9.9]);
+    expect(pickConstrainedToken(logitsStep0, [], [[2, 5], [3, 5]])).toBe(3);
+
+    // Step 1 forces the remaining <asr_text> token (5) of branch [3, 5].
+    const logitsStep1 = new Float32Array([0, 0, 0, 0, 0, -1, 0, 0, 0, 9.9]);
+    expect(pickConstrainedToken(logitsStep1, [3], [[2, 5], [3, 5]])).toBe(5);
+
+    // Step 2: branch [3, 5] is complete, so decoding is unconstrained again (picks argmax = 9).
+    expect(pickConstrainedToken(logitsStep1, [3, 5], [[2, 5], [3, 5]])).toBe(9);
   });
 });
 

@@ -21,6 +21,7 @@ import { storedLocalStages, useLineUpStore, useStoredLocalStages } from '../../s
 import { runOf } from '../../lib/lineup/catalog';
 import { MODEL_MANIFEST, deviceReady, getManifestEntry, type ModelManifestEntry } from '../../lib/local-inference/modelManifest';
 import { wasmCandidates } from '../../lib/local-inference/selection/candidates.wasm';
+import { isModelInPickerCatalog } from '../../lib/local-inference/selection/catalogFilter';
 import { resolveWasmDirection } from '../../lib/local-inference/selection/resolveWithStages';
 import { directionKey, splitDirection, type DirectionResult, type Stage } from '../../lib/local-inference/selection/types';
 import { formatBytes } from '../../lib/local-inference/formatBytes';
@@ -153,8 +154,10 @@ export function ModelsPage({ locked, settings, pair }: { locked: boolean; settin
       || rank(a) - rank(b)
       || Number(Boolean(b.recommended)) - Number(Boolean(a.recommended))
       || (a.sortOrder ?? 0) - (b.sortOrder ?? 0);
-    const all = MODEL_MANIFEST.filter((m) => !m.isCloudModel && SESSION_TYPES.has(m.type)).sort(order);
     const onDisk = (m: ModelManifestEntry) => statuses[m.id] === 'downloaded' || Boolean(downloads[m.id]);
+    const all = MODEL_MANIFEST
+      .filter((m) => !m.isCloudModel && SESSION_TYPES.has(m.type) && (onDisk(m) || isModelInPickerCatalog(m, features)))
+      .sort(order);
     const isMine = (m: ModelManifestEntry) => usable.has(m.id) || onDisk(m);
     // One small group per stage (owner, 2026-11-15): what is on disk and the recommended ones this computer can
     // run; when that is nothing, the best one it can run stands in. The rest, other languages' last, wait in a fold.

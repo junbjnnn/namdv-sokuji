@@ -68,7 +68,7 @@ export function summaryNote(summary?: string): string {
 }
 
 /** Instruction line telling the model to read `<context>` for reference only and translate `<translate>`. */
-export const CONTEXT_TAGS_RULE = 'Use <context> for reference only; translate only <translate>.';
+export const CONTEXT_TAGS_RULE = 'Use <context> for reference only; translate only <translate> and never copy <context>.';
 
 /** The system prompt for one sentence of a live meeting. */
 export function buildMeetingPrompt(
@@ -86,6 +86,7 @@ export function buildMeetingPrompt(
   const terms = words ? relevantTerms(text, target, words.entries, options?.recentSources) : [];
   return `Live meeting subtitles${ctx ? ` (${ctx})` : ''}, ${name(source)}→${name(target)}. `
     + 'The text is raw speech recognition: translate its meaning naturally, drop fillers and repeats.'
+    + ` If the input is already in ${name(target)}, keep its meaning and only clean punctuation/ASR errors; if it mixes languages, output everything naturally in ${name(target)}.`
     + `${register} Write numbers and units the way ${name(target)} writes them (20万円 → 200.000 yên).`
     + ' If part of the speech is garbled or repeated noise, translate only what is clear and never add meaning;'
     + ' if nothing is clear, reply with nothing. Never add notes, apologies or comments.'

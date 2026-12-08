@@ -68,6 +68,72 @@ export interface SplitOutput {
   detectedPrefix: boolean;
 }
 
+export interface LanguageBranch {
+  code: string;
+  /** Remaining prefix tokens after `commonPrefix` (ends with `<asr_text>`). */
+  suffix: number[];
+}
+
+export interface ConstrainedPrompt extends BuiltPrompt {
+  /** Shared prefix tokens appended directly to `ids` (e.g. `language`). */
+  commonPrefix: number[];
+  /** Candidate language branches when 2+ valid languages are provided; empty otherwise. */
+  branches: LanguageBranch[];
+}
+
+/**
+ * Build prompt IDs for constrained multi-language auto-detect (e.g. `['ja', 'vi']`).
+ * When 0 or 1 valid candidate exists, falls back to standard `buildPromptIds`.
+ * When 2+ candidates exist, appends their longest shared prefix to the prompt and returns
+ * the remaining branches so `greedyDecode` restricts language selection strictly to those candidates.
+ */
+export function buildConstrainedPrompt(
+  nAudio: number,
+  cfg: Qwen3AsrPromptConfig,
+  candidateLangs?: readonly string[],
+  fallbackLang?: string,
+): ConstrainedPrompt {
+  const valid: string[] = [];
+  for (const raw of candidateLangs ?? []) {
+    const code = normalizeLangForPrefix(raw, cfg);
+    if (code && !valid.includes(code)) valid.push(code);
+  }
+  if (valid.length < 2) {
+    const base = buildPromptIds(nAudio, cfg, valid[0] ?? normalizeLangForPrefix(fallbackLang, cfg));
+    return { ...base, commonPrefix: [], branches: [] };
+  }
+
+  const prefixes = valid.map((code) => cfg.language_prefix_ids[code]);
+  const minLen = Math.min(...prefixes.map((p) => p.length));
+  let commonLen = 0;
+  while (commonLen < minLen && prefixes.every((p) => p[commonLen] === prefixes[0][commonLen])) {
+    commonLen += 1;
+  }
+  const commonPrefix = prefixes[0].slice(0, commonLen);
+  const branches: LanguageBranch[] = valid.map((code, i) => ({
+    code,
+    suffix: prefixes[i].slice(commonLen),
+  }));
+
+  const p = cfg.prompt;
+  const ids = [...p.prefix_ids];
+  const audioStart = ids.length;
+  for (let i = 0; i < nAudio; i++) ids.push(p.audio_pad_id);
+  ids.push(...p.suffix_ids, ...commonPrefix);
+  return { ids, audioStart, forced: false, commonPrefix, branches };
+}
+
+/** Identifies which candidate language branch `generatedIds` followed, or undefined when none matched. */
+export function detectBranchLanguage(generatedIds: readonly number[], branches: readonly LanguageBranch[]): string | undefined {
+  for (const branch of branches) {
+    if (branch.suffix.length > 0 && branch.suffix.length <= generatedIds.length
+      && branch.suffix.every((tok, idx) => generatedIds[idx] === tok)) {
+      return branch.code;
+    }
+  }
+  return undefined;
+}
+
 /** Drop eos tokens and cut the generated sequence at `<asr_text>`. */
 export function splitGenerated(ids: number[], cfg: Qwen3AsrPromptConfig): SplitOutput {
   const eos = new Set(cfg.prompt.eos_ids);

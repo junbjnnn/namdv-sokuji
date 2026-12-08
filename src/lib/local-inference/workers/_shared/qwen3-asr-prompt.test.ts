@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import {
   audioTokenCount,
+  buildConstrainedPrompt,
   buildPromptIds,
+  detectBranchLanguage,
   normalizeLangForPrefix,
   splitGenerated,
   type Qwen3AsrPromptConfig,
@@ -88,5 +90,29 @@ describe('normalizeLangForPrefix', () => {
     expect(normalizeLangForPrefix('yue', withBoth)).toBe('yue');
     expect(normalizeLangForPrefix('fil', withBoth)).toBe('fil');
     expect(normalizeLangForPrefix('cantonese', withBoth)).toBeUndefined();
+  });
+});
+
+describe('buildConstrainedPrompt & detectBranchLanguage', () => {
+  it('appends the shared prefix and builds 2-language branches for bilingual auto-detect (ja | vi)', () => {
+    const withVi: Qwen3AsrPromptConfig = {
+      ...cfg,
+      language_prefix_ids: {
+        ...cfg.language_prefix_ids,
+        ja: [11528, 10769, 151704],
+        vi: [11528, 12345, 151704],
+      },
+    };
+    const built = buildConstrainedPrompt(2, withVi, ['ja', 'vi']);
+    expect(built.forced).toBe(false);
+    expect(built.commonPrefix).toEqual([11528]);
+    expect(built.ids.slice(-1)).toEqual([11528]);
+    expect(built.branches).toEqual([
+      { code: 'ja', suffix: [10769, 151704] },
+      { code: 'vi', suffix: [12345, 151704] },
+    ]);
+    expect(detectBranchLanguage([12345, 151704, 5, 6], built.branches)).toBe('vi');
+    expect(detectBranchLanguage([10769, 151704, 7], built.branches)).toBe('ja');
+    expect(detectBranchLanguage([99999, 151704], built.branches)).toBeUndefined();
   });
 });

@@ -26,6 +26,8 @@ export interface AsrResult extends Partial<SegmentEnd> {
   startSample?: number;
   durationMs: number;
   recognitionTimeMs: number;
+  /** Detected ISO language code when ASR runs in multi-language auto-detect mode (e.g. Qwen3-ASR `ja` | `vi`). */
+  detectedLanguage?: string;
 }
 
 type ResultCallback = (result: AsrResult) => void;
@@ -57,7 +59,14 @@ export class AsrEngine {
    * @param turnPort - Smart Turn's port for a vad-web worker, transferred with its init message
    * @returns Promise that resolves with load time when ready
    */
-  async init(modelId: string, vadConfig?: VadWebConfig, language?: string, taskConfig?: { task: 'transcribe' | 'translate'; targetLanguage?: string }, turnPort?: MessagePort): Promise<{ loadTimeMs: number }> {
+  async init(
+    modelId: string,
+    vadConfig?: VadWebConfig,
+    language?: string,
+    taskConfig?: { task: 'transcribe' | 'translate'; targetLanguage?: string },
+    turnPort?: MessagePort,
+    candidateLanguages?: string[],
+  ): Promise<{ loadTimeMs: number }> {
     const model = getManifestEntry(modelId);
     if (!model || model.type !== 'asr') {
       const available = getManifestByType('asr').map(m => m.id).join(', ');
@@ -188,6 +197,7 @@ export class AsrEngine {
                 startSample: 'startSample' in msg ? msg.startSample : undefined,
                 durationMs: msg.durationMs,
                 recognitionTimeMs: msg.recognitionTimeMs,
+                ...('detectedLanguage' in msg && msg.detectedLanguage ? { detectedLanguage: msg.detectedLanguage } : {}),
                 ...('endedBy' in msg && msg.endedBy ? { endedBy: msg.endedBy } : {}),
                 ...('smartTurnProbability' in msg && msg.smartTurnProbability !== undefined
                   ? { smartTurnProbability: msg.smartTurnProbability }
@@ -219,6 +229,7 @@ export class AsrEngine {
           ortWasmBaseUrl: new URL('./wasm/ort/', window.location.href).href,
           vadModelUrl: new URL('./wasm/vad/silero_vad_v5.onnx', window.location.href).href,
           turnPort,
+          ...(workerType === 'qwen3-asr-webgpu' && candidateLanguages?.length ? { candidateLanguages } : {}),
         }, turnPort ? [turnPort] : undefined);
       } else if (workerType === 'granite-speech-webgpu') {
         ready = await session.start({

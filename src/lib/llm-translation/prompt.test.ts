@@ -47,7 +47,8 @@ describe('the per-sentence meeting prompt', () => {
       recentSources: ['ジェバニーの結合テストについて確認します'],
       hasHistory: true,
     });
-    expect(prompt).toContain('Use <context> for reference only; translate only <translate>.');
+    expect(prompt).toContain('Use <context> for reference only; translate only <translate> and never copy <context>.');
+    expect(prompt).toContain('If the input is already in Vietnamese');
     expect(prompt).toContain('\nTopic so far: Đang chốt lịch kiểm thử Gevanni cho sprint tới.');
     expect(prompt).toContain('\nTerms: ジェバニー (= Gevanni) → Gevanni; 結合テスト → kiểm thử tích hợp.');
     expect(prompt.indexOf('Topic so far:')).toBeLessThan(prompt.indexOf('Terms:'));

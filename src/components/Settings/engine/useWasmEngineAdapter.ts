@@ -4,6 +4,7 @@ import {
   useModelStore, useModelStatuses, useWebGPUAvailable, useDeviceFeatures,
 } from '../../../stores/modelStore';
 import { wasmCandidates } from '../../../lib/local-inference/selection/candidates.wasm';
+import { isModelInPickerCatalog } from '../../../lib/local-inference/selection/catalogFilter';
 import { directionKey, emptyDirection, type Stage } from '../../../lib/local-inference/selection/types';
 import { getManifestEntry, getModelSizeMb } from '../../../lib/local-inference/modelManifest';
 import { shortenModelName } from '../../../lib/local-inference/modelName';
@@ -86,7 +87,11 @@ export function useWasmEngineAdapter(isSessionActive: boolean, override: WasmEng
         // exists to contain. AST stays reachable through the Library (the
         // full card flow), not this quick picker.
         return source.pool(slot.stage, src, tgt)
-          .filter((c) => c.ready && c.hardwareOk && c.autoEligible)
+          .filter((c) => {
+            if (!c.ready || !c.hardwareOk || !c.autoEligible) return false;
+            const entry = getManifestEntry(c.id);
+            return entry ? isModelInPickerCatalog(entry, deviceFeatures) : true;
+          })
           .map((c) => {
             const entry = getManifestEntry(c.id);
             return {

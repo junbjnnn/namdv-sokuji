@@ -115,4 +115,13 @@ describe('the quick draft before the LLM API translation', () => {
     await t.session.stop();
     expect(t.draft.disposed).toBeGreaterThan(0);
   });
+
+  it('passes through an utterance already detected in the target language without draft or LLM call', async () => {
+    const t = await open(true);
+    t.asr.onResult?.({ text: 'Anh em kiểm tra staging giúp nhé.', durationMs: 1200, recognitionTimeMs: 100, detectedLanguage: 'vi' });
+    await settle();
+    expect(t.translation.calls).toHaveLength(0);
+    expect(translations(t.log)).toEqual([['Anh em kiểm tra staging giúp nhé.']]);
+    expect(checkConformance(t.log, context)).toEqual([]);
+  });
 });

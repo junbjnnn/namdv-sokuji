@@ -25,6 +25,8 @@ export interface AsrInit {
   punctuationEndpoint?: boolean;
   /** Smart Turn's port: the vad-web worker asks it whether a pause ends the turn. */
   turnPort?: MessagePort;
+  /** Optional 2+ candidate languages for constrained bilingual auto-detect (Qwen3-ASR). */
+  candidateLanguages?: string[];
 }
 
 /** An utterance the ASR finished: the engine's own shape. */
@@ -95,11 +97,11 @@ function asrOver(engine: AsrEngine | StreamingAsrEngine): AsrLike {
     onSpeechStart: null,
     onError: null,
     onFatal: null,
-    async init(modelId, { vadConfig, language, translateTo, punctuationEndpoint, turnPort }) {
+    async init(modelId, { vadConfig, language, translateTo, punctuationEndpoint, turnPort, candidateLanguages }) {
       if (engine instanceof StreamingAsrEngine) {
         await engine.init(modelId, { language, vadConfig, punctuationEndpoint: punctuationEndpoint ?? true });
       } else {
-        await engine.init(modelId, vadConfig, language, translateTo ? { task: 'translate', targetLanguage: translateTo } : undefined, turnPort);
+        await engine.init(modelId, vadConfig, language, translateTo ? { task: 'translate', targetLanguage: translateTo } : undefined, turnPort, candidateLanguages);
       }
     },
     feedAudio: (samples, sampleRate) => engine.feedAudio(samples, sampleRate),
