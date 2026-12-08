@@ -16,7 +16,7 @@ import { initialDraft, type SetupDraft } from '../setupDraft';
 import { Provider } from '../../../types/Provider';
 
 const draft = (patch: Partial<SetupDraft>): SetupDraft => ({
-  ...initialDraft(), step: 5, scenario: 'two-way-voice', sourceLanguage: 'ja', targetLanguage: 'en', ...patch,
+  ...initialDraft(), step: 3, scenario: 'two-way-voice', sourceLanguage: 'ja', targetLanguage: 'en', ...patch,
 });
 afterEach(() => cleanup());
 

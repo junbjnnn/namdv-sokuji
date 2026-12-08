@@ -24,7 +24,7 @@ const order = (fns: Array<ReturnType<typeof vi.fn>>) =>
   fns.map((f) => f.mock.invocationCallOrder[0]);
 
 const draft = (over: Partial<SetupDraft>): SetupDraft => ({
-  ...initialDraft(), step: 5, scenario: 'be-heard', providerPath: 'own-key', provider: Provider.SONIOX,
+  ...initialDraft(), step: 3, scenario: 'be-heard', providerPath: 'own-key', provider: Provider.SONIOX,
   credentials: { apiKey: 'sk-1' }, credentialsValidated: true, sourceLanguage: 'en', targetLanguage: 'ja', ...over,
 });
 

@@ -12,6 +12,23 @@ import { effectiveTextOnly } from '../../utils/effectiveTextOnly';
 import { aroundVerb, VERB_MARK } from './receiveWords';
 
 const SEPARATOR = '──────────';
+/** Focused meeting languages (Vietnamese ↔ Japanese, plus English), in display order. */
+const FOCUSED_PAIR_ORDER = ['vi', 'ja', 'en'] as const;
+const primaryTag = (code: string) => code.toLowerCase().replace(/_/g, '-').split('-')[0];
+
+/** Restricts a real multi-language provider's wide list to vi / ja / en (plus the active value if outside). */
+function focusedOptions(list: readonly LanguageOption[], current: string): LanguageOption[] {
+  const hasVi = list.some((o) => primaryTag(o.value) === 'vi');
+  const hasJa = list.some((o) => primaryTag(o.value) === 'ja');
+  if (!hasVi || !hasJa) return [...list];
+  const rank = (v: string) => {
+    const idx = FOCUSED_PAIR_ORDER.indexOf(primaryTag(v) as (typeof FOCUSED_PAIR_ORDER)[number]);
+    return idx === -1 ? Number.POSITIVE_INFINITY : idx;
+  };
+  const kept = list.filter((o) => rank(o.value) !== Number.POSITIVE_INFINITY || o.value === current);
+  if (kept.length === 0) return [...list];
+  return [...kept].sort((a, b) => rank(a.value) - rank(b.value));
+}
 
 /** A select's options: the pinned ones above the separator, then the whole list. */
 interface OptionLists { pinned: LanguageOption[]; ordered: LanguageOption[] }
@@ -122,19 +139,26 @@ export function LanguagePairSection({ provider, settings, pair, onChange, disabl
   const sources = provider.languages.sources(settings, context);
   const targets = provider.languages.targets(pair.source, settings, context);
   const reversed = swapped(provider, settings, pair, context);
-  // Display only: the dropdowns use the app-wide order, while the provider's own
-  // order still decides normalizePair's first option.
-  const ui = i18n?.language ?? 'en';
+  const focusedSources = useMemo(() => focusedOptions(sources, pair.source), [sources, pair.source]);
+  const focusedTargets = useMemo(() => focusedOptions(targets, pair.target), [targets, pair.target]);
+  const sourcesNarrowed = focusedSources.length < sources.length;
+  const targetsNarrowed = focusedTargets.length < targets.length;
+  // Display only: narrowed vi / ja / en options stay compact without a long pinned-separator dropdown.
+  const ui = i18n?.language ?? 'vi';
   const browser = typeof navigator !== 'undefined' ? navigator.languages ?? [] : [];
   const browserKey = browser.join(',');
   const ctx: OrderContext = useMemo(() => ({ ui, browser }), [ui, browserKey]); // eslint-disable-line react-hooks/exhaustive-deps
   const sourceOptions = useMemo(
-    () => ({ pinned: pinnedLanguages(sources, pair, ctx), ordered: orderLanguages(sources, ctx) }),
-    [sources, pair, ctx],
+    () => (sourcesNarrowed
+      ? { pinned: [], ordered: focusedSources }
+      : { pinned: pinnedLanguages(focusedSources, pair, ctx), ordered: orderLanguages(focusedSources, ctx) }),
+    [sourcesNarrowed, focusedSources, pair, ctx],
   );
   const targetOptions = useMemo(
-    () => ({ pinned: pinnedLanguages(targets, pair, ctx), ordered: orderLanguages(targets, ctx) }),
-    [targets, pair, ctx],
+    () => (targetsNarrowed
+      ? { pinned: [], ordered: focusedTargets }
+      : { pinned: pinnedLanguages(focusedTargets, pair, ctx), ordered: orderLanguages(focusedTargets, ctx) }),
+    [targetsNarrowed, focusedTargets, pair, ctx],
   );
   const options = ({ pinned, ordered }: OptionLists) => (
     <>

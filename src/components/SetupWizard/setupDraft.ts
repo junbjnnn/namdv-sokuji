@@ -7,8 +7,12 @@
 import type { ScenarioId, ProviderPath } from '../../lib/setup/types';
 import type { ProviderType } from '../../types/Provider';
 
-export type SetupStep = 0 | 1 | 2 | 3 | 4 | 5;
-export const LAST_STEP: SetupStep = 5;
+export type SetupStep = 0 | 1 | 2 | 3;
+export const LAST_STEP: SetupStep = 3;
+
+/** Default language pair for Vietnamese users communicating with Japanese clients (`vi` ↔ `ja`). */
+export const DEFAULT_SETUP_SOURCE_LANGUAGE = 'vi';
+export const DEFAULT_SETUP_TARGET_LANGUAGE = 'ja';
 
 export interface SetupDraft {
   step: SetupStep;
@@ -59,8 +63,8 @@ export function initialDraft(): SetupDraft {
     credentialChoice: null,
     credentialsValidated: false,
     credentialsPending: false,
-    sourceLanguage: null,
-    targetLanguage: null,
+    sourceLanguage: DEFAULT_SETUP_SOURCE_LANGUAGE,
+    targetLanguage: DEFAULT_SETUP_TARGET_LANGUAGE,
   };
 }
 
@@ -85,22 +89,20 @@ const cleared = {
   credentialChoice: null,
   credentialsValidated: false,
   credentialsPending: false,
-  sourceLanguage: null,
-  targetLanguage: null,
+  sourceLanguage: DEFAULT_SETUP_SOURCE_LANGUAGE,
+  targetLanguage: DEFAULT_SETUP_TARGET_LANGUAGE,
 };
 
 export function canAdvance(d: SetupDraft, env: AdvanceEnv): boolean {
   switch (d.step) {
-    case 0: return true;
-    case 1: return d.scenario !== null;
-    case 2: return d.providerPath !== null && d.provider !== null;
-    case 3:
+    case 0: return d.scenario !== null;
+    case 1: return d.providerPath !== null && d.provider !== null;
+    case 2:
       if (d.credentialsPending) return true;
       if (d.providerPath === 'managed') return env.isSignedIn;
       if (d.providerPath === 'own-key') return d.credentialsValidated;
       return true; // offline: nothing to provide
-    case 4: return d.sourceLanguage !== null && d.targetLanguage !== null;
-    case 5: return true;
+    case 3: return true;
   }
 }
 

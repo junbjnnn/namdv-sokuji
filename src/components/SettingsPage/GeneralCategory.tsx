@@ -18,6 +18,9 @@ import { INTERFACE_LANGUAGES } from '../Settings/sections/interfaceLanguages';
 import { openExternalUrl, useInterfaceLanguageChange, useUpdateCheck } from '../Settings/sections/helpActions';
 import type { CategoryBodyProps } from './SettingsPage';
 
+// Focused interface languages for Vietnamese ↔ Japanese (+ English) users.
+const FOCUSED_UI_ORDER = ['vi', 'en', 'ja'] as const;
+
 // The mock's order: the system's, then dark, then light.
 const APPEARANCES: ReadonlyArray<[ThemeSetting, string]> = [['system', 'System'], ['dark', 'Dark'], ['light', 'Light']];
 
@@ -46,6 +49,13 @@ export function GeneralCategory({ locked }: CategoryBodyProps) {
   const startTour = useStartBasicsTour();
   const version = `v${__APP_VERSION__}`;
   const logsName = t('settings.diagnosticLogs', 'Diagnostic logs');
+  const activeUi = i18n?.language;
+  const uiLanguages = [
+    ...FOCUSED_UI_ORDER
+      .map((code) => INTERFACE_LANGUAGES.find((l) => l.value === code))
+      .filter((l): l is (typeof INTERFACE_LANGUAGES)[number] => Boolean(l)),
+    ...INTERFACE_LANGUAGES.filter((l) => l.value === activeUi && !FOCUSED_UI_ORDER.includes(l.value as (typeof FOCUSED_UI_ORDER)[number])),
+  ];
 
   return (
     <div className="general-category" id="help-section">
@@ -53,8 +63,8 @@ export function GeneralCategory({ locked }: CategoryBodyProps) {
       <div className="general-list">
         <Row name={t('simpleConfig.interfaceLanguage', 'Interface Language')}>
           <select className="select-dropdown general-row__select" aria-label={t('simpleConfig.interfaceLanguage', 'Interface Language')}
-            value={i18n?.language} disabled={locked} onChange={(e) => changeLanguage(e.target.value)}>
-            {INTERFACE_LANGUAGES.map((lang) => <option key={lang.value} value={lang.value}>{lang.label}</option>)}
+            value={activeUi} disabled={locked} onChange={(e) => changeLanguage(e.target.value)}>
+            {uiLanguages.map((lang) => <option key={lang.value} value={lang.value}>{lang.label}</option>)}
           </select>
         </Row>
         <Row name={t('settings.appearance', 'Appearance')}>

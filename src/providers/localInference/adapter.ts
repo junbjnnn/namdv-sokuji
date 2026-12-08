@@ -922,11 +922,6 @@ class LocalSession implements AdapterSession {
     const { translation } = this;
     const tr = this.config.translation;
     if (!translation || tr.kind !== 'engine') return job.text;
-    // Bilingual ASR detected an utterance already spoken in the target language (e.g. Vietnamese in a ja→vi meeting):
-    // pass it straight into the target-language transcript stream at 0 ms with no redundant translation.
-    if (job.detectedLanguage && job.detectedLanguage.toLowerCase() === this.request.context.direction.target.toLowerCase()) {
-      return job.text;
-    }
     // A ternary, not a call unconditionally awaited: with punctuation off (the
     // common case) this takes no `await` at all, so `translation.translate()`
     // below still runs in the same microtask as the job's enqueue — every

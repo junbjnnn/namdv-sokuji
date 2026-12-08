@@ -35,7 +35,7 @@ import { useApplySetup } from './useApplySetup';
 import { initialDraft, type SetupDraft } from './setupDraft';
 
 const draft = (over: Partial<SetupDraft>): SetupDraft => ({
-  ...initialDraft(), step: 5, scenario: 'be-heard', providerPath: 'own-key', provider: Provider.SONIOX,
+  ...initialDraft(), step: 3, scenario: 'be-heard', providerPath: 'own-key', provider: Provider.SONIOX,
   credentials: { apiKey: 'k' }, credentialsValidated: true, sourceLanguage: 'ja', targetLanguage: 'en', ...over,
 });
 

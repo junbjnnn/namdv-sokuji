@@ -12,7 +12,7 @@ function deps(overrides: Partial<ApplySetupDeps> = {}): ApplySetupDeps {
   };
 }
 const draft = (over: Partial<SetupDraft>): SetupDraft => ({
-  ...initialDraft(), step: 5, scenario: 'two-way-voice', providerPath: 'managed', provider: 'kizunaai_qwen' as never,
+  ...initialDraft(), step: 3, scenario: 'two-way-voice', providerPath: 'managed', provider: 'kizunaai_qwen' as never,
   sourceLanguage: 'ja', targetLanguage: 'en', ...over,
 });
 

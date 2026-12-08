@@ -80,7 +80,7 @@ export const LOCAL_INFERENCE_DEFAULTS: LocalInferenceSettings = {
 export const localInferenceLanguages: Provider<LocalInferenceSettings, never, never>['languages'] = {
   sources: () => getLocalInferenceLanguages(),
   targets: (source) => getLocalInferenceTargetLanguages(source),
-  initial: () => ({ source: 'ja', target: 'en' }),
+  initial: () => ({ source: 'vi', target: 'ja' }),
   // No vendor: each engine turns the app code into its model's own form.
   wire: identityWire(),
 };

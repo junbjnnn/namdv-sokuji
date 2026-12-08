@@ -37,7 +37,7 @@ import { initialDraft } from './setupDraft';
 import type { SetupDraft } from './setupDraft';
 
 const draft = (over: Partial<SetupDraft>): SetupDraft => ({
-  ...initialDraft(), step: 5, scenario: 'be-heard', providerPath: 'offline', provider: Provider.LOCAL_INFERENCE,
+  ...initialDraft(), step: 3, scenario: 'be-heard', providerPath: 'offline', provider: Provider.LOCAL_INFERENCE,
   credentials: {}, credentialsValidated: true, sourceLanguage: 'en', targetLanguage: 'ja', ...over,
 });
 

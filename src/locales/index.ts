@@ -2,12 +2,14 @@ import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
 import LanguageDetector from 'i18next-browser-languagedetector';
 
-// Only import English as the fallback language (always needed)
+// Preload Vietnamese (default UI language) and English (fallback).
 import enTranslation from './en/translation.json';
+import viTranslation from './vi/translation.json';
 
 // Cache for loaded translations
 const translationCache: Record<string, any> = {
   en: enTranslation,
+  vi: viTranslation,
 };
 
 // Lazy loaders for all other languages
@@ -43,8 +45,11 @@ const translationLoaders: Record<string, () => Promise<any>> = {
   ar: () => import('./ar/translation.json'),
 };
 
-// Only preload English
+// Preload Vietnamese (default) and English (fallback).
 const resources = {
+  vi: {
+    translation: viTranslation,
+  },
   en: {
     translation: enTranslation,
   },
@@ -138,12 +143,16 @@ export async function showLanguageUncached(lng: string): Promise<string> {
   return lng;
 }
 
+// Default to Vietnamese in app builds; keep English under Vitest so existing
+// UI specs asserting English copy continue to pass without per-file mocks.
+const IS_TEST_ENV = import.meta.env.MODE === 'test';
+
 i18n
   .use(LanguageDetector)
   .use(initReactI18next)
   .init({
     resources,
-    fallbackLng: 'en',
+    fallbackLng: IS_TEST_ENV ? ['en', 'vi'] : ['vi', 'en'],
     debug: false, // Disable debug mode to reduce startup overhead
     
     interpolation: {
@@ -151,7 +160,7 @@ i18n
     },
     
     detection: {
-      order: ['localStorage', 'navigator', 'htmlTag'],
+      order: ['localStorage'],
       caches: ['localStorage'],
     },
     

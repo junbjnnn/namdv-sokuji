@@ -36,14 +36,20 @@ export function defaultLanguagePair(args: {
   providerDefault: { source: string; target: string };
 }): { source: string; target: string } {
   const source =
+    matchLanguage(args.sources, 'vi') ??
     matchLanguage(args.sources, args.uiLanguage) ??
     matchLanguage(args.sources, args.providerDefault.source) ??
     args.sources[0]?.value ?? args.providerDefault.source;
 
   const targets = args.targetsFor(source);
+  const japanese = matchLanguage(targets, 'ja');
   const english = matchLanguage(targets, 'en');
   const fallback = matchLanguage(targets, args.providerDefault.target) ?? targets[0]?.value ?? args.providerDefault.target;
-  const preferred = english && !sameLanguage(english, source) ? english : fallback;
+  const preferred = japanese && !sameLanguage(japanese, source)
+    ? japanese
+    : english && !sameLanguage(english, source)
+      ? english
+      : fallback;
 
   // Translating a language into itself is not a translation, and it is exactly
   // what an English UI on an English-defaulting provider used to produce: the

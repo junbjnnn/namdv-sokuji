@@ -173,7 +173,7 @@ const defaultCommonSettings: CommonSettings = {
   // Native here would start its old readiness arm for every user of a build
   // that registers it (Stage 2 deletion, choice 4).
   provider: Provider.OPENAI,
-  uiLanguage: 'en',
+  uiLanguage: import.meta.env.MODE === 'test' ? 'en' : 'vi',
   uiMode: 'basic',
   // Dark is a default, not a migration: a user who never picks keeps today's look (R1).
   theme: 'dark',

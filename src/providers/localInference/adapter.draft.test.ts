@@ -116,12 +116,16 @@ describe('the quick draft before the LLM API translation', () => {
     expect(t.draft.disposed).toBeGreaterThan(0);
   });
 
-  it('passes through an utterance already detected in the target language without draft or LLM call', async () => {
+  it('routes an utterance already detected in the target language through LLM cleanup without a vi→vi quick draft', async () => {
     const t = await open(true);
-    t.asr.onResult?.({ text: 'Anh em kiểm tra staging giúp nhé.', durationMs: 1200, recognitionTimeMs: 100, detectedLanguage: 'vi' });
+    t.asr.onResult?.({ text: 'Anh em kiểm tra gê van ni giúp nhé.', durationMs: 1200, recognitionTimeMs: 100, detectedLanguage: 'vi' });
     await settle();
-    expect(t.translation.calls).toHaveLength(0);
-    expect(translations(t.log)).toEqual([['Anh em kiểm tra staging giúp nhé.']]);
+    // Skips Chrome Translator (vi→vi draft), but still sends to the LLM for ASR/glossary cleanup.
+    expect(translations(t.log)).toEqual([]);
+    expect(t.translation.calls).toHaveLength(1);
+    t.translation.answer('Anh em kiểm tra Gevanni giúp nhé.');
+    await settle();
+    expect(translations(t.log)).toEqual([['Anh em kiểm tra Gevanni giúp nhé.']]);
     expect(checkConformance(t.log, context)).toEqual([]);
   });
 });

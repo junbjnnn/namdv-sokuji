@@ -8,37 +8,33 @@ const run = (d: SetupDraft, ...actions: Parameters<typeof setupReducer>[1][]) =>
   actions.reduce((acc, a) => setupReducer(acc, a), d);
 
 describe('setupReducer — stepping', () => {
-  it('starts on step 0 and can always leave it', () => {
+  it('starts on step 0 (scenario) with vi ↔ ja pre-filled and requires a scenario to advance', () => {
     const d = initialDraft();
     expect(d.step).toBe(0);
-    expect(canAdvance(d, env)).toBe(true);
-    expect(run(d, { type: 'next' }).step).toBe(1);
-  });
-
-  it('refuses to advance past a step whose requirement is unmet', () => {
-    const d = run(initialDraft(), { type: 'next' });          // step 1: scenario
+    expect(d.sourceLanguage).toBe('vi');
+    expect(d.targetLanguage).toBe('ja');
     expect(canAdvance(d, env)).toBe(false);
     const withScenario = run(d, { type: 'setScenario', scenario: 'be-heard', keepProvider: true });
     expect(canAdvance(withScenario, env)).toBe(true);
+    expect(run(withScenario, { type: 'next' }).step).toBe(1);
   });
 
   it('never goes below 0 and never above the last step', () => {
     expect(run(initialDraft(), { type: 'back' }).step).toBe(0);
     const full = run(initialDraft(),
-      { type: 'next' }, { type: 'setScenario', scenario: 'be-heard', keepProvider: true }, { type: 'next' },
+      { type: 'setScenario', scenario: 'be-heard', keepProvider: true }, { type: 'next' },
       { type: 'setPath', path: 'offline', provider: Provider.LOCAL_INFERENCE }, { type: 'next' },
-      { type: 'next' },                                       // step 3 offline: nothing required
-      { type: 'setLanguages', source: 'ja', target: 'en' }, { type: 'next' },
+      { type: 'next' },                                       // step 2 offline: nothing required
     );
-    expect(full.step).toBe(5);
-    expect(run(full, { type: 'next' }).step).toBe(5);
+    expect(full.step).toBe(3);
+    expect(run(full, { type: 'next' }).step).toBe(3);
   });
 
   it('back never clears anything', () => {
     const d = run(initialDraft(),
-      { type: 'next' }, { type: 'setScenario', scenario: 'two-way-text', keepProvider: true }, { type: 'next' },
+      { type: 'setScenario', scenario: 'two-way-text', keepProvider: true }, { type: 'next' },
       { type: 'setPath', path: 'own-key', provider: null }, { type: 'setProvider', provider: Provider.OPENAI },
-      { type: 'setCredential', key: 'apiKey', value: 'sk-1' },
+      { type: 'setCredential', key: 'apiKey', value: 'sk-1' }, { type: 'next' },
     );
     const back = run(d, { type: 'back' }, { type: 'back' });
     expect(back).toMatchObject({ step: 0, scenario: 'two-way-text', providerPath: 'own-key', provider: Provider.OPENAI, credentials: { apiKey: 'sk-1' } });
@@ -47,7 +43,7 @@ describe('setupReducer — stepping', () => {
 
 describe('setupReducer — clearing rules (spec §1.4)', () => {
   const base = run(initialDraft(),
-    { type: 'next' }, { type: 'setScenario', scenario: 'be-heard', keepProvider: true }, { type: 'next' },
+    { type: 'setScenario', scenario: 'be-heard', keepProvider: true }, { type: 'next' },
     { type: 'setPath', path: 'own-key', provider: null }, { type: 'setProvider', provider: Provider.OPENAI },
     { type: 'setCredential', key: 'apiKey', value: 'sk-1' }, { type: 'credentialsValidated' },
     { type: 'setLanguages', source: 'en', target: 'ja' },
@@ -58,16 +54,16 @@ describe('setupReducer — clearing rules (spec §1.4)', () => {
     expect(d).toMatchObject({ providerPath: 'own-key', provider: Provider.OPENAI, credentialsValidated: true, sourceLanguage: 'en' });
   });
 
-  it('changing the scenario to one the provider cannot serve clears the path onward', () => {
+  it('changing the scenario to one the provider cannot serve clears the path onward and restores vi ↔ ja', () => {
     const d = run(base, { type: 'setScenario', scenario: 'subtitle-myself', keepProvider: false });
-    expect(d).toMatchObject({ scenario: 'subtitle-myself', providerPath: null, provider: null, credentials: {}, credentialsValidated: false, credentialsPending: false, sourceLanguage: null, targetLanguage: null });
+    expect(d).toMatchObject({ scenario: 'subtitle-myself', providerPath: null, provider: null, credentials: {}, credentialsValidated: false, credentialsPending: false, sourceLanguage: 'vi', targetLanguage: 'ja' });
   });
 
-  it('changing the path or provider clears credentials and the language pair', () => {
+  it('changing the path or provider clears credentials and resets the language pair to vi ↔ ja', () => {
     const viaPath = run(base, { type: 'setPath', path: 'offline', provider: Provider.LOCAL_INFERENCE });
-    expect(viaPath).toMatchObject({ provider: Provider.LOCAL_INFERENCE, credentials: {}, credentialsValidated: false, credentialsPending: false, sourceLanguage: null });
+    expect(viaPath).toMatchObject({ provider: Provider.LOCAL_INFERENCE, credentials: {}, credentialsValidated: false, credentialsPending: false, sourceLanguage: 'vi', targetLanguage: 'ja' });
     const viaProvider = run(base, { type: 'setProvider', provider: Provider.GEMINI });
-    expect(viaProvider).toMatchObject({ provider: Provider.GEMINI, credentials: {}, credentialsValidated: false, sourceLanguage: null });
+    expect(viaProvider).toMatchObject({ provider: Provider.GEMINI, credentials: {}, credentialsValidated: false, sourceLanguage: 'vi', targetLanguage: 'ja' });
   });
 
   it('prefills only the slots the user has not touched, leaving the flags alone', () => {
@@ -109,32 +105,32 @@ describe('setupReducer — clearing rules (spec §1.4)', () => {
   });
 });
 
-describe('canAdvance — step 3 per path', () => {
-  const at3 = (path: 'managed' | 'own-key' | 'offline', provider: Provider) => run(initialDraft(),
-    { type: 'next' }, { type: 'setScenario', scenario: 'understand-others', keepProvider: true }, { type: 'next' },
+describe('canAdvance — step 2 per path', () => {
+  const at2 = (path: 'managed' | 'own-key' | 'offline', provider: Provider) => run(initialDraft(),
+    { type: 'setScenario', scenario: 'understand-others', keepProvider: true }, { type: 'next' },
     { type: 'setPath', path, provider }, { type: 'next' });
 
   it('managed needs sign-in, or skip', () => {
-    const d = at3('managed', Provider.KIZUNA_AI_SONIOX);
-    expect(d.step).toBe(3);
+    const d = at2('managed', Provider.KIZUNA_AI_SONIOX);
+    expect(d.step).toBe(2);
     expect(canAdvance(d, { isSignedIn: false })).toBe(false);
     expect(canAdvance(d, { isSignedIn: true })).toBe(true);
     expect(canAdvance(run(d, { type: 'skipCredentials' }), { isSignedIn: false })).toBe(true);
   });
 
   it('own-key needs a validated key, or skip', () => {
-    const d = at3('own-key', Provider.OPENAI);
+    const d = at2('own-key', Provider.OPENAI);
     expect(canAdvance(d, env)).toBe(false);
     expect(canAdvance(run(d, { type: 'credentialsValidated' }), env)).toBe(true);
     expect(canAdvance(run(d, { type: 'skipCredentials' }), env)).toBe(true);
   });
 
   it('offline needs nothing', () => {
-    expect(canAdvance(at3('offline', Provider.LOCAL_INFERENCE), env)).toBe(true);
+    expect(canAdvance(at2('offline', Provider.LOCAL_INFERENCE), env)).toBe(true);
   });
 
-  it('own-key cannot leave step 2 without a provider', () => {
-    const d = run(initialDraft(), { type: 'next' }, { type: 'setScenario', scenario: 'be-heard', keepProvider: true }, { type: 'next' },
+  it('own-key cannot leave step 1 without a provider', () => {
+    const d = run(initialDraft(), { type: 'setScenario', scenario: 'be-heard', keepProvider: true }, { type: 'next' },
       { type: 'setPath', path: 'own-key', provider: null });
     expect(canAdvance(d, env)).toBe(false);
   });

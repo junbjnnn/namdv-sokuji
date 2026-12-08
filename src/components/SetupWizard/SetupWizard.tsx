@@ -1,8 +1,8 @@
 // src/components/SetupWizard/SetupWizard.tsx
 //
-// First-run setup (spec §1). Six steps over one draft; nothing is written until
-// Finish. `variant="first-run"` fills the window in place of MainLayout;
-// `variant="rerun"` is an overlay Help opens over the running app.
+// First-run setup (spec §1). Four steps over one draft (vi ↔ ja defaults);
+// nothing is written until Finish. `variant="first-run"` fills the window in
+// place of MainLayout; `variant="rerun"` is an overlay Help opens over the running app.
 import React, { useEffect, useReducer, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useFloating, useDismiss, useRole, useInteractions, FloatingFocusManager } from '@floating-ui/react';
@@ -20,21 +20,20 @@ import { isElectron, isExtension, isLinux, isMacOS, isWindows } from '../../util
 import { initialDraft, draftFromRecord, setupReducer, canAdvance, LAST_STEP } from './setupDraft';
 import type { SetupDraft } from './setupDraft';
 import { useApplySetup } from './useApplySetup';
-import { lineUpOf, offersRecord, pathOf, providerFits } from './providerPaths';
+import { lineUpOf, offersRecord, pathOf, providerFits, wizardProvider } from './providerPaths';
+import { normalizePair } from '../../lib/provider/languages';
 import { useLineUpStore } from '../../stores/lineUpStore';
 import { runOf } from '../../lib/lineup/catalog';
 import type { ProviderPath, ScenarioId } from '../../lib/setup/types';
 import type { ProviderType } from '../../types/Provider';
-import StepLanguage from './steps/StepLanguage';
 import StepScenario from './steps/StepScenario';
 import StepProviderPath from './steps/StepProviderPath';
 import StepCredentials from './steps/StepCredentials';
-import StepLanguagePair from './steps/StepLanguagePair';
 import StepFinish from './steps/StepFinish';
 import Button from '../Settings/shared/Button';
 import './SetupWizard.scss';
 
-const STEP_IDS = ['language', 'scenario', 'path', 'credentials', 'language-pair', 'finish'] as const;
+const STEP_IDS = ['scenario', 'path', 'credentials', 'finish'] as const;
 
 interface SetupWizardProps {
   variant: 'first-run' | 'rerun';
@@ -117,7 +116,15 @@ const SetupWizard: React.FC<SetupWizardProps> = ({ variant, onClose }) => {
     setFinishing(true);
     setFinishError(null);
     try {
-      await apply(draft);
+      // Ensure the default vi ↔ ja pair is normalized to the chosen provider's code spelling.
+      let readyDraft = draft;
+      const p = wizardProvider(draft.provider);
+      if (p && draft.sourceLanguage && draft.targetLanguage) {
+        const s = useProviderStore.getState().entries[p.id]?.settings ?? p.settings.defaults;
+        const normalized = normalizePair(p, s, { source: draft.sourceLanguage, target: draft.targetLanguage });
+        readyDraft = { ...draft, sourceLanguage: normalized.source, targetLanguage: normalized.target };
+      }
+      await apply(readyDraft);
       // Hand off to the tour before the wizard unmounts. The ctx is seeded from
       // the draft, not the stores: only the draft knows whether the user
       // actually supplied a key or pressed "Skip for now". The provider path is
@@ -134,11 +141,11 @@ const SetupWizard: React.FC<SetupWizardProps> = ({ variant, onClose }) => {
         }));
       }
       trackEvent('setup_completed', {
-        scenario: draft.scenario ?? '', provider_path: draft.providerPath ?? '', provider: draft.provider ?? '',
-        source_language: draft.sourceLanguage ?? '', target_language: draft.targetLanguage ?? '',
+        scenario: readyDraft.scenario ?? '', provider_path: readyDraft.providerPath ?? '', provider: readyDraft.provider ?? '',
+        source_language: readyDraft.sourceLanguage ?? '', target_language: readyDraft.targetLanguage ?? '',
         credentials_pending: credentialsPending,
         // The line-up Finish wrote (Plan 6): provider ids per stage, nothing typed.
-        stages: stagesOf(draft.provider ?? ''),
+        stages: stagesOf(readyDraft.provider ?? ''),
       });
       onClose?.();
     } catch (err) {
@@ -207,12 +214,10 @@ const SetupWizard: React.FC<SetupWizardProps> = ({ variant, onClose }) => {
       </header>
 
       <main className="setup-wizard__body">
-        {draft.step === 0 && <StepLanguage />}
-        {draft.step === 1 && <StepScenario draft={draft} dispatch={dispatch} />}
-        {draft.step === 2 && <StepProviderPath draft={draft} dispatch={dispatch} />}
-        {draft.step === 3 && <StepCredentials draft={draft} dispatch={dispatch} />}
-        {draft.step === 4 && <StepLanguagePair draft={draft} dispatch={dispatch} />}
-        {draft.step === 5 && <StepFinish draft={draft} isSignedIn={isSignedIn} error={finishError} />}
+        {draft.step === 0 && <StepScenario draft={draft} dispatch={dispatch} />}
+        {draft.step === 1 && <StepProviderPath draft={draft} dispatch={dispatch} />}
+        {draft.step === 2 && <StepCredentials draft={draft} dispatch={dispatch} />}
+        {draft.step === 3 && <StepFinish draft={draft} isSignedIn={isSignedIn} error={finishError} />}
       </main>
 
       <footer className="setup-wizard__footer">

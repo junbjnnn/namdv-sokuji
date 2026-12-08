@@ -30,8 +30,8 @@ describe('localInferenceLanguages', () => {
     }
   });
 
-  it('starts at ja → en', () => {
-    expect(localInferenceLanguages.initial?.(LOCAL_INFERENCE_DEFAULTS)).toEqual({ source: 'ja', target: 'en' });
+  it('starts at vi → ja', () => {
+    expect(localInferenceLanguages.initial?.(LOCAL_INFERENCE_DEFAULTS)).toEqual({ source: 'vi', target: 'ja' });
   });
 
   it('offers app codes only, with no names', () => {

@@ -86,9 +86,7 @@ const startTourSpy = vi.fn();
 vi.mock('../Tour/TourProvider', () => ({ useTour: () => ({ start: startTourSpy }) }));
 
 import SetupWizard from './SetupWizard';
-import { LOCAL_INFERENCE_DEFAULTS, localInferenceLanguages } from '../../providers/localInference/settings';
 import { languageLabel } from '../../lib/language/label';
-import { matchLanguage } from './languageDefaults';
 import { useProviderStore } from '../../stores/providerStore';
 import { sonioxProvider } from '../../providers/soniox/provider';
 import { SONIOX_DEFAULTS } from '../../providers/soniox/settings';
@@ -110,36 +108,41 @@ const next = () => fireEvent.click(screen.getByRole('button', { name: 'Next' }))
 const back = () => fireEvent.click(screen.getByRole('button', { name: 'Back' }));
 
 describe('SetupWizard', () => {
-  it('starts on the interface-language step with Next enabled and no Back', () => {
+  it('starts directly on the scenario step with Next disabled and no Back', () => {
     render(<SetupWizard variant="first-run" />);
-    expect(screen.getByRole('combobox', { name: 'Interface language' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Next' })).toBeEnabled();
+    expect(screen.queryByRole('combobox', { name: 'Interface language' })).toBeNull();
+    expect(screen.getByRole('button', { name: 'Next' })).toBeDisabled();
     expect(screen.queryByRole('button', { name: 'Back' })).toBeNull();
   });
 
   it('will not leave the scenario step until a card is chosen, and Back returns without losing it', () => {
     render(<SetupWizard variant="first-run" />);
-    next();
     expect(screen.getByRole('button', { name: 'Next' })).toBeDisabled();
     fireEvent.click(screen.getByRole('radio', { name: /Be understood in a meeting/ }));
     expect(screen.getByRole('button', { name: 'Next' })).toBeEnabled();
-    back(); next();
+    next();
+    back();
     expect(screen.getByRole('radio', { name: /Be understood in a meeting/ })).toBeChecked();
   });
 
-  it('finishes the offline path with nothing to enter', async () => {
+  it('finishes the offline path with default vi ↔ ja pair and nothing to enter', async () => {
     render(<SetupWizard variant="first-run" />);
-    next();
     fireEvent.click(screen.getByRole('radio', { name: /Subtitle my own speech/ }));
     next();
     fireEvent.click(screen.getByRole('radio', { name: /No key needed/ }));
     next();                                           // the hardware notice
     expect(screen.getByRole('button', { name: 'Next' })).toBeEnabled();
-    next();                                           // language pair
     next();                                           // finish
     fireEvent.click(screen.getByRole('button', { name: 'Finish' }));
     await waitFor(() => expect(applied).toHaveLength(1));
-    expect(applied[0]).toMatchObject({ scenario: 'subtitle-myself', providerPath: 'offline', provider: 'local_inference', credentialsPending: false });
+    expect(applied[0]).toMatchObject({
+      scenario: 'subtitle-myself',
+      providerPath: 'offline',
+      provider: 'local_inference',
+      sourceLanguage: 'vi',
+      targetLanguage: 'ja',
+      credentialsPending: false,
+    });
     // First-run Finish hands straight off to the tour. Nothing to validate on
     // the offline path, so apiKeyValid stays null rather than true/false.
     expect(startTourSpy).toHaveBeenCalledTimes(1);
@@ -149,11 +152,10 @@ describe('SetupWizard', () => {
   it('does not start the tour when Finish fails', async () => {
     applyError = new Error('could not write settings');
     render(<SetupWizard variant="first-run" />);
-    next();
     fireEvent.click(screen.getByRole('radio', { name: /Understand what others say/ }));
     next();
     fireEvent.click(screen.getByRole('radio', { name: /No key needed/ }));
-    next(); next(); next();                           // credentials, language pair, finish
+    next(); next();                                   // credentials, finish
     fireEvent.click(screen.getByRole('button', { name: 'Finish' }));
 
     // Nothing was applied, so there is no app behind the tour to tour: the
@@ -169,11 +171,10 @@ describe('SetupWizard', () => {
     // wizard shows has to come from the catalogue.
     applyError = new MockSetupPersistError();
     render(<SetupWizard variant="first-run" />);
-    next();
     fireEvent.click(screen.getByRole('radio', { name: /Understand what others say/ }));
     next();
     fireEvent.click(screen.getByRole('radio', { name: /No key needed/ }));
-    next(); next(); next();
+    next(); next();
     fireEvent.click(screen.getByRole('button', { name: 'Finish' }));
 
     await waitFor(() => expect(screen.getByRole('alert')).toHaveTextContent('Could not save your setup. Please try again.'));
@@ -181,67 +182,34 @@ describe('SetupWizard', () => {
     expect(startTourSpy).not.toHaveBeenCalled();
   });
 
-  it('takes the interface language from i18next, and seeds the pair from it', () => {
-    uiLanguage = 'ja';
+  it('states the mirrored leg on the summary in both mode with default vi ↔ ja pair', () => {
     render(<SetupWizard variant="first-run" />);
-    expect(screen.getByRole('combobox', { name: 'Interface language' })).toHaveValue('ja');
-
-    next();
-    fireEvent.click(screen.getByRole('radio', { name: /Understand what others say/ }));
-    next();
-    fireEvent.click(screen.getByRole('radio', { name: /No key needed/ }));
-    next();                                           // credentials: nothing to enter offline
-    next();                                           // language pair
-    const jaSource = matchLanguage([...localInferenceLanguages.sources(LOCAL_INFERENCE_DEFAULTS)], 'ja');
-    // If the local engine offered no Japanese source there would be nothing to
-    // assert about the pair; the interface-language assertion above still holds.
-    // Labelled by the same sentence Settings prints, not "From"/"To": this
-    // scenario translates the other side, so the first field is what I read.
-    if (jaSource) expect(screen.getByRole('combobox', { name: 'I read' })).toHaveValue(jaSource);
-  });
-
-  it('states the mirrored leg on both the pair step and the summary in both mode', () => {
-    render(<SetupWizard variant="first-run" />);
-    next();
     fireEvent.click(screen.getByRole('radio', { name: /can hear it too/ }));   // two-way voice: both, spoken
     next();
     fireEvent.click(screen.getByRole('radio', { name: /No key needed/ }));
     next();
-    next();                                           // language pair
-    const source = (screen.getByRole('combobox', { name: 'I speak' }) as HTMLSelectElement).value;
-    const target = (screen.getByRole('combobox', { name: 'they hear' }) as HTMLSelectElement).value;
-    const sourceName = languageLabel(source, 'en');
-    const targetName = languageLabel(target, 'en');
-    // The reverse leg reads the pair the other way round: they speak what the
-    // forward leg targets, I hear what it sources (the scenario reads it to me,
-    // and nothing here recaptures it). Asserting the names is what catches the
-    // two being swapped.
-    expect(screen.getByText(`They speak ${targetName} → I hear ${sourceName}`)).toBeInTheDocument();
     next();                                           // finish
+    const sourceName = languageLabel('vi', 'en');
+    const targetName = languageLabel('ja', 'en');
+    // The reverse leg reads the pair the other way round: they speak Japanese, I hear Vietnamese.
     expect(screen.getByText(`They speak ${targetName} → I hear ${sourceName}`)).toBeInTheDocument();
-    // ...and the summary states the forward leg as a sentence of the same
-    // shape, rather than as a label/value row.
     expect(screen.getByText(`I speak ${sourceName} → they hear ${targetName}`)).toBeInTheDocument();
   });
 
   it('states the mirrored leg as read when the scenario keeps the other side silent', () => {
     render(<SetupWizard variant="first-run" />);
-    next();
     fireEvent.click(screen.getByRole('radio', { name: /both sides as text/ }));   // two-way text: Translation I hear off
     next();
     fireEvent.click(screen.getByRole('radio', { name: /No key needed/ }));
     next();
-    next();                                           // language pair
-    const sourceName = languageLabel((screen.getByRole('combobox', { name: 'I speak' }) as HTMLSelectElement).value, 'en');
-    const targetName = languageLabel((screen.getByRole('combobox', { name: 'they read' }) as HTMLSelectElement).value, 'en');
-    expect(screen.getByText(`They speak ${targetName} → I read ${sourceName}`)).toBeInTheDocument();
     next();                                           // finish
+    const sourceName = languageLabel('vi', 'en');
+    const targetName = languageLabel('ja', 'en');
     expect(screen.getByText(`They speak ${targetName} → I read ${sourceName}`)).toBeInTheDocument();
   });
 
   it('leaves the mirrored leg out of a one-way scenario', () => {
     render(<SetupWizard variant="first-run" />);
-    next();
     fireEvent.click(screen.getByRole('radio', { name: /Be understood in a meeting/ }));
     next();
     fireEvent.click(screen.getByRole('radio', { name: /No key needed/ }));
@@ -250,21 +218,8 @@ describe('SetupWizard', () => {
     expect(screen.queryByText(/They speak .* I read/)).toBeNull();
   });
 
-  it('labels the language pair the way the chosen scenario will run it', () => {
-    render(<SetupWizard variant="first-run" />);
-    next();
-    fireEvent.click(screen.getByRole('radio', { name: /Be understood in a meeting/ }));   // speaker, spoken
-    next();
-    fireEvent.click(screen.getByRole('radio', { name: /No key needed/ }));
-    next();
-    next();
-    expect(screen.getByRole('combobox', { name: 'I speak' })).toBeInTheDocument();
-    expect(screen.getByRole('combobox', { name: 'they hear' })).toBeInTheDocument();
-  });
-
   it('shows the hardware notice on the offline path and needs nothing else', () => {
     render(<SetupWizard variant="first-run" />);
-    next();
     fireEvent.click(screen.getByRole('radio', { name: /Understand what others say/ }));
     next();
     fireEvent.click(screen.getByRole('radio', { name: /No key needed/ }));
@@ -292,7 +247,6 @@ describe('SetupWizard', () => {
   it('pre-fills a re-run from the stored record', () => {
     setupRecord = { version: 1, scenario: 'be-heard', providerPath: 'offline', provider: 'local_inference', completedAt: 'x' };
     render(<SetupWizard variant="rerun" onClose={vi.fn()} />);
-    next();
     expect(screen.getByRole('radio', { name: /Be understood in a meeting/ })).toBeChecked();
     next();
     expect(screen.getByRole('radio', { name: /No key needed/ })).toBeChecked();
@@ -304,7 +258,6 @@ describe('SetupWizard', () => {
   it('starts blank when the stored record names a provider this build does not have', () => {
     setupRecord = { version: 1, scenario: 'be-heard', providerPath: 'own-key', provider: 'not-a-provider', completedAt: 'x' };
     render(<SetupWizard variant="rerun" onClose={vi.fn()} />);
-    next();
     expect(screen.queryAllByRole('radio', { checked: true })).toHaveLength(0);
   });
 
@@ -312,7 +265,6 @@ describe('SetupWizard', () => {
     setupRecord = { version: 1, scenario: 'be-heard', providerPath: 'managed', provider: 'kizunaai_soniox', completedAt: 'x' };
     signedIn = true;
     render(<SetupWizard variant="rerun" onClose={vi.fn()} />);
-    next();
     expect(screen.getByRole('radio', { name: /Be understood in a meeting/ })).toBeChecked();
     next();
     expect(screen.getByRole('radio', { name: /Start right away/ })).toBeChecked();
@@ -324,11 +276,10 @@ describe('SetupWizard', () => {
   it('walks the managed path to Finish, the card recommended', async () => {
     signedIn = true;
     useProviderStore.setState({
-      entries: { kizunaai_soniox: { settings: SONIOX_DEFAULTS, credentials: {}, pair: { source: 'ja', target: 'en' } } },
+      entries: { kizunaai_soniox: { settings: SONIOX_DEFAULTS, credentials: {}, pair: { source: 'vi', target: 'ja' } } },
       readiness: {},
     });
     render(<SetupWizard variant="first-run" />);
-    next();
     fireEvent.click(screen.getByRole('radio', { name: /Be understood in a meeting/ }));
     next();
 
@@ -336,7 +287,6 @@ describe('SetupWizard', () => {
     expect(managedRadio.closest('label')).toHaveTextContent('Recommended');
     fireEvent.click(managedRadio);
     next();                                           // the account step, signed in
-    next();                                           // the pair
     next();                                           // the summary
     fireEvent.click(screen.getByRole('button', { name: 'Finish' }));
     await waitFor(() => expect(applied).toHaveLength(1));
@@ -347,13 +297,12 @@ describe('SetupWizard', () => {
     // OpenAI Compatible, retired (Stage 2 OpenAI Realtime, ruling 1): no build registers it.
     setupRecord = { version: 1, scenario: 'be-heard', providerPath: 'own-key', provider: 'openai_compatible', completedAt: 'x' };
     render(<SetupWizard variant="rerun" onClose={vi.fn()} />);
-    next();
     expect(screen.queryAllByRole('radio', { checked: true })).toHaveLength(0);
 
     fireEvent.click(screen.getByRole('radio', { name: /Be understood in a meeting/ }));
     next();
     fireEvent.click(screen.getByRole('radio', { name: /No key needed/ }));
-    next(); next(); next();
+    next(); next();
     fireEvent.click(screen.getByRole('button', { name: 'Finish' }));
     await waitFor(() => expect(applied).toHaveLength(1));
     expect(applied[0]).toMatchObject({ provider: 'local_inference' });
@@ -362,11 +311,10 @@ describe('SetupWizard', () => {
   it('walks the own-key path with Soniox to Finish', async () => {
     vi.spyOn(sonioxProvider, 'check').mockResolvedValue({ ok: true });
     useProviderStore.setState({
-      entries: { soniox: { settings: { ...SONIOX_DEFAULTS, region: 'us' }, credentials: { apiKey: '', apiKeyEu: '', apiKeyJp: '' }, pair: { source: 'ja', target: 'en' } } },
+      entries: { soniox: { settings: { ...SONIOX_DEFAULTS, region: 'us' }, credentials: { apiKey: '', apiKeyEu: '', apiKeyJp: '' }, pair: { source: 'vi', target: 'ja' } } },
       readiness: {},
     });
     render(<SetupWizard variant="first-run" />);
-    next();
     fireEvent.click(screen.getByRole('radio', { name: /Be understood in a meeting/ }));
     next();
     fireEvent.click(screen.getByRole('radio', { name: /I have my own API key/ }));
@@ -377,29 +325,22 @@ describe('SetupWizard', () => {
     fireEvent.change(keyField, { target: { value: 'sk-test' } });
     fireEvent.click(screen.getByRole('button', { name: 'Validate' }));
     await waitFor(() => expect(screen.getByRole('button', { name: 'Next' })).toBeEnabled());
-    next();                                           // language pair
-    // Soniox's source list is AUTO-first; the wizard names it through the
-    // catalogue key Settings uses (this suite's mock `t` answers the hook's
-    // fallback, "Auto Detect"), not the definition's raw "Auto".
-    expect(screen.getByRole('option', { name: 'Auto Detect' })).toBeInTheDocument();
-    fireEvent.change(screen.getByRole('combobox', { name: 'I speak' }), { target: { value: 'auto' } });
     next();                                           // finish
-    expect(screen.getByText(/Auto Detect/)).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Finish' }));
     await waitFor(() => expect(applied).toHaveLength(1));
     expect(applied[0]).toMatchObject({
       providerPath: 'own-key', provider: 'soniox', credentials: { apiKey: 'sk-test' }, credentialsPending: false,
+      sourceLanguage: 'vi', targetLanguage: 'ja',
     });
   });
 
   it('a re-run seeded with the provider already ready starts validated', () => {
     setupRecord = { version: 1, scenario: 'be-heard', providerPath: 'own-key', provider: 'soniox', completedAt: 'x' };
     useProviderStore.setState({
-      entries: { soniox: { settings: { ...SONIOX_DEFAULTS, region: 'us' }, credentials: { apiKey: 'sk-saved', apiKeyEu: '', apiKeyJp: '' }, pair: { source: 'ja', target: 'en' } } },
+      entries: { soniox: { settings: { ...SONIOX_DEFAULTS, region: 'us' }, credentials: { apiKey: 'sk-saved', apiKeyEu: '', apiKeyJp: '' }, pair: { source: 'vi', target: 'ja' } } },
       readiness: { soniox: { state: 'ready', models: [] } },
     });
     render(<SetupWizard variant="rerun" onClose={vi.fn()} />);
-    next();
     expect(screen.getByRole('radio', { name: /Be understood in a meeting/ })).toBeChecked();
     next();
     expect(screen.getByRole('radio', { name: 'soniox' })).toBeChecked();
@@ -410,11 +351,10 @@ describe('SetupWizard', () => {
   it('a re-run seeded without a ready answer starts unvalidated, and Next stays locked', () => {
     setupRecord = { version: 1, scenario: 'be-heard', providerPath: 'own-key', provider: 'soniox', completedAt: 'x' };
     useProviderStore.setState({
-      entries: { soniox: { settings: { ...SONIOX_DEFAULTS, region: 'us' }, credentials: { apiKey: 'sk-saved', apiKeyEu: '', apiKeyJp: '' }, pair: { source: 'ja', target: 'en' } } },
+      entries: { soniox: { settings: { ...SONIOX_DEFAULTS, region: 'us' }, credentials: { apiKey: 'sk-saved', apiKeyEu: '', apiKeyJp: '' }, pair: { source: 'vi', target: 'ja' } } },
       readiness: {},
     });
     render(<SetupWizard variant="rerun" onClose={vi.fn()} />);
-    next();
     next();
     next();                                           // credentials
     expect(screen.getByRole('button', { name: 'Next' })).toBeDisabled();
@@ -425,11 +365,10 @@ describe('SetupWizard', () => {
     applyGate = new Promise<void>((r) => { release = r; });
     const onClose = vi.fn();
     render(<SetupWizard variant="rerun" onClose={onClose} />);
-    next();
     fireEvent.click(screen.getByRole('radio', { name: /Understand what others say/ }));
     next();
     fireEvent.click(screen.getByRole('radio', { name: /No key needed/ }));
-    next(); next(); next();                           // credentials, language pair, finish
+    next(); next();                                   // credentials, finish
     fireEvent.click(screen.getByRole('button', { name: 'Finish' }));
 
     fireEvent.keyDown(screen.getByRole('dialog'), { key: 'Escape' });
@@ -457,30 +396,24 @@ describe('SetupWizard', () => {
     expect(onClose).toHaveBeenCalledTimes(1);
   });
 
-  it('emits setup_started once and setup_step_viewed once per step, never on a keystroke', () => {
-    // No own-key card remains to type a credential into (offline only until
-    // Stage 2), so the repeated-interaction-without-a-step-change half of this
-    // test uses the language pair's source select instead of a credential
-    // field — same property: a re-render that does not change draft.step must
-    // not refire the tracking effect.
+  it('emits setup_started once and setup_step_viewed once per step, never on a keystroke', async () => {
     render(<SetupWizard variant="first-run" />);
+    fireEvent.click(screen.getByRole('radio', { name: /Be understood in a meeting/ }));
     next();
-    fireEvent.click(screen.getByRole('radio', { name: /Subtitle my own speech/ }));
-    next();
-    fireEvent.click(screen.getByRole('radio', { name: /No key needed/ }));
-    next();                                           // credentials: nothing to enter
-    next();                                           // language pair
+    fireEvent.click(screen.getByRole('radio', { name: /I have my own API key/ }));
+    fireEvent.click(screen.getByRole('radio', { name: 'soniox' }));
+    next();                                           // credentials
 
-    const sourceSelect = screen.getByRole('combobox', { name: 'I speak' }) as HTMLSelectElement;
-    fireEvent.change(sourceSelect, { target: { value: sourceSelect.value } });
-    fireEvent.change(sourceSelect, { target: { value: sourceSelect.value } });
-    fireEvent.change(sourceSelect, { target: { value: sourceSelect.value } });
+    const keyField = await screen.findByLabelText('apiKey');
+    fireEvent.change(keyField, { target: { value: 's' } });
+    fireEvent.change(keyField, { target: { value: 'sk' } });
+    fireEvent.change(keyField, { target: { value: 'sk-test' } });
 
     const startedCalls = trackSpy.mock.calls.filter((c) => c[0] === 'setup_started');
     const stepViewedCalls = trackSpy.mock.calls.filter((c) => c[0] === 'setup_step_viewed');
     expect(startedCalls).toHaveLength(1);
-    expect(stepViewedCalls).toHaveLength(5);
-    expect(stepViewedCalls[stepViewedCalls.length - 1][1]).toEqual({ step: 4, step_id: 'language-pair' });
+    expect(stepViewedCalls).toHaveLength(3);
+    expect(stepViewedCalls[stepViewedCalls.length - 1][1]).toEqual({ step: 2, step_id: 'credentials' });
   });
 });
 
@@ -492,7 +425,6 @@ describe('SetupWizard — the line-up in use', () => {
     setupRecord = { version: 1, scenario: 'be-heard', providerPath: 'managed', provider: 'kizunaai_soniox', completedAt: 'x' };
     useLineUpStore.setState({ lineUp: { transcription: 'openai', translation: 'openai', speech: 'openai', summarisation: null }, stored: true });
     render(<SetupWizard variant="rerun" onClose={vi.fn()} />);
-    next();
     expect(screen.getByRole('radio', { name: /Be understood in a meeting/ })).toBeChecked();
     next();
     expect(screen.getByRole('radio', { name: /I have my own API key/ })).toBeChecked();
@@ -504,17 +436,15 @@ describe('SetupWizard — the line-up in use', () => {
     setupRecord = { version: 1, scenario: 'be-heard', providerPath: 'managed', provider: 'kizunaai_soniox', completedAt: 'x' };
     useLineUpStore.setState({ lineUp: { transcription: 'soniox', translation: 'openai', speech: 'openai', summarisation: null }, stored: true });
     render(<SetupWizard variant="rerun" onClose={vi.fn()} />);
-    next();
     expect(screen.queryAllByRole('radio', { checked: true })).toHaveLength(0);
   });
 
   it('reports the stages it set up', async () => {
     render(<SetupWizard variant="first-run" />);
-    next();
     fireEvent.click(screen.getByRole('radio', { name: /Subtitle my own speech/ }));
     next();
     fireEvent.click(screen.getByRole('radio', { name: /No key needed/ }));
-    next(); next(); next();
+    next(); next();
     fireEvent.click(screen.getByRole('button', { name: 'Finish' }));
     await waitFor(() => expect(applied).toHaveLength(1));
     expect(trackSpy).toHaveBeenCalledWith('setup_completed', expect.objectContaining({
@@ -531,7 +461,6 @@ describe('SetupWizard — a line-up that cannot serve the scenario', () => {
     setupRecord = { version: 1, scenario: 'face-to-face-voice', providerPath: 'managed', provider: 'kizunaai_soniox', completedAt: 'x' };
     useLineUpStore.setState({ lineUp: { transcription: 'openai', translation: 'openai', speech: 'openai', summarisation: null }, stored: true });
     render(<SetupWizard variant="rerun" onClose={vi.fn()} />);
-    next();
     expect(screen.queryAllByRole('radio', { checked: true })).toHaveLength(0);
   });
 });

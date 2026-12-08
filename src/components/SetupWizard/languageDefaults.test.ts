@@ -19,12 +19,17 @@ describe('defaultLanguagePair (spec §1.2 step 4)', () => {
   const targetsFor = () => L;
   const providerDefault = { source: 'es', target: 'ja-JP' };
 
-  it('uses the interface language as source and English as target when both are offered', () => {
-    expect(defaultLanguagePair({ sources: L, targetsFor, uiLanguage: 'zh_CN', providerDefault })).toEqual({ source: 'zh_CN', target: 'en' });
+  it('prefers Vietnamese as source and Japanese as target when both are offered', () => {
+    const withVi = ['vi', 'en', 'zh_CN', 'ja-JP', 'es'].map(opt);
+    expect(defaultLanguagePair({ sources: withVi, targetsFor: () => withVi, uiLanguage: 'en', providerDefault })).toEqual({ source: 'vi', target: 'ja-JP' });
   });
 
-  it('falls back to the provider default source when the UI language is not offered', () => {
-    expect(defaultLanguagePair({ sources: L, targetsFor, uiLanguage: 'fr', providerDefault })).toEqual({ source: 'es', target: 'en' });
+  it('uses the interface language as source and Japanese as target when Vietnamese is not offered', () => {
+    expect(defaultLanguagePair({ sources: L, targetsFor, uiLanguage: 'zh_CN', providerDefault })).toEqual({ source: 'zh_CN', target: 'ja-JP' });
+  });
+
+  it('falls back to the provider default source when neither Vietnamese nor the UI language is offered', () => {
+    expect(defaultLanguagePair({ sources: L, targetsFor, uiLanguage: 'fr', providerDefault })).toEqual({ source: 'es', target: 'ja-JP' });
   });
 
   it('falls the target to the provider default when source and target would coincide', () => {
@@ -47,15 +52,15 @@ describe('defaultLanguagePair (spec §1.2 step 4)', () => {
       .toEqual({ source: 'en', target: 'ja-JP' });
   });
 
-  it('picks the non-source fallback by LANGUAGE_PRIORITY, not by list order (spec residual R2)', () => {
+  it('picks the non-source fallback by LANGUAGE_PRIORITY when Japanese is absent, not by list order (spec residual R2)', () => {
     // Alphabetical-ish list with Afrikaans first — the old list-order .find()
     // picked 'af' for an English UI on an English-defaulting provider.
-    const sources = ['en', 'af', 'zh_CN', 'ja-JP'].map(opt);
-    const targets = ['af', 'en', 'zh_CN', 'ja-JP'].map(opt);
+    const sources = ['en', 'af', 'zh_CN', 'ko'].map(opt);
+    const targets = ['af', 'en', 'zh_CN', 'ko'].map(opt);
     const result = defaultLanguagePair({
       sources, targetsFor: () => targets, uiLanguage: 'en', providerDefault: { source: 'auto', target: 'en' },
     });
-    const expected = LANGUAGE_PRIORITY.indexOf('zh') < LANGUAGE_PRIORITY.indexOf('ja') ? 'zh_CN' : 'ja-JP';
+    const expected = LANGUAGE_PRIORITY.indexOf('zh') < LANGUAGE_PRIORITY.indexOf('ko') ? 'zh_CN' : 'ko';
     expect(result).toEqual({ source: 'en', target: expected });
     expect(result.target).not.toBe('af');
   });
