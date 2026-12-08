@@ -152,16 +152,36 @@ function parseArgs(argv: string[]) {
   };
 }
 
-/** Loads a raw namdv-trans/Sokuji exported transcript + glossary JSON into a benchmark Dataset. */
+/** Loads a raw namdv-trans/Sokuji, Teams/Groq markdown, or corrected `【JP】` transcript + glossary JSON into a benchmark Dataset. */
 function loadRawDataset(transcriptPath: string, glossaryPath: string | undefined, startIdx: number, limit: number): Dataset {
   const glossary = glossaryPath
     ? JSON.parse(fs.readFileSync(glossaryPath, 'utf8')) as { name?: string; background?: string; entries?: WordEntry[] }
     : {};
   const entries = glossary.entries ?? [];
   const raw = fs.readFileSync(transcriptPath, 'utf8');
-  const jpSegments = [...raw.matchAll(/^\[(\d{2}:\d{2}:\d{2})\]\s*(.+)\n\s{2}(.+)/gm)]
-    .filter((m) => m[2].trim() === 'Đối phương' && /[\u3040-\u30ff\u4e00-\u9faf]/.test(m[3]))
+  const hasJa = (s: string) => /[\u3040-\u30ff\u4e00-\u9faf]/.test(s);
+
+  let jpSegments: Array<{ ts: string; text: string }> = [];
+  // Format 1: Teams / Groq transcript (`[HH:MM:SS] ...\n> <text>`)
+  const teamsMatches = [...raw.matchAll(/^\[(\d{2}:\d{2}:\d{2})\][^\n]*\n>\s*(.+)/gm)]
+    .filter((m) => hasJa(m[2]))
+    .map((m) => ({ ts: m[1], text: m[2].trim() }));
+  // Format 2: namdv-trans / Sokuji export (`[HH:MM:SS] Đối phương\n  <text>`)
+  const sokujiMatches = [...raw.matchAll(/^\[(\d{2}:\d{2}:\d{2})\]\s*(.+)\n\s{2}(.+)/gm)]
+    .filter((m) => m[2].trim() === 'Đối phương' && hasJa(m[3]))
     .map((m) => ({ ts: m[1], text: m[3].trim() }));
+  // Format 3: Corrected transcript (`【JP】<text>`)
+  const correctedMatches = [...raw.matchAll(/^【JP】(.+)/gm)]
+    .filter((m) => hasJa(m[1]))
+    .map((m, idx) => ({ ts: `#${idx + 1}`, text: m[1].trim() }));
+
+  if (teamsMatches.length >= sokujiMatches.length && teamsMatches.length >= correctedMatches.length && teamsMatches.length > 0) {
+    jpSegments = teamsMatches;
+  } else if (sokujiMatches.length >= correctedMatches.length && sokujiMatches.length > 0) {
+    jpSegments = sokujiMatches;
+  } else {
+    jpSegments = correctedMatches;
+  }
   const slice = jpSegments.slice(startIdx, startIdx + limit);
 
   const head = (t: string) => t.replace(/\s*[(（].*[)）]\s*$/, '').trim();
