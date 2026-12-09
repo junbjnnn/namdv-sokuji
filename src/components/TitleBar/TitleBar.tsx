@@ -110,7 +110,7 @@ const TitleBar: React.FC<TitleBarProps> = ({
       role="banner"
       data-fit={fitLevel}
     >
-      <span className="title-bar__title">namdv-trans</span>
+      <span className="title-bar__title">TechTus</span>
       <div className="title-bar__actions">
         <MeetingProfileButton />
         <SubtitleEnterButton />
