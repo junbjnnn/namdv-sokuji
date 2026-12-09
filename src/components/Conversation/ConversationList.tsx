@@ -220,13 +220,21 @@ const RowBubble = memo(function RowBubble({ item, upTo, replaySlot, canReplay, r
   const settledRef = useRef<{ prefix: number; changed: boolean } | null>(null);
   const draftFloorRef = useRef(0);
 
-  if (isTranslation && prevStateRef.current.wasDraft && !isDraft && settledRef.current === null) {
-    const prevText = prevStateRef.current.text;
-    const changed = prevText !== text;
-    settledRef.current = {
-      prefix: changed ? commonWordPrefix(prevText, text) : 0,
-      changed,
-    };
+  if (isTranslation && !isDraft) {
+    const prev = prevStateRef.current;
+    if (prev.wasDraft && settledRef.current === null) {
+      const changed = prev.text !== text;
+      settledRef.current = {
+        prefix: changed ? commonWordPrefix(prev.text, text) : 0,
+        changed,
+      };
+    } else if (!prev.wasDraft && prev.text !== text && row.translationSource === 'llm-refined') {
+      // Pass 2 background refinement updated a finalized row: morph only the changed suffix.
+      settledRef.current = {
+        prefix: commonWordPrefix(prev.text, text),
+        changed: true,
+      };
+    }
   }
   const settled = isTranslation && !isDraft ? settledRef.current : null;
 
@@ -274,24 +282,28 @@ const RowBubble = memo(function RowBubble({ item, upTo, replaySlot, canReplay, r
   const trSource = isTranslation ? row.translationSource : undefined;
   const trSourceLabel = trSource === 'llm'
     ? 'LLM'
-    : trSource === 'bing'
-      ? 'Bing'
-      : trSource === 'draft'
-        ? (isDraft ? t('conversation.trSource.drafting', 'Quick…') : t('conversation.trSource.draft', 'Quick'))
-        : trSource === 'local'
-          ? 'Local'
-          : null;
+    : trSource === 'llm-refined'
+      ? 'LLM ✓'
+      : trSource === 'bing'
+        ? 'Bing'
+        : trSource === 'draft'
+          ? (isDraft ? t('conversation.trSource.drafting', 'Quick…') : t('conversation.trSource.draft', 'Quick'))
+          : trSource === 'local'
+            ? 'Local'
+            : null;
   const trSourceTitle = trSource === 'llm'
     ? t('conversation.trSource.llmTip', 'Translated by LLM API')
-    : trSource === 'bing'
-      ? t('conversation.trSource.bingTip', 'Fallback translation by Bing')
-      : trSource === 'draft'
-        ? (isDraft
-          ? t('conversation.trSource.draftingTip', 'Quick draft (waiting for LLM API)')
-          : t('conversation.trSource.draftTip', 'Quick translation fallback (Chrome)'))
-        : trSource === 'local'
-          ? t('conversation.trSource.localTip', 'Translated by local model')
-          : undefined;
+    : trSource === 'llm-refined'
+      ? t('conversation.trSource.refinedTip', 'Refined in context by LLM API')
+      : trSource === 'bing'
+        ? t('conversation.trSource.bingTip', 'Fallback translation by Bing')
+        : trSource === 'draft'
+          ? (isDraft
+            ? t('conversation.trSource.draftingTip', 'Quick draft (waiting for LLM API)')
+            : t('conversation.trSource.draftTip', 'Quick translation fallback (Chrome)'))
+          : trSource === 'local'
+            ? t('conversation.trSource.localTip', 'Translated by local model')
+            : undefined;
 
   return (
     <div className={`conversation-row source-${leg} ${item.header ? 'with-header' : 'grouped'} ${compact ? 'compact' : 'expanded'}`}>

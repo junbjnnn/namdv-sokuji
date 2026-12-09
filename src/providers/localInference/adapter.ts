@@ -25,6 +25,7 @@ import { gateChars, type SealedChunk } from '../../lib/segmentation/SentenceStre
 import { DEFAULT_CHUNK_SENTENCES } from '../../lib/segmentation/segmentationMode';
 import type { TurnConnection } from '../../lib/turn/TurnRuntime';
 import type { DraftTranslator } from '../../lib/llm-translation/chromeTranslator';
+import { REFINE_IDLE_DEBOUNCE_MS, SlidingRefiner } from '../../lib/llm-translation/refine';
 import {
   createSharedTranslationPair,
   createSharedTtsPair,
@@ -340,6 +341,10 @@ class LocalSession implements AdapterSession {
   private draftOn = false;
   /** Drafts open their segments in job order, one after another; each takes a fraction of a second. */
   private draftChain: Promise<unknown> = Promise.resolve();
+  /** Background Pass 2 sliding-window refiner for the BYOK LLM API; null for other translators. */
+  private readonly refiner: SlidingRefiner | null;
+  /** Cancel handle for the idle-pause Pass 2 refinement timer. */
+  private cancelRefineTimer: (() => void) | null = null;
   private tts: TtsLike | null;
   private readonly connectTurn: LocalEngines['turn'];
   private turn: TurnConnection | null = null;
@@ -391,6 +396,9 @@ class LocalSession implements AdapterSession {
     this.connectTurn = engines.turn;
     this.translation = this.config.translation.kind === 'engine' ? engines.translation() : null;
     this.draft = this.config.translation.kind === 'engine' && this.config.translation.draft ? engines.draft?.() ?? null : null;
+    this.refiner = this.config.translation.kind === 'engine' && this.config.translation.modelId === 'llm-api-translator'
+      ? new SlidingRefiner()
+      : null;
     this.tts = this.config.tts ? engines.tts() : null;
     this.ttsDeath = new Promise<void>((resolve) => { this.ttsDeathSettle = resolve; });
     const { jobSentences } = this.config;
@@ -638,6 +646,9 @@ class LocalSession implements AdapterSession {
 
   async stop(): Promise<void> {
     this.ended = true;
+    this.cancelRefineTimer?.();
+    this.cancelRefineTimer = null;
+    this.refiner?.reset();
     this.jobs = [];
     this.cut?.reset(); // a model answer landing later seals nothing
     this.disposeEngines();
@@ -912,10 +923,67 @@ class LocalSession implements AdapterSession {
       } finally {
         this.emit('segmentClosed', { ref, origin: job.origin });
       }
+      this.recordForRefinement(ref, job.text, text, source);
     } catch (error) {
       // Not the translation (that one is translation_failed): speech, or an
       // event handler that threw. Said in the Logs, and the queue moves on.
       this.frame('in', 'local.pipeline.error', { error: describeCause(error) });
+    }
+  }
+
+  /**
+   * Feeds a finalized translation turn into Pass 2's sliding window and
+   * schedules background contextual refinement (either immediately on cadence /
+   * fallback, or after an idle pause). Never blocks Pass 1.
+   */
+  private recordForRefinement(ref: Ref, sourceText: string, translatedText: string, source: TranslationSource | undefined): void {
+    if (!this.refiner || !this.translation?.refine || this.ended) return;
+    this.refiner.record({
+      id: ref,
+      source: sourceText,
+      translation: translatedText,
+      isFallback: source === 'draft' || source === 'bing',
+    });
+    this.cancelRefineTimer?.();
+    this.cancelRefineTimer = null;
+    if (this.refiner.shouldTrigger('turn')) {
+      void this.runRefinement();
+      return;
+    }
+    this.cancelRefineTimer = this.request.clock.setTimeout(() => {
+      this.cancelRefineTimer = null;
+      if (!this.ended && this.refiner?.shouldTrigger('idle')) {
+        void this.runRefinement();
+      }
+    }, REFINE_IDLE_DEBOUNCE_MS);
+  }
+
+  private async runRefinement(): Promise<void> {
+    if (!this.refiner || !this.translation?.refine || this.ended) return;
+    const snapshot = this.refiner.beginRun();
+    if (!snapshot) return;
+    let edits: Array<{ id: number; text: string }> = [];
+    try {
+      edits = await this.translation.refine(snapshot, this.request.context.direction);
+    } catch {
+      edits = [];
+    }
+    if (this.ended) return;
+    const applied = this.refiner.finishRun(edits);
+    for (const edit of applied) {
+      this.emit('segmentText', { ref: edit.id, text: edit.text, translationSource: 'llm-refined' });
+      this.frame('in', 'local.translation.refined', { ref: edit.id, text: edit.text });
+    }
+    // If new turns arrived while this Pass 2 call was in flight, schedule a trailing check.
+    if (this.refiner.hasPendingTurns() && !this.cancelRefineTimer) {
+      if (this.refiner.shouldTrigger('turn')) {
+        void this.runRefinement();
+      } else {
+        this.cancelRefineTimer = this.request.clock.setTimeout(() => {
+          this.cancelRefineTimer = null;
+          if (!this.ended && this.refiner?.shouldTrigger('idle')) void this.runRefinement();
+        }, REFINE_IDLE_DEBOUNCE_MS);
+      }
     }
   }
 

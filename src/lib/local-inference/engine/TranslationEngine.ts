@@ -12,6 +12,7 @@ import { WorkerSession } from './WorkerSession';
 import { RequestRegistry } from './RequestRegistry';
 import { runSerializedModelInit } from './modelInitLock';
 import type { LlmWorkerOptions } from '../../llm-translation/connection';
+import type { RefineEdit, RefineTurnInput } from '../../llm-translation/refine';
 
 export interface TranslationResult {
   sourceText: string;
@@ -30,6 +31,7 @@ export class TranslationEngine {
   private sourceLang = '';
   private targetLang = '';
   private readonly reqs = new RequestRegistry<TranslationResult>();
+  private readonly refineReqs = new RequestRegistry<RefineEdit[]>();
   private requestCounter = 0;
   private bingDnrActive = false;
   /** Set by `dispose()`: an `init()` still awaiting its model files stops
@@ -203,6 +205,10 @@ export class TranslationEngine {
         });
         break;
 
+      case 'refine_result':
+        this.refineReqs.resolve(msg.id, Array.isArray(msg.edits) ? msg.edits : []);
+        break;
+
       case 'error':
         if (msg.id) {
           this.reqs.reject(msg.id, new Error(msg.error));
@@ -244,6 +250,27 @@ export class TranslationEngine {
       targetLang: direction?.target ?? this.targetLang,
       systemPrompt,
       wrapTranscript,
+    });
+    return p;
+  }
+
+  /**
+   * Background Pass 2 sliding-window refinement (supported by the LLM API worker).
+   * Runs concurrently with Pass 1 and never throws on empty/unsupported workers.
+   */
+  async refine(
+    turns: RefineTurnInput[],
+    direction?: { source: string; target: string },
+  ): Promise<RefineEdit[]> {
+    if (!this.session?.ready || turns.length < 2) return [];
+    const id = `rf_${++this.requestCounter}`;
+    const p = this.refineReqs.create(id);
+    this.session.post({
+      type: 'refine',
+      id,
+      turns,
+      sourceLang: direction?.source ?? this.sourceLang,
+      targetLang: direction?.target ?? this.targetLang,
     });
     return p;
   }
@@ -294,6 +321,7 @@ export class TranslationEngine {
 
     // Reject all pending requests
     this.reqs.rejectAll(new Error('TranslationEngine disposed'));
+    this.refineReqs.rejectAll(new Error('TranslationEngine disposed'));
   }
 }
 

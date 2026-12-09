@@ -2277,7 +2277,8 @@
       "bingTip": "Bing によるフォールバック翻訳",
       "draftingTip": "仮訳（LLM API の応答待ち）",
       "draftTip": "Chrome の簡易翻訳フォールバック",
-      "localTip": "ローカルモデルによる翻訳"
+      "localTip": "ローカルモデルによる翻訳",
+      "refinedTip": "文脈に基づきLLMが再修正"
     }
   }
 }

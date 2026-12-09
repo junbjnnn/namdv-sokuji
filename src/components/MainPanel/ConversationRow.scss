@@ -153,6 +153,12 @@
     background: color-mix(in srgb, tk.$color-primary 12%, transparent);
   }
 
+  &--llm-refined {
+    color: tk.$color-primary;
+    border-color: color-mix(in srgb, tk.$color-primary 60%, transparent);
+    background: color-mix(in srgb, tk.$color-primary 20%, transparent);
+  }
+
   &--draft,
   &--bing {
     color: vars.$color-warning;

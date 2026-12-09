@@ -9,6 +9,7 @@ import type { SegmentEnd } from '../../lib/local-inference/types';
 import type { AsrInit, AsrLike, LocalEngines, TranslationLike, TtsLike, TtsReady } from './engines';
 import type { LocalInferenceConfig } from './config';
 import type { LlmWorkerOptions } from '../../lib/llm-translation/connection';
+import type { RefineEdit, RefineTurnInput } from '../../lib/llm-translation/refine';
 
 interface Deferred<T> {
   promise: Promise<T>;
@@ -68,6 +69,9 @@ export class FakeAsr implements AsrLike {
 
 export class FakeTranslation implements TranslationLike {
   onError: TranslationLike['onError'] = null;
+  /** Optional Pass 2 refinement handler installed by tests that exercise sliding-window correction. */
+  onRefine: ((turns: RefineTurnInput[]) => Promise<RefineEdit[]>) | null = null;
+  refineCalls: RefineTurnInput[][] = [];
 
   inits: Array<{ sourceLang: string; targetLang: string; modelId?: string; llm?: LlmWorkerOptions }> = [];
   calls: Array<{ text: string; systemPrompt: string; wrapTranscript: boolean }> = [];
@@ -94,6 +98,10 @@ export class FakeTranslation implements TranslationLike {
     request?.resolve({ sourceText: '', translatedText, inferenceTimeMs: 5, ...extra });
   }
   reject(error: unknown): void { this.pending.shift()?.reject(error); }
+  refine(turns: RefineTurnInput[]): Promise<RefineEdit[]> {
+    this.refineCalls.push(turns);
+    return this.onRefine ? this.onRefine(turns) : Promise.resolve([]);
+  }
   /** A failure no request carries (TranslationEngine.onError). */
   fatal(message: string): void { this.onError?.(message); }
   dispose(): void { this.disposes++; }

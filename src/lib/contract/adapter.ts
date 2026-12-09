@@ -17,7 +17,7 @@ export const SAMPLE_RATE = 24000;
 export type Lang = string;
 export type Side = 'source' | 'translation';
 /** Which translation engine produced a translation segment's current text. */
-export type TranslationSource = 'draft' | 'llm' | 'bing' | 'local';
+export type TranslationSource = 'draft' | 'llm' | 'llm-refined' | 'bing' | 'local';
 /** An adapter-local counter naming a segment; never reused within one session. */
 export type Ref = number;
 /** UTF-16 code-unit offsets into a segment's text: [start, end). */

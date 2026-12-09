@@ -484,5 +484,10 @@ describe('ConversationList — draft to final motion', () => {
     const bingRow = rowItem({ row: row({ text: 'Fallback', end: 8, final: true, translationSource: 'bing' }) });
     rerender(<ConversationList {...props({ items: [bingRow] })} />);
     expect(container.querySelector('.tr-source-tag--bing')?.textContent).toBe('Bing');
+
+    const refinedRow = rowItem({ row: row({ text: 'Fallback đã sửa theo ngữ cảnh', end: 29, final: true, translationSource: 'llm-refined' }) });
+    rerender(<ConversationList {...props({ items: [refinedRow] })} />);
+    expect(container.querySelector('.tr-source-tag--llm-refined')?.textContent).toBe('LLM ✓');
+    expect(container.querySelector('.row-text__morph')?.textContent).toBe(' đã sửa theo ngữ cảnh');
   });
 });

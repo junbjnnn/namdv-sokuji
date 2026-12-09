@@ -153,4 +153,29 @@ describe('the quick draft before the LLM API translation', () => {
       { text: 'Cuộc họp.', src: 'bing' },
     ]);
   });
+
+  it('runs background Pass 2 sliding-window refinement and retroactively updates earlier rows with llm-refined', async () => {
+    const t = await open(false);
+    t.translation.onRefine = async (turns) => [
+      { id: turns[0].id, text: 'Về bản release tuần sau (đã tạm hoãn).' },
+    ];
+
+    t.asr.final('来週のリリースについてですが');
+    await settle();
+    t.translation.answer('Về bản release tuần sau.');
+    await settle();
+    expect(t.translation.refineCalls).toHaveLength(0); // 1 turn is not enough
+
+    t.asr.final('一旦延期することになりました');
+    await settle();
+    t.translation.answer('Chúng ta sẽ tạm hoãn lại.');
+    await settle();
+
+    // After 2 finalized turns, Pass 2 fires automatically in the background and updates turn 1's segment in place.
+    expect(t.translation.refineCalls).toHaveLength(1);
+    const refined = t.log.filter((e) => e.kind === 'segmentText' && e.payload.translationSource === 'llm-refined');
+    expect(refined).toHaveLength(1);
+    expect(refined[0].kind === 'segmentText' && refined[0].payload.text).toBe('Về bản release tuần sau (đã tạm hoãn).');
+    expect(checkConformance(t.log, context)).toEqual([]);
+  });
 });

@@ -2277,7 +2277,8 @@
       "bingTip": "Fallback translation by Bing",
       "draftingTip": "Quick draft (waiting for LLM API)",
       "draftTip": "Quick translation fallback (Chrome)",
-      "localTip": "Translated by local model"
+      "localTip": "Translated by local model",
+      "refinedTip": "Refined in context by LLM API"
     }
   }
 }

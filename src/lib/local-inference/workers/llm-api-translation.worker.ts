@@ -18,6 +18,7 @@ import { BingTranslatorClient } from '../../bing-translator';
 import { isSupportedByBing } from '../../bing-translator/languageMap';
 import { buildMeetingPrompt, CONTEXT_TAGS_RULE, summaryNote, termsNote, type PromptWords } from '../../llm-translation/prompt';
 import { collapseAsrRepetition, formatTranslationInput, LlmSessionContext, maybeRefreshRollingSummary } from '../../llm-translation/context';
+import { refineWindowWithLlm, type RefineEdit, type RefineTurnInput } from '../../llm-translation/refine';
 
 type InMessage =
   | { type: 'init'; sourceLang: string; targetLang: string; llm?: LlmWorkerOptions }
@@ -30,6 +31,13 @@ type InMessage =
       systemPrompt?: string;
       wrapTranscript?: boolean;
     }
+  | {
+      type: 'refine';
+      id: string;
+      turns: RefineTurnInput[];
+      sourceLang?: string;
+      targetLang?: string;
+    }
   | { type: 'dispose' };
 
 type OutMessage =
@@ -39,6 +47,7 @@ type OutMessage =
       /** Bing translated this sentence: why the LLM API did not ('cooldown': it failed moments ago and was not asked). */
       fallback?: { to: 'bing'; reason: LlmErrorKind | 'cooldown' };
     }
+  | { type: 'refine_result'; id: string; edits: RefineEdit[] }
   | { type: 'error'; id?: string; error: string }
   | { type: 'disposed' };
 
@@ -183,6 +192,34 @@ ctx.onmessage = async (event: MessageEvent<InMessage>) => {
         const raw = err instanceof Error ? err.message : String(err);
         post({ type: 'error', id: msg.id, error: `[llm:${kind}] ${raw}` });
       }
+      break;
+    }
+
+    case 'refine': {
+      // Background Pass 2 refinement: never blocks Pass 1 translate calls and
+      // never trips Pass 1 fallback cooldown on failure/timeout.
+      const conn = connection;
+      const signal = inflight.signal;
+      const id = msg.id;
+      if (!conn || signal.aborted || performance.now() < llmSkippedUntil) {
+        post({ type: 'refine_result', id, edits: [] });
+        break;
+      }
+      const src = msg.sourceLang ?? sourceLang;
+      const tgt = msg.targetLang ?? targetLang;
+      const summary = sessionContext.summary;
+      void refineWindowWithLlm(conn, {
+        turns: msg.turns,
+        sourceLang: src,
+        targetLang: tgt,
+        words,
+        summary,
+        thinkingBudget,
+        signal,
+        onReasoningFieldsRefused: () => { thinkingBudget = undefined; },
+      }).then((edits) => {
+        if (!signal.aborted) post({ type: 'refine_result', id, edits });
+      });
       break;
     }
 

@@ -6,6 +6,7 @@ import { turnRuntime, type TurnConnection } from '../../lib/turn/TurnRuntime';
 import type { VadWebConfig } from '../../lib/local-inference/types';
 import type { LocalInferenceConfig } from './config';
 import type { LlmWorkerOptions } from '../../lib/llm-translation/connection';
+import type { RefineEdit, RefineTurnInput } from '../../lib/llm-translation/refine';
 import { createDraftTranslator, type DraftTranslator } from '../../lib/llm-translation/chromeTranslator';
 
 /**
@@ -58,6 +59,11 @@ export interface TranslationLike {
     wrapTranscript: boolean,
     direction?: { source: string; target: string },
   ): Promise<TranslationResult>;
+  /** Optional background Pass 2 sliding-window refinement (LLM API worker). */
+  refine?(
+    turns: RefineTurnInput[],
+    direction?: { source: string; target: string },
+  ): Promise<RefineEdit[]>;
   dispose(): void;
   /** A failure no request carries — the worker died, or erred without an id: no translation will complete. */
   onError: ((error: string) => void) | null;
@@ -180,6 +186,11 @@ export function createSharedTranslationPair(base: TranslationLike): [Translation
       queue = result.catch(() => {});
       return result;
     },
+    refine(turns, direction) {
+      if (state.disposed || !base.refine) return Promise.resolve([]);
+      const dir = direction ?? { source: state.sourceLang, target: state.targetLang };
+      return base.refine(turns, dir);
+    },
     dispose() {
       if (state.disposed) return;
       state.disposed = true;
@@ -242,6 +253,11 @@ export function createSharedTtsPair(base: TtsLike): [TtsLike, TtsLike] {
       queue = result.catch(() => {});
       return result;
     },
+    refine(turns, direction) {
+      if (state.disposed || !base.refine) return Promise.resolve([]);
+      const dir = direction ?? { source: state.sourceLang, target: state.targetLang };
+      return base.refine(turns, dir);
+    },
     generateStream(text, sid, speed, lang, onChunk, voice) {
       if (state.disposed) return Promise.reject(new Error('TTS engine disposed'));
       const run = () => {
@@ -251,6 +267,11 @@ export function createSharedTtsPair(base: TtsLike): [TtsLike, TtsLike] {
       const result = queue.then(run, run);
       queue = result.catch(() => {});
       return result;
+    },
+    refine(turns, direction) {
+      if (state.disposed || !base.refine) return Promise.resolve([]);
+      const dir = direction ?? { source: state.sourceLang, target: state.targetLang };
+      return base.refine(turns, dir);
     },
     dispose() {
       if (state.disposed) return;
