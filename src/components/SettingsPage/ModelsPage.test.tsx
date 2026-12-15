@@ -8,10 +8,10 @@ vi.mock('../../services/ServiceFactory', () => ({
   ServiceFactory: { getSettingsService: () => ({ getSetting: async (_k: string, d: unknown) => d, setSetting: async () => ({ success: true }) }) },
 }));
 const dict = vi.hoisted(() => ({ stored: true, deleteDictionary: vi.fn(async () => {}) }));
-vi.mock('../../lib/reading/ja/dictionary', () => ({
-  DICTIONARY_BYTES: 11_010_048,
-  isDictionaryStored: async () => dict.stored,
-  deleteDictionary: dict.deleteDictionary,
+vi.mock('../../lib/reading/ja/readingModel', () => ({
+  READING_MODEL_BYTES: 17_265_192,
+  isReadingModelStored: async () => dict.stored,
+  deleteReadingModel: dict.deleteDictionary,
 }));
 const voices = vi.hoisted(() => ({
   list: [] as Array<{ id: number; engine: 'supertonic-3'; name: string; jsonData: Blob; importedAt: number }>,
@@ -248,7 +248,7 @@ describe('Models and storage — the helper models', () => {
 
   it('keeps the Japanese readings dictionary here: deleted from its row, downloaded from Display', async () => {
     const first = mount();
-    const dictRow = await screen.findByText('Readings dictionary (Japanese)');
+    const dictRow = await screen.findByText('Readings model (Japanese)');
     fireEvent.click(within(dictRow.closest('.model-row') as HTMLElement).getByRole('button', { name: /^Delete/ }));
     fireEvent.click(within(dictRow.closest('.model-row') as HTMLElement).getByRole('button', { name: 'Yes' }));
     await waitFor(() => expect(dict.deleteDictionary).toHaveBeenCalled());
@@ -272,7 +272,7 @@ describe('Models and storage — imported voices and the summary', () => {
 
   it('has no voices group without imported voices', async () => {
     mount();
-    await screen.findByText('Readings dictionary (Japanese)');
+    await screen.findByText('Readings model (Japanese)');
     expect(screen.queryByRole('region', { name: /Imported voices/ })).toBeNull();
   });
 

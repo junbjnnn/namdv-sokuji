@@ -969,7 +969,7 @@
       "accept": "Anladım — yalnızca ticari olmayan kullanım",
       "acceptRestricted": "Anladım — lisansı kabul ediyorum"
     },
-    "readingsDictionary": "Okunuş sözlüğü (Japonca)",
+    "readingsDictionary": "Okunuş modeli (Japonca)",
     "readingsDictionaryNotStored": "Görünüm’de Japonca okunuşlar açıldığında indirilir.",
     "page": {
       "tag": {
@@ -1134,8 +1134,8 @@
         "rr": "romanizasyon",
         "latin": "Latin harfleri"
       },
-      "readingsDownloading": "Japonca sözlük indiriliyor {{done}} / {{total}}",
-      "readingsDownloadFailed": "Japonca sözlük indirilemedi.",
+      "readingsDownloading": "Japonca okunuş modeli indiriliyor {{done}} / {{total}}",
+      "readingsDownloadFailed": "Japonca okunuş modeli indirilemedi.",
       "readingsFailed": "Japonca okunuşlar çalışmıyor.",
       "defaultColour": "Varsayılan"
     },

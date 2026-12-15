@@ -4,7 +4,7 @@
 // "This device" service can use for the current languages, downloaded or not, as the model library's cards — Download
 // and Import side by side, In use, the progress, Delete (B-20; the rest folded under "other languages"); the helper
 // models (Smart Turn, the punctuation models, the
-// Japanese readings dictionary); the imported voices; on the desktop, the on-device engine earlier versions
+// Japanese readings model); the imported voices; on the desktop, the on-device engine earlier versions
 // downloaded (B-19), with what it takes and Remove; and a summary line with Clear all.
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -25,7 +25,7 @@ import { isModelInPickerCatalog } from '../../lib/local-inference/selection/cata
 import { resolveWasmDirection } from '../../lib/local-inference/selection/resolveWithStages';
 import { directionKey, splitDirection, type DirectionResult, type Stage } from '../../lib/local-inference/selection/types';
 import { formatBytes } from '../../lib/local-inference/formatBytes';
-import { DICTIONARY_BYTES, deleteDictionary, isDictionaryStored } from '../../lib/reading/ja/dictionary';
+import { READING_MODEL_BYTES, deleteReadingModel, isReadingModelStored } from '../../lib/reading/ja/readingModel';
 import * as voiceStorage from '../../lib/local-inference/voiceStorage';
 import { importedSidFromDbKey } from '../../lib/local-inference/sidMapping';
 import { voicesWithoutImported } from '../../providers/localInference/voices';
@@ -116,10 +116,10 @@ export function ModelsPage({ locked, settings, pair }: { locked: boolean; settin
   const [imported, setImported] = useState<voiceStorage.StoredVoice[]>([]);
   const [looks, setLooks] = useState(0);
 
-  // What is on disk outside the model store: the dictionary and the imported voices; looked at again after a change.
+  // What is on disk outside the model store: the readings model and the imported voices; looked at again after a change.
   useEffect(() => {
     let live = true;
-    isDictionaryStored().then((v) => { if (live) setDictStored(v); }, () => { if (live) setDictStored(null); });
+    isReadingModelStored().then((v) => { if (live) setDictStored(v); }, () => { if (live) setDictStored(null); });
     voiceStorage.listVoices('supertonic-3').then((v) => { if (live) setImported(v); }, () => { if (live) setImported([]); });
     return () => { live = false; };
   }, [looks]);
@@ -225,7 +225,7 @@ export function ModelsPage({ locked, settings, pair }: { locked: boolean; settin
         : phase === 'error' ? t('models.page.failed', 'Download failed') : t('models.page.notDownloaded', 'Not downloaded');
   const turnBytes = useSmartTurnStore((s) => s.downloadedBytes);
   const packName = PACK_MODELS.map((m) => m.name.replace(/\s*\(.*\)$/, '')).join(t('models.page.listJoin', ', '));
-  const dictName = t('models.readingsDictionary', 'Readings dictionary (Japanese)');
+  const dictName = t('models.readingsDictionary', 'Readings model (Japanese)');
 
   const sessionDownloaded = MODEL_MANIFEST.filter((m) => SESSION_TYPES.has(m.type) && !m.isCloudModel && statuses[m.id] === 'downloaded').length;
   const count = sessionDownloaded + Number(turnPhase === 'ready') + Number(packPhase === 'ready') + Number(dictStored === true) + imported.length;
@@ -332,11 +332,11 @@ export function ModelsPage({ locked, settings, pair }: { locked: boolean; settin
         <ModelRow tag={t('models.page.tag.readings', 'Readings')} name={dictName}
           meta={dictStored === false
             ? <span>{t('models.readingsDictionaryNotStored', 'Downloaded when Japanese readings are turned on in Display.')}</span>
-            : <><span>{t('models.page.dictMeta', 'Shows Japanese readings; turned on in Display')}</span><span>{formatBytes(DICTIONARY_BYTES)}</span></>}
+            : <><span>{t('models.page.dictMeta', 'Shows Japanese readings; turned on in Display')}</span><span>{formatBytes(READING_MODEL_BYTES)}</span></>}
           state={dictStored === true ? t('models.downloaded', 'Downloaded') : undefined}
           confirm={asking === 'dict' && (
             <Confirm question={t('engineUi.deleteConfirm', 'Delete {{name}}?', { name: dictName })} locked={locked}
-              onNo={() => setAsking(null)} onYes={() => { setAsking(null); deleteDictionary().then(() => setLooks((n) => n + 1), () => setLooks((n) => n + 1)); }} />
+              onNo={() => setAsking(null)} onYes={() => { setAsking(null); deleteReadingModel().then(() => setLooks((n) => n + 1), () => setLooks((n) => n + 1)); }} />
           )}>
           {dictStored === true && deleteButton('dict', dictName)}
         </ModelRow>
