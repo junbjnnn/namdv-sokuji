@@ -1,75 +1,56 @@
 import { describe, expect, it } from 'vitest';
 import { getManifestEntry, MODEL_MANIFEST } from '../modelManifest';
-import { isModelInPickerCatalog, MAX_PICKER_MODEL_MB } from './catalogFilter';
+import { isModelInPickerCatalog } from './catalogFilter';
 
-describe('curated model picker catalog (<= 1.5 GB, en / vi / ja)', () => {
-  it('excludes all models larger than 1.5 GB', () => {
-    for (const id of [
-      'cohere-transcribe-webgpu',
-      'qwen3-asr-1.7b-webgpu',
-      'voxtral-mini-3b-webgpu',
-      'voxtral-mini-4b-webgpu',
-      'granite-speech',
-      'granite-speech-4.1-2b',
+describe('simplified curated model picker catalog', () => {
+  it('keeps only Cohere Transcribe 2 Nano and Cohere Transcribe 2 for ASR', () => {
+    const keptAsr = MODEL_MANIFEST
+      .filter((m) => (m.type === 'asr' || m.type === 'asr-stream') && isModelInPickerCatalog(m))
+      .map((m) => m.id)
+      .sort();
+    expect(keptAsr).toEqual([
+      'cohere-transcribe-2-nano-webgpu',
+      'cohere-transcribe-2-webgpu',
+    ]);
+  });
+
+  it('excludes Opus-MT, Qwen 2.5 0.5B, Qwen 3 0.6B, and Qwen 3.5 2B from translation while keeping HY-MT 1.5, Qwen 3.5 0.8B, and cloud options', () => {
+    for (const removed of [
+      'opus-mt-ja-en',
+      'opus-mt-en-jap',
+      'opus-mt-en-vi',
+      'opus-mt-jap-en',
+      'opus-mt-vi-en',
+      'qwen2.5-0.5b-translation',
+      'qwen3-0.6b-translation',
       'qwen3.5-2b-translation',
       'translategemma-4b-translation',
     ]) {
-      const entry = getManifestEntry(id);
-      if (entry) expect(isModelInPickerCatalog(entry)).toBe(false);
+      const entry = getManifestEntry(removed);
+      if (entry) expect(isModelInPickerCatalog(entry), `${removed} should be excluded`).toBe(false);
     }
-  });
 
-  it('keeps lightweight en/vi/ja models including Cohere Transcribe 2 / Nano, Qwen3-ASR 0.6B, HY-MT 1.5, and cloud options', () => {
-    for (const id of [
-      'cohere-transcribe-2-nano-webgpu',
-      'qwen3-asr-0.6b-webgpu',
-      'hy-mt15-1.8b-translation',
-      'qwen2.5-0.5b-translation',
-      'opus-mt-en-vi',
-      'opus-mt-en-jap',
-      'piper-vi-vais1000-medium',
-      'piper-plus-css10-ja-6lang',
+    const keptTranslation = MODEL_MANIFEST
+      .filter((m) => m.type === 'translation' && isModelInPickerCatalog(m))
+      .map((m) => m.id)
+      .sort();
+    expect(keptTranslation).toEqual([
       'bing-translator',
+      'hy-mt15-1.8b-translation',
       'llm-api-translator',
-    ]) {
-      const entry = getManifestEntry(id);
-      expect(entry, `missing manifest entry ${id}`).toBeDefined();
-      expect(isModelInPickerCatalog(entry!), `${id} should be kept`).toBe(true);
-    }
-    // Cohere Transcribe 2 (2.1B) fits within MAX_PICKER_MODEL_MB on shader-f16 devices (1,546 MiB q4f16).
-    const cohere2 = getManifestEntry('cohere-transcribe-2-webgpu');
-    expect(cohere2).toBeDefined();
-    expect(isModelInPickerCatalog(cohere2!, ['shader-f16'])).toBe(true);
-    expect(isModelInPickerCatalog(cohere2!, [])).toBe(false);
+      'qwen3.5-0.8b-translation',
+    ]);
   });
 
-  it('excludes Moonshine Base, Whisper, non-en/vi/ja, and unrelated secondary-en models', () => {
-    for (const id of [
-      'moonshine-base-vi-quant',
-      'moonshine-base-ja-quant',
-      'moonshine-base-zh-quant',
-      'moonshine-tiny-ko-quant',
-      'whisper-tiny',
-      'whisper-tiny-webgpu',
-      'whisper-base-webgpu',
-      'whisper-small-webgpu',
-      'whisper-large-v3-turbo-webgpu',
-      'zipformer-ru-int8',
-      'wenetspeech-yue-int8',
-      'nemo-parakeet-tdt-int8',
-      'piper-fa-en-rezahedayatfar-ibrahimwalk-medium',
-      'piper-uk-lada-x_low',
-      'punct-zh-fireredpunc',
-    ]) {
-      const entry = getManifestEntry(id);
-      if (entry) expect(isModelInPickerCatalog(entry), `${id} should be excluded`).toBe(false);
-    }
-  });
-
-  it('guarantees every kept local model is within MAX_PICKER_MODEL_MB', () => {
-    const kept = MODEL_MANIFEST.filter((m) => isModelInPickerCatalog(m));
-    expect(kept.length).toBeGreaterThan(15);
-    expect(kept.length).toBeLessThan(60);
-    expect(MAX_PICKER_MODEL_MB).toBe(1_600);
+  it('keeps only Supertonic 3, Piper Vivos X low, and Mimic3 Vietnamese female for local TTS (plus cloud Edge TTS)', () => {
+    const keptLocalTts = MODEL_MANIFEST
+      .filter((m) => m.type === 'tts' && !m.isCloudModel && isModelInPickerCatalog(m))
+      .map((m) => m.id)
+      .sort();
+    expect(keptLocalTts).toEqual([
+      'mimic3-vi-vais1000-low',
+      'piper-vi-vivos-x_low',
+      'supertonic-3',
+    ]);
   });
 });
