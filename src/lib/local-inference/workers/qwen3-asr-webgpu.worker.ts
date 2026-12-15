@@ -336,8 +336,8 @@ async function transcribeSegment(audio: Float32Array, startSample: number, end: 
         startSample,
         durationMs,
         recognitionTimeMs,
-        ...(detectedLanguage ? { detectedLanguage } : {}),
         ...end,
+        ...(detectedLanguage ? { detectedLanguage } : {}),
       });
     }
     void forced;

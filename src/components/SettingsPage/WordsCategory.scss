@@ -73,7 +73,7 @@
   &__status {
     font-size: vars.$font-caption;
     &--ok { color: vars.$text-secondary; }
-    &--err { color: #ef4444; }
+    &--err { color: vars.$color-error; }
   }
 
   &__hint, &__others { color: vars.$text-secondary; font-size: vars.$font-caption; }

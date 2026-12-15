@@ -43,8 +43,10 @@ import { speakTranslation } from './speech';
 import {
   canShareTranslationModel,
   canShareTtsModel,
-  type LocalInferenceConfig,
-  type TtsUnavailableCode,
+} from './share';
+import type {
+  LocalInferenceConfig,
+  TtsUnavailableCode,
 } from './config';
 
 /**

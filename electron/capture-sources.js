@@ -93,7 +93,7 @@ function screenRecordingState(platform, read) {
  * in its designated requirement. `tccutil reset` takes it to clear Sokuji's
  * Screen Recording entry and no other app's.
  */
-const MAC_BUNDLE_ID = 'ai.kizunaai.sokuji';
+const MAC_BUNDLE_ID = 'com.namdv.trans';
 
 /** How long asking macOS again waits for the listing that raises its prompt. */
 const REASK_WAIT_MS = 10_000;

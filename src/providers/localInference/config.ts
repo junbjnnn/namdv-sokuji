@@ -228,28 +228,8 @@ function readDebugNumber(key: string): number | null {
   return null;
 }
 
-/**
- * Whether a local translation model can be shared across both legs (speaker and
- * participant) inside a single Web Worker. Every multilingual local translation
- * worker (Qwen, Qwen3.5, HY-MT, TranslateGemma) reads `sourceLang`/`targetLang`
- * per request, so loading a second copy doubles multi-GB WebGPU memory for no gain.
- */
-export function canShareTranslationModel(modelId: string | undefined): boolean {
-  if (!modelId) return false;
-  const entry = getManifestEntry(modelId);
-  return Boolean(entry && entry.multilingual === true && !entry.isCloudModel);
-}
-
-/**
- * Whether a local TTS model can be shared across both legs inside a single Web
- * Worker. `TtsEngine.generate()` passes `(sid, speed, lang)` per request, so
- * both legs can queue onto one worker when they resolve to the same local model.
- */
-export function canShareTtsModel(modelId: string | undefined): boolean {
-  if (!modelId) return false;
-  const entry = getManifestEntry(modelId);
-  return Boolean(entry && entry.type === 'tts' && !entry.isCloudModel);
-}
+import { canShareTranslationModel, canShareTtsModel } from './share';
+export { canShareTranslationModel, canShareTtsModel };
 
 /** The models these configs load: every leg's ASR, its translation model when a real engine loads (AST shares the ASR engine, so no second model to count; a shared multilingual translation or local TTS model in Both mode loads once), and TTS where a leg speaks. */
 function modelIdsOf(configs: Partial<Record<LegName, LocalInferenceConfig>>): string[] {
