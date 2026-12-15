@@ -8,8 +8,8 @@
 
 import { getModelSizeMb, type ModelManifestEntry } from '../modelManifest';
 
-/** Maximum local model size (in MB) shown in model pickers (1.5 GB). */
-export const MAX_PICKER_MODEL_MB = 1_500;
+/** Maximum local model size (in MiB) shown in model pickers (1.6 GiB — fits Cohere Transcribe 2 q4f16 at 1,546 MiB). */
+export const MAX_PICKER_MODEL_MB = 1_600;
 
 /** Target languages for the curated catalog (`jap` is Opus-MT's alias for `ja`). */
 const USECASE_LANGS = new Set(['en', 'vi', 'ja', 'jap']);

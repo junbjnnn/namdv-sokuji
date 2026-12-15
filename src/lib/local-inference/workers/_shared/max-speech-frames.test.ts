@@ -93,6 +93,7 @@ const CAPPING_WORKERS: Array<{ name: string; limit: RegExp | null; constant?: Re
   },
   // No limit: it splits a long segment itself, at the quietest point.
   { name: 'cohere-transcribe-webgpu.worker.ts', limit: null },
+  { name: 'cohere-transcribe-v2-webgpu.worker.ts', limit: null },
   {
     name: 'voxtral-3b-webgpu.worker.ts',
     limit: /maxSegmentSamples:\s*VOXTRAL_3B_MAX_SEGMENT_SAMPLES/,

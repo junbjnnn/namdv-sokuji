@@ -42,6 +42,7 @@ describe('worker harness consolidation', () => {
 const ASR_WORKERS = [
   'whisper-webgpu.worker.ts',
   'cohere-transcribe-webgpu.worker.ts',
+  'cohere-transcribe-v2-webgpu.worker.ts',
   'voxtral-3b-webgpu.worker.ts',
   'voxtral-webgpu.worker.ts',
   'granite-speech-webgpu.worker.ts',
@@ -110,6 +111,7 @@ describe('ASR worker flush handling (PTT finalization)', () => {
 const NON_BLOCKING_DECODE_WORKERS = [
   ['whisper-webgpu.worker.ts', 'scheduleWhisper', 'pendingWhisperDecode'],
   ['cohere-transcribe-webgpu.worker.ts', 'scheduleTranscription', 'currentTranscriptionPromise'],
+  ['cohere-transcribe-v2-webgpu.worker.ts', 'transcribe', 'currentDecodePromise'],
   ['granite-speech-webgpu.worker.ts', 'scheduleGraniteInference', 'pendingGraniteDecode'],
   ['qwen3-asr-webgpu.worker.ts', 'transcribe', 'currentDecodePromise'],
   ['voxtral-3b-webgpu.worker.ts', 'runVoxtral3B', 'currentDecodePromise'],

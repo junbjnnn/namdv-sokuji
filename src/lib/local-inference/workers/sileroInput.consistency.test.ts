@@ -26,6 +26,7 @@ describe('Silero VAD input', () => {
   it('finds the VAD workers', () => {
     // Guards the scan itself: a rename that hid every worker would pass the rest.
     expect(sileroWorkers.map(w => w.name).sort()).toEqual([
+      'cohere-transcribe-v2-webgpu.worker.ts',
       'cohere-transcribe-webgpu.worker.ts',
       'granite-speech-webgpu.worker.ts',
       'native-vad.worker.ts',

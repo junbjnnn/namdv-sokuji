@@ -99,7 +99,7 @@ export interface Qwen3AsrInitMessage extends WhisperAsrInitMessage {
   candidateLanguages?: string[];
 }
 
-export type AsrWorkerInMessage = AsrInitMessage | WhisperAsrInitMessage | VoxtralAsrInitMessage | Voxtral3BAsrInitMessage | CohereTranscribeAsrInitMessage | GraniteSpeechInitMessage | AsrAudioMessage | AsrDisposeMessage;
+export type AsrWorkerInMessage = AsrInitMessage | WhisperAsrInitMessage | VoxtralAsrInitMessage | Voxtral3BAsrInitMessage | CohereTranscribeAsrInitMessage | CohereTranscribeV2AsrInitMessage | GraniteSpeechInitMessage | AsrAudioMessage | AsrDisposeMessage;
 
 // ─── ASR Worker Messages (Worker → Main) ─────────────────────────────────────
 
@@ -212,6 +212,11 @@ export interface CohereTranscribeAsrInitMessage {
   ortWasmBaseUrl?: string;
   /** Smart Turn's port (transferred); with `vadConfig.smartTurn` it turns the gate on. */
   turnPort?: MessagePort;
+}
+
+export interface CohereTranscribeV2AsrInitMessage extends CohereTranscribeAsrInitMessage {
+  /** Transcript style: `'clean'` (default, removes filler words/disfluencies) or `'verbatim'`. */
+  transcriptMode?: 'clean' | 'verbatim';
 }
 
 export interface Voxtral3BAsrInitMessage {

@@ -151,6 +151,11 @@ export class AsrEngine {
               new URL('../workers/cohere-transcribe-webgpu.worker.ts', import.meta.url),
               { type: 'module' },
             );
+          case 'cohere-transcribe-v2-webgpu':
+            return new Worker(
+              new URL('../workers/cohere-transcribe-v2-webgpu.worker.ts', import.meta.url),
+              { type: 'module' },
+            );
           case 'voxtral-3b-webgpu':
             return new Worker(
               new URL('../workers/voxtral-3b-webgpu.worker.ts', import.meta.url),
@@ -218,7 +223,7 @@ export class AsrEngine {
       // between `new WorkerSession(...)` above and any `session.start(...)`
       // call below, on any path.
       let ready: { loadTimeMs: number };
-      if (workerType === 'whisper-webgpu' || workerType === 'cohere-transcribe-webgpu' || workerType === 'voxtral-3b-webgpu' || workerType === 'qwen3-asr-webgpu') {
+      if (workerType === 'whisper-webgpu' || workerType === 'cohere-transcribe-webgpu' || workerType === 'cohere-transcribe-v2-webgpu' || workerType === 'voxtral-3b-webgpu' || workerType === 'qwen3-asr-webgpu') {
         ready = await session.start({
           type: 'init',
           fileUrls,

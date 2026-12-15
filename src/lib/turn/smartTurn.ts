@@ -10,6 +10,7 @@ export const SMART_TURN_WORKER_TYPES = [
   'granite-speech-webgpu',
   'qwen3-asr-webgpu',
   'cohere-transcribe-webgpu',
+  'cohere-transcribe-v2-webgpu',
   'voxtral-3b-webgpu',
 ] as const satisfies readonly NonNullable<ModelManifestEntry['asrWorkerType']>[];
 
