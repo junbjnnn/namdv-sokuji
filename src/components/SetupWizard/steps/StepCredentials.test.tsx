@@ -158,11 +158,10 @@ describe('StepCredentials (own key)', () => {
     expect(dispatch).not.toHaveBeenCalledWith({ type: 'skipCredentials', keepExisting: true });
   });
 
-  it('links the provider tutorial so the user can find out how to get a key', () => {
+  it('omits the guide link when the provider has no guideUrl', () => {
     render(<StepCredentials draft={ownKeyDraft()} dispatch={vi.fn()} />);
 
-    expect(screen.getByRole('link', { name: /setup.credentials.guide/ }))
-      .toHaveAttribute('href', 'https://sokuji.kizuna.ai/docs/tutorials/soniox-setup');
+    expect(screen.queryByRole('link', { name: /setup.credentials.guide/ })).toBeNull();
   });
 
   it("Validate runs the provider's own check over the draft's key, and validates on a ready answer", async () => {

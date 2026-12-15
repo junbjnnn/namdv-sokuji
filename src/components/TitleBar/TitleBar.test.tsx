@@ -3,11 +3,17 @@ import { render, cleanup, act } from '@testing-library/react';
 import TitleBar from './TitleBar';
 
 vi.mock('react-i18next', () => ({
+  initReactI18next: { type: '3rdParty', init: () => {} },
   useTranslation: () => ({ t: (_k: string, d?: string) => d ?? _k }),
 }));
-vi.mock('../../utils/environment', () => ({ isElectron: () => true, isMacOS: () => false }));
-vi.mock('../Subtitle/SubtitleEnterButton', () => ({ default: () => <button>subtitle</button> }));
-vi.mock('./AccountButton', () => ({ default: () => <button className="account-button" /> }));
+vi.mock('../../utils/environment', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../../utils/environment')>()),
+  isElectron: () => true,
+  isMacOS: () => false,
+}));
+vi.mock('../Subtitle/SubtitleEnterButton', () => ({ default: () => <button className="subtitle-button">subtitle</button> }));
+vi.mock('./MeetingProfileButton', () => ({ default: () => <button className="meeting-profile-button" /> }));
+vi.mock('./HistoryButton', () => ({ default: () => <button className="history-button" /> }));
 
 const props = {
   showSettings: false, showLogs: false,
@@ -60,9 +66,9 @@ describe('TitleBar', () => {
     }
   });
 
-  it('places the account slot before the subtitle button', () => {
+  it('places the meeting profile button before the subtitle button', () => {
     const { container } = render(<TitleBar {...props} showLogsButton={true} />);
     const actions = container.querySelector('.title-bar__actions')!;
-    expect(actions.firstElementChild!.classList.contains('account-button')).toBe(true);
+    expect(actions.firstElementChild!.classList.contains('meeting-profile-button')).toBe(true);
   });
 });

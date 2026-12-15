@@ -7,7 +7,7 @@ import { useSettingsStore } from '../../stores/settingsStore';
 const runSpeech = vi.hoisted(() => ({ value: null as boolean | null }));
 vi.mock('../../app/useRun', () => ({ useRunParticipantSpeech: () => runSpeech.value }));
 const environment = vi.hoisted(() => ({ value: 'web' as 'web' | 'electron' | 'extension' }));
-vi.mock('../../utils/environment', async (importOriginal) => ({ ...(await importOriginal<typeof import('../../utils/environment')>()), getEnvironment: () => environment.value }));
+vi.mock('../../utils/environment', async (importOriginal) => ({ ...(await importOriginal<typeof import('../../utils/environment')>()), getEnvironment: () => environment.value, isKizunaAIEnabled: () => true }));
 import { useFaceToFace, earsLegend, voicedEars, type FaceToFaceView } from './useFaceToFace';
 
 describe('useFaceToFace', () => {

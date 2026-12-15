@@ -182,8 +182,8 @@ describe('languages and line-up', () => {
     render(<LineUpCategory locked={false} />);
     const translation = optionTexts('Translation');
     // Soniox is not chosen here, so it shows what it lacks.
-    expect(translation).toEqual(expect.arrayContaining(['KizunaAI (Soniox)', 'KizunaAI (Qwen)', 'Soniox (needs a key)', 'This device', 'Bing', 'LLM API']));
-    expect(translation.filter((t) => t.startsWith('KizunaAI (Soniox)'))).toHaveLength(1);
+    expect(translation).toEqual(expect.arrayContaining(['Cloud AI (Soniox)', 'Cloud AI (Qwen)', 'Soniox (needs a key)', 'This device', 'Bing', 'LLM API']));
+    expect(translation.filter((t) => t.startsWith('Cloud AI (Soniox)'))).toHaveLength(1);
     expect(translation.some((t) => t.startsWith('OpenAI Realtime') && t.includes('needs a key'))).toBe(true);
     const speech = optionTexts('Speech');
     expect(speech).toContain('Edge');
@@ -204,7 +204,7 @@ describe('languages and line-up', () => {
     await waitFor(() => expect(tracked).toHaveLength(1));
     expect(useLineUpStore.getState().lineUp).toMatchObject({ transcription: 'kizunaai_soniox', translation: 'kizunaai_soniox' });
     expect(screen.getAllByText(/over one connection/).length).toBeGreaterThan(0);
-    expect(await screen.findByText(/^Speech moved to KizunaAI/)).toBeInTheDocument();
+    expect(await screen.findByText(/^Speech moved to Cloud AI/)).toBeInTheDocument();
     expect(screen.queryByText(/translation moved/i)).toBeNull();
   });
 
@@ -545,7 +545,7 @@ describe('the notes card', () => {
   it('signed out with no OpenAI key: Kizuna AI by default, waiting for a sign-in, and the card says how to have notes written', () => {
     authState.signedIn = false;
     render(<LineUpCategory locked={false} />);
-    expect(optionTexts('Notes')).toEqual(['Kizuna AI']);
+    expect(optionTexts('Notes')).toEqual(['Cloud AI']);
     expect(screen.getByRole('combobox', { name: 'Notes' })).toHaveValue('kizunaai_openai');
     const card = screen.getByRole('combobox', { name: 'Notes' }).closest('.lineup-stage') as HTMLElement;
     expect(within(card).getByText('Needs a sign-in')).toBeInTheDocument();
@@ -575,17 +575,17 @@ describe('the notes card', () => {
     useLineUpStore.setState({ lineUp: { ...soniox, summarisation: 'kizunaai_openai' }, stored: true });
     render(<LineUpCategory locked={false} />);
     expect(screen.getByRole('combobox', { name: 'Notes' })).toHaveValue('kizunaai_openai');
-    expect(screen.queryByText(/^Kizuna AI estimates/)).toBeNull();
+    expect(screen.queryByText(/^Cloud AI estimates/)).toBeNull();
   });
 
   it('signed in: offers Kizuna AI with its estimated prices per hour, and a choice sets the notes stage', async () => {
     notesPricing.value = { liveUsdPerHour: 0.04, afterSessionUsdPerHour: 0.012 };
     useLineUpStore.setState({ lineUp: { ...soniox, summarisation: 'openai' }, stored: true });
     render(<LineUpCategory locked={false} />);
-    expect(optionTexts('Notes')).toEqual(['Kizuna AI', 'OpenAI']);
+    expect(optionTexts('Notes')).toEqual(['Cloud AI', 'OpenAI']);
     expect(screen.queryByText(/Add an OpenAI key/)).toBeNull();
     // The owner, 2026-11-17: Kizuna AI's prices only where Kizuna AI writes the notes; not under OpenAI's own key.
-    const price = 'Kizuna AI estimates: live notes about $0.04 an hour, notes after a session about $0.012 an hour, paid from the balance that pays for your sessions.';
+    const price = 'Cloud AI estimates: live notes about $0.04 an hour, notes after a session about $0.012 an hour, paid from the balance that pays for your sessions.';
     expect(screen.queryByText(price)).toBeNull();
     fireEvent.change(screen.getByRole('combobox', { name: 'Notes' }), { target: { value: 'kizunaai_openai' } });
     await waitFor(() => expect(useLineUpStore.getState().lineUp).toEqual({ ...soniox, summarisation: 'kizunaai_openai' }));
@@ -613,7 +613,7 @@ describe('the notes card', () => {
     authState.signedIn = false;
     useLineUpStore.setState({ lineUp: { ...soniox, summarisation: 'kizunaai_openai' }, stored: true });
     render(<LineUpCategory locked={false} />);
-    expect(optionTexts('Notes')).toEqual(['Kizuna AI']);
+    expect(optionTexts('Notes')).toEqual(['Cloud AI']);
     const card = screen.getByRole('combobox', { name: 'Notes' }).closest('.lineup-stage') as HTMLElement;
     expect(within(card).getByText('Needs a sign-in')).toBeInTheDocument();
   });
@@ -630,7 +630,7 @@ describe('the notes card', () => {
   it('offers OpenAI once it has a key, and a choice sets the notes stage alone', async () => {
     openAiKey();
     render(<LineUpCategory locked={false} />);
-    expect(optionTexts('Notes')).toEqual(['Kizuna AI', 'OpenAI']);
+    expect(optionTexts('Notes')).toEqual(['Cloud AI', 'OpenAI']);
     fireEvent.change(screen.getByRole('combobox', { name: 'Notes' }), { target: { value: 'openai' } });
     await waitFor(() => expect(useLineUpStore.getState().lineUp).toEqual({ ...soniox, summarisation: 'openai' }));
     expect(tracked).toContainEqual(['lineup_changed', { stage: 'summarisation', from: null, to: 'openai', moved: [], during_session: false }]);
@@ -736,7 +736,7 @@ describe('the notes card', () => {
   it('keeps showing OpenAI while it is chosen, saying it needs a key once the key is gone', () => {
     useLineUpStore.setState({ lineUp: { ...soniox, summarisation: 'openai' }, stored: true });
     render(<LineUpCategory locked={false} />);
-    expect(optionTexts('Notes')).toEqual(['Kizuna AI', 'OpenAI']);
+    expect(optionTexts('Notes')).toEqual(['Cloud AI', 'OpenAI']);
     const card = screen.getByRole('combobox', { name: 'Notes' }).closest('.lineup-stage') as HTMLElement;
     expect(within(card).getByText('Needs a key')).toBeInTheDocument();
   });
@@ -750,11 +750,11 @@ describe('the notes card', () => {
       render(<LineUpCategory locked={false} />);
       const select = screen.getByRole('combobox', { name: 'Notes' });
       expect(select).toHaveClass('provider-select');
-      const kizuna = within(select).getByRole('option', { name: /^Kizuna AI/ });
+      const kizuna = within(select).getByRole('option', { name: /^Cloud AI/ });
       const openai = within(select).getByRole('option', { name: /^OpenAI/ });
       expect(kizuna.querySelector('.provider-select__icon')).not.toBeNull();
       expect(openai.querySelector('.provider-select__icon')).not.toBeNull();
-      expect(kizuna.querySelector('.provider-select__description')).toHaveTextContent('OpenAI writes the notes through Kizuna AI, paid from your balance.');
+      expect(kizuna.querySelector('.provider-select__description')).toHaveTextContent('OpenAI writes the notes through Cloud AI, paid from your balance.');
       expect(openai.querySelector('.provider-select__description')).toHaveTextContent('Writes the notes with your own OpenAI key.');
     } finally {
       baseSelect.rich = false;

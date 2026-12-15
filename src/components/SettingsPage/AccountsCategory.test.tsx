@@ -75,7 +75,7 @@ describe('accounts and keys', () => {
   it('lists the accounts with their state and what they can do', () => {
     useProviderStore.setState({ readiness: { soniox: { state: 'ready', models: [] } } as never });
     render(<AccountsCategory locked={false} />);
-    expect(row('Kizuna AI')).toHaveTextContent('Signed in');
+    expect(row('Cloud AI')).toHaveTextContent('Signed in');
     expect(row('Soniox')).toHaveTextContent('Key saved');
     expect(row('OpenAI')).toHaveTextContent('Needs a key');
     expect(row('Bing')).toHaveTextContent('No key needed; online, a Microsoft service');
@@ -90,10 +90,10 @@ describe('accounts and keys', () => {
   });
 
   // The mock's order: the accounts that need no key first, then the ones with a key.
-  it('lists Kizuna AI, This device, Bing and Edge first, then the providers with a key', () => {
+  it('lists Cloud AI, This device, Bing and Edge first, then the providers with a key', () => {
     render(<AccountsCategory locked={false} />);
     const names = screen.getAllByRole('group').map((g) => g.getAttribute('aria-label'));
-    expect(names.slice(0, 4)).toEqual(['Kizuna AI', 'This device', 'Bing', 'Edge']);
+    expect(names.slice(0, 4)).toEqual(['Cloud AI', 'This device', 'Bing', 'Edge']);
     expect(names).toContain('OpenAI');
   });
 
@@ -104,7 +104,7 @@ describe('accounts and keys', () => {
     // Drawn on its own, off the page; the ids a logo makes for its gradients differ per drawing.
     const shape = (html: string) => html.replace(/(id|href)="[^"]*"|url\(#[^)]*\)/g, '');
     const drawn = (Icon: ComponentType<{ size?: number }>) => shape(render(<Icon size={20} />, { container: document.createElement('div') }).container.innerHTML);
-    expect(shape(logoOf('Kizuna AI').innerHTML)).toBe(drawn(KizunaAIIcon));
+    expect(shape(logoOf('Cloud AI').innerHTML)).toBe(drawn(KizunaAIIcon));
     expect(shape(logoOf('Bing').innerHTML)).toBe(drawn(BingIcon));
     expect(shape(logoOf('OpenAI').innerHTML)).toBe(drawn(OpenAIIcon));
     expect(shape(logoOf('Soniox').innerHTML)).toBe(drawn(SonioxIcon));
@@ -135,13 +135,13 @@ describe('accounts and keys', () => {
     expect(refreshReadiness).toHaveBeenCalled();
   });
 
-  it('one OpenAI row with one key for the three OpenAI providers, and one Kizuna AI sign-in for both hosted ones', () => {
+  it('one OpenAI row with one key for the three OpenAI providers, and one Cloud AI sign-in for both hosted ones', () => {
     render(<AccountsCategory locked={false} />);
     expect(screen.getAllByRole('group', { name: /OpenAI/ })).toHaveLength(1);
-    expect(screen.getAllByRole('group', { name: /Kizuna AI/ })).toHaveLength(1);
+    expect(screen.getAllByRole('group', { name: /Cloud AI/ })).toHaveLength(1);
     expect(screen.queryByRole('group', { name: /OpenAI Live/ })).toBeNull();
     expect(document.getElementById('provider-section')).not.toBeNull();
-    expect(document.getElementById('user-account-section')).toBe(row('Kizuna AI'));
+    expect(document.getElementById('user-account-section')).toBe(row('Cloud AI'));
   });
 
   it('refuses edits during a session', () => {
@@ -172,33 +172,33 @@ describe('accounts and keys — opened from a notice or the tour', () => {
     expect(row('Soniox')).toHaveAttribute('id', 'account-soniox-section');
   });
 
-  it("opened by the 'provider' target under a hosted provider, shows the Kizuna AI sign-in", () => {
+  it("opened by the 'provider' target under a hosted provider, shows the Cloud AI sign-in", () => {
     authState.signedIn = false;
     useProviderStore.setState({ selected: 'kizunaai_soniox' });
     render(<AccountsCategory locked={false} openedBy="provider" />);
-    expect(within(row('Kizuna AI')).getByText('account row')).toBeInTheDocument();
+    expect(within(row('Cloud AI')).getByText('account row')).toBeInTheDocument();
     authState.signedIn = true;
   });
 
-  it('opened, Kizuna AI shows the account panel signed in: balances, dashboard, sign out, feedback, top up', () => {
+  it('opened, Cloud AI shows the account panel signed in: balances, dashboard, sign out, feedback, top up', () => {
     authState.signedIn = true;
     runState.value = { phase: 'running', payer: 'personal' };
     panel.props.length = 0;
     render(<AccountsCategory locked={false} />);
-    fireEvent.click(within(row('Kizuna AI')).getByRole('button', { name: 'View' }));
-    expect(within(row('Kizuna AI')).getByText('account panel')).toBeInTheDocument();
-    expect(within(row('Kizuna AI')).queryByText('account row')).toBeNull();
+    fireEvent.click(within(row('Cloud AI')).getByRole('button', { name: 'View' }));
+    expect(within(row('Cloud AI')).getByText('account panel')).toBeInTheDocument();
+    expect(within(row('Cloud AI')).queryByText('account row')).toBeNull();
     // The run's payer while a session runs, as the title bar's panel reads it.
     expect(panel.props[panel.props.length - 1]).toMatchObject({ idle: false, runPayer: 'personal' });
     runState.value = { phase: 'idle' };
   });
 
-  it('opened, Kizuna AI signed out still offers the sign-in', () => {
+  it('opened, Cloud AI signed out still offers the sign-in', () => {
     authState.signedIn = false;
     render(<AccountsCategory locked={false} />);
-    fireEvent.click(within(row('Kizuna AI')).getByRole('button', { name: 'View' }));
-    expect(within(row('Kizuna AI')).getByText('account row')).toBeInTheDocument();
-    expect(within(row('Kizuna AI')).queryByText('account panel')).toBeNull();
+    fireEvent.click(within(row('Cloud AI')).getByRole('button', { name: 'View' }));
+    expect(within(row('Cloud AI')).getByText('account row')).toBeInTheDocument();
+    expect(within(row('Cloud AI')).queryByText('account panel')).toBeNull();
     authState.signedIn = true;
   });
 
@@ -210,21 +210,17 @@ describe('accounts and keys — opened from a notice or the tour', () => {
 
 // Owner, 2026-11-15: the setup guide each provider had in the old provider area belongs to its account row.
 describe('accounts and keys — setup guides', () => {
-  it("links each account's setup guide, and none where there is no guide", () => {
+  it('omits external setup guide links where providers have no guideUrl', () => {
     opened.length = 0;
     render(<AccountsCategory locked={false} />);
     const guide = (name: string) => within(row(name)).queryByRole('link', { name: 'Setup guide' });
-    fireEvent.click(guide('OpenAI')!);
-    fireEvent.click(guide('Kizuna AI')!);
-    fireEvent.click(guide('This device')!);
-    expect(opened).toEqual([
-      'https://sokuji.kizuna.ai/docs/tutorials/openai-setup',
-      'https://sokuji.kizuna.ai/docs/kizuna-ai/quick-start',
-      'https://sokuji.kizuna.ai/docs/tutorials/local-inference-setup',
-    ]);
-    expect(guide('Soniox')).not.toBeNull();
+    expect(guide('OpenAI')).toBeNull();
+    expect(guide('Cloud AI')).toBeNull();
+    expect(guide('This device')).toBeNull();
+    expect(guide('Soniox')).toBeNull();
     expect(guide('Bing')).toBeNull();
     expect(guide('Edge')).toBeNull();
+    expect(opened).toEqual([]);
   });
 });
 
@@ -258,14 +254,14 @@ describe('accounts and keys — the state line, as the mock writes it', () => {
     useModelStore.setState({ initialized: true, modelStatuses: { 'sensevoice-int8': 'downloaded', 'opus-mt-en-jap': 'downloaded', 'smart-turn-v3.2': 'downloaded' }, storageUsedMb: 2867 } as never);
   });
 
-  it("shows Kizuna AI's balance once it is known", () => {
+  it("shows Cloud AI's balance once it is known", () => {
     const first = render(<AccountsCategory locked={false} />);
-    expect(row('Kizuna AI')).toHaveTextContent('Signed in; balance $12.40');
+    expect(row('Cloud AI')).toHaveTextContent('Signed in; balance $12.40');
     first.unmount();
     profile.quota = null;
     render(<AccountsCategory locked={false} />);
-    expect(row('Kizuna AI')).toHaveTextContent('Signed in');
-    expect(row('Kizuna AI')).not.toHaveTextContent('balance');
+    expect(row('Cloud AI')).toHaveTextContent('Signed in');
+    expect(row('Cloud AI')).not.toHaveTextContent('balance');
   });
 
   it('counts the models downloaded on this device and the room they take', () => {

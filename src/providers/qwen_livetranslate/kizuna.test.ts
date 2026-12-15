@@ -18,8 +18,8 @@ afterEach(() => vi.unstubAllGlobals());
 describe('kizunaQwenProvider', () => {
   it("is Kizuna AI's Qwen: managed, unflagged (the owner's 2026-10-22 call), on the desktop and the extension, under its own slice", () => {
     expect(kizunaQwenProvider).toMatchObject({ id: 'kizunaai_qwen', kind: 'managed', vendor: 'Qwen', platforms: ['electron', 'extension'] });
-    // Kizuna AI's own guide, as Kizuna Soniox's: the own-key guide is not inherited.
-    expect(kizunaQwenProvider.guideUrl).toBe('https://sokuji.kizuna.ai/docs/kizuna-ai/quick-start');
+    // Upstream sokuji.kizuna.ai guide link removed.
+    expect(kizunaQwenProvider.guideUrl).toBeUndefined();
     expect(kizunaQwenProvider.flagged).not.toBe(true);
     expect(kizunaQwenProvider.settings).toMatchObject({ key: 'kizunaQwen', defaults: QWEN_DEFAULTS });
     expect(kizunaQwenProvider.testerSwitch).toBeUndefined();
@@ -44,7 +44,7 @@ describe('kizunaQwenProvider', () => {
     vi.stubGlobal('fetch', fetch);
     expect(kizunaQwenProvider.credentials.keys).toEqual([]);
     expect(kizunaQwenProvider.credentials.fields(QWEN_DEFAULTS)).toEqual([]);
-    expect(kizunaQwenProvider.credentials.read({}, { signedIn: false, getToken })).toEqual({ missing: 'Sign in to use Kizuna AI Qwen.', code: 'sign_in_required' });
+    expect(kizunaQwenProvider.credentials.read({}, { signedIn: false, getToken })).toEqual({ missing: 'Sign in to use Cloud AI Qwen.', code: 'sign_in_required' });
     expect(kizunaQwenProvider.credentials.read({}, { signedIn: true, loaded: false, getToken })).toMatchObject({ code: 'sign_in_pending' });
     expect(kizunaQwenProvider.credentials.read({}, { signedIn: true, userId: 'u1', getToken })).toEqual({ signedIn: true });
     await expect(kizunaQwenProvider.check({ signedIn: true }, QWEN_DEFAULTS, { pair: { source: 'en', target: 'ja' }, legs: ['speaker'] })).resolves.toEqual({ ok: true });

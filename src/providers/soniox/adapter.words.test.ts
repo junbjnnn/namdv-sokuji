@@ -1,8 +1,8 @@
 /**
  * The word list on its way to Soniox: what the user keeps in Settings › Word list and background,
  * read into the run's shape at Start (`readShapeFromStores`), built into Soniox's config and sent in the STT socket's
- * first frame. Soniox takes the written forms, the translations and the background; it has no field for "often heard
- * as", so those never leave the app for Soniox. An empty list sends no context at all. Driven on `FakeSocket`.
+ * first frame. Soniox takes the written forms, the translations, the background, and "often heard as" mishearing hints
+ * appended to the context text. An empty list sends no context at all. Driven on `FakeSocket`.
  */
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 
@@ -56,7 +56,7 @@ beforeEach(() => {
 });
 
 describe('the word list in the request Soniox is sent', () => {
-  it("sends a person's and a product's written forms, a translation and the background, and no \"often heard as\"", async () => {
+  it("sends a person's and a product's written forms, a translation, the background, and \"often heard as\" mishearing hints in context text", async () => {
     const frame = await firstFrame([
       { written: 'Tanaka Hiroshi', heardAs: 'tana car, tanaka hero' },
       { written: 'namdv-trans', translation: '即時', heardAs: 'so cooj' },
@@ -64,10 +64,8 @@ describe('the word list in the request Soniox is sent', () => {
     expect(frame.context).toEqual({
       terms: ['Tanaka Hiroshi', 'namdv-trans'],
       translation_terms: [{ source: 'namdv-trans', target: '即時' }],
-      text: 'Weekly product review with the Osaka team.',
+      text: 'Weekly product review with the Osaka team.\nCommon mishearings: tana car, tanaka hero -> Tanaka Hiroshi; so cooj -> namdv-trans',
     });
-    const sent = JSON.stringify(frame);
-    for (const heard of ['tana car', 'tanaka hero', 'so cooj']) expect(sent).not.toContain(heard);
   });
 
   it('sends no context when the list and the background are empty: no empty arrays, no empty text', async () => {

@@ -16,7 +16,7 @@ vi.mock('../../services/ServiceFactory', () => ({
 const environment = vi.hoisted(() => ({ value: 'web' as 'web' | 'electron' | 'extension' }));
 vi.mock('../../utils/environment', async (importOriginal) => {
   const actual = await importOriginal<typeof import('../../utils/environment')>();
-  return { ...actual, getEnvironment: () => environment.value };
+  return { ...actual, getEnvironment: () => environment.value, isKizunaAIEnabled: () => true };
 });
 
 import type { AnyProvider, CheckContext } from '../provider/types';

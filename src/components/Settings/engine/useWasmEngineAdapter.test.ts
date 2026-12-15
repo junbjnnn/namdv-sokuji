@@ -3,12 +3,16 @@ import { renderHook, act } from '@testing-library/react';
 import { useCallback, useMemo, useState } from 'react';
 import { useWasmEngineAdapter } from './useWasmEngineAdapter';
 import { useModelStore } from '../../../stores/modelStore';
-import { getManifestByType } from '../../../lib/local-inference/modelManifest';
+import { getManifestByType, getManifestEntry } from '../../../lib/local-inference/modelManifest';
+import { isModelInPickerCatalog } from '../../../lib/local-inference/selection/catalogFilter';
 import { wasmCandidates } from '../../../lib/local-inference/selection/candidates.wasm';
 import { LOCAL_INFERENCE_DEFAULTS, type LocalInferenceSettings } from '../../../providers/localInference/settings';
 import type { LanguagePair } from '../../../lib/provider/types';
 
-const jaAsr = () => getManifestByType('asr').filter(m => m.multilingual || m.languages.includes('ja'));
+const jaAsr = () =>
+  getManifestByType('asr').filter(
+    (m) => isModelInPickerCatalog(m, []) && (m.multilingual || m.languages.includes('ja')),
+  );
 
 const JA_EN: LanguagePair = { source: 'ja', target: 'en' };
 const ZH_KO: LanguagePair = { source: 'zh', target: 'ko' };
@@ -54,7 +58,11 @@ describe('useWasmEngineAdapter', () => {
     const pool = wasmCandidates({ modelStatuses: {}, webgpuAvailable: true, deviceFeatures: [] })
       .pool('translation', 'ja', 'en');
     const astCandidate = pool.find((c) => !c.autoEligible);
-    const normalCandidate = pool.find((c) => c.autoEligible);
+    const normalCandidate = pool.find((c) => {
+      if (!c.autoEligible) return false;
+      const entry = getManifestEntry(c.id);
+      return entry ? isModelInPickerCatalog(entry, []) : true;
+    });
     // Manifest fixture assumption: at least one AST-capable ASR entry and one
     // normal translation model are ja→en compatible today (granite-speech /
     // opus-mt-ja-en). If the manifest ever drops the AST entry entirely this

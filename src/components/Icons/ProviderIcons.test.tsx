@@ -33,7 +33,7 @@ describe('Kizuna-hosted provider icons', () => {
 
     const logo = container.querySelector('img');
     expect(logo).not.toBeNull();
-    expect(logo!.getAttribute('alt')).toBe('Kizuna AI');
+    expect(logo!.getAttribute('alt')).toBe('Cloud AI');
     // The Kizuna logo is a PNG, so the vendor mark is the only svg here.
     expect(container.querySelectorAll('svg')).toHaveLength(1);
   });

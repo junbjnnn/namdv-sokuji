@@ -55,8 +55,8 @@ describe('accounts and keys during a session: partly locked', () => {
     authState.signedIn = false;
     const { rerender } = render(<AccountsCategory locked />);
     for (const toggle of screen.getAllByRole('button', { name: /^(View|Add key|Hide)$/ })) expect(toggle).toBeEnabled();
-    fireEvent.click(within(row('Kizuna AI')).getByRole('button', { name: 'View' }));
-    expect(within(row('Kizuna AI')).getByRole('button', { name: 'Sign in' })).toBeEnabled();
+    fireEvent.click(within(row('Cloud AI')).getByRole('button', { name: 'View' }));
+    expect(within(row('Cloud AI')).getByRole('button', { name: 'Sign in' })).toBeEnabled();
     // One row is open at a time: OpenAI's key, then Soniox's.
     fireEvent.click(within(row('OpenAI')).getByRole('button', { name: 'View' }));
     const openAiKey = within(row('OpenAI')).getByLabelText(/api ?key/i);
@@ -92,13 +92,13 @@ describe('the Soniox row after its key is removed', () => {
 describe('the account: sign-in, balance', () => {
   it('shows the balance signed in and drops it once signed out', () => {
     const { rerender } = render(<AccountsCategory locked={false} />);
-    expect(state('Kizuna AI')).toHaveTextContent('Signed in; balance $12.40');
-    expect(state('Kizuna AI')).toHaveClass('is-ok');
+    expect(state('Cloud AI')).toHaveTextContent('Signed in; balance $12.40');
+    expect(state('Cloud AI')).toHaveClass('is-ok');
     authState.signedIn = false;
     rerender(<AccountsCategory locked={false} />);
-    expect(state('Kizuna AI')).toHaveTextContent('Not signed in');
-    expect(row('Kizuna AI')).not.toHaveTextContent('$');
-    expect(state('Kizuna AI')).not.toHaveClass('is-ok');
+    expect(state('Cloud AI')).toHaveTextContent('Not signed in');
+    expect(row('Cloud AI')).not.toHaveTextContent('$');
+    expect(state('Cloud AI')).not.toHaveClass('is-ok');
   });
 
   it("a member's row shows the balance of the wallet that pays, the one the title bar shows", () => {
@@ -108,12 +108,12 @@ describe('the account: sign-in, balance', () => {
     } } as never);
     const first = render(<AccountsCategory locked={false} />);
     // The organization pays: its balance (the title bar reads "Account (Acme)" and $3.00, AccountButton.test.tsx).
-    expect(state('Kizuna AI')).toHaveTextContent('Signed in; balance $3.00');
+    expect(state('Cloud AI')).toHaveTextContent('Signed in; balance $3.00');
     first.unmount();
     setUseOwnBalance(true);
     render(<AccountsCategory locked={false} />);
     // The member's own wallet pays: its balance ("Account (Personal)", $40.00 in the title bar).
-    expect(state('Kizuna AI')).toHaveTextContent('Signed in; balance $40.00');
+    expect(state('Cloud AI')).toHaveTextContent('Signed in; balance $40.00');
   });
 
   it('during a session, shows the wallet the session spends even after the payer switch is flipped', () => {
@@ -126,7 +126,7 @@ describe('the account: sign-in, balance', () => {
     setUseOwnBalance(true);
     try {
       render(<AccountsCategory locked />);
-      expect(state('Kizuna AI')).toHaveTextContent('Signed in; balance $3.00');
+      expect(state('Cloud AI')).toHaveTextContent('Signed in; balance $3.00');
     } finally {
       run.value = { phase: 'idle' };
     }
@@ -134,8 +134,8 @@ describe('the account: sign-in, balance', () => {
 
   it('adds no top-up of its own: the only payment entry is in the account panel', () => {
     render(<AccountsCategory locked={false} />);
-    fireEvent.click(within(row('Kizuna AI')).getByRole('button', { name: 'View' }));
-    expect(within(row('Kizuna AI')).getByText('account panel')).toBeInTheDocument();
+    fireEvent.click(within(row('Cloud AI')).getByRole('button', { name: 'View' }));
+    expect(within(row('Cloud AI')).getByText('account panel')).toBeInTheDocument();
     expect(screen.queryAllByRole('button', { name: /top up|pay|billing/i })).toHaveLength(0);
     expect(screen.queryAllByRole('link', { name: /top up|pay|billing/i })).toHaveLength(0);
   });

@@ -33,7 +33,7 @@ describe('kizunaSonioxProvider', () => {
       participantSpeech: true,
       faceToFace: true,
     });
-    expect(kizunaSonioxProvider.guideUrl).toBe('https://sokuji.kizuna.ai/docs/kizuna-ai/quick-start');
+    expect(kizunaSonioxProvider.guideUrl).toBeUndefined();
     expect(kizunaSonioxProvider.flagged).toBeUndefined();
     expect(kizunaSonioxProvider.settings).toEqual({ key: 'kizunaSoniox', defaults: SONIOX_DEFAULTS, migrate: migrateSonioxSettings });
     expect(kizunaSonioxProvider.icon).toBeTypeOf('function');
@@ -42,7 +42,7 @@ describe('kizunaSonioxProvider', () => {
   it('reads the sign-in and checks nothing', async () => {
     const fetch = vi.fn();
     vi.stubGlobal('fetch', fetch);
-    expect(kizunaSonioxProvider.credentials.read({}, { signedIn: false, getToken })).toEqual({ missing: 'Sign in to use Kizuna AI Soniox.', code: 'sign_in_required' });
+    expect(kizunaSonioxProvider.credentials.read({}, { signedIn: false, getToken })).toEqual({ missing: 'Sign in to use Cloud AI Soniox.', code: 'sign_in_required' });
     expect(kizunaSonioxProvider.credentials.read({}, { signedIn: true, loaded: false, getToken })).toMatchObject({ code: 'sign_in_pending' });
     expect(kizunaSonioxProvider.credentials.read({}, signedIn)).toEqual({ signedIn: true });
     await expect(kizunaSonioxProvider.check({ signedIn: true }, SONIOX_DEFAULTS, { pair: { source: 'en', target: 'ja' }, legs: ['speaker'] })).resolves.toEqual({ ok: true });

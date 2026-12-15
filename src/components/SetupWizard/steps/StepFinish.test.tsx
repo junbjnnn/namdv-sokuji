@@ -27,7 +27,7 @@ describe('the finish step', () => {
     expect(within(summary).queryByText('Provider')).toBeNull();
     expect(within(summary).getByText('Line-up')).toBeInTheDocument();
     for (const stage of ['Transcription', 'Translation', 'Speech']) expect(within(summary).getByText(stage)).toBeInTheDocument();
-    expect(within(summary).getAllByText('KizunaAI')).toHaveLength(3);
+    expect(within(summary).getAllByText('Cloud AI')).toHaveLength(3);
     // The rows alone: no box title, no line about changing it later.
     expect(screen.queryByText('The line-up this sets up')).toBeNull();
   });

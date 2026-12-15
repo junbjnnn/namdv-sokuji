@@ -182,8 +182,8 @@ describe('createSonioxSettingsView', () => {
   });
 
   const SHARED_HELP = 'Both mode can run on one shared Soniox session or a separate session per direction.\n\nEnabled: a single session translates both sides with automatic speaker separation — lower cost and latency.\n\nDisabled: a separate session per direction — more reliable when both people talk at once, but about twice the cost.\n\nOnly affects Both mode.';
-  const MANAGED_COST = 'Kizuna AI supports both. Disabled runs two sessions at once — about twice the cost per minute, so your session allowance runs out in about half the time and a higher balance is needed to start.';
-  const mentionsCost = (c: unknown) => typeof c === 'string' && c.includes('Kizuna AI supports both.');
+  const MANAGED_COST = 'Cloud AI supports both. Disabled runs two sessions at once — about twice the cost per minute, so your session allowance runs out in about half the time and a higher balance is needed to start.';
+  const mentionsCost = (c: unknown) => typeof c === 'string' && c.includes('Cloud AI supports both.');
 
   it('an own key reads the own-key region tooltip, and the shared-session help without the managed cost note', () => {
     render(<BYOK {...props()} />);
@@ -192,7 +192,7 @@ describe('createSonioxSettingsView', () => {
     );
     expect(tooltipContents).toContain(SHARED_HELP);
     expect(tooltipContents.some(mentionsCost)).toBe(false);
-    expect(screen.queryByText(/Kizuna AI supports both\./)).toBeNull();
+    expect(screen.queryByText(/Cloud AI supports both\./)).toBeNull();
   });
 
   it("a managed view reads the managed region tooltip and states the cost of split in the shared-session help, not as a block of its own (Plan B's seam)", () => {
@@ -203,7 +203,7 @@ describe('createSonioxSettingsView', () => {
     );
     expect(tooltipContents).toContain(`${SHARED_HELP}\n\n${MANAGED_COST}`);
     expect(tooltipContents).not.toContain(SHARED_HELP);
-    expect(screen.queryByText(/Kizuna AI supports both\./)).toBeNull();
+    expect(screen.queryByText(/Cloud AI supports both\./)).toBeNull();
   });
 
   it("hands the voice library the host's preview route", () => {

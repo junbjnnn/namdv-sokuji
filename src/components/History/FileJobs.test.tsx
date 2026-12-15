@@ -165,8 +165,8 @@ describe('importing a file', () => {
   it('says why it cannot start and what to do, links to the setting, and cannot be started', async () => {
     for (const [o, text, link, target, serviceLine] of [
       [{ missing: 'no-file-service' }, 'Files are transcribed only by Soniox. Choose it for transcription in the line-up.', 'Open Languages and line-up', 'lineup', false],
-      // Kizuna AI's Soniox signed out: the link opens the Kizuna AI account's row.
-      [{ missing: 'sign-in' }, 'Sign in to Kizuna AI to transcribe files with it.', 'Open Accounts and keys', 'user-account', false],
+      // Cloud AI's Soniox signed out: the link opens the Cloud AI account's row.
+      [{ missing: 'sign-in' }, 'Sign in to Cloud AI to transcribe files with it.', 'Open Accounts and keys', 'user-account', false],
       // The key missing is Soniox's: the link opens Soniox's row, whatever provider the session runs on.
       [{ missing: 'no-key' }, 'Your Soniox key is not filled in yet.', 'Open Accounts and keys', 'provider:soniox', false],
       [{ session: true }, 'Available when no session is running.', null, null, true],
@@ -408,7 +408,7 @@ describe('transcribing a record again', () => {
     expect((screen.getByRole('button', { name: 'Start' }) as HTMLButtonElement).disabled).toBe(true);
   });
 
-  it('says the same reason and link as the import when Kizuna AI\'s Soniox transcribes the line-up signed out', async () => {
+  it('says the same reason and link as the import when Cloud AI\'s Soniox transcribes the line-up signed out', async () => {
     useSettingsStore.setState({ settingsNavigationTarget: null });
     const { jobs } = fakeJobs({ missing: 'sign-in' });
     store = createHistoryPageStore(fakePort().port, createVirtualClock(0), () => 'x', null, jobs);
@@ -416,7 +416,7 @@ describe('transcribing a record again', () => {
     await act(() => store.getState().openRecord(A));
     show(<TranscribePanel onClose={() => {}} />);
     await settle();
-    expect(screen.getByText('Sign in to Kizuna AI to transcribe files with it.')).toBeTruthy();
+    expect(screen.getByText('Sign in to Cloud AI to transcribe files with it.')).toBeTruthy();
     expect(screen.queryByText('Transcribed by Soniox, with your own key.')).toBeNull();
     expect((screen.getByRole('button', { name: 'Start' }) as HTMLButtonElement).disabled).toBe(true);
     fireEvent.click(screen.getByRole('button', { name: 'Open Accounts and keys' }));
@@ -448,12 +448,12 @@ describe('transcribing a record again', () => {
   });
 });
 
-describe('through Kizuna AI’s Soniox', () => {
+describe('through Cloud AI’s Soniox', () => {
   const HOUR = 3_600_000;
-  const SERVICE_HOSTED = 'Transcribed by Soniox through Kizuna AI, paid from your balance.';
+  const SERVICE_HOSTED = 'Transcribed by Soniox through Cloud AI, paid from your balance.';
   const SERVICE_OWN_KEY = 'Transcribed by Soniox, with your own key.';
   const ACCOUNTS = 'Open Accounts and keys';
-  const TOO_LONG = 'This recording is longer than Kizuna AI transcribes at once (4 hours). Contact us and we will help:';
+  const TOO_LONG = 'This recording is longer than Cloud AI transcribes at once (4 hours). Contact us and we will help:';
   const CHARGED = 'Soniox is already transcribing: cancelling now is still charged.';
   const known = (balanceMicroUsd: number, over: Partial<Extract<AccountState, { status: 'known' }>> = {}): AccountState =>
     ({ status: 'known', balanceMicroUsd, frozen: false, ...over });
@@ -483,7 +483,7 @@ describe('through Kizuna AI’s Soniox', () => {
     hosted();
     show(<ImportPanel file={file} myLanguage="zh" onClose={() => {}} />);
     await settle();
-    expect(screen.getByText("Transcribed by Soniox through Kizuna AI, paid from your organization's balance.")).toBeTruthy();
+    expect(screen.getByText("Transcribed by Soniox through Cloud AI, paid from your organization's balance.")).toBeTruthy();
     expect(screen.queryByText(SERVICE_HOSTED)).toBeNull();
   });
 
@@ -575,8 +575,8 @@ describe('through Kizuna AI’s Soniox', () => {
   // Each reason Kizuna AI's service gives before Start, with what to do about it (B-35): the Kizuna AI account's row for
   // what the account can change.
   for (const [name, setup, text] of [
-    ['no balance', { account: known(0) }, 'Your Kizuna AI balance does not cover this transcription.'],
-    ['a frozen wallet', { account: known(10_000_000, { frozen: true }) }, 'Your Kizuna AI wallet is frozen.'],
+    ['no balance', { account: known(0) }, 'Your Cloud AI balance does not cover this transcription.'],
+    ['a frozen wallet', { account: known(10_000_000, { frozen: true }) }, 'Your Cloud AI wallet is frozen.'],
     // The organization pays: its own notice, as a refused session start says it.
     ['a frozen organization’s wallet', { account: member({ frozen: true }) }, 'Acme\'s account is paused. Contact its owner, or use your own balance.'],
   ] as const) {
@@ -605,7 +605,7 @@ describe('through Kizuna AI’s Soniox', () => {
     const onClose = vi.fn();
     show(<ImportPanel file={file} myLanguage="zh" onClose={onClose} />);
     await settle();
-    expect(screen.getByText('Your Kizuna AI balance does not cover this transcription.')).toBeTruthy();
+    expect(screen.getByText('Your Cloud AI balance does not cover this transcription.')).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Start' })).toBeDisabled();
     fireEvent.click(screen.getByRole('button', { name: ACCOUNTS }));
     expect(useSettingsStore.getState().settingsNavigationTarget).toBe('user-account');
@@ -636,7 +636,7 @@ describe('through Kizuna AI’s Soniox', () => {
     await act(() => store.getState().openRecord(A));
     show(<TranscribePanel onClose={() => {}} />);
     await settle();
-    expect(screen.getByText('This recording is longer than Kizuna AI transcribes at once (2 hours). Contact us and we will help:')).toBeTruthy();
+    expect(screen.getByText('This recording is longer than Cloud AI transcribes at once (2 hours). Contact us and we will help:')).toBeTruthy();
   });
 
   // The panel never waits for ever with Start disabled and no reason.
@@ -656,7 +656,7 @@ describe('through Kizuna AI’s Soniox', () => {
     await act(() => store.getState().openRecord(A));
     show(<TranscribePanel onClose={() => {}} />);
     await settle();
-    expect(screen.getByText('Transcribing files with Kizuna AI is not available yet.')).toBeTruthy();
+    expect(screen.getByText('Transcribing files with Cloud AI is not available yet.')).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Start' })).toBeDisabled();
     expect(screen.queryByRole('button', { name: /^Open / })).toBeNull();
     expect(screen.queryByRole('button', { name: 'support@kizuna.ai' })).toBeNull();
@@ -678,9 +678,9 @@ describe('through Kizuna AI’s Soniox', () => {
 
   // Each reason the service gives once the job is running; the organization's in the words a refused session start uses.
   for (const [code, text, account] of [
-    ['SIGN_IN', 'Sign in to Kizuna AI to transcribe files with it.', null],
-    ['NO_BALANCE', 'Your Kizuna AI balance does not cover this transcription.', null],
-    ['WALLET_FROZEN', 'Your Kizuna AI wallet is frozen.', null],
+    ['SIGN_IN', 'Sign in to Cloud AI to transcribe files with it.', null],
+    ['NO_BALANCE', 'Your Cloud AI balance does not cover this transcription.', null],
+    ['WALLET_FROZEN', 'Your Cloud AI wallet is frozen.', null],
     ['ORG_BALANCE_HELD', 'Your organization\'s balance is held by sessions in progress. Try again when one ends, or use your own balance.', member()],
     ['ORG_NO_BALANCE', 'Ask the organization\'s owner to top up, or use your own balance.', member()],
     ['ORG_NO_BALANCE', 'Top up Acme, or use your own balance.', member({ role: 'owner' })],
@@ -704,7 +704,7 @@ describe('through Kizuna AI’s Soniox', () => {
     expect(openExternalUrl).toHaveBeenCalledWith('mailto:support@kizuna.ai');
     cleanup();
     await failWith('HOSTED_TOO_LONG', { terms: { ...TERMS, maxAudioMs: 2.5 * HOUR } });
-    expect(screen.getByText('This recording is longer than Kizuna AI transcribes at once (2.5 hours). Contact us and we will help:')).toBeTruthy();
+    expect(screen.getByText('This recording is longer than Cloud AI transcribes at once (2.5 hours). Contact us and we will help:')).toBeTruthy();
   });
 
   it('says HOSTED_TOO_LONG with the published four hours when the terms cannot be read', async () => {
@@ -713,7 +713,7 @@ describe('through Kizuna AI’s Soniox', () => {
   });
 
   for (const [code, text] of [
-    ['HOSTED_UNAVAILABLE', 'Transcribing files with Kizuna AI is not available yet.'],
+    ['HOSTED_UNAVAILABLE', 'Transcribing files with Cloud AI is not available yet.'],
     ['JOB_RUNNING', 'Another file is being transcribed on this account. Try again when it has finished.'],
     // An import whose terms could not be had as it started: the block's words, through the codes' fallback to them.
     ['unchecked', 'The transcription service could not be checked. Close this and try again.'],

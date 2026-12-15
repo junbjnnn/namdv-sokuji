@@ -48,7 +48,7 @@ describe('ManagedAccountRow', () => {
     render(<ManagedAccountRow auth={{ signedIn: false, loaded: true, getToken }} />);
     const row = document.querySelector('.api-key-warning');
     expect(row).not.toBeNull();
-    expect(row?.textContent).toBe('Sign in or sign up to use Kizuna AI — no API key needed.');
+    expect(row?.textContent).toBe('Sign in or sign up to use Cloud AI — no API key needed.');
 
     fireEvent.click(row!.querySelector('.sign-in-link')!);
 

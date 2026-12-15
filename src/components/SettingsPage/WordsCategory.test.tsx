@@ -13,16 +13,28 @@ const { stored, getSetting, setSetting } = vi.hoisted(() => {
 vi.mock('../../services/ServiceFactory', () => ({ ServiceFactory: { getSettingsService: () => ({ getSetting, setSetting }) } }));
 
 import '../../locales';
-import { BACKGROUND_KEY, WORDS_KEY, useWordList } from '../../lib/words/list';
+import { MEETING_PROFILES_KEY, useWordList } from '../../lib/words/list';
 import { WordsCategory, parsePasted } from './WordsCategory';
 
+type StoredProfiles = { version: 1; activeId: string; profiles: Array<{ id: string; name: string; entries: unknown[]; background: string }> };
 const settle = () => act(async () => { for (let i = 0; i < 10; i++) await Promise.resolve(); });
-const storedEntries = () => (stored.get(WORDS_KEY) as { entries: unknown[] } | undefined)?.entries;
+const storedActive = () => {
+  const data = stored.get(MEETING_PROFILES_KEY) as StoredProfiles | undefined;
+  return data?.profiles.find((p) => p.id === data.activeId);
+};
+const storedEntries = () => storedActive()?.entries;
 
 beforeEach(() => {
   cleanup();
   stored.clear();
-  useWordList.setState({ entries: [{ written: 'Soniox' }], background: '', loaded: true });
+  const initialEntries = [{ written: 'Soniox' }];
+  useWordList.setState({
+    profiles: [{ id: 'default', name: 'Default', background: '', entries: initialEntries, updatedAt: 0 }],
+    activeProfileId: 'default',
+    entries: initialEntries,
+    background: '',
+    loaded: true,
+  });
 });
 
 describe('the word list in the settings', () => {
@@ -72,7 +84,7 @@ describe('the word list in the settings', () => {
     fireEvent.change(field, { target: { value: 'A design review.' } });
     fireEvent.blur(field);
     await settle();
-    expect(stored.get(BACKGROUND_KEY)).toBe('A design review.');
+    expect(storedActive()?.background).toBe('A design review.');
   });
 
   it('says which services use which column', () => {
@@ -83,13 +95,14 @@ describe('the word list in the settings', () => {
     expect(Array.from(qwen.querySelectorAll('td')).map((td) => td.textContent)).toEqual(['—', '✓', '—', '—']);
   });
 
-  it('marks a column some of a service’s models do not take as depending on the model, and says which take it', () => {
+  it('marks LLM-prompted and Soniox columns as supported, and marks model-dependent columns for This device', () => {
     render(<WordsCategory locked={false} />);
     const cells = (name: string) => Array.from(screen.getByRole('rowheader', { name }).closest('tr')!.querySelectorAll('td')).map((td) => td.textContent);
-    expect(cells('OpenAI Realtime')).toEqual(['✓', '—', '—', 'Depends on model']);
-    expect(cells('Gemini Live')).toEqual(['Depends on model', '—', '—', '—']);
+    expect(cells('OpenAI Realtime')).toEqual(['✓', '✓', '✓', '✓']);
+    expect(cells('Gemini Live')).toEqual(['✓', '✓', '✓', '✓']);
     expect(cells('This device')).toEqual(['Depends on model', 'Depends on model', '—', 'Depends on model']);
-    expect(cells('Soniox')).toEqual(['✓', '✓', '—', '✓']);
+    expect(cells('Soniox')).toEqual(['✓', '✓', '✓', '✓']);
+    expect(cells('LLM API')).toEqual(['✓', '✓', '✓', '✓']);
     expect(screen.getByText(/gemini-3\.8-live/)).toBeTruthy();
   });
 

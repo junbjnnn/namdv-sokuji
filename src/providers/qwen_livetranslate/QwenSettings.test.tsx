@@ -116,7 +116,7 @@ describe('QwenSettingsView (spec §4, §7)', () => {
     const tooltips = Array.from(row.querySelectorAll('[data-tooltip]'), (el) => el.getAttribute('data-tooltip')).join(' ');
     const words = `${row.textContent} ${tooltips}`;
     expect(words).toMatch(/Alibaba Cloud/);
-    expect(words).toMatch(/Kizuna AI never receives them/);
+    expect(words).toMatch(/Cloud AI never receives them/);
     expect(words).not.toMatch(/[$¥%\d]/);
     // No line under the switch (owner, 2026-10-22): where the pictures go is the tooltip's, and the picker's privacy line.
     expect(row.querySelector('.setting-description')).toBeNull();

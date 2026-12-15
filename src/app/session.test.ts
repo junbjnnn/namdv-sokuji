@@ -6,6 +6,11 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 // ServiceFactory no longer reaches ModernAudioRecorder at all; this test's
 // subject, session.ts, reaches it only via `capture/mic`, which is mocked
 // directly below. Not needed by the current graph for that reason.
+vi.mock('../utils/environment', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../utils/environment')>()),
+  isKizunaAIEnabled: () => true,
+}));
+
 vi.mock('../services/ServiceFactory', () => ({
   ServiceFactory: {
     getSettingsService: () => ({

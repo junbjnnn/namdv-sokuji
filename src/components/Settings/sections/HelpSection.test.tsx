@@ -283,8 +283,9 @@ describe('interface language in Help', () => {
 
   it('leaves the other help links in place', () => {
     render(<HelpSection />);
+    expect(screen.getByText(/run setup again/i)).toBeTruthy();
     expect(screen.getByText(/restart setup guide/i)).toBeTruthy();
-    expect(screen.getByText('support@kizuna.ai')).toBeTruthy();
+    expect(screen.queryByText('support@kizuna.ai')).toBeNull();
   });
 
   it('makes every help action reachable from the keyboard', () => {
@@ -337,12 +338,12 @@ describe('diagnostic logs switch in Help', () => {
     expect(toggle().querySelector('svg')).toBeNull();
   });
 
-  it('comes right before the support address, the next step of a bug report', () => {
+  it('sits at the end of the help links, with upstream support links removed', () => {
     const { container } = render(<HelpSection />);
     const links = Array.from(container.querySelectorAll('.help-links .help-link')).map((a) => a.textContent?.trim() ?? '');
     const logs = links.indexOf('Diagnostic logs');
-    expect(logs).toBeGreaterThanOrEqual(0);
-    expect(links[logs + 1]).toBe('support@kizuna.ai');
+    expect(logs).toBe(links.length - 1);
+    expect(links).not.toContain('support@kizuna.ai');
   });
 
   it('turns diagnostic logs on', () => {

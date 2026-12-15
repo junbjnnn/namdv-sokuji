@@ -16,6 +16,7 @@ const environment = vi.hoisted(() => ({ value: 'electron' as 'web' | 'electron' 
 vi.mock('../../utils/environment', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../../utils/environment')>()),
   getEnvironment: () => environment.value,
+  isKizunaAIEnabled: () => true,
 }));
 
 import { createStore } from 'zustand/vanilla';

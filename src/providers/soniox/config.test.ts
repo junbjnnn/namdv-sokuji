@@ -27,12 +27,12 @@ describe('buildSoniox — stt', () => {
     });
   });
 
-  it('sends the word list as terms and translations, and the session background as text', () => {
+  it('sends the word list as terms and translations, and appends mishearing hints to the session background text', () => {
     const words = { entries: [{ written: 'namdv-trans' }, { written: 'Kizuna AI', translation: 'キズナAI', heardAs: 'kizuna eye' }], background: '  Quarterly review. ' };
     expect(buildSoniox(AUTO_CTX, SONIOX_DEFAULTS, { ...SHARED, words }).stt.context).toEqual({
       terms: ['namdv-trans', 'Kizuna AI'],
       translation_terms: [{ source: 'Kizuna AI', target: 'キズナAI' }],
-      text: 'Quarterly review.',
+      text: 'Quarterly review.\nCommon mishearings: kizuna eye -> Kizuna AI',
     });
   });
 

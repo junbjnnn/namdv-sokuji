@@ -67,9 +67,9 @@ describe('loadSessionStores', () => {
     expect(useTurnModeStore.getState().turnMode).toBe('push-to-talk');
     expect(useRoutingStore.getState().meeting).toBe(false);
     expect(refresh).toHaveBeenCalledTimes(1);
-    // The registry's first offered provider (Stage 2 Kizuna Soniox, ruling 6), loaded and selected.
-    expect(useProviderStore.getState().entries.kizunaai_soniox).toBeDefined();
-    expect(useProviderStore.getState().selected).toBe('kizunaai_soniox');
+    // The registry's first offered provider (local_inference while Cloud AI is disabled), loaded and selected.
+    expect(useProviderStore.getState().entries.local_inference).toBeDefined();
+    expect(useProviderStore.getState().selected).toBe('local_inference');
     expect(writesBesidesLineUp()).toEqual([]);
   });
 
@@ -91,8 +91,8 @@ describe('loadSessionStores', () => {
 
     await loadSessionStores();
 
-    // The registry's first offered provider (Stage 2 Kizuna Soniox, ruling 6).
-    expect(useProviderStore.getState().selected).toBe('kizunaai_soniox');
+    // The registry's first offered provider (local_inference while Cloud AI is disabled).
+    expect(useProviderStore.getState().selected).toBe('local_inference');
     expect(setSetting).not.toHaveBeenCalledWith('settings.common.provider', expect.anything());
   });
 
@@ -104,27 +104,27 @@ describe('loadSessionStores', () => {
 
     expect(useProviderStore.getState().selected).toBe('fake');
     expect(useProviderStore.getState().entries.fake).toBeDefined();
-    // The registry's first offered provider (Stage 2 Kizuna Soniox, ruling 6).
-    expect(useProviderStore.getState().entries.kizunaai_soniox).toBeUndefined();
+    // The registry's first offered provider (local_inference while Cloud AI is disabled).
+    expect(useProviderStore.getState().entries.local_inference).toBeUndefined();
   });
 
-  it("selects Kizuna Soniox for a stored 'kizunaai', and never writes it back", async () => {
+  it("falls back to local_inference for a stored 'kizunaai' while Cloud AI is disabled, and never writes it back", async () => {
     stored.set('settings.common.provider', 'kizunaai');
     useSegmentationStore.setState({ refresh: vi.fn(async () => {}) });
 
     await loadSessionStores();
 
-    expect(useProviderStore.getState().selected).toBe('kizunaai_soniox');
+    expect(useProviderStore.getState().selected).toBe('local_inference');
     expect(setSetting).not.toHaveBeenCalledWith('settings.common.provider', expect.anything());
   });
 
-  it("selects Kizuna Soniox for a stored 'kizunaai_volcengine_ast2', and never writes it back", async () => {
+  it("falls back to local_inference for a stored 'kizunaai_volcengine_ast2' while Cloud AI is disabled, and never writes it back", async () => {
     stored.set('settings.common.provider', 'kizunaai_volcengine_ast2');
     useSegmentationStore.setState({ refresh: vi.fn(async () => {}) });
 
     await loadSessionStores();
 
-    expect(useProviderStore.getState().selected).toBe('kizunaai_soniox');
+    expect(useProviderStore.getState().selected).toBe('local_inference');
     expect(setSetting).not.toHaveBeenCalledWith('settings.common.provider', expect.anything());
   });
 
@@ -192,8 +192,8 @@ describe('loadSessionStores', () => {
     expect(warnings[0].type).toBe('warning');
     expect(useRoutingStore.getState().meeting).toBe(true);
     expect(refresh).toHaveBeenCalledTimes(1);
-    // The registry's first offered provider (Stage 2 Kizuna Soniox, ruling 6).
-    expect(useProviderStore.getState().entries.kizunaai_soniox).toBeDefined();
+    // The registry's first offered provider (local_inference while Cloud AI is disabled).
+    expect(useProviderStore.getState().entries.local_inference).toBeDefined();
   });
 });
 

@@ -49,7 +49,7 @@ describe('SourcePicker', () => {
     const p = props();
     render(<SourcePicker {...p} />);
     expect(dialog().textContent).toContain(
-      "Everything inside the area you choose is sent to Alibaba Cloud's Qwen service, in the region of this session, as pictures — nothing else on your screen. Kizuna AI does not receive them.",
+      "Everything inside the area you choose is sent to Alibaba Cloud's Qwen service, in the region of this session, as pictures — nothing else on your screen. Cloud AI does not receive them.",
     );
     expect(sourceButtons().map((b) => b.getAttribute('aria-label'))).toEqual(['Slides', 'Notes', 'Entire screen']);
     expect(within(screen.getByRole('group', { name: 'Windows' })).getAllByRole('button').map((b) => b.getAttribute('aria-label'))).toEqual(['Slides', 'Notes']);

@@ -23,8 +23,17 @@ const originalWorker = globalThis.Worker;
 const originalCreateObjectURL = URL.createObjectURL;
 const originalRevokeObjectURL = URL.revokeObjectURL;
 
+async function waitForWorker(index = 0): Promise<MockWorker> {
+  await vi.waitFor(() => {
+    expect(MockWorker.instances.length).toBeGreaterThan(index);
+  });
+  return MockWorker.instances[index];
+}
+
 describe('TtsEngine — supertonic branch', () => {
+  let activeEngine: TtsEngine | null = null;
   beforeEach(() => {
+    activeEngine = null;
     MockWorker.instances = [];
     (globalThis as any).Worker = MockWorker;
     URL.createObjectURL = vi.fn((_blob: Blob) => `blob:${Math.random()}`);
@@ -54,6 +63,8 @@ describe('TtsEngine — supertonic branch', () => {
   });
 
   afterEach(() => {
+    activeEngine?.dispose();
+    activeEngine = null;
     (globalThis as any).Worker = originalWorker;
     URL.createObjectURL = originalCreateObjectURL;
     URL.revokeObjectURL = originalRevokeObjectURL;
@@ -61,11 +72,9 @@ describe('TtsEngine — supertonic branch', () => {
   });
 
   it('creates a module-type worker pointing at the supertonic worker file', async () => {
-    const engine = new TtsEngine();
+    const engine = (activeEngine = new TtsEngine());
     const initPromise = engine.init('supertonic-3');
-    await Promise.resolve();
-    await Promise.resolve(); // extra flush: listVoices await
-    const w = MockWorker.instances.at(-1)!;
+    const w = await waitForWorker();
     // Match anywhere in URL because Vite appends `?worker_file&type=module`.
     expect(String(w.url)).toMatch(/supertonic-tts\.worker\.(ts|js)(\?|$)/);
     expect(w.opts?.type).toBe('module');
@@ -79,11 +88,9 @@ describe('TtsEngine — supertonic branch', () => {
   });
 
   it('sends voiceList with all 10 preset sids and matching blobUrls', async () => {
-    const engine = new TtsEngine();
-    void engine.init('supertonic-3');
-    await Promise.resolve();
-    await Promise.resolve(); // extra flush: listVoices await
-    const w = MockWorker.instances.at(-1)!;
+    const engine = (activeEngine = new TtsEngine());
+    const initPromise = engine.init('supertonic-3').catch(() => {});
+    const w = await waitForWorker();
     const initMsg = w.postMessage.mock.calls.find(c => c[0].type === 'init')![0];
     expect(initMsg.voiceList).toHaveLength(10);
     expect(initMsg.voiceList[0]).toMatchObject({
@@ -92,14 +99,14 @@ describe('TtsEngine — supertonic branch', () => {
     expect(initMsg.voiceList[7]).toMatchObject({
       sid: 7, name: 'Robert', source: 'preset', gender: 'M', blobUrl: 'blob:m3',
     });
+    w.emit({ type: 'ready', loadTimeMs: 10, numSpeakers: 10, sampleRate: 44100, voices: [], backend: 'wasm' });
+    await initPromise;
   });
 
   it('forwards voices array from ready message to caller', async () => {
-    const engine = new TtsEngine();
+    const engine = (activeEngine = new TtsEngine());
     const initPromise = engine.init('supertonic-3');
-    await Promise.resolve();
-    await Promise.resolve(); // extra flush: listVoices await
-    const w = MockWorker.instances.at(-1)!;
+    const w = await waitForWorker();
     const voices = [{sid: 0, name: 'Sarah', source: 'preset' as const, gender: 'F' as const}];
     w.emit({ type: 'ready', loadTimeMs: 50, numSpeakers: 1, sampleRate: 44100,
              voices, backend: 'wasm' });
@@ -109,11 +116,9 @@ describe('TtsEngine — supertonic branch', () => {
   });
 
   it('revokes all blob URLs after ready', async () => {
-    const engine = new TtsEngine();
+    const engine = (activeEngine = new TtsEngine());
     const initPromise = engine.init('supertonic-3');
-    await Promise.resolve();
-    await Promise.resolve(); // extra flush: listVoices await
-    const w = MockWorker.instances.at(-1)!;
+    const w = await waitForWorker();
     w.emit({ type: 'ready', loadTimeMs: 50, numSpeakers: 10, sampleRate: 44100,
              voices: [], backend: 'wasm' });
     await initPromise;
@@ -122,22 +127,22 @@ describe('TtsEngine — supertonic branch', () => {
   });
 
   it('generate sends { text, sid, speed, lang }', async () => {
-    const engine = new TtsEngine();
+    const engine = (activeEngine = new TtsEngine());
     const initPromise = engine.init('supertonic-3');
-    await Promise.resolve();
-    await Promise.resolve(); // extra flush: listVoices await
-    const w = MockWorker.instances.at(-1)!;
+    const w = await waitForWorker();
     w.emit({ type: 'ready', loadTimeMs: 50, numSpeakers: 10, sampleRate: 44100,
              voices: [], backend: 'wasm' });
     await initPromise;
-    void engine.generate('hello', 7, 1.0, 'en');
+    void engine.generate('hello', 7, 1.0, 'en').catch(() => {});
     const genMsg = w.postMessage.mock.calls.find(c => c[0].type === 'generate')![0];
     expect(genMsg).toMatchObject({ type: 'generate', text: 'hello', sid: 7, speed: 1.0, lang: 'en' });
   });
 });
 
 describe('TtsEngine — supertonic with imported voices', () => {
+  let activeEngine: TtsEngine | null = null;
   beforeEach(() => {
+    activeEngine = null;
     MockWorker.instances = [];
     (globalThis as any).Worker = MockWorker;
     URL.createObjectURL = vi.fn((_blob: Blob) => `blob:i-${Math.random()}`);
@@ -172,6 +177,8 @@ describe('TtsEngine — supertonic with imported voices', () => {
   });
 
   afterEach(() => {
+    activeEngine?.dispose();
+    activeEngine = null;
     (globalThis as any).Worker = originalWorker;
     URL.createObjectURL = originalCreateObjectURL;
     URL.revokeObjectURL = originalRevokeObjectURL;
@@ -179,11 +186,9 @@ describe('TtsEngine — supertonic with imported voices', () => {
   });
 
   it('merges imported voices with presets, sid = dbKey + 10', async () => {
-    const engine = new TtsEngine();
-    void engine.init('supertonic-3');
-    await Promise.resolve();
-    await Promise.resolve();  // extra microtask for the voiceStorage.listVoices await
-    const w = MockWorker.instances.at(-1)!;
+    const engine = (activeEngine = new TtsEngine());
+    const initPromise = engine.init('supertonic-3').catch(() => {});
+    const w = await waitForWorker();
     const initMsg = w.postMessage.mock.calls.find(c => c[0].type === 'init')![0];
     expect(initMsg.voiceList).toHaveLength(12);
     expect(initMsg.voiceList.find((v: any) => v.sid === 11)).toMatchObject({
@@ -192,14 +197,14 @@ describe('TtsEngine — supertonic with imported voices', () => {
     expect(initMsg.voiceList.find((v: any) => v.sid === 15)).toMatchObject({
       sid: 15, name: 'Imported B', source: 'imported',
     });
+    w.emit({ type: 'ready', loadTimeMs: 1, numSpeakers: 12, sampleRate: 44100, voices: [], backend: 'wasm' });
+    await initPromise;
   });
 
   it('reloadVoices disposes + re-inits the worker and picks up new voices', async () => {
-    const engine = new TtsEngine();
+    const engine = (activeEngine = new TtsEngine());
     const initPromise = engine.init('supertonic-3');
-    await Promise.resolve();
-    await Promise.resolve();
-    let w = MockWorker.instances.at(-1)!;
+    let w = await waitForWorker(0);
     w.emit({ type: 'ready', loadTimeMs: 1, numSpeakers: 12, sampleRate: 44100,
              voices: [], backend: 'wasm' });
     await initPromise;
@@ -216,10 +221,8 @@ describe('TtsEngine — supertonic with imported voices', () => {
     ]);
 
     const reloadPromise = engine.reloadVoices();
-    await Promise.resolve();
-    await Promise.resolve();
+    w = await waitForWorker(1);
     expect(MockWorker.instances).toHaveLength(2);  // new worker spawned
-    w = MockWorker.instances.at(-1)!;
     w.emit({ type: 'ready', loadTimeMs: 1, numSpeakers: 13, sampleRate: 44100,
              voices: [], backend: 'wasm' });
     await reloadPromise;

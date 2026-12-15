@@ -38,7 +38,7 @@ describe('the provider step', () => {
     expect(card(/^Qwen/)).toHaveTextContent('Can look at your screen; very accurate transcription and translation.');
     // Preselected with the first fitting option, and its line-up shown.
     expect(screen.getByRole('radio', { name: /^Soniox/ })).toBeChecked();
-    expect(within(preview()).getAllByText('KizunaAI')).toHaveLength(3);
+    expect(within(preview()).getAllByText('Cloud AI')).toHaveLength(3);
     fireEvent.click(screen.getByRole('radio', { name: /^Qwen/ }));
     expect(screen.getByRole('radio', { name: /^Qwen/ })).toBeChecked();
   });

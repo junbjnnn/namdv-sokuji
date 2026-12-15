@@ -121,7 +121,7 @@ describe('search in the settings', () => {
 
   it('a provider name finds Accounts and keys, in any interface language', async () => {
     render(<SettingsPage onClose={vi.fn()} bodies={bodies} />);
-    for (const name of ['Soniox', 'KizunaAI', 'kizuna ai', 'Palabra AI', 'OpenAI Realtime', 'Google Gemini', 'Doubao AST']) {
+    for (const name of ['Soniox', 'CloudAI', 'cloud ai', 'Palabra AI', 'OpenAI Realtime', 'Google Gemini', 'Doubao AST']) {
       fireEvent.change(search(), { target: { value: name } });
       expect(listed()).toEqual(['Accounts and keys']);
     }

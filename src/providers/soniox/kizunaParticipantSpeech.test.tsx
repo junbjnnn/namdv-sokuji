@@ -24,6 +24,10 @@ vi.mock('react-i18next', async (importOriginal) => {
 const tooltips = () => Array.from(document.querySelectorAll('.setting-row__desc')).map((el) => el.textContent);
 vi.mock('../../lib/analytics', () => ({ useAnalytics: () => ({ trackEvent: vi.fn() }) }));
 vi.mock('../../lib/audio/appAudio', () => ({ getAppAudio: async () => ({ earPreview: vi.fn(async () => {}) }) }));
+vi.mock('../../utils/environment', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../../utils/environment')>()),
+  isKizunaAIEnabled: () => true,
+}));
 // The switch finds the provider among the present ones, as a run does: a test can stand the flag-on twin in for the shipped one.
 const standIn = vi.hoisted(() => ({ provider: null as unknown }));
 vi.mock('../registry', async (importOriginal) => {

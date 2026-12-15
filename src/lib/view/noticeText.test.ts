@@ -237,7 +237,7 @@ it("a managed Qwen lease's refusal names Qwen, and a region the backend cannot s
 });
 
 it("a signed-out managed provider reads the sign-in sentence, word for word in en", () => {
-  expect(at(en as unknown as Record<string, unknown>, NOTICE_ALIASES.sign_in_required)).toBe("Sign in to use Kizuna AI's built-in translation service.");
+  expect(at(en as unknown as Record<string, unknown>, NOTICE_ALIASES.sign_in_required)).toBe("Sign in to use Cloud AI's built-in translation service.");
 });
 
 describe('organization refusal notices', () => {

@@ -131,12 +131,12 @@ describe('the live notes panel', () => {
     expect(screen.queryByRole('button', { name: 'Open History' })).toBeNull();
   });
 
-  it('says the balance ran out when Kizuna AI stopped the live notes for it, and another reason in general words', () => {
+  it('says the balance ran out when Cloud AI stopped the live notes for it, and another reason in general words', () => {
     act(() => useLiveNotes.getState().stoppedFor('run-0001-aaaa', 'no-balance'));
     render(<LiveNotesPanel onOpenHistory={vi.fn()} />);
     expect(screen.getByText('Your balance ran out; live notes stopped.')).toBeInTheDocument();
     act(() => { useLiveNotes.getState().begin('run-0001-aaaa'); useLiveNotes.getState().stoppedFor('run-0001-aaaa', 'daily-limit'); });
-    expect(screen.getByText('Kizuna AI cannot write live notes right now; they stopped.')).toBeInTheDocument();
+    expect(screen.getByText('Cloud AI cannot write live notes right now; they stopped.')).toBeInTheDocument();
     expect(useLiveNotes.getState().running).toBe(false);
   });
 

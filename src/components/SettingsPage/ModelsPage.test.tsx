@@ -98,29 +98,34 @@ describe('Models and storage — the session models', () => {
     mount();
     const asr = stageGroup('Recognition');
     expect(within(asr).getByText('SenseVoice (int8)')).toBeInTheDocument();
-    expect(within(asr).getByText('NeMo Parakeet TDT 0.6B (int8, 25 EU langs)')).toBeInTheDocument();
-    expect(within(asr).queryByText('Moonshine Tiny EN (quantized)')).toBeNull();
-    expect(within(asr).queryByText('Cohere Transcribe (WebGPU)')).toBeNull();
+    expect(within(asr).queryByText('Cohere Transcribe 2 Nano (WebGPU)')).toBeNull();
+    expect(within(asr).queryByText('Cohere Transcribe 2 (WebGPU)')).toBeNull();
     more('Recognition');
-    expect(within(asr).getByText('Moonshine Tiny EN (quantized)')).toBeInTheDocument();
-    expect(within(asr).getByText('Cohere Transcribe (WebGPU)')).toBeInTheDocument();
+    expect(within(asr).getByText('Cohere Transcribe 2 Nano (WebGPU)')).toBeInTheDocument();
+    expect(within(asr).getByText('Cohere Transcribe 2 (WebGPU)')).toBeInTheDocument();
+    const tts = stageGroup('Speech');
+    expect(within(tts).getByText('Supertonic 3')).toBeInTheDocument();
+    expect(within(tts).queryByText('Piper Vivos X low (Vietnamese, multi-speaker)')).toBeNull();
+    more('Speech');
+    expect(within(tts).getByText('Piper Vivos X low (Vietnamese, multi-speaker)')).toBeInTheDocument();
   });
 
   it("puts the other languages' models last in the fold, under their own caption", () => {
     mount();
-    expect(screen.queryByText('Opus-MT (en → de)')).toBeNull();
-    more('Translation');
-    const caption = within(stageGroup('Translation')).getByText(/Models for other languages/);
-    const rows = [...stageGroup('Translation').querySelectorAll('.model-card__name')].map((n) => n.textContent);
-    expect(rows).toContain('Opus-MT (en → de)');
-    expect(caption.compareDocumentPosition(card('Opus-MT (en → de)')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(screen.queryByText('Piper Vivos X low (Vietnamese, multi-speaker)')).toBeNull();
+    more('Speech');
+    const caption = within(stageGroup('Speech')).getByText(/Models for other languages/);
+    const rows = [...stageGroup('Speech').querySelectorAll('.model-card__name')].map((n) => n.textContent);
+    expect(rows).toContain('Piper Vivos X low (Vietnamese, multi-speaker)');
+    expect(caption.compareDocumentPosition(card('Piper Vivos X low (Vietnamese, multi-speaker)')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 
   it('shows the best one it can run when nothing on disk or recommended would be shown', () => {
-    useModelStore.setState({ modelStatuses: {} } as never);
-    mount();
-    // Every recommended translation model needs WebGPU, which this computer lacks: one it can run stands in.
+    useModelStore.setState({ modelStatuses: {}, webgpuAvailable: true } as never);
+    // HY-MT 1.5 (recommended) does not cover Swedish, so only Qwen 3.5 0.8B (not recommended, runnable on WebGPU) fits.
+    render(<ModelsPage locked={false} settings={LOCAL_INFERENCE_DEFAULTS} pair={{ source: 'en', target: 'sv' }} />);
     expect(stageGroup('Translation').querySelectorAll('.models-stage__shown .model-card')).toHaveLength(1);
+    expect(within(stageGroup('Translation')).getByText('Qwen 3.5 0.8B (201+ languages, WebGPU)')).toBeInTheDocument();
   });
 
   // B-20: the model library's card — its size, its languages, Recommended, and In use for what a session runs now.
@@ -136,7 +141,7 @@ describe('Models and storage — the session models', () => {
     expect(within(sense).getByText('Active')).toBeInTheDocument();
     expect(within(card('Opus-MT (en → ja)')).getByText('Active')).toBeInTheDocument();
     expect(card('SenseVoice (int8)')).toHaveClass('model-card--selected');
-    expect(within(card('NeMo Parakeet TDT 0.6B (int8, 25 EU langs)')).getByText('Recommended')).toBeInTheDocument();
+    expect(within(card('Supertonic 3')).getByText('Recommended')).toBeInTheDocument();
     // The stage is the group's title; the cards carry no tag of their own.
     expect(stageGroup('Recognition').querySelector('.model-row__tag')).toBeNull();
   });
@@ -150,25 +155,25 @@ describe('Models and storage — the session models', () => {
 
   it('offers Download and Import side by side for a model not on disk', () => {
     mount();
-    const parakeet = card('NeMo Parakeet TDT 0.6B (int8, 25 EU langs)');
-    const download = within(parakeet).getByRole('button', { name: 'Download: NeMo Parakeet TDT 0.6B (int8, 25 EU langs)' });
-    const importer = within(parakeet).getByRole('button', { name: 'Import: NeMo Parakeet TDT 0.6B (int8, 25 EU langs)' });
+    const supertonic = card('Supertonic 3');
+    const download = within(supertonic).getByRole('button', { name: 'Download: Supertonic 3' });
+    const importer = within(supertonic).getByRole('button', { name: 'Import: Supertonic 3' });
     expect(download.parentElement).toBe(importer.parentElement);
     fireEvent.click(importer);
-    expect(screen.getByTestId('import-modal')).toHaveTextContent('NeMo Parakeet TDT 0.6B (int8, 25 EU langs)');
+    expect(screen.getByTestId('import-modal')).toHaveTextContent('Supertonic 3');
   });
 
   it('downloads a model from its row, and cancels a download in progress', () => {
-    useModelStore.setState({ downloads: { 'moonshine-tiny-ja-quant': { downloadedBytes: 1, totalBytes: 4, currentFile: 'a', percent: 25 } } } as never);
+    useModelStore.setState({ downloads: { 'cohere-transcribe-2-nano-webgpu': { downloadedBytes: 1, totalBytes: 4, currentFile: 'a', percent: 25 } } } as never);
     mount();
     // A download in progress is shown without opening anything.
-    const busy = card('Moonshine Tiny JA (quantized)');
+    const busy = card('Cohere Transcribe 2 Nano (WebGPU)');
     expect(busy.querySelector('.model-card__progress-percent')).toHaveTextContent('25%');
-    fireEvent.click(within(busy).getByRole('button', { name: 'Cancel: Moonshine Tiny JA (quantized)' }));
-    expect(store.cancelDownload).toHaveBeenCalledWith('moonshine-tiny-ja-quant');
-    more('Recognition');
-    fireEvent.click(within(card('Moonshine Tiny EN (quantized)')).getByRole('button', { name: /^Download/ }));
-    expect(store.downloadModel).toHaveBeenCalledWith('moonshine-tiny-en-quant');
+    fireEvent.click(within(busy).getByRole('button', { name: 'Cancel: Cohere Transcribe 2 Nano (WebGPU)' }));
+    expect(store.cancelDownload).toHaveBeenCalledWith('cohere-transcribe-2-nano-webgpu');
+    more('Speech');
+    fireEvent.click(within(card('Piper Vivos X low (Vietnamese, multi-speaker)')).getByRole('button', { name: /^Download/ }));
+    expect(store.downloadModel).toHaveBeenCalledWith('piper-vi-vivos-x_low');
   });
 
   it('says what deleting the last model of a stage a session runs on this computer does', () => {
@@ -199,19 +204,18 @@ describe('Models and storage — the session models', () => {
   });
 
   it('says a download failed, and offers it again', () => {
-    useModelStore.setState({ modelStatuses: { 'sensevoice-int8': 'downloaded', 'opus-mt-en-jap': 'downloaded', 'moonshine-tiny-ja-quant': 'error' }, downloadErrors: { 'moonshine-tiny-ja-quant': 'network down' } } as never);
+    useModelStore.setState({ modelStatuses: { 'sensevoice-int8': 'downloaded', 'opus-mt-en-jap': 'downloaded', 'supertonic-3': 'error' }, downloadErrors: { 'supertonic-3': 'network down' } } as never);
     mount();
-    more('Recognition');
-    const failed = card('Moonshine Tiny JA (quantized)');
+    const failed = card('Supertonic 3');
     expect(within(failed).getByText('network down')).toBeInTheDocument();
-    fireEvent.click(within(failed).getByRole('button', { name: 'Retry: Moonshine Tiny JA (quantized)' }));
-    expect(store.downloadModel).toHaveBeenCalledWith('moonshine-tiny-ja-quant');
+    fireEvent.click(within(failed).getByRole('button', { name: 'Retry: Supertonic 3' }));
+    expect(store.downloadModel).toHaveBeenCalledWith('supertonic-3');
   });
 
   it('says a model this computer cannot run, and offers no download for it', () => {
     mount();
     more('Recognition');
-    const gpu = card('Cohere Transcribe (WebGPU)');
+    const gpu = card('Cohere Transcribe 2 (WebGPU)');
     expect(within(gpu).getByText("This computer can't run it")).toBeInTheDocument();
     expect(within(gpu).queryByRole('button', { name: /^Download/ })).toBeNull();
     expect(within(gpu).queryByRole('button', { name: /^Import/ })).toBeNull();
@@ -219,8 +223,8 @@ describe('Models and storage — the session models', () => {
 
   it('takes no download or delete during a session', () => {
     mount(true);
-    expect(within(card('NeMo Parakeet TDT 0.6B (int8, 25 EU langs)')).getByRole('button', { name: /^Download/ })).toBeDisabled();
-    expect(within(card('NeMo Parakeet TDT 0.6B (int8, 25 EU langs)')).getByRole('button', { name: /^Import/ })).toBeDisabled();
+    expect(within(card('Supertonic 3')).getByRole('button', { name: /^Download/ })).toBeDisabled();
+    expect(within(card('Supertonic 3')).getByRole('button', { name: /^Import/ })).toBeDisabled();
     expect(within(card('SenseVoice (int8)')).getByRole('button', { name: /^Delete/ })).toBeDisabled();
   });
 });
@@ -292,18 +296,22 @@ describe('Models and storage — imported voices and the summary', () => {
   });
 
   it('lists what is on disk first, then what this computer can run, then what it cannot', () => {
-    useModelStore.setState({ modelStatuses: { 'moonshine-tiny-ja-quant': 'downloaded' } } as never);
+    useModelStore.setState({ modelStatuses: { 'moonshine-tiny-ja-quant': 'downloaded', 'piper-vi-vivos-x_low': 'downloaded' } } as never);
     mount();
     more('Recognition');
-    const names = [...stageGroup('Recognition').querySelectorAll('.model-card__name')].map((n) => n.textContent);
-    expect(names[0]).toBe('Moonshine Tiny JA (quantized)');
-    expect(names.indexOf('SenseVoice (int8)')).toBeLessThan(names.indexOf('Cohere Transcribe (WebGPU)'));
+    const asrNames = [...stageGroup('Recognition').querySelectorAll('.model-card__name')].map((n) => n.textContent);
+    expect(asrNames[0]).toBe('Moonshine Tiny JA (quantized)');
+    expect(asrNames.indexOf('Moonshine Tiny JA (quantized)')).toBeLessThan(asrNames.indexOf('Cohere Transcribe 2 (WebGPU)'));
+    more('Speech');
+    const ttsNames = [...stageGroup('Speech').querySelectorAll('.model-card__name')].map((n) => n.textContent);
+    expect(ttsNames[0]).toBe('Piper Vivos X low (Vietnamese, multi-speaker)');
+    expect(ttsNames.indexOf('Piper Vivos X low (Vietnamese, multi-speaker)')).toBeLessThan(ttsNames.indexOf('Supertonic 3'));
   });
 
   it('writes a size in the unit that reads best', () => {
     mount();
     more('Recognition');
-    expect(within(card('Cohere Transcribe (WebGPU)')).getByText(/\d\.\d GB/)).toBeInTheDocument();
+    expect(within(card('Cohere Transcribe 2 (WebGPU)')).getByText(/\d\.\d GB/)).toBeInTheDocument();
   });
 
   it('clears everything after asking, and tells the helper models\' own stores', async () => {
@@ -320,9 +328,9 @@ describe('Models and storage — imported voices and the summary', () => {
     mount();
     expect(screen.queryByRole('button', { name: 'Import a model from files' })).toBeNull();
     expect(screen.queryByRole('combobox', { name: 'Choose a model to import' })).toBeNull();
-    more('Translation');
-    fireEvent.click(within(card('Opus-MT (en → de)')).getByRole('button', { name: 'Import: Opus-MT (en → de)' }));
-    expect(screen.getByTestId('import-modal')).toHaveTextContent('Opus-MT (en → de)');
+    more('Speech');
+    fireEvent.click(within(card('Piper Vivos X low (Vietnamese, multi-speaker)')).getByRole('button', { name: 'Import: Piper Vivos X low (Vietnamese, multi-speaker)' }));
+    expect(screen.getByTestId('import-modal')).toHaveTextContent('Piper Vivos X low (Vietnamese, multi-speaker)');
   });
 });
 
@@ -332,8 +340,8 @@ describe('Models and storage — buttons named by their model', () => {
     useModelStore.setState({ downloads: { 'moonshine-tiny-ja-quant': { downloadedBytes: 1, totalBytes: 4, currentFile: 'a', percent: 25 } } } as never);
     mount();
     expect(screen.getByRole('button', { name: 'Delete: SenseVoice (int8)' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Download: NeMo Parakeet TDT 0.6B (int8, 25 EU langs)' })).toHaveTextContent('Download');
-    expect(screen.getByRole('button', { name: 'Import: NeMo Parakeet TDT 0.6B (int8, 25 EU langs)' })).toHaveTextContent('Import');
+    expect(screen.getByRole('button', { name: 'Download: Supertonic 3' })).toHaveTextContent('Download');
+    expect(screen.getByRole('button', { name: 'Import: Supertonic 3' })).toHaveTextContent('Import');
     expect(screen.getByRole('button', { name: 'Cancel: Moonshine Tiny JA (quantized)' })).toBeInTheDocument();
   });
 });

@@ -102,11 +102,9 @@ describe('general', () => {
     expect(tour.start).toHaveBeenCalled();
   });
 
-  it('ends with the support address and the discussion board, as two quiet links', () => {
+  it('omits the removed upstream support address and discussion board links', () => {
     render(<GeneralCategory locked={false} />);
-    fireEvent.click(screen.getByRole('button', { name: 'support@kizuna.ai' }));
-    expect(help.open).toHaveBeenCalledWith('mailto:support@kizuna.ai');
-    fireEvent.click(screen.getByRole('button', { name: 'Discussions' }));
-    expect(help.open).toHaveBeenCalledWith('https://github.com/kizuna-ai-lab/sokuji/discussions');
+    expect(screen.queryByRole('button', { name: 'support@kizuna.ai' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Discussions' })).toBeNull();
   });
 });

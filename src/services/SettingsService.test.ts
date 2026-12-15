@@ -144,7 +144,7 @@ describe('SettingsService.setSetting', () => {
   });
 
   it('resolves { success: false } when localStorage throws (Electron path)', async () => {
-    vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+    vi.spyOn(Object.getPrototypeOf(localStorage), 'setItem').mockImplementation(() => {
       throw new Error('QuotaExceededError');
     });
 

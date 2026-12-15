@@ -79,9 +79,9 @@ describe('from the History page red notices into Settings', () => {
     s.unsubscribe();
   });
 
-  it('"sign in": closes the panel, then opens Accounts and keys at the Kizuna AI account', async () => {
+  it('"sign in": closes the panel, then opens Accounts and keys at the Cloud AI account', async () => {
     const s = await scene('sign-in');
-    expect(screen.getByText('Sign in to Kizuna AI to transcribe files with it.')).toBeInTheDocument();
+    expect(screen.getByText('Sign in to Cloud AI to transcribe files with it.')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Open Accounts and keys' }));
     expect(s.events).toEqual(['close', 'navigate:user-account']);
     expect(s.isPanelOpen()).toBe(false);

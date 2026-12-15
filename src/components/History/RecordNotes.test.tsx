@@ -337,17 +337,17 @@ describe("a record's notes", () => {
 
   // A refusal from Kizuna AI's notes service once came out as its code (`notes:sign-in`). Every code the notes calls
   // can give has words; a code not known yet has general words.
-  it('words every reason Kizuna AI can give, and never shows a code', () => {
+  it('words every reason Cloud AI can give, and never shows a code', () => {
     const failed = (failure: string): HistoryNotes => ({ ...complete, state: 'failed', failure, body: null });
     const words: Record<string, string> = {
-      'sign-in': 'Sign in to Kizuna AI to write notes with it.',
-      unavailable: 'Notes by Kizuna AI are not available yet.',
-      'no-balance': 'Your Kizuna AI balance has run out.',
-      'daily-limit': 'Today\'s limit for notes by Kizuna AI is reached. Try again tomorrow.',
-      'wallet-frozen': 'Your Kizuna AI wallet is frozen.',
-      'not-member': 'You are no longer a member of the organization that pays for Kizuna AI.',
-      'too-large': 'This record is too long for Kizuna AI to write notes from.',
-      'update-required': 'Update namdv-trans to write notes with Kizuna AI.',
+      'sign-in': 'Sign in to Cloud AI to write notes with it.',
+      unavailable: 'Notes by Cloud AI are not available yet.',
+      'no-balance': 'Your Cloud AI balance has run out.',
+      'daily-limit': 'Today\'s limit for notes by Cloud AI is reached. Try again tomorrow.',
+      'wallet-frozen': 'Your Cloud AI wallet is frozen.',
+      'not-member': 'You are no longer a member of the organization that pays for Cloud AI.',
+      'too-large': 'This record is too long for Cloud AI to write notes from.',
+      'update-required': 'Update namdv-trans to write notes with Cloud AI.',
     };
     for (const code of new Set([...Object.values(FINAL_CODES), 'sign-in', 'unavailable'])) {
       render(<RecordNotes {...props({ notes: failed(`notes:${code}`) })} />);
@@ -374,7 +374,7 @@ describe("a record's notes", () => {
     // Notes already written, and a newer attempt failed for one of these: the line above the notes leads there too.
     useSettingsStore.setState({ settingsNavigationTarget: null });
     render(<RecordNotes {...props({ latest: { ...complete, id: 9, state: 'failed', failure: 'notes:no-balance', body: null } })} />);
-    expect(screen.getByText('The latest attempt could not be written: Your Kizuna AI balance has run out.')).toBeInTheDocument();
+    expect(screen.getByText('The latest attempt could not be written: Your Cloud AI balance has run out.')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Open Accounts and keys' }));
     expect(useSettingsStore.getState().settingsNavigationTarget).toBe('user-account');
     cleanup();
@@ -391,11 +391,11 @@ describe("a record's notes", () => {
     expect(screen.queryByText('Bob · Friday')).toBeNull();
   });
 
-  it('explains that the text goes through Kizuna AI to OpenAI when Kizuna AI writes the notes', () => {
+  it('explains that the text goes through Cloud AI to OpenAI when Cloud AI writes the notes', () => {
     render(<RecordNotes {...props({ record: record(), notes: null, explainWith: 'kizunaai_openai' })} />);
     fireEvent.click(screen.getByRole('button', { name: 'Write notes' }));
     const explained = screen.getByRole('group', { name: 'Before notes are written' });
-    expect(within(explained).getByText(/go through Kizuna AI’s server to OpenAI/)).toBeInTheDocument();
+    expect(within(explained).getByText(/go through Cloud AI’s server to OpenAI/)).toBeInTheDocument();
   });
 
   it('explains once what is sent where before the first notes written from a record', () => {

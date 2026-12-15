@@ -50,8 +50,8 @@ describe('localInferenceProvider', () => {
     expect(localInferenceProvider.credentials.read({}, noAuth)).toEqual({});
   });
 
-  it("links its setup guide (today's TUTORIAL_URLS value, as a literal — never imported from src/services)", () => {
-    expect(localInferenceProvider.guideUrl).toBe('https://sokuji.kizuna.ai/docs/tutorials/local-inference-setup');
+  it('omits the removed upstream setup guide link', () => {
+    expect(localInferenceProvider.guideUrl).toBeUndefined();
   });
 
   it('offers optional speech, text input, provider-cut boundaries, and both turn modes', () => {

@@ -53,6 +53,7 @@ function given(o: { tts?: Record<string, string>; voices?: Record<string, { spea
   const tts = o.tts ?? { 'ja→en': SUPERTONIC, 'en→ja': SUPERTONIC };
   useProviderStore.setState({
     selected: 'local_inference',
+    intent: { source: 'ja', target: 'en' },
     legs: (o.legs ?? ['speaker', 'participant']) as never,
     speech: { textOnly: false, participantSpeech: o.participantSpeech ?? true },
     entries: { local_inference: { settings: { ...LOCAL_INFERENCE_DEFAULTS, voices: o.voices ?? {} }, credentials: {}, pair: { source: 'ja', target: 'en' } } } as never,

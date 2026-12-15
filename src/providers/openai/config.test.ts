@@ -3,6 +3,7 @@ import type { SessionContext } from '../../lib/contract/adapter';
 import { INSTRUCTIONS_TEMPLATE } from '../../lib/provider/instructions';
 import { AUTO } from '../../lib/provider/languages';
 import type { SharedSettings } from '../../lib/provider/types';
+import { formatGlossaryPrompt } from '../../lib/words/forService';
 import { buildRealtime, describeRealtime, type RealtimeConfig } from './config';
 import { migrateRealtimeSettings, REALTIME_DEFAULTS, type RealtimeSettings } from './settings';
 
@@ -37,13 +38,15 @@ describe("OpenAI Realtime's builder", () => {
 
   it("builds the participant as the reversed call: Other's prompt, the hint for the language it hears, text when it does not speak, and the user's own detection (ruling 4; D17)", () => {
     const s: Partial<RealtimeSettings> = { useTemplateMode: false, systemInstructions: 'Mine.', participantSystemInstructions: "Other's.", transcriptModel: 'gpt-live-transcribe', turnDetectionMode: 'Semantic', semanticEagerness: 'Low' };
-    const participant = build(s, PARTICIPANT, shared({ words: { entries: [{ written: 'namdv-trans' }], background: '' } }));
+    const words = { entries: [{ written: 'namdv-trans' }], background: '' };
+    const participant = build(s, PARTICIPANT, shared({ words }));
     expect(participant).toMatchObject({
-      instructions: "Other's.",
+      instructions: `Other's.\n\n${formatGlossaryPrompt(words)}`,
       modalities: ['text'],
       transcription: { model: 'gpt-live-transcribe', languages: ['zh'], keywords: ['namdv-trans'] },
       turnDetection: { type: 'semantic_vad', eagerness: 'low' },
     });
+    expect(build(s, PARTICIPANT).instructions).toBe("Other's.");
     expect(participant).not.toHaveProperty('voice');
     // The mechanism and knobs are the user's own setting, not forced by the leg: the default (Normal/server VAD) reaches the participant untouched.
     expect(build({}, PARTICIPANT).turnDetection).toEqual({ type: 'server_vad', threshold: 0.49, prefixPaddingMs: 500, silenceDurationMs: 500 });

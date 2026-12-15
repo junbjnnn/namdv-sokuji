@@ -1,6 +1,11 @@
 import { afterEach, beforeEach, describe, it, expect, vi } from 'vitest';
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 
+vi.mock('../../utils/environment', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../../utils/environment')>()),
+  isKizunaAIEnabled: () => true,
+}));
+
 vi.mock('../../lib/auth/hooks', () => ({
   useAuth: () => ({ isSignedIn: false, getToken: async () => null }),
 }));
