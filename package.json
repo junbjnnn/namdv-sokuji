@@ -8,7 +8,8 @@
   "homepage": "./",
   "description": "AI-powered live speech translation application",
   "author": {
-    "name": "namdv-trans"
+    "name": "namdv-trans",
+    "email": "noreply@namdv-trans.local"
   },
   "build": {
     "appId": "com.namdv.trans",

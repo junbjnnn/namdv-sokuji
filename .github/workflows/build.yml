@@ -206,7 +206,7 @@ jobs:
         env:
           CI: false
           # Use production environment variables for releases, simpler ones for CI
-          VITE_BACKEND_URL: ${{ vars.VITE_BACKEND_URL || 'https://sokuji.kizuna.ai' }}
+          VITE_BACKEND_URL: ${{ vars.VITE_BACKEND_URL || '' }}
           VITE_ENVIRONMENT: production
           VITE_POSTHOG_KEY: ${{ secrets.VITE_POSTHOG_KEY }}
           VITE_ENABLE_KIZUNA_AI: ${{ vars.VITE_ENABLE_KIZUNA_AI }}
@@ -309,7 +309,7 @@ jobs:
           CI: false
           # Prevent actual publishing during CI builds
           CSC_IDENTITY_AUTO_DISCOVERY: ${{ !startsWith(github.ref, 'refs/tags/v') && 'false' || '' }}
-          VITE_BACKEND_URL: ${{ vars.VITE_BACKEND_URL || 'https://sokuji.kizuna.ai' }}
+          VITE_BACKEND_URL: ${{ vars.VITE_BACKEND_URL || '' }}
           VITE_ENVIRONMENT: production
           VITE_POSTHOG_KEY: ${{ secrets.VITE_POSTHOG_KEY }}
           VITE_ENABLE_KIZUNA_AI: ${{ vars.VITE_ENABLE_KIZUNA_AI }}
@@ -381,7 +381,7 @@ jobs:
           # empty string passes that check (truthy) which skips the bundled-fpm
           # download and then fails on missing system `fpm`.
           USE_SYSTEM_FPM: ${{ matrix.arch == 'arm64' && 'true' || 'false' }}
-          VITE_BACKEND_URL: ${{ vars.VITE_BACKEND_URL || 'https://sokuji.kizuna.ai' }}
+          VITE_BACKEND_URL: ${{ vars.VITE_BACKEND_URL || '' }}
           VITE_ENVIRONMENT: production
           VITE_POSTHOG_KEY: ${{ secrets.VITE_POSTHOG_KEY }}
           VITE_ENABLE_KIZUNA_AI: ${{ vars.VITE_ENABLE_KIZUNA_AI }}
@@ -511,7 +511,7 @@ jobs:
           NOTARY_API_KEY_P8: ${{ secrets.APPLE_API_KEY_P8 }}
           NOTARY_API_KEY_ID: ${{ secrets.APPLE_API_KEY_ID }}
           NOTARY_API_ISSUER: ${{ secrets.APPLE_API_ISSUER }}
-          VITE_BACKEND_URL: ${{ vars.VITE_BACKEND_URL || 'https://sokuji.kizuna.ai' }}
+          VITE_BACKEND_URL: ${{ vars.VITE_BACKEND_URL || '' }}
           VITE_ENVIRONMENT: production
           VITE_POSTHOG_KEY: ${{ secrets.VITE_POSTHOG_KEY }}
           VITE_ENABLE_KIZUNA_AI: ${{ vars.VITE_ENABLE_KIZUNA_AI }}
@@ -700,7 +700,7 @@ jobs:
           fi
         env:
           # Production environment variables for extension
-          VITE_BACKEND_URL: ${{ vars.VITE_BACKEND_URL || 'https://sokuji.kizuna.ai' }}
+          VITE_BACKEND_URL: ${{ vars.VITE_BACKEND_URL || '' }}
           POSTHOG_KEY: ${{ secrets.VITE_POSTHOG_KEY }}
           VITE_ENABLE_KIZUNA_AI: ${{ vars.VITE_ENABLE_KIZUNA_AI }}
           VITE_ENABLE_LOCAL_NATIVE: ${{ vars.VITE_ENABLE_LOCAL_NATIVE }}

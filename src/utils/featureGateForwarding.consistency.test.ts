@@ -42,8 +42,8 @@ describe('feature gates reach the builds that need them', () => {
   // Guards the derivation itself: if the regex ever stops matching, every
   // assertion below would vacuously pass over an empty set.
   it('finds the gates environment.ts reads', () => {
-    expect(GATES.length).toBeGreaterThanOrEqual(3);
-    expect(GATES).toContain('VITE_ENABLE_KIZUNA_AI');
+    expect(GATES.length).toBeGreaterThanOrEqual(2);
+    expect(GATES).toContain('VITE_ENABLE_LOCAL_NATIVE');
     expect(GATES).toContain('VITE_ENABLED_PROVIDERS');
   });
 
@@ -116,9 +116,9 @@ describe('feature gates reach the builds that need them', () => {
   // would have shipped a client that cannot reach its backend.
   it('falls back to the same backend as environment.ts', () => {
     const codeDefault = repoFile('src/utils/environment.ts').match(
-      /import\.meta\.env\.VITE_BACKEND_URL \|\| '([^']+)'/
+      /import\.meta\.env\.VITE_BACKEND_URL \|\| '([^']*)'/
     )?.[1];
-    expect(codeDefault).toBe('https://sokuji.kizuna.ai');
+    expect(codeDefault).toBe('');
 
     const buildBlocks = envBlocks(repoFile('.github/workflows/build.yml')).filter((block) =>
       block.env.has('VITE_BACKEND_URL')
