@@ -16,6 +16,7 @@ import { describeCause, reportError, reportWarning } from '../../lib/diagnostics
 import { NO_MICROPHONE } from '../../lib/session/shape';
 import type { RunEnd, RunState } from '../../lib/session/types';
 import { displayItems, type DisplayItem, type NoticeEntry } from '../../lib/view/filter';
+import { focusItems, type FocusItem } from '../../lib/view/focus';
 import { actionLabel, type NoticeActionSpec } from '../../lib/view/noticeActions';
 import { isPanelNoteId, noticeActionSpec, panelNoteEntries } from '../../lib/view/panelNotes';
 import { getProvider } from '../../providers/registry';
@@ -36,10 +37,8 @@ import { useProviderStore } from '../../stores/providerStore';
 import {
   useKeepReplayAudio,
   useNavigateToSettings,
-  useParticipantDisplayMode,
   useSetAccountPopoverRequested,
   useSetAuthOverlay,
-  useSpeakerDisplayMode,
   useSubtitleModeActive,
 } from '../../stores/settingsStore';
 import { useSetSubtitleEntryHint } from '../../stores/subtitleStore';
@@ -47,6 +46,10 @@ import { useCleanupUpdateListeners, useInitUpdateListeners } from '../../stores/
 import { getEnvironment, isElectron, isExtension } from '../../utils/environment';
 import { useReadingTargets } from '../../lib/reading/useReadingTargets';
 import { ConversationList, type NoticeAction } from '../Conversation/ConversationList';
+import { FocusList } from '../Focus/FocusList';
+import { focusColours } from '../Focus/focusColours';
+import { useSideModes } from '../Display/useSideModes';
+import { useFocusView } from '../../stores/focusViewStore';
 import { SystemRow } from '../Conversation/SystemRow';
 import { useConversationExporter } from '../Conversation/useConversationExporter';
 import { useReadable } from '../Conversation/useReadable';
@@ -166,8 +169,10 @@ export default function MainPanel({ liveNotes }: MainPanelProps) {
   const exporter = useConversationExporter(viewState);
   const audio = useLoadedAudio(session, run.phase);
 
-  const speakerMode = useSpeakerDisplayMode();
-  const participantMode = useParticipantDisplayMode();
+  // Each view's own modes: the Focus view keeps its own, Detailed and Compact share the main window's.
+  const sideModes = useSideModes('conversation');
+  const speakerMode = sideModes.mine;
+  const participantMode = sideModes.theirs;
   const keepReplayAudio = useKeepReplayAudio();
   const navigateToSettings = useNavigateToSettings();
   const setAccountPopoverRequested = useSetAccountPopoverRequested();
@@ -187,6 +192,8 @@ export default function MainPanel({ liveNotes }: MainPanelProps) {
   const ears = earsLegend(f2f);
   const providerSettings = useProviderStore((s) => (s.selected ? s.entries[s.selected]?.settings : undefined));
   const display = useConversationDisplayStore();
+  const focusView = useFocusView('conversation');
+  const inFocus = display.view === 'focus';
   // The user's colours where set, the scheme's otherwise (spec 2026-10-22 §3).
   const colours = useConversationColours();
   const showReadings = useConversationDisplayShowReadings();
@@ -199,11 +206,23 @@ export default function MainPanel({ liveNotes }: MainPanelProps) {
   const shown = useVisibleEntries(entries);
   const takeover = subtitleModeActive && isExtension();
   const previous = useRef<readonly DisplayItem[]>([]);
+  const previousFocus = useRef<readonly FocusItem[]>([]);
+  // Only the view on screen is built: the Focus view groups by exchange, the others flatten into rows.
   const drawn = useMemo(() => {
+    if (inFocus) return previous.current;
     const next = displayItems(shown, { speaker: speakerMode, participant: participantMode }, previous.current);
     previous.current = next;
     return next;
-  }, [shown, speakerMode, participantMode]);
+  }, [inFocus, shown, speakerMode, participantMode]);
+  const focusDrawn = useMemo(() => {
+    if (!inFocus) return previousFocus.current;
+    const next = focusItems(shown, {
+      speaker: speakerMode,
+      participant: participantMode,
+    }, previousFocus.current);
+    previousFocus.current = next;
+    return next;
+  }, [inFocus, shown, speakerMode, participantMode]);
   // Clear dismisses the status line's last-end entry too. The end stays on the runner, which the
   // subtitle surfaces read, so the panel keeps the end it cleared, by
   // reference: a later end is another object and draws again.
@@ -336,6 +355,8 @@ export default function MainPanel({ liveNotes }: MainPanelProps) {
     />
   );
 
+  const emptyState = <><MessageSquare size={32} /><p>{t('simplePanel.startToBegin', 'Click Start to begin real-time translation')}</p></>;
+
   return (
     <div className="main-panel-wrapper" style={{ '--conversation-bg-color': colours.bgColor, '--conversation-source-color': colours.sourceTextColor, '--conversation-translation-color': colours.translationTextColor } as CSSProperties}>
       <Banners />
@@ -359,6 +380,17 @@ export default function MainPanel({ liveNotes }: MainPanelProps) {
                   )}
                 </div>
               </div>
+            ) : inFocus ? (
+              <FocusList
+                tone={toneOf(colours.bgColor)}
+                readings={showReadings ? readingTargets : undefined}
+                items={focusDrawn} lit={lit}
+                settings={focusView}
+                // Unset, the big line follows the scheme the background reads as, as an unset translation colour does.
+                bigColor={focusColours('conversation', focusView, colours.bgColor).big}
+                noticeAction={noticeAction}
+                empty={emptyState}
+              />
             ) : (
               <ConversationList
                 // The conversation keeps the user's colours in both app themes, and a colour never set follows the scheme; its palette follows them (spec §3).
@@ -376,7 +408,7 @@ export default function MainPanel({ liveNotes }: MainPanelProps) {
                 replayBlocked={blocked} noticeAction={noticeAction}
                 ears={voicedEars(f2f)}
                 compact={display.compactMode} fontSize={display.fontSize}
-                empty={<><MessageSquare size={32} /><p>{t('simplePanel.startToBegin', 'Click Start to begin real-time translation')}</p></>}
+                empty={emptyState}
               />
             )}
           </div>

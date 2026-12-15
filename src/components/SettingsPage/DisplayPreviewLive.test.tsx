@@ -21,8 +21,8 @@ import { useProviderStore } from '../../stores/providerStore';
 import { SAMPLE_LINES } from './displaySamples';
 
 beforeEach(() => {
-  useConversationDisplayStore.setState({ fontSize: 14, compactMode: false, bgColor: null, sourceTextColor: null, translationTextColor: null, showReadings: false } as never);
-  useSubtitleStore.setState({ fontSize: 24, compactMode: false });
+  useConversationDisplayStore.setState({ fontSize: 14, view: 'expanded', compactMode: false, bgColor: null, sourceTextColor: null, translationTextColor: null, showReadings: false } as never);
+  useSubtitleStore.setState({ fontSize: 24, view: 'expanded', compactMode: false });
   useSettingsStore.setState({ speakerDisplayMode: 'both', participantDisplayMode: 'both' } as never);
   // No pair to speak: the sample takes the interface language.
   useProviderStore.setState({ selected: null, entries: {} });
@@ -52,7 +52,7 @@ describe('display: size, colours, compact view, sample language', () => {
   it('compact view changes the preview only, not the settings page itself', async () => {
     const { container } = render(<DisplayCategory locked={false} />);
     const controlsBefore = within(container.querySelector('.display-category__rows') as HTMLElement).getAllByRole('button').length;
-    await act(async () => { fireEvent.click(screen.getByRole('switch', { name: 'Compact view' })); });
+    await act(async () => { fireEvent.click(screen.getByRole('radio', { name: 'Compact' })); });
     expect(useConversationDisplayStore.getState().compactMode).toBe(true);
     expect(preview().querySelectorAll('.conversation-row.compact').length).toBe(3);
     // Nothing outside the preview is drawn compact, and the page keeps every control.

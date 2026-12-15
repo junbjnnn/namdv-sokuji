@@ -148,6 +148,9 @@ import { useProviderStore } from '../../stores/providerStore';
 import { useRoutingStore } from '../../stores/routingStore';
 import { useSettingsStore } from '../../stores/settingsStore';
 import { useSubtitleStore } from '../../stores/subtitleStore';
+import { useConversationDisplayStore } from '../../stores/conversationDisplayStore';
+import { useFocusViewStore } from '../../stores/focusViewStore';
+import { FOCUS_DEFAULTS } from '../../lib/view/focusView';
 import { usePanelNotesStore } from '../../stores/panelNotesStore';
 import { useScreenContextStore } from '../../stores/screenContextStore';
 import { useTurnModeStore } from '../../stores/turnModeStore';
@@ -1135,5 +1138,40 @@ describe('MainPanel — the live notes in the conversation\'s area', () => {
     useLiveNotesLayout.setState({ layout: 'notes' });
     const { container } = await renderPanel();
     expect(container.querySelector('.conversation-column')).not.toHaveAttribute('hidden');
+  });
+});
+describe('MainPanel in the Focus view', () => {
+  const ORIGINAL = 'Hello, how are you?';
+  const TRANSLATION = 'こんにちは、お元気ですか？';
+  const focusLines = (container: HTMLElement) => [...container.querySelectorAll('.focus-list .focus-line')].map((el) => el.textContent);
+
+  afterEach(() => {
+    useConversationDisplayStore.setState({ view: 'expanded', compactMode: false });
+    useFocusViewStore.setState({ conversation: { ...FOCUS_DEFAULTS.conversation } });
+  });
+
+  it('draws the exchange as a Focus block, by its own side modes, in place of the rows', async () => {
+    act(() => {
+      useConversationDisplayStore.setState({ view: 'focus', compactMode: false });
+      useFocusViewStore.setState({ conversation: { ...FOCUS_DEFAULTS.conversation, mine: 'both' } });
+    });
+    const { container } = await renderPanel();
+    await start(container);
+    playFirstExchange();
+    await click(container, () => expect(runner().state.getState().phase).toBe('idle'));
+    await act(() => runner().settled());
+    expect(container.querySelector('.conversation-row')).toBeNull();
+    expect(focusLines(container)).toEqual([ORIGINAL, TRANSLATION]);
+    expect(container.querySelector('.focus-line--big')!.textContent).toBe(TRANSLATION);
+  });
+
+  it("draws an unset big colour in the scheme's colour, not in a colour picked for Detailed's translations", async () => {
+    act(() => {
+      useConversationDisplayStore.setState({ view: 'focus', compactMode: false, translationTextColor: '#ff00ff' });
+    });
+    const { container } = await renderPanel();
+    const display = container.querySelector<HTMLElement>('.focus-display')!;
+    expect(display.style.getPropertyValue('--focus-big-color')).toBe('#e8e8e8');
+    act(() => { useConversationDisplayStore.setState({ translationTextColor: null }); });
   });
 });
