@@ -78,3 +78,14 @@ export function originPattern(baseUrl: string): string | null {
   // Match patterns take no port: the host covers every port on it.
   return `${url.protocol}//${url.hostname}/*`;
 }
+
+/** Whether the connection would send a non-empty API key over plain http:// to a non-localhost host. */
+export function isCleartextRemoteKey(c: LlmConnection): boolean {
+  if (!c.apiKey.trim()) return false;
+  const base = normalizeBaseUrl(c.baseUrl);
+  if (!base) return false;
+  const url = new URL(base);
+  if (url.protocol !== 'http:') return false;
+  const host = url.hostname.toLowerCase();
+  return host !== 'localhost' && host !== '127.0.0.1' && host !== '[::1]' && host !== '::1';
+}

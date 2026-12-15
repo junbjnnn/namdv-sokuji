@@ -28,6 +28,9 @@ import { LIVE_NOTES_MIN_HEIGHT_PX, liveNotesHeightWithin, readLiveNotesHeight, w
 import { useNarrowWindow } from '../../lib/notes/live/useNarrowWindow';
 import './LiveNotesPanel.scss';
 
+const escapeHtml = (text: string) =>
+  text.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
+
 /** Formats live notes as clean chat-friendly Markdown for Slack, Teams, or Backlog (#831). */
 export function formatLiveNotesForChat(state: LiveState, kindWord: Record<NoteKind, string>): string {
   const lines: string[] = [];
@@ -41,6 +44,23 @@ export function formatLiveNotesForChat(state: LiveState, kindWord: Record<NoteKi
     lines.push('');
   }
   return lines.join('\n').trim();
+}
+
+/** Formats live notes as semantic HTML for rich paste into Docs, Notion, Word, or Mail (#831). */
+export function formatLiveNotesAsHtml(state: LiveState, kindWord: Record<NoteKind, string>): string {
+  const html = (text: string) => escapeHtml(text).replace(/\r?\n/g, '<br>');
+  const out: string[] = [];
+  if (state.title) out.push(`<h1>${html(state.title)}</h1>`);
+  for (const topic of state.topics) {
+    out.push(`<h2>${html(topic.title)}</h2>`);
+    if (topic.points.length > 0) {
+      out.push(`<ul>${topic.points.map((p) => {
+        const tags = p.kinds.length > 0 ? ` — ${p.kinds.map((k) => kindWord[k]).join(' · ')}` : '';
+        return `<li>${html(p.text)}${html(tags)}</li>`;
+      }).join('')}</ul>`);
+    }
+  }
+  return out.join('');
 }
 
 export interface LiveNotesPanelProps {
@@ -161,12 +181,23 @@ export function LiveNotesPanel({ onOpenHistory }: LiveNotesPanelProps) {
   const last = topics[topics.length - 1];
   const openTopic = running && last && last.points.length < LIVE_FULL ? last : null;
   const copyNotes = () => {
-    if (!state || topics.length === 0 || !navigator.clipboard?.writeText) return;
-    void navigator.clipboard.writeText(formatLiveNotesForChat(state, kindWord)).then(() => {
+    if (!state || topics.length === 0 || !navigator.clipboard) return;
+    const markdown = formatLiveNotesForChat(state, kindWord);
+    const html = formatLiveNotesAsHtml(state, kindWord);
+    const markCopied = () => {
       setCopied(true);
       if (copyTimer.current) clearTimeout(copyTimer.current);
       copyTimer.current = setTimeout(() => setCopied(false), 1800);
-    }, () => {});
+    };
+    const writeRich = typeof ClipboardItem !== 'undefined' && typeof navigator.clipboard.write === 'function'
+      ? navigator.clipboard.write([
+        new ClipboardItem({
+          'text/plain': new Blob([markdown], { type: 'text/plain' }),
+          'text/html': new Blob([html], { type: 'text/html' }),
+        }),
+      ]).catch(() => navigator.clipboard.writeText(markdown))
+      : navigator.clipboard.writeText(markdown);
+    void writeRich.then(markCopied, () => {});
   };
 
   return (

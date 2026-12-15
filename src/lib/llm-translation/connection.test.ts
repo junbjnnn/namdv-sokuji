@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { chatCompletionsUrl, isLlmConnectionComplete, normalizeBaseUrl, originPattern } from './connection';
+import { chatCompletionsUrl, isCleartextRemoteKey, isLlmConnectionComplete, normalizeBaseUrl, originPattern } from './connection';
 
 describe('the LLM API connection', () => {
   it('takes an http(s) base URL, trimmed and without trailing slashes', () => {
@@ -29,5 +29,14 @@ describe('the LLM API connection', () => {
     expect(originPattern('https://api.openai.com/v1')).toBe('https://api.openai.com/*');
     expect(originPattern('http://localhost:11434/v1')).toBe('http://localhost/*');
     expect(originPattern('bad')).toBeNull();
+  });
+
+  it('flags a non-empty API key sent over plain http:// off localhost', () => {
+    expect(isCleartextRemoteKey({ baseUrl: 'http://192.168.1.50:8000/v1', model: 'qwen', apiKey: 'secret' })).toBe(true);
+    expect(isCleartextRemoteKey({ baseUrl: 'http://192.168.1.50:8000/v1', model: 'qwen', apiKey: '' })).toBe(false);
+    expect(isCleartextRemoteKey({ baseUrl: 'http://localhost:11434/v1', model: 'qwen', apiKey: 'secret' })).toBe(false);
+    expect(isCleartextRemoteKey({ baseUrl: 'http://127.0.0.1:11434/v1', model: 'qwen', apiKey: 'secret' })).toBe(false);
+    expect(isCleartextRemoteKey({ baseUrl: 'http://[::1]:11434/v1', model: 'qwen', apiKey: 'secret' })).toBe(false);
+    expect(isCleartextRemoteKey({ baseUrl: 'https://192.168.1.50:8000/v1', model: 'qwen', apiKey: 'secret' })).toBe(false);
   });
 });

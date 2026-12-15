@@ -8,7 +8,7 @@
 import { useEffect, useState, type ChangeEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { translateWithLlm, LlmTranslateError } from '../../lib/llm-translation/client';
-import { DEFAULT_THINKING_BUDGET, LLM_REQUEST_TIMEOUT_MS, normalizeBaseUrl, originPattern, type LlmConnection } from '../../lib/llm-translation/connection';
+import { DEFAULT_THINKING_BUDGET, isCleartextRemoteKey, LLM_REQUEST_TIMEOUT_MS, normalizeBaseUrl, originPattern, type LlmConnection } from '../../lib/llm-translation/connection';
 import { buildMeetingPrompt } from '../../lib/llm-translation/prompt';
 import { useLlmTranslationStore } from '../../stores/llmTranslationStore';
 import { useProviderStore } from '../../stores/providerStore';
@@ -51,6 +51,7 @@ export function LlmTranslationOptions({ disabled }: { disabled: boolean }) {
 
   const baseUrl = normalizeBaseUrl(draft.baseUrl);
   const urlInvalid = draft.baseUrl.trim() !== '' && baseUrl === null;
+  const cleartextKey = isCleartextRemoteKey(draft);
   const complete = baseUrl !== null && draft.model.trim() !== '';
   const changed = draft.baseUrl !== stored.baseUrl || draft.model !== stored.model || draft.apiKey !== stored.apiKey;
   const edit = (field: keyof LlmConnection) => (e: ChangeEvent<HTMLInputElement>) => {
@@ -148,6 +149,13 @@ export function LlmTranslationOptions({ disabled }: { disabled: boolean }) {
         <button type="button" className="validate-button" onClick={() => void save()} disabled={disabled || !complete || !changed}>
           {t('settingsPage.lineup.llm.save', 'Save')}
         </button>
+      </div>
+      <div role="status" aria-live="polite" style={{ display: 'contents' }}>
+        {cleartextKey && (
+          <div className="validation-message warning" id="llm-cleartext-caution">
+            {t('settingsPage.lineup.llm.keyInClear', 'This address uses http:// over the network, so the API key is sent unencrypted.')}
+          </div>
+        )}
       </div>
       {status.state === 'ok' && <div className="validation-message success">{status.text}</div>}
       {status.state === 'error' && <div className="validation-message error">{status.text}</div>}
