@@ -247,7 +247,7 @@ export const VadControl: React.FC<{
             <div className="setting-label">
               <span>
                 {t('settings.smartTurnCheckAfter', 'Turn Check After')}
-                <Tooltip content={t('settings.smartTurnCheckAfterTooltip', 'How long a pause lasts before Smart Turn checks whether you have finished speaking. If you have, the segment ends at once instead of waiting for Max Wait.')} position="top">{inlineHelpIcon}</Tooltip>
+                <Tooltip content={t('settings.smartTurnCheckAfterTooltip', 'How long a pause lasts before Smart Turn checks whether you have finished speaking. If you have, the segment ends at once instead of waiting for Max Wait. Lower values end segments sooner, but also cut more pauses in the middle of a sentence.')} position="top">{inlineHelpIcon}</Tooltip>
               </span>
               <span className="setting-value">{checkAfterUsed === null ? '—' : `${checkAfterUsed.toFixed(2)}s`}</span>
             </div>
@@ -378,7 +378,7 @@ export const VadControl: React.FC<{
               correctly; every other worker holds itself to 29-40 s
               (workers/_shared/max-speech-frames.ts). */}
           <input
-            type="range" min="10" max="40" step="5" value={values.vadMaxSpeechDuration}
+            type="range" min="10" max="40" step="1" value={values.vadMaxSpeechDuration}
             onChange={(e) => onChange({ vadMaxSpeechDuration: parseFloat(e.target.value) })}
             className="slider" disabled={disabled}
           />

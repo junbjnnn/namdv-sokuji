@@ -40,7 +40,7 @@ describe('VadControl max speech duration', () => {
       <VadControl values={{ ...BASE, vadMaxSpeechDuration: 30 }} onChange={() => {}} disabled={false} />,
     );
     const sliders = [...container.querySelectorAll('input[type="range"]')] as HTMLInputElement[];
-    const maxSpeech = sliders.find((s) => s.step === '5' && s.value === '30');
+    const maxSpeech = sliders.find((s) => s.step === '1' && s.value === '30');
     expect(maxSpeech?.max).toBe('40');
     expect(maxSpeech?.min).toBe('10');
   });
@@ -100,10 +100,10 @@ describe('VadControl Smart Turn sliders', () => {
     expect(order & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 
-  it('run 0.10–0.50 s and 0.30–0.90', () => {
+  it('run 0.03–0.50 s and 0.30–0.98 in 0.01 steps', () => {
     render(<VadControl values={SMART} onChange={() => {}} disabled={false} />);
-    expect([sliderFor('Turn Check After').min, sliderFor('Turn Check After').max]).toEqual(['0.1', '0.5']);
-    expect([sliderFor('Turn Threshold').min, sliderFor('Turn Threshold').max]).toEqual(['0.3', '0.9']);
+    expect([sliderFor('Turn Check After').min, sliderFor('Turn Check After').max, sliderFor('Turn Check After').step]).toEqual(['0.03', '0.5', '0.01']);
+    expect([sliderFor('Turn Threshold').min, sliderFor('Turn Threshold').max, sliderFor('Turn Threshold').step]).toEqual(['0.3', '0.98', '0.01']);
   });
 
   it('hold Max Wait at 0.30 s or more, and give Min Silence its full range under Normal', () => {

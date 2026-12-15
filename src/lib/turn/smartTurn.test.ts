@@ -30,19 +30,25 @@ describe('effectiveCheckAfter', () => {
     expect(effectiveCheckAfter(0.5, 0.5)).toBeCloseTo(0.3, 10);
   });
 
-  it('goes down to 0.10 s', () => {
+  it('keeps values down to 0.03 s when Max Wait allows Smart Turn', () => {
+    expect(effectiveCheckAfter(0.03, 1.0)).toBe(0.03);
+    expect(effectiveCheckAfter(0.03, 0.3)).toBe(0.03);
+  });
+
+  it('goes down to 0.10 s cap when Max Wait is 0.3 s', () => {
     expect(effectiveCheckAfter(0.3, 0.3)).toBeCloseTo(0.1, 10);
   });
 
   it('drops Smart under 0.10 s', () => {
     expect(effectiveCheckAfter(0.3, 0.25)).toBeNull();
+    expect(effectiveCheckAfter(0.03, 0.25)).toBeNull();
     expect(effectiveCheckAfter(0.3, 0.05)).toBeNull();
   });
 });
 
 describe('SMART_TURN_MAX_WAIT_MIN', () => {
-  it('is the lowest Max Wait that still leaves Turn Check After its minimum', () => {
-    expect(effectiveCheckAfter(SMART_TURN_CHECK_AFTER_RANGE.max, SMART_TURN_MAX_WAIT_MIN)).toBeCloseTo(SMART_TURN_CHECK_AFTER_RANGE.min, 10);
+  it('is the lowest Max Wait that still leaves Smart Turn its room', () => {
+    expect(effectiveCheckAfter(SMART_TURN_CHECK_AFTER_RANGE.max, SMART_TURN_MAX_WAIT_MIN)).toBeCloseTo(0.1, 10);
     // One step of the Max Wait slider lower.
     expect(effectiveCheckAfter(SMART_TURN_CHECK_AFTER_RANGE.max, SMART_TURN_MAX_WAIT_MIN - 0.05)).toBeNull();
   });
