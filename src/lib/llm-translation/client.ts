@@ -10,7 +10,12 @@ import { withoutRemark } from './prompt';
 export type LlmErrorKind = 'auth' | 'rate_limit' | 'model' | 'network' | 'timeout' | 'empty' | 'unknown';
 
 export class LlmTranslateError extends Error {
-  constructor(readonly kind: LlmErrorKind, message: string) {
+  constructor(
+    readonly kind: LlmErrorKind,
+    message: string,
+    /** True when the model intentionally replied with a noise/inaudible meta-remark rather than failing. */
+    readonly isRemarkDrop = false,
+  ) {
     super(message);
     this.name = 'LlmTranslateError';
   }
@@ -46,15 +51,20 @@ const EMPTY_RETRY_MIN_BUDGET = 128;
 /** Minimum non-whitespace length of a real utterance worth retrying after an empty capped-reasoning reply. */
 const EMPTY_RETRY_MIN_CHARS = 8;
 
+/** Extracts the actual utterance text (unwrapping `<translate>…</translate>` when context tags are present). */
+function extractUtterance(userContent: string): string {
+  const match = userContent.match(/<translate>\s*([\s\S]*?)\s*<\/translate>/);
+  return match ? match[1] : userContent;
+}
+
 /** Counts non-whitespace chars of the actual utterance (unwrapping `<translate>…</translate>` when context tags are present). */
 function utteranceChars(userContent: string): number {
-  const match = userContent.match(/<translate>\s*([\s\S]*?)\s*<\/translate>/);
-  return (match ? match[1] : userContent).replace(/\s+/g, '').length;
+  return extractUtterance(userContent).replace(/\s+/g, '').length;
 }
 
 class EmptyContentError extends LlmTranslateError {
   constructor(readonly retryable: boolean) {
-    super('empty', 'The LLM API answered without a translation.');
+    super('empty', 'The LLM API answered without a translation.', !retryable);
   }
 }
 /** A reasoning model's thoughts, when the service leaves them in the content. */
@@ -171,7 +181,7 @@ async function send(
   const content = body?.choices?.[0]?.message?.content;
   const raw = typeof content === 'string' ? content.replace(THINK_BLOCK, '').trim() : '';
   if (!raw) throw new EmptyContentError(true);
-  const text = withoutRemark(raw);
+  const text = withoutRemark(raw, extractUtterance(request.userContent));
   if (!text) throw new EmptyContentError(false);
   return text;
 }

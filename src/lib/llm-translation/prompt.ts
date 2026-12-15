@@ -106,7 +106,44 @@ export function termsNote(
   return terms.length ? `Terms: ${terms.join('; ')}.` : '';
 }
 
-/** A reply that is only a bracketed remark ("（無音）", "(inaudible)") is no translation: the model commented on noise. */
-export function withoutRemark(reply: string): string {
-  return /^[(（[［【].*[)）\]］】]$/s.test(reply.trim()) ? '' : reply;
+/** Keywords inside bracketed remarks that indicate translator meta-commentary rather than meeting content. */
+const META_REMARK_CONTENT_RE = /(?:はっきりしません|不明瞭|聞き取れ|聞き取りにく|途中で切れて|確定できません|省略|無音|フィラー|ノイズ|判別不能|inaudible|unintelligible|unclear|garbled|cut off|noise only|silence|không nghe rõ|không rõ nghĩa|bị cắt|nhiễu)/i;
+
+/** Inline or trailing bracketed translator remark (e.g. `（内容がはっきりしません）`, `(inaudible)`). */
+const BRACKETED_META_REMARK_RE = /\s*[(（[［【][^()（）[\]［］【】]{1,80}[)）\]］】]/gu;
+
+/** Trailing paragraph where the model appends an apology about audio quality after the translation. */
+const TRAILING_APOLOGY_PARA_RE = /\n{2,}\s*(?:すみません|申し訳ありません|ごめんなさい|sorry|xin lỗi)[^\n]*(?:聞き取れ|聞き取りにく|不明瞭|はっきりしません|hear|understand|unclear|nghe rõ)[^\n]*$/iu;
+
+/** Whole-reply translator apology/refusal claiming the input could not be heard or asking to repeat. */
+const WHOLE_META_APOLOGY_RE = /^(?:(?:すみません|申し訳ありません|ごめんなさい|sorry|apologies|xin lỗi)[^.。!！?？\n]{0,40}[、,，]?\s*)?(?:.*(?:内容がはっきり聞き取れませんでした|はっきり聞き取れませんでした|聞き取れない部分|少し聞き取りにくい|発言は.*聞き取りにく|もう一度お願いできますか|could not (?:hear|understand)|unable to (?:hear|understand)|inaudible|không thể nghe rõ|không nghe rõ để dịch).*)$/is;
+
+/** Words in the source utterance that mean the speaker themselves genuinely apologized or asked to repeat. */
+const SOURCE_HEARING_OR_APOLOGY_RE = /(?:xin lỗi|nghe|rõ|nói lại|nhắc lại|sorry|pardon|repeat|hear|catch that|clear|すみません|申し訳|ごめん|聞き|聞こえ|もう一度|もう一回)/i;
+
+/**
+ * Strips translator meta-remarks from an LLM reply:
+ * - Replies wrapped entirely in brackets (`（無音）`, `(inaudible)`) become `''`.
+ * - Inline/trailing bracketed meta-notes (`（内容がはっきりしません）`, `（途中で切れています）`)
+ *   are removed while preserving legitimate parentheticals (`Gevanni (hạ tầng chung)`).
+ * - Trailing apology paragraphs (`\n\nすみません、聞き取れない部分もあります。`) are stripped.
+ * - Whole-reply apologies/refusals (`申し訳ありませんが、内容がはっきり聞き取れませんでした。`)
+ *   become `''` unless `sourceText` itself contains apology/hearing vocabulary.
+ */
+export function withoutRemark(reply: string, sourceText?: string): string {
+  const trimmed = reply.trim();
+  if (!trimmed) return '';
+  if (/^[(（[［【].*[)）\]］】]$/s.test(trimmed)) return '';
+
+  let cleaned = trimmed.replace(TRAILING_APOLOGY_PARA_RE, '').trim();
+  cleaned = cleaned.replace(BRACKETED_META_REMARK_RE, (match) => (META_REMARK_CONTENT_RE.test(match) ? '' : match)).trim();
+  // Drop leftover punctuation-only shells (e.g. "…" or "...") after stripping a trailing remark.
+  if (!cleaned || /^[\s.。…・,、!！?？\-—–]+$/u.test(cleaned)) return '';
+
+  if (WHOLE_META_APOLOGY_RE.test(cleaned)) {
+    const speakerAskedToRepeat = sourceText ? SOURCE_HEARING_OR_APOLOGY_RE.test(sourceText) : false;
+    if (!speakerAskedToRepeat) return '';
+  }
+
+  return cleaned;
 }

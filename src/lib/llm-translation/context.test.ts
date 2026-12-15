@@ -4,6 +4,7 @@ import {
   collapseAsrRepetition,
   formatSummaryInput,
   formatTranslationInput,
+  isContextCopyLeak,
   isSubstantiveTurn,
   LlmSessionContext,
   maybeRefreshRollingSummary,
@@ -23,6 +24,83 @@ describe('ASR loop guard and backchannel filter', () => {
     expect(collapseAsrRepetition('あっあっあっあっあっあっ')).toBe('あっ');
     // Normal doubles/triples stay untouched.
     expect(collapseAsrRepetition('はい、はい、わかりました。')).toBe('はい、はい、わかりました。');
+  });
+
+  it('collapses multi-word phrase loops, truncated loop tails, and monotonic counting hallucinations', () => {
+    // 2-word Vietnamese phrase loop with truncated tail ("cái")
+    expect(
+      collapseAsrRepetition('Tôi không lấy cũng không ra, cái gì, cái gì, cái gì, cái gì, cái gì, cái gì, cái'),
+    ).toBe('Tôi không lấy cũng không ra, cái gì');
+    // 5-word Vietnamese phrase loop with spaces and truncated tail ("không có")
+    expect(
+      collapseAsrRepetition('chưa có gì cả lắm, không có gì cả, không có gì cả lắm, không có gì cả lắm, không có gì cả lắm, không có gì cả lắm, không có'),
+    ).toBe('chưa có gì cả lắm, không có gì cả, không có gì cả lắm');
+    // Space-only multi-word loop (4-word "cái gì đó là" repeated 5x)
+    expect(
+      collapseAsrRepetition('so với cái gì đó là cái gì đó là cái gì đó là cái gì đó là cái gì đó là'),
+    ).toBe('so với cái gì đó là');
+    // Real meeting loop: 5-word cycle "cái gì đó đó là" repeated 5x
+    expect(
+      collapseAsrRepetition('so với cái gì đó đó là cái gì đó đó là cái gì đó đó là cái gì đó đó là cái gì đó đó là'),
+    ).toBe('so với cái gì đó đó là');
+    // Monotonic counting hallucination (6..25)
+    expect(
+      collapseAsrRepetition('tháng 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20,'),
+    ).toBe('tháng 6');
+    // Short legitimate counts and non-consecutive numbers stay untouched.
+    expect(collapseAsrRepetition('1, 2, 3, 4, 5')).toBe('1, 2, 3, 4, 5');
+    expect(collapseAsrRepetition('100, 1000, 1200, 1500, 1800, 1900, 1010')).toBe('100, 1000, 1200, 1500, 1800, 1900, 1010');
+    // Legitimate 2x phrase repetition stays untouched.
+    expect(collapseAsrRepetition('chúng tôi sẽ kiểm tra lại, kiểm tra lại trong tuần sau')).toBe('chúng tôi sẽ kiểm tra lại, kiểm tra lại trong tuần sau');
+  });
+
+  it('detects verbatim <context> copy leaks without flagging genuine repeated utterances', () => {
+    const recent = [
+      {
+        source: 'giúy giúp dịch, dịch ma cổ dịch',
+        translation: 'ごめんなさい、翻訳を手伝ってください。翻訳、マコジ。',
+        sourceLang: 'vi',
+        targetLang: 'ja',
+      },
+      {
+        source: 'có sự phát sinh biểu thị, có sự phân cực',
+        translation: '表現の発生、分極、逆、逆、逆。',
+        sourceLang: 'vi',
+        targetLang: 'ja',
+      },
+    ];
+    // Model echoes previous turns verbatim on unrelated garbled source -> leak.
+    expect(
+      isContextCopyLeak(
+        'tức bị nhuyễn xả và đi mua tập không biết cửa đâu',
+        'ごめんなさい、翻訳を手伝ってください。翻訳、マコジ。表現の発生、分極、逆、逆、逆。',
+        recent,
+      ),
+    ).toBe(true);
+    // Model copies only the opening clause of a previous turn -> leak.
+    expect(
+      isContextCopyLeak(
+        'điệp điệp cho nên bị mất ám',
+        '表現の発生、分極',
+        recent,
+      ),
+    ).toBe(true);
+    // Speaker genuinely repeats the exact same sentence -> NOT a leak.
+    expect(
+      isContextCopyLeak(
+        'có sự phát sinh biểu thị, có sự phân cực',
+        '表現の発生、分極、逆、逆、逆。',
+        recent,
+      ),
+    ).toBe(false);
+    // Unrelated normal translation -> NOT a leak.
+    expect(
+      isContextCopyLeak(
+        'tuần sau sẽ phát hành phiên bản mới',
+        '来週、新しいバージョンをリリースします。',
+        recent,
+      ),
+    ).toBe(false);
   });
 
   it('filters trivial backchannels out of context while keeping substantive short turns', () => {

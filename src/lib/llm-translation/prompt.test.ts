@@ -61,4 +61,26 @@ describe('the per-sentence meeting prompt', () => {
     expect(withoutRemark('(inaudible)')).toBe('');
     expect(withoutRemark('Gevanni (hạ tầng chung) sẽ được dùng.')).toBe('Gevanni (hạ tầng chung) sẽ được dùng.');
   });
+
+  it('strips inline/trailing translator meta-notes and hallucinated apologies while keeping real speaker apologies', () => {
+    expect(withoutRemark('その車、その車…（内容がはっきりしません）')).toBe('その車、その車…');
+    expect(withoutRemark('計画は何を見るのか…（内容が不明瞭で確定できません）')).toBe('計画は何を見るのか…');
+    expect(withoutRemark('私たちはその項目に戻る…（途中で切れています）')).toBe('私たちはその項目に戻る…');
+    expect(withoutRemark('あの、ボンボンさんが言ったのは…\n\nすみません、聞き取れない部分もあります。')).toBe('あの、ボンボンさんが言ったのは…');
+    // Hallucinated meta-apology when source has no apology/hearing words -> dropped.
+    expect(withoutRemark('申し訳ありませんが、内容がはっきり聞き取れませんでした。', 'chúng ông như là tất anh asas')).toBe('');
+    expect(
+      withoutRemark(
+        'すみません、今の発言は少し聞き取りにくいのですが、「今、この件については…」という趣旨でしょうか。もう一度お願いできますか。',
+        'thông, cái này là, bây giờ, chúng nam cảnh để đi, ạ.',
+      ),
+    ).toBe('');
+    // Real speaker apologizing that they could not hear -> preserved!
+    expect(
+      withoutRemark('申し訳ありませんが、内容がはっきり聞き取れませんでした。', 'Xin lỗi, tôi không nghe rõ nội dung lắm.'),
+    ).toBe('申し訳ありませんが、内容がはっきり聞き取れませんでした。');
+    expect(
+      withoutRemark('すみません、もう一度お願いできますか。', 'Sorry, could you repeat that?'),
+    ).toBe('すみません、もう一度お願いできますか。');
+  });
 });

@@ -11,8 +11,11 @@
 
 import { englishLanguageName } from '../language/label';
 import { LANG_NAMES } from '../local-inference/prompts';
+import { collapseAsrRepetition } from '../local-inference/workers/_shared/asr-hallucination-guard';
 import { translateWithLlm, type ChatMessage } from './client';
 import type { LlmConnection } from './connection';
+
+export { collapseAsrRepetition };
 
 export interface ContextTurn {
   source: string;
@@ -60,16 +63,40 @@ export const DEFAULT_SUMMARY_THINKING_BUDGET = 128;
 
 const name = (code: string) => LANG_NAMES[code] || englishLanguageName(code);
 const PUNCT_AND_SPACE = /[\s\p{P}\p{S}]+/gu;
-/** Matches a 1–12 char unit repeated 4+ consecutive times (with optional comma/space delimiters) — typical ASR decoder loops. */
-const ASR_REPEAT_LOOP = /([^\s、,，。！？!?]{1,12})(?:[\s、,，]*\1){3,}/gu;
+
+function normalizeSkeleton(text: string): string {
+  return text.normalize('NFC').toLowerCase().replace(PUNCT_AND_SPACE, '');
+}
 
 /**
- * Collapses runaway ASR decoder repetition loops (e.g. "設定、設定、設定、設定…", "sổn, sổn, sổn…")
- * down to a single occurrence while preserving any real speech spoken before the loop.
+ * Detects when the LLM ignored `<translate>` (typically on garbled ASR) and copied a prior
+ * translation verbatim out of `<context>`. Returns false when the speaker genuinely repeated
+ * the same source utterance.
  */
-export function collapseAsrRepetition(raw: string): string {
-  const collapsed = raw.replace(ASR_REPEAT_LOOP, '$1');
-  return collapsed.replace(/\s+/g, ' ').trim();
+export function isContextCopyLeak(
+  source: string,
+  translation: string,
+  recentTurns: readonly ContextTurn[],
+): boolean {
+  if (recentTurns.length === 0) return false;
+  const trNorm = normalizeSkeleton(translation);
+  if (trNorm.length < 6) return false;
+  const srcNorm = normalizeSkeleton(source);
+
+  for (const turn of recentTurns) {
+    const prevTr = normalizeSkeleton(turn.translation);
+    if (prevTr.length < 8) continue;
+    const prevSrc = normalizeSkeleton(turn.source);
+    const sameSource = prevSrc.length > 0 && (srcNorm === prevSrc || srcNorm.includes(prevSrc) || prevSrc.includes(srcNorm));
+    if (sameSource) continue;
+
+    // Exact copy or verbatim embedding of a previous turn's translation (e.g. echoing 1–2 turns from <context>).
+    if (trNorm === prevTr || trNorm.includes(prevTr)) return true;
+    // Short truncated copy of the start of a previous turn's translation (e.g. "何も取れない…" copied from "何も取れない、何も出ない…").
+    if (prevTr.startsWith(trNorm)) return true;
+  }
+
+  return false;
 }
 
 /** Whether an utterance carries enough substance to keep in sliding context (filters out backchannels like "はい。", "なるほど。"). */
@@ -228,7 +255,7 @@ export class LlmSessionContext {
   /** Records a completed substantive utterance translation into the sliding window and summary queue. */
   record(turn: ContextTurn): void {
     const source = trimText(collapseAsrRepetition(turn.source), this.maxTurnChars);
-    const translation = trimText(turn.translation, this.maxTurnChars);
+    const translation = trimText(collapseAsrRepetition(turn.translation), this.maxTurnChars);
     if (!source || !translation) return;
     // Skip short backchannels ("はい。", "OKです。", "なるほど。") so they never evict real topic context.
     if (!isSubstantiveTurn(source)) return;

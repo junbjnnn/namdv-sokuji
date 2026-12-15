@@ -142,8 +142,24 @@ describe('the reasoning budget', () => {
         { systemPrompt: 'Translate.', userContent: 'これはテスト用の十分長い文章です。', thinkingBudget: 64 },
         remarkFetch as unknown as typeof fetch,
       ),
-    ).rejects.toMatchObject({ kind: 'empty' });
+    ).rejects.toMatchObject({ kind: 'empty', isRemarkDrop: true });
     expect(remarkFetch).toHaveBeenCalledTimes(1);
+
+    const apologyFetch = vi.fn().mockResolvedValue(
+      json(200, { choices: [{ message: { content: '申し訳ありませんが、内容がはっきり聞き取れませんでした。' } }] }),
+    );
+    await expect(
+      translateWithLlm(
+        conn,
+        {
+          systemPrompt: 'Translate.',
+          userContent: '<context>\n- テスト → test\n</context>\n<translate>\nchúng ông như là tất anh asas\n</translate>',
+          thinkingBudget: 64,
+        },
+        apologyFetch as unknown as typeof fetch,
+      ),
+    ).rejects.toMatchObject({ kind: 'empty', isRemarkDrop: true });
+    expect(apologyFetch).toHaveBeenCalledTimes(1);
 
     const shortFetch = vi.fn().mockResolvedValue(json(200, { choices: [{ message: { content: null } }] }));
     await expect(

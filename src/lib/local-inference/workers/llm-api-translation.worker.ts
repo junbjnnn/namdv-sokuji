@@ -17,7 +17,7 @@ import {
 import { BingTranslatorClient } from '../../bing-translator';
 import { isSupportedByBing } from '../../bing-translator/languageMap';
 import { buildMeetingPrompt, CONTEXT_TAGS_RULE, summaryNote, termsNote, type PromptWords } from '../../llm-translation/prompt';
-import { collapseAsrRepetition, formatTranslationInput, LlmSessionContext, maybeRefreshRollingSummary } from '../../llm-translation/context';
+import { collapseAsrRepetition, formatTranslationInput, isContextCopyLeak, LlmSessionContext, maybeRefreshRollingSummary } from '../../llm-translation/context';
 import { refineWindowWithLlm, type RefineEdit, type RefineTurnInput } from '../../llm-translation/refine';
 
 type InMessage =
@@ -125,12 +125,18 @@ ctx.onmessage = async (event: MessageEvent<InMessage>) => {
       // The default prompt (Simple mode: `wrapTranscript`) gives way to the meeting prompt, built for this sentence with
       // the rolling summary and active terms; the user's own prompt (Advanced mode) is kept, with those lines after it.
       const own = !msg.wrapTranscript && msg.systemPrompt?.trim() ? msg.systemPrompt : null;
-      const addendum = own
-        ? [hasContext ? CONTEXT_TAGS_RULE : '', summaryNote(summary), termsNote(cleanText, tgt, words, recentSources)].filter(Boolean).join('\n')
-        : '';
-      const systemPrompt = own
-        ? (addendum ? `${own}\n\n${addendum}` : own)
-        : buildMeetingPrompt(src, tgt, cleanText, words, { summary, recentSources, hasContext });
+      const buildSystemPrompt = (useContext: boolean): string => {
+        const useSummary = useContext ? summary : '';
+        const useSources = useContext ? recentSources : undefined;
+        if (own) {
+          const addendum = [useContext ? CONTEXT_TAGS_RULE : '', summaryNote(useSummary), termsNote(cleanText, tgt, words, useSources)]
+            .filter(Boolean)
+            .join('\n');
+          return addendum ? `${own}\n\n${addendum}` : own;
+        }
+        return buildMeetingPrompt(src, tgt, cleanText, words, { summary: useSummary, recentSources: useSources, hasContext: useContext });
+      };
+      const systemPrompt = buildSystemPrompt(hasContext);
       const start = performance.now();
       const done = (translatedText: string, fallback?: { to: 'bing'; reason: LlmErrorKind | 'cooldown' }) => post({
         type: 'result', id: msg.id, sourceText: msg.text, translatedText, inferenceTimeMs: performance.now() - start, systemPrompt,
@@ -153,14 +159,30 @@ ctx.onmessage = async (event: MessageEvent<InMessage>) => {
         }
       }
       try {
-        const translatedText = await translateWithLlm(connection, {
+        let translatedText = collapseAsrRepetition(await translateWithLlm(connection, {
           systemPrompt,
           userContent,
           signal,
           timeoutMs: LLM_REQUEST_TIMEOUT_MS,
           thinkingBudget,
           onReasoningFieldsRefused: () => { thinkingBudget = undefined; },
-        });
+        }));
+        // If the model ignored `<translate>` on garbled ASR and copied a prior turn from `<context>`,
+        // retry once without `<context>` so stale context never echoes into the current subtitle.
+        if (hasContext && isContextCopyLeak(cleanText, translatedText, recentTurns)) {
+          translatedText = collapseAsrRepetition(await translateWithLlm(connection, {
+            systemPrompt: buildSystemPrompt(false),
+            userContent: cleanText,
+            signal,
+            timeoutMs: LLM_REQUEST_TIMEOUT_MS,
+            thinkingBudget,
+            onReasoningFieldsRefused: () => { thinkingBudget = undefined; },
+          }));
+          if (isContextCopyLeak(cleanText, translatedText, recentTurns)) {
+            done('');
+            break;
+          }
+        }
         llmSkippedUntil = 0;
         sessionContext.record({ source: cleanText, translation: translatedText, sourceLang: src, targetLang: tgt });
         done(translatedText);
@@ -177,6 +199,12 @@ ctx.onmessage = async (event: MessageEvent<InMessage>) => {
         });
       } catch (err) {
         if (signal.aborted) return;
+        // When the model intentionally judged the utterance as unintelligible noise/meta-remark,
+        // leave the source unpaired without triggering Bing fallback or polluting session context.
+        if (err instanceof LlmTranslateError && err.isRemarkDrop) {
+          done('');
+          break;
+        }
         const kind: LlmErrorKind = err instanceof LlmTranslateError ? err.kind : 'unknown';
         // An empty reply (noise/garbled utterance or reasoning cutoff) does not mean the server is down.
         if (kind !== 'empty') {
