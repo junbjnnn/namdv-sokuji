@@ -99,7 +99,6 @@ export function SubtitleView({ surface, model, controls, statusLine, noticeActio
   const participant = sideModes.theirs;
   const focus = useFocusView('subtitle');
   const newItemHighlightEnabled = useSubtitleNewItemHighlightEnabled();
-  const inFocus = subtitle.view === 'focus';
   const filters = useMemo(() => ({ speaker, participant }), [speaker, participant]);
   const { entries, lit, session, notes } = model;
   const running = session?.phase === 'running';

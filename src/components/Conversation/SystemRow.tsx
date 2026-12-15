@@ -8,6 +8,7 @@ import { noticeText } from '../../lib/view/noticeText';
 export interface NoticeAction {
   label: string;
   run(): void;
+  dismiss?: { label: string; run(): void };
 }
 
 const ICON = { error: CircleAlert, warning: TriangleAlert, info: Info } as const;
