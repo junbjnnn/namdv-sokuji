@@ -159,6 +159,173 @@ function isPhantomSentence(norm: string): boolean {
   return false;
 }
 
+/** Matches a 1–12 char non-space unit repeated 4+ consecutive times (with optional comma/space delimiters). */
+const SINGLE_UNIT_REPEAT_LOOP = /([^\s、,，。！？!?]{1,12})(?:[\s、,，]*\1){3,}/gu;
+const WORD_TOKEN_RE = /[^\s、,，。！？!?]+/gu;
+const SOFT_SEP_RE = /^[\s、,，]*$/u;
+const INT_TOKEN_RE = /^\d+$/;
+const MAX_PHRASE_REPEAT_WORDS = 8;
+const MIN_PHRASE_REPEATS = 4;
+const MIN_COUNTING_RUN = 8;
+
+interface WordSpan {
+  raw: string;
+  norm: string;
+  start: number;
+  end: number;
+}
+
+function scanWordSpans(text: string): WordSpan[] {
+  const spans: WordSpan[] = [];
+  WORD_TOKEN_RE.lastIndex = 0;
+  let m: RegExpExecArray | null;
+  while ((m = WORD_TOKEN_RE.exec(text)) !== null) {
+    spans.push({
+      raw: m[0],
+      norm: m[0].normalize('NFC').toLowerCase(),
+      start: m.index,
+      end: m.index + m[0].length,
+    });
+  }
+  return spans;
+}
+
+function isSoftRange(text: string, words: readonly WordSpan[], from: number, toExclusive: number): boolean {
+  for (let k = from; k < toExclusive - 1; k++) {
+    if (!SOFT_SEP_RE.test(text.slice(words[k].end, words[k + 1].start))) return false;
+  }
+  return true;
+}
+
+/** Collapses multi-word phrase loops (e.g. "cái gì, cái gì, cái gì, cái gì...") down to one copy. */
+function collapseMultiWordRepetition(text: string): string {
+  const words = scanWordSpans(text);
+  if (words.length < MIN_PHRASE_REPEATS * 2) return text;
+
+  let out = '';
+  let cursor = 0;
+  let i = 0;
+
+  while (i < words.length) {
+    let matchedPeriod = 0;
+    let matchedRepeats = 0;
+
+    for (let period = 2; period <= MAX_PHRASE_REPEAT_WORDS; period++) {
+      if (i + period * MIN_PHRASE_REPEATS > words.length) break;
+      if (!isSoftRange(text, words, i, i + period)) continue;
+
+      let repeats = 1;
+      while (i + (repeats + 1) * period <= words.length) {
+        const prevEnd = i + repeats * period - 1;
+        const nextStart = i + repeats * period;
+        if (!SOFT_SEP_RE.test(text.slice(words[prevEnd].end, words[nextStart].start))) break;
+        if (!isSoftRange(text, words, nextStart, nextStart + period)) break;
+
+        let same = true;
+        for (let k = 0; k < period; k++) {
+          if (words[i + k].norm !== words[nextStart + k].norm) {
+            same = false;
+            break;
+          }
+        }
+        if (!same) break;
+        repeats++;
+      }
+
+      if (repeats >= MIN_PHRASE_REPEATS) {
+        matchedPeriod = period;
+        matchedRepeats = repeats;
+        break;
+      }
+    }
+
+    if (matchedPeriod > 0) {
+      const keepEnd = words[i + matchedPeriod - 1].end;
+      out += text.slice(cursor, keepEnd);
+      let nextIdx = i + matchedPeriod * matchedRepeats;
+      // Drop a truncated trailing fragment of the same loop cut off by max_new_tokens.
+      const rem = words.length - nextIdx;
+      if (rem > 0 && rem < matchedPeriod) {
+        const sepBeforeTail = text.slice(words[nextIdx - 1].end, words[nextIdx].start);
+        if (SOFT_SEP_RE.test(sepBeforeTail) && isSoftRange(text, words, nextIdx, words.length)) {
+          let isPrefix = true;
+          for (let k = 0; k < rem; k++) {
+            if (words[nextIdx + k].norm !== words[i + k].norm) {
+              isPrefix = false;
+              break;
+            }
+          }
+          if (isPrefix) nextIdx = words.length;
+        }
+      }
+      cursor = nextIdx < words.length ? words[nextIdx - 1].end : text.length;
+      if (nextIdx >= words.length) {
+        // Drop any trailing punctuation left dangling after the collapsed loop tail.
+        return out.replace(/[\s、,，]+$/u, '');
+      }
+      i = nextIdx;
+      continue;
+    }
+
+    i++;
+  }
+
+  out += text.slice(cursor);
+  return out;
+}
+
+/** Collapses runaway ASR counting hallucinations (e.g. "tháng 6, 7, 8, 9, ... 69,") down to the first number. */
+function collapseCountingLoop(text: string): string {
+  const words = scanWordSpans(text);
+  if (words.length < MIN_COUNTING_RUN) return text;
+
+  let out = '';
+  let cursor = 0;
+  let i = 0;
+
+  while (i < words.length) {
+    if (!INT_TOKEN_RE.test(words[i].raw)) {
+      i++;
+      continue;
+    }
+    let j = i;
+    let prevVal = Number(words[i].raw);
+    while (j + 1 < words.length && INT_TOKEN_RE.test(words[j + 1].raw)) {
+      if (!SOFT_SEP_RE.test(text.slice(words[j].end, words[j + 1].start))) break;
+      const nextVal = Number(words[j + 1].raw);
+      if (nextVal !== prevVal + 1) break;
+      prevVal = nextVal;
+      j++;
+    }
+    const runLen = j - i + 1;
+    if (runLen >= MIN_COUNTING_RUN) {
+      out += text.slice(cursor, words[i].end);
+      if (j + 1 >= words.length) {
+        return out.replace(/[\s、,，]+$/u, '');
+      }
+      cursor = words[j].end;
+      i = j + 1;
+      continue;
+    }
+    i = j + 1;
+  }
+
+  out += text.slice(cursor);
+  return out;
+}
+
+/**
+ * Collapses runaway ASR decoder loops — single-unit repeats ("設定、設定、設定、設定…"),
+ * multi-word phrase loops ("cái gì, cái gì, cái gì, cái gì…"), and monotonic counting
+ * hallucinations ("tháng 6, 7, 8, 9, ..., 69") — while preserving real speech before the loop.
+ */
+export function collapseAsrRepetition(raw: string): string {
+  const step1 = raw.replace(SINGLE_UNIT_REPEAT_LOOP, '$1');
+  const step2 = collapseMultiWordRepetition(step1);
+  const step3 = collapseCountingLoop(step2);
+  return step3.replace(/\s+/g, ' ').trim();
+}
+
 /**
  * Returns true when an ASR transcript is a known silence/noise hallucination
  * (non-speech tags only, repeated single character, or composed exclusively of

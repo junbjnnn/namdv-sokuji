@@ -28,7 +28,7 @@ import type { FrameProcessorEvent } from '@ricky0123/vad-web/dist/frame-processo
 import { resolveVadThresholds } from './_shared/vad-thresholds';
 import { resolveMaxSpeechFrames } from './_shared/max-speech-frames';
 import { CapPauseTracker } from './_shared/vad-cap-cut';
-import { computeAudioEnergy, isAsrHallucination, isSilentAudio } from './_shared/asr-hallucination-guard';
+import { collapseAsrRepetition, computeAudioEnergy, isAsrHallucination, isSilentAudio } from './_shared/asr-hallucination-guard';
 import { SileroInput, SILERO_INPUT_SAMPLES } from './_shared/silero-input';
 import { openTurnLink, type TurnLink } from './_shared/turn-gate';
 import { logMel, type MelFilterbank } from './_shared/log-mel';
@@ -326,7 +326,7 @@ async function transcribeSegment(audio: Float32Array, startSample: number, end: 
 
     const detectedLanguage = branches.length > 0 ? detectBranchLanguage(gen.ids, branches) : m.forceLang;
     const { textIds } = splitGenerated(gen.ids, m.cfg);
-    const text = m.decoder.decode(textIds).trim();
+    const text = collapseAsrRepetition(m.decoder.decode(textIds));
     const recognitionTimeMs = Math.round(performance.now() - startTime);
 
     if (!warmup && text && !isAsrHallucination(text)) {
