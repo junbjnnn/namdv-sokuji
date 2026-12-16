@@ -35,6 +35,7 @@ import {
   decoderPreferredOutputLocation,
   joinChunks,
   resolvePromptTokens,
+  stripTrailingIncompleteChars,
   type CohereAsrV2Config,
   type CohereAsrV2ProcessorConfig,
   type CohereV2KvDtype,
@@ -67,6 +68,8 @@ const VAD_SAMPLE_RATE = 16000;
 const VAD_FRAME_SAMPLES = 512; // 32ms @ 16kHz
 const VAD_FRAME_MS = (VAD_FRAME_SAMPLES / VAD_SAMPLE_RATE) * 1000;
 const MAX_NEW_TOKENS = 448;
+/** Minimum interval between partial transcript messages to avoid flooding the main thread. */
+const PARTIAL_MIN_INTERVAL_MS = 150;
 
 interface VadSession {
   session: VadInferenceSession;
@@ -233,6 +236,7 @@ async function transcribeSegment(
 
       try {
         const prefixText = chunkTexts.length > 0 ? joinChunks(chunkTexts, m.language) : '';
+        let lastPartialAt = 0;
         const gen = await cohereV2GreedyDecode(
           {
             decoder: m.decoder as unknown as RunnableSession,
@@ -246,9 +250,16 @@ async function transcribeSegment(
           warmup
             ? undefined
             : (generatedIds) => {
-                const partialChunk = m.tokenizer.decode(generatedIds as number[], { skip_special_tokens: true }).trim();
+                const now = performance.now();
+                if (now - lastPartialAt < PARTIAL_MIN_INTERVAL_MS) return;
+                const partialChunk = stripTrailingIncompleteChars(
+                  m.tokenizer.decode(generatedIds as number[], { skip_special_tokens: true }).trim(),
+                );
                 const partial = prefixText ? joinChunks([prefixText, partialChunk], m.language) : partialChunk;
-                if (partial) post({ type: 'partial', text: partial });
+                if (partial) {
+                  lastPartialAt = now;
+                  post({ type: 'partial', text: partial });
+                }
               },
         );
         const decoded = m.tokenizer.decode(gen.ids, { skip_special_tokens: true }).trim();
@@ -273,9 +284,8 @@ async function transcribeSegment(
       });
     }
   } catch (err) {
-    if (!warmup) {
-      post({ type: 'error', error: `Cohere Transcribe 2 inference failed: ${(err as Error)?.message || err}` });
-    }
+    if (warmup) throw err;
+    post({ type: 'error', error: `Cohere Transcribe 2 inference failed: ${(err as Error)?.message || err}` });
   }
 }
 
@@ -401,6 +411,8 @@ async function feedAudio(samples: Int16Array, sampleRate: number): Promise<void>
 // ─── Message Handlers ───────────────────────────────────────────────────────
 
 async function handleInit(msg: CohereTranscribeV2AsrInitMessage): Promise<void> {
+  let encoder: InferenceSession | null = null;
+  let decoder: InferenceSession | null = null;
   try {
     const startTime = performance.now();
 
@@ -455,13 +467,13 @@ async function handleInit(msg: CohereTranscribeV2AsrInitMessage): Promise<void> 
     const decShards = extMap[`decoder_model_merged_${variant}.onnx`] ?? 1;
 
     post({ type: 'status', message: `Loading Cohere Transcribe 2 model (WebGPU, ${variant})...` });
-    const encoder = await InferenceSession.create(fileUrl(encoderRel), {
+    encoder = await InferenceSession.create(fileUrl(encoderRel), {
       executionProviders: ['webgpu'],
       graphOptimizationLevel: 'all',
       externalData: buildExternalDataEntries(msg.fileUrls, encoderRel, encShards),
       preferredOutputLocation: { last_hidden_state: 'gpu-buffer' },
     });
-    const decoder = await InferenceSession.create(fileUrl(decoderRel), {
+    decoder = await InferenceSession.create(fileUrl(decoderRel), {
       executionProviders: ['webgpu'],
       graphOptimizationLevel: 'all',
       externalData: buildExternalDataEntries(msg.fileUrls, decoderRel, decShards),
@@ -488,6 +500,8 @@ async function handleInit(msg: CohereTranscribeV2AsrInitMessage): Promise<void> 
     const loadTimeMs = Math.round(performance.now() - startTime);
     post({ type: 'ready', loadTimeMs });
   } catch (err) {
+    model = null;
+    await Promise.all([encoder?.release(), decoder?.release()]).catch(() => undefined);
     post({ type: 'error', error: (err as Error)?.message || String(err) });
   }
 }

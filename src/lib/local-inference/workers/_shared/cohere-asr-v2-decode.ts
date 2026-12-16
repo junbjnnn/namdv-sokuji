@@ -1,7 +1,7 @@
 // Pure decode, prompt, chunking, and external-data helpers for Cohere Transcribe 2 / 2 Nano (cohere_asr_v2).
 // Kept free of WebGPU / onnxruntime-web imports so unit tests drive every branch with lightweight fakes.
 
-import { argmax, detectTokenRepetition, logitsAsF32, type RunnableSession, type RunnableTensor } from './qwen3-asr-decode';
+import { argmax, logitsAsF32, type RunnableSession, type RunnableTensor } from './qwen3-asr-decode';
 
 export interface CohereAsrV2DecoderConfig {
   vocab_size: number;
@@ -57,6 +57,90 @@ export interface CohereV2DecodeResult {
   decodeMs: number;
 }
 
+/** Longest token n-gram period inspected for degenerate ASR decoder repetition loops. */
+const MAX_REPEAT_PERIOD = 12;
+
+/** Minimum trailing suffix length matching an earlier window before partial callbacks are held back. */
+const PENDING_REPEAT_MATCH_LEN = 3;
+
+/**
+ * Repeats a single token must reach before it counts as a loop. Tokenizers that split numbers into single digits
+ * (Qwen's does) emit legitimate runs of the same token: "100000000" is one "1" and eight "0" tokens. Sixteen identical
+ * tokens is past any number a meeting says, and a real one-token loop costs only a few extra decode steps to reach it.
+ */
+const MIN_SINGLE_TOKEN_REPEATS = 16;
+
+/** True when every token of `ids[start, start + period)` is the same: a single-token run, not a phrase. */
+function isUniformUnit(ids: readonly number[], start: number, period: number): boolean {
+  for (let i = 1; i < period; i++) if (ids[start + i] !== ids[start]) return false;
+  return true;
+}
+
+/**
+ * Detects a consecutive repeating token n-gram at the tail of `ids` (starting at `startIndex`
+ * so any fixed prefix tokens can be excluded). Returns the truncated length keeping a single
+ * copy of the repeated pattern, or `null` when no loop is present. A multi-token unit made of one
+ * repeated token is left to the single-token rule, so a long digit run never passes as "00" × 5.
+ */
+export function detectTokenRepetition(ids: readonly number[], startIndex = 0): number | null {
+  const len = ids.length - startIndex;
+  for (let period = 1; period <= MAX_REPEAT_PERIOD; period++) {
+    const minRepeats = period === 1 ? MIN_SINGLE_TOKEN_REPEATS : period <= 4 ? 5 : 4;
+    if (len < period * minRepeats) continue;
+    const tailStart = ids.length - period;
+    if (period > 1 && isUniformUnit(ids, tailStart, period)) continue;
+    let repeated = true;
+    for (let r = 1; r < minRepeats; r++) {
+      const base = tailStart - r * period;
+      for (let i = 0; i < period; i++) {
+        if (ids[base + i] !== ids[tailStart + i]) {
+          repeated = false;
+          break;
+        }
+      }
+      if (!repeated) break;
+    }
+    if (repeated) return ids.length - period * (minRepeats - 1);
+  }
+  return null;
+}
+
+/**
+ * Returns true while the tail of `ids` (from `startIndex`) looks like the start of a repeating loop:
+ * - 3+ consecutive copies of a single token (`period === 1`, so a 2-token repeat like `"00"` still streams), or
+ * - a 3-token suffix matching the tokens `period` steps earlier for any `period` in `2..MAX_REPEAT_PERIOD`
+ *   (catches 2-copy repeats for `period >= 3`, 2.5+-copy repeats for `period === 2`, and partial prefixes of
+ *   longer repeating sentences before a duplicate sentence boundary can be streamed).
+ *
+ * Used to hold back `onToken` partials until either a non-repeating token breaks the pattern (resuming normal
+ * streaming) or `detectTokenRepetition` aborts and truncates the loop cleanly.
+ */
+export function hasPendingRepetition(ids: readonly number[], startIndex = 0): boolean {
+  const len = ids.length - startIndex;
+  if (len < PENDING_REPEAT_MATCH_LEN) return false;
+
+  // period === 1: 3+ consecutive identical tokens (leaves 2-token runs like "00" streaming).
+  const last = ids[ids.length - 1];
+  if (ids[ids.length - 2] === last && ids[ids.length - 3] === last) {
+    return true;
+  }
+
+  // period 2..MAX_REPEAT_PERIOD: trailing 3-token suffix matches the 3 tokens `period` steps earlier.
+  const suffixStart = ids.length - PENDING_REPEAT_MATCH_LEN;
+  for (let period = 2; period <= MAX_REPEAT_PERIOD; period++) {
+    if (len < period + PENDING_REPEAT_MATCH_LEN) break;
+    const prevStart = suffixStart - period;
+    if (
+      ids[prevStart] === ids[suffixStart] &&
+      ids[prevStart + 1] === ids[suffixStart + 1] &&
+      ids[prevStart + 2] === ids[suffixStart + 2]
+    ) {
+      return true;
+    }
+  }
+  return false;
+}
+
 /**
  * Resolves `processor_config.json`'s `prompt_template` and `prompt_slots` into the exact 6 special-token strings
  * fed to the Cohere Transcribe 2 decoder. Normalizes BCP-47 tags (`ja-JP` → `ja`, `vi-VN` → `vi`), and falls back
@@ -104,6 +188,15 @@ export function usesNoSpaces(text: string, language?: string | null): boolean {
 export function joinChunks(texts: readonly string[], language?: string | null): string {
   const separator = usesNoSpaces(texts.join(''), language) ? '' : ' ';
   return texts.map((t) => t.trim()).filter(Boolean).join(separator);
+}
+
+/**
+ * Removes trailing U+FFFD replacement characters from a streaming partial, then trailing whitespace.
+ * Detokenizing a token prefix that ends inside a multi-byte UTF-8 character leaves U+FFFD at the end until
+ * the next token completes it; interior replacement characters are preserved.
+ */
+export function stripTrailingIncompleteChars(text: string): string {
+  return text.replace(/[\uFFFD\s]+$/u, '');
 }
 
 /**
@@ -217,12 +310,14 @@ export async function cohereV2GreedyDecode(
     const tDec = performance.now();
     while (next !== eosId && ids.length < maxNewTokens) {
       ids.push(next);
-      onToken?.(ids);
 
       const cutLen = detectTokenRepetition(ids, 0);
       if (cutLen !== null) {
         ids.length = cutLen;
         break;
+      }
+      if (onToken && !hasPendingRepetition(ids, 0)) {
+        onToken(ids);
       }
       if (ids.length >= maxNewTokens) break;
 
