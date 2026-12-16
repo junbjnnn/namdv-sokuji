@@ -6,7 +6,7 @@ import { buildBands, type BandPiece } from '../../lib/subtitle/bands';
 import { displayItems, type LegFilters } from '../../lib/view/filter';
 import { noticeText } from '../../lib/view/noticeText';
 import { personShade } from '../../lib/view/people';
-import { commonWordPrefix } from '../../lib/view/textTransition';
+import { useDraftSettle } from '../../lib/view/useDraftSettle';
 import type { ReadingLanguage } from '../../lib/reading/types';
 import type { DisplayView } from '../../lib/view/displayView';
 import { FOCUS_DEFAULTS, type FocusViewSettings } from '../../lib/view/focusView';
@@ -90,6 +90,7 @@ export function SubtitleBody(props: SubtitleBodyProps) {
           readings={readings}
           compact={false}
           fontSize={fontSize}
+          newItemHighlightEnabled={props.newItemHighlightEnabled}
           empty={null}
         />
       )}
@@ -129,6 +130,7 @@ function SubtitleBands({ entries, lit, filters, newItemHighlightEnabled }: Pick<
                 lit={lit}
                 isNew={newItemHighlightEnabled && stateOf(run.key) === 'new'}
                 isTranslation={band.side === 'translation'}
+                newItemHighlightEnabled={newItemHighlightEnabled}
                 mark={run.mark && run.person !== undefined ? t('mainPanel.displayMode.person', { defaultValue: 'Speaker {{n}}', n: run.person }) : null}
               />
             ))}
@@ -174,37 +176,27 @@ function Run({
   lit,
   isNew,
   isTranslation,
+  newItemHighlightEnabled,
   mark,
 }: {
   run: RunOf;
   lit: ReadonlyMap<SegmentId, number>;
   isNew: boolean;
   isTranslation: boolean;
+  newItemHighlightEnabled: boolean;
   mark: string | null;
 }) {
   const isDraft = isTranslation && run.pieces.some((p) => p.draft === true);
   const fullText = run.pieces.map((p) => p.text).join('');
-  const prevRef = useRef<{ wasDraft: boolean; text: string }>({ wasDraft: isDraft, text: fullText });
-  const settledRef = useRef<{ prefix: number; changed: boolean } | null>(null);
+  const settled = useDraftSettle(isTranslation, isDraft, fullText);
 
-  if (isTranslation && prevRef.current.wasDraft && !isDraft && settledRef.current === null) {
-    const changed = prevRef.current.text !== fullText;
-    settledRef.current = {
-      prefix: changed ? commonWordPrefix(prevRef.current.text, fullText) : 0,
-      changed,
-    };
-  }
-  const settled = isTranslation && !isDraft ? settledRef.current : null;
-
-  useLayoutEffect(() => {
-    prevRef.current = { wasDraft: isDraft, text: fullText };
-  }, [isDraft, fullText]);
-
+  // One light per line: a run that arrived with the arrival highlight keeps it (it is never cut short or
+  // replayed); a run already on screen before that highlight began glows once when it settles, and only
+  // while the shared switch is on. The text morph is not the glow and runs either way.
   const className = [
     'subtitle-stream__item',
     isNew ? 'subtitle-stream__item--new' : '',
-    isDraft ? 'subtitle-stream__item--draft' : '',
-    settled ? 'subtitle-stream__item--settled' : '',
+    settled && newItemHighlightEnabled && !isNew ? 'subtitle-stream__item--settled' : '',
   ].filter(Boolean).join(' ');
   const upTo = run.segmentId === undefined ? undefined : lit.get(run.segmentId);
   return (

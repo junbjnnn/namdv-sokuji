@@ -7,11 +7,8 @@ import { baseLang } from '../../lib/segmentation/sentenceEnd';
 import type { SubtitleIdleModel, SubtitleSession } from '../../lib/subtitle/session';
 import { settingsTargetForCode } from '../../lib/view/noticeTargets';
 import { noticeText } from '../../lib/view/noticeText';
-import {
-  useSubtitleNewItemHighlightEnabled,
-  useSubtitleSettings,
-  useSubtitleShowReadings,
-} from '../../stores/subtitleStore';
+import { useSubtitleSettings, useSubtitleShowReadings } from '../../stores/subtitleStore';
+import { useNewItemHighlightEnabled } from '../../stores/newItemHighlightStore';
 import type { ReadingLanguage } from '../../lib/reading/types';
 import type { ConversationListProps } from '../Conversation/ConversationList';
 import { useSideModes } from '../Display/useSideModes';
@@ -98,7 +95,7 @@ export function SubtitleView({ surface, model, controls, statusLine, noticeActio
   const speaker = sideModes.mine;
   const participant = sideModes.theirs;
   const focus = useFocusView('subtitle');
-  const newItemHighlightEnabled = useSubtitleNewItemHighlightEnabled();
+  const newItemHighlightEnabled = useNewItemHighlightEnabled();
   const filters = useMemo(() => ({ speaker, participant }), [speaker, participant]);
   const { entries, lit, session, notes } = model;
   const running = session?.phase === 'running';

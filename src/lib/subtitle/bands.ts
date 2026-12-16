@@ -33,7 +33,7 @@ export interface BandPiece {
   person?: number;
   /** The first piece of a run whose person differs from the band's previous run: a numbered dot goes before it. */
   mark?: true;
-  /** Set while the segment is still open (e.g. a quick draft waiting for the LLM translation). */
+  /** Set while the segment is still open (e.g. an interim draft waiting for the final translation). */
   draft?: true;
 }
 
