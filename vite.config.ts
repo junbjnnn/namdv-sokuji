@@ -148,6 +148,7 @@ export default defineConfig(({ command, mode }) => {
             'capture-sources': 'electron/capture-sources.js',
             'distribution-channel': 'electron/distribution-channel.js',
             'macos-audio-utils': 'electron/macos-audio-utils.js',
+            'macos-driver-update': 'electron/macos-driver-update.js',
             'main': 'electron/main.js',
             'native-host-manager': 'electron/native-host-manager.js',
             'sidecar-sku': 'electron/sidecar-sku.js',
