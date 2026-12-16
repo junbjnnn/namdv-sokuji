@@ -26,7 +26,7 @@ import type { FrameProcessorEvent } from '@ricky0123/vad-web/dist/frame-processo
 import { resolveVadThresholds } from './_shared/vad-thresholds';
 import { resolveMaxSpeechFrames } from './_shared/max-speech-frames';
 import { CapPauseTracker } from './_shared/vad-cap-cut';
-import { collapseAsrRepetition, computeAudioEnergy, isAsrHallucination, isSilentAudio } from './_shared/asr-hallucination-guard';
+import { collapseAsrRepetition, computeAudioEnergy, isAsrHallucination, isSilentAudio, shouldKeepAsrPartial } from './_shared/asr-hallucination-guard';
 import { SileroInput, SILERO_INPUT_SAMPLES } from './_shared/silero-input';
 import { openTurnLink, type TurnLink } from './_shared/turn-gate';
 import {
@@ -256,7 +256,7 @@ async function transcribeSegment(
                   m.tokenizer.decode(generatedIds as number[], { skip_special_tokens: true }).trim(),
                 );
                 const partial = prefixText ? joinChunks([prefixText, partialChunk], m.language) : partialChunk;
-                if (partial) {
+                if (partial && shouldKeepAsrPartial(partial, true)) {
                   lastPartialAt = now;
                   post({ type: 'partial', text: partial });
                 }

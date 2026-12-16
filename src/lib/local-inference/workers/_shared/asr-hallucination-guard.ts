@@ -132,8 +132,61 @@ const PHANTOM_PREFIXES = [
   'hãy subscribe cho kênh',
 ];
 
-/** Bracketed non-speech tags like `[音楽]`, `(music)`, `(applause)`, `♪ ... ♪`. */
-const NON_SPEECH_TAG_RE = /(?:\[[^\]]*\]|\([^)]*\)|（[^）]*）|【[^】]*】|♪[^♪]*♪)/g;
+/**
+ * Recognized non-speech stage cues emitted by ASR models (`[MUSIC]`, `(applause)`,
+ * `[BLANK_AUDIO]`, `[音楽]`, `（笑）`, `【拍手】`, etc.). Arbitrary parenthetical
+ * speech such as `(see section 2)` is intentionally preserved. Musical notes
+ * (`♪ ... ♪`) are a cue only when they hold nothing or cue words only, so lyrics
+ * such as `♪ 愛してる ♪` are kept as speech.
+ */
+const NON_SPEECH_CUE_WORDS = [
+  'blankaudio', 'blank audio', 'blank_audio', 'blank-audio',
+  'music', 'applause', 'laughter', 'laughing', 'chuckle', 'chuckles',
+  'sigh', 'sighs', 'silence', 'inaudible', 'noise', 'cough', 'coughs',
+  'cheering', '音楽', '拍手', '笑', '笑い', '無音', '雑音',
+] as const;
+const escapeRegExp = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const NON_SPEECH_CUE = `(?:${[...new Set(NON_SPEECH_CUE_WORDS)].sort((a, b) => b.length - a.length).map(escapeRegExp).join('|')})`;
+const NON_SPEECH_TAG_RE = new RegExp(
+  `(?:♪\\s*(?:${NON_SPEECH_CUE}(?:\\s+${NON_SPEECH_CUE})*\\s*)?♪|[\\[\\(（【]\\s*${NON_SPEECH_CUE}(?:\\s+${NON_SPEECH_CUE})*\\s*[\\]\\)）】])`,
+  'giu',
+);
+
+const NON_SPEECH_OPENERS = ['[', '(', '（', '【', '♪'] as const;
+const CUE_WORDS_LOWER = NON_SPEECH_CUE_WORDS.map((word) => word.toLowerCase());
+
+function isCueWordsOrPrefix(content: string): boolean {
+  const s = content.trim().toLowerCase().replace(/\s+/g, ' ');
+  if (s === '') return true;
+  const seen = new Map<number, boolean>();
+  const matches = (pos: number): boolean => {
+    if (pos === s.length) return true;
+    const cached = seen.get(pos);
+    if (cached !== undefined) return cached;
+    const rest = s.slice(pos);
+    let ok = false;
+    for (const cue of CUE_WORDS_LOWER) {
+      if (cue.startsWith(rest)) { ok = true; break; }
+      if (!s.startsWith(cue, pos)) continue;
+      const end = pos + cue.length;
+      if (end === s.length || (s[end] === ' ' && matches(end + 1))) { ok = true; break; }
+    }
+    seen.set(pos, ok);
+    return ok;
+  };
+  return matches(0);
+}
+
+/**
+ * True when a partial result is just the unfinished start of a non-speech stage cue (`[music`, `(L`, `♪ mus`,
+ * `【拍`), optionally after complete cues (`[music] (appl`). Such frames are not shown so a filtered cue's
+ * partial does not linger on screen.
+ */
+export function isIncompleteNonSpeechCue(text: string): boolean {
+  const rest = text.replace(NON_SPEECH_TAG_RE, ' ').trim();
+  const opener = NON_SPEECH_OPENERS.find((mark) => rest.startsWith(mark));
+  return opener !== undefined && isCueWordsOrPrefix(rest.slice(opener.length));
+}
 
 /** Normalizes a single sentence for exact phantom matching (Unicode NFC, lowercase, no punctuation). */
 function normalizeSentence(raw: string): string {
@@ -346,4 +399,16 @@ export function isAsrHallucination(text: string): boolean {
 
   if (sentences.length === 0) return true;
   return sentences.every(isPhantomSentence);
+}
+
+/** True when a final ASR output should be emitted. */
+export function shouldKeepAsrText(text: string, filterHallucinations = true): boolean {
+  if (!text.trim()) return false;
+  return !filterHallucinations || !isAsrHallucination(text);
+}
+
+/** True when a streaming ASR partial should be emitted (also suppresses unfinished stage cues). */
+export function shouldKeepAsrPartial(text: string, filterHallucinations = true): boolean {
+  if (!text.trim()) return false;
+  return !filterHallucinations || (!isAsrHallucination(text) && !isIncompleteNonSpeechCue(text));
 }

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { computeAudioEnergy, isAsrHallucination, isSilentAudio } from './asr-hallucination-guard';
+import { computeAudioEnergy, isAsrHallucination, isIncompleteNonSpeechCue, isSilentAudio, shouldKeepAsrPartial } from './asr-hallucination-guard';
 
 describe('ASR audio energy gate', () => {
   it('flags near-silent ambient hum as silent audio', () => {
@@ -54,6 +54,26 @@ describe('ASR text hallucination filter', () => {
     ];
     for (const sample of realMeetingSpeech) {
       expect(isAsrHallucination(sample), `should keep: ${sample}`).toBe(false);
+    }
+  });
+
+  it('preserves lyrics in musical notes and parenthetical speech, while dropping unfinished stage cues in partials', () => {
+    expect(isAsrHallucination('♪ 愛してる ♪')).toBe(false);
+    expect(isAsrHallucination('(see section 2)')).toBe(false);
+    expect(isAsrHallucination('♪ music is my life ♪')).toBe(false);
+
+    const unfinishedCues = [
+      '[music', '[mus', '[MUSIC', '(appl', '(L', '(laugh', '（笑', '【拍', '♪ mus', '♪ MUSIC',
+      '[blank_audio', '[music] (appl', '[music] [mus', '(applause) ♪ mus', '♪♪ (laugh',
+    ];
+    for (const sample of unfinishedCues) {
+      expect(isIncompleteNonSpeechCue(sample), `incomplete cue: ${sample}`).toBe(true);
+      expect(shouldKeepAsrPartial(sample, true), `partial should drop: ${sample}`).toBe(false);
+    }
+
+    const realPartials = ['(Let me explain', '[music] Welcome back', '[music] (Let me', '♪ 愛してる', '♪ la la'];
+    for (const sample of realPartials) {
+      expect(shouldKeepAsrPartial(sample, true), `partial should keep: ${sample}`).toBe(true);
     }
   });
 });
