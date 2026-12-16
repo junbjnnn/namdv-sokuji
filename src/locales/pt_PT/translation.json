@@ -440,7 +440,18 @@
     "captionMine": "O que eu digo, em voz",
     "captionTheirs": "O que o outro lado diz, em voz",
     "defaultPlaybackAid": "Os sons do meu lado tocam aqui, a menos que uma linha indique um dispositivo próprio; um som cujo dispositivo foi desligado também toca aqui.",
-    "captionReplay": "Repetição"
+    "captionReplay": "Repetição",
+    "captionSpeed": "Velocidade de reprodução",
+    "speed": "Velocidade da fala traduzida",
+    "speedTip": "Velocidade automática: encurta sempre as pausas longas; quando a tradução tem mais de 2 segundos de atraso, acelera também até ao seu máximo, com o mesmo tom e sem saltar nada. Velocidade fixa: reproduz a sessão inteira a uma única velocidade, com o mesmo tom e mantendo as pausas.",
+    "speedNothingSpoken": "Nada é falado, por isso não há velocidade a definir. A sua definição é mantida.",
+    "speedAuto": "Velocidade automática",
+    "speedFixed": "Velocidade fixa",
+    "speedMax": "Velocidade máxima",
+    "speedFixedValue": "Velocidade",
+    "speedAutoNote": "Encurta sempre as pausas longas; acelera enquanto a tradução está atrasada, até esta velocidade.",
+    "speedFixedNote": "A sessão inteira toca a esta velocidade; as pausas são mantidas. 1,0× é a velocidade normal.",
+    "speedLimited": "{{service}} só envia a fala traduzida até certa velocidade: na velocidade fixa, a reprodução chega no máximo a {{max}}×."
   },
   "auth": {
     "signIn": "Iniciar sessão",

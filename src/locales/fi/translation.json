@@ -440,7 +440,18 @@
     "captionMine": "Mitä sanon, puheena",
     "captionTheirs": "Mitä toinen osapuoli sanoo, puheena",
     "defaultPlaybackAid": "Oman puoleni äänet soivat täällä, ellei rivi nimeä omaa laitettaan; ääni, jonka oma laite on irrotettu, soi myös täällä.",
-    "captionReplay": "Uudelleentoisto"
+    "captionReplay": "Uudelleentoisto",
+    "captionSpeed": "Toistonopeus",
+    "speed": "Käännetyn puheen nopeus",
+    "speedTip": "Automaattinen nopeus: lyhentää pitkät tauot aina; kun käännös on yli 2 sekuntia jäljessä, toisto myös nopeutuu enintään asettamaasi huippunopeuteen, äänenkorkeus ennallaan eikä mitään jää väliin. Kiinteä nopeus: koko istunto toistetaan yhdellä nopeudella, äänenkorkeus ennallaan ja tauot säilyvät.",
+    "speedNothingSpoken": "Mitään ei puhuta, joten säädettävää nopeutta ei ole. Asetuksesi säilyy.",
+    "speedAuto": "Automaattinen nopeus",
+    "speedFixed": "Kiinteä nopeus",
+    "speedMax": "Huippunopeus",
+    "speedFixedValue": "Nopeus",
+    "speedAutoNote": "Lyhentää pitkät tauot aina; nopeuttaa, kun käännös on jäljessä, enintään tähän nopeuteen.",
+    "speedFixedNote": "Koko istunto toistetaan tällä nopeudella; tauot säilyvät. 1,0× on normaalinopeus.",
+    "speedLimited": "{{service}} lähettää käännetyn puheensa vain tiettyyn nopeuteen asti: kiinteällä nopeudella toisto on enintään {{max}}×."
   },
   "auth": {
     "signIn": "Kirjaudu sisään",

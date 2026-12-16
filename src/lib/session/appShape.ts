@@ -8,6 +8,7 @@ import { useWordList } from '../words/list';
 import type { Speak } from '../audio/outlets';
 import type { LegName } from '../conversation/types';
 import { participantSpeechHeard } from '../modern-audio/participantSource';
+import { normalizeSpeed, type PlaybackSpeed } from '../audio/speed/setting';
 import { reversedPair } from '../provider/languages';
 import type { AnyProvider, AuthContext, Platform, Readiness } from '../provider/types';
 import { presentProviders } from '../../providers/registry';
@@ -170,6 +171,7 @@ export function readShapeFromStores(auth: AuthContext): RunShape | null {
       { mode: st.segmentationMode, sentencesPerRow: st.sentenceSegmentationChunkSentences },
       faceToFace,
       { entries: useWordList.getState().entries, background: useWordList.getState().background },
+      appSpeed.read(),
     ),
     auth,
     account,
@@ -227,6 +229,14 @@ export function watchLegsFromStores(): () => void {
 /** The microphone's mute, as it stands when the run asks: the runner's `micMuted`. */
 export const appMicMuted: { get(): boolean } = {
   get: () => useAudioStore.getState().isMicMuted,
+};
+
+/** The playback speed setting, as it stands when the run asks: the runner's `speed`. */
+export const appSpeed: { read(): PlaybackSpeed } = {
+  read: () => {
+    const st = useSettingsStore.getState();
+    return normalizeSpeed({ mode: st.playbackSpeedMode, max: st.autoMaxSpeed, fixed: st.fixedSpeed });
+  },
 };
 
 /** `keepReplayAudio`, live from the settings store: the runner's `replayAudio`. */

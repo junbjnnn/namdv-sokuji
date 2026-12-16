@@ -440,7 +440,18 @@
     "captionMine": "Was ich sage, als Sprache",
     "captionTheirs": "Was die Gegenseite sagt, als Sprache",
     "defaultPlaybackAid": "Töne auf meiner Seite laufen hier, sofern eine Zeile kein eigenes Gerät nennt; ein Ton, dessen eigenes Gerät abgesteckt ist, läuft ebenfalls hier.",
-    "captionReplay": "Wiedergabe"
+    "captionReplay": "Wiedergabe",
+    "captionSpeed": "Wiedergabegeschwindigkeit",
+    "speed": "Tempo der übersetzten Sprache",
+    "speedTip": "Automatisches Tempo: Verkürzt lange Pausen immer; liegt die Übersetzung mehr als 2 Sekunden zurück, wird zusätzlich bis zu Ihrem Höchsttempo beschleunigt – bei gleicher Tonhöhe und ohne etwas zu überspringen. Festes Tempo: Die ganze Sitzung läuft mit einer Geschwindigkeit, bei gleicher Tonhöhe und mit erhaltenen Pausen.",
+    "speedNothingSpoken": "Es wird nichts gesprochen, also gibt es kein Tempo einzustellen. Ihre Einstellung bleibt erhalten.",
+    "speedAuto": "Automatisches Tempo",
+    "speedFixed": "Festes Tempo",
+    "speedMax": "Höchsttempo",
+    "speedFixedValue": "Tempo",
+    "speedAutoNote": "Verkürzt lange Pausen immer; beschleunigt, solange die Übersetzung hinterherhinkt, bis zu diesem Tempo.",
+    "speedFixedNote": "Die ganze Sitzung läuft mit diesem Tempo; Pausen bleiben erhalten. 1,0× ist die normale Geschwindigkeit.",
+    "speedLimited": "{{service}} liefert die übersetzte Sprache nur begrenzt schnell: Mit festem Tempo wird höchstens {{max}}× abgespielt."
   },
   "auth": {
     "signIn": "Anmelden",

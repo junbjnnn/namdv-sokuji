@@ -440,7 +440,18 @@
     "captionMine": "Co mówię, jako mowa",
     "captionTheirs": "Co mówi druga strona, jako mowa",
     "defaultPlaybackAid": "Dźwięki po mojej stronie grają tutaj, chyba że wiersz wskazuje własne urządzenie; dźwięk, którego urządzenie odłączono, też gra tutaj.",
-    "captionReplay": "Ponowne odtwarzanie"
+    "captionReplay": "Ponowne odtwarzanie",
+    "captionSpeed": "Szybkość odtwarzania",
+    "speed": "Szybkość przetłumaczonej mowy",
+    "speedTip": "Szybkość automatyczna: zawsze skraca długie pauzy; gdy tłumaczenie jest opóźnione o ponad 2 sekundy, dodatkowo przyspiesza do ustawionego maksimum, z tą samą wysokością głosu i bez pomijania czegokolwiek. Szybkość stała: cała sesja jest odtwarzana w jednym tempie, z tą samą wysokością głosu i z zachowaniem pauz.",
+    "speedNothingSpoken": "Nic nie jest odczytywane, więc nie ma szybkości do ustawienia. Twoje ustawienie zostaje zachowane.",
+    "speedAuto": "Szybkość automatyczna",
+    "speedFixed": "Szybkość stała",
+    "speedMax": "Maksymalna szybkość",
+    "speedFixedValue": "Szybkość",
+    "speedAutoNote": "Zawsze skraca długie pauzy; przyspiesza, gdy tłumaczenie jest opóźnione, do tej szybkości.",
+    "speedFixedNote": "Cała sesja jest odtwarzana w tym tempie; pauzy zostają. 1,0× to normalne tempo.",
+    "speedLimited": "{{service}} przesyła przetłumaczoną mowę tylko do pewnej szybkości: przy stałej szybkości odtwarzanie nie przekroczy {{max}}×."
   },
   "auth": {
     "signIn": "Zaloguj się",

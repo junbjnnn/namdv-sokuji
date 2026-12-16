@@ -8,6 +8,7 @@
 import { useWordList } from '../lib/words/list';
 import { getAppAudio, type AppAudio } from '../lib/audio/appAudio';
 import { createAppCapture, type AppCapture } from '../lib/audio/appCapture';
+import type { ClipReport } from '../lib/audio/speed/stage';
 import type { Playback } from '../lib/audio/playback';
 import { realClock, type Clock } from '../lib/contract/clock';
 import { redact } from '../lib/diagnostics/redact';
@@ -30,7 +31,7 @@ import type { NotesRunner } from '../lib/notes/runner';
 import type { AuthContext } from '../lib/provider/types';
 import { openDesktopCapture } from '../lib/screen/desktopFrames';
 import { openTabCapture } from '../lib/screen/tabFrames';
-import { appMicMuted, appParticipantSpeech, appReplayAudio, ensureReadyFromStores, faceToFaceFromStores, persistIfUnchanged, readShapeFromStores, turnScreenContextOff, watchLegsFromStores, watchSpeechFromStores } from '../lib/session/appShape';
+import { appSpeed, appMicMuted, appParticipantSpeech, appReplayAudio, ensureReadyFromStores, faceToFaceFromStores, persistIfUnchanged, readShapeFromStores, turnScreenContextOff, watchLegsFromStores, watchSpeechFromStores } from '../lib/session/appShape';
 import type { LegName } from '../lib/conversation/types';
 import type { AnalyticsPort, ControlMethod, FramePort } from '../lib/session/ports';
 import { createRunner, type Runner } from '../lib/session/runner';
@@ -158,6 +159,10 @@ export function createAppSession(options: AppSessionOptions = {}): AppSession {
   let loading: Promise<LoadedAudio> | null = null;
   /** The runs' voice-idle listeners; the playback, once loaded, is subscribed once and forwards here. */
   const voiceIdleListeners = new Set<(voice: LegName) => void>();
+  /** The runs' clip-report listeners, forwarded the same way. */
+  const clipReportListeners = new Set<(r: ClipReport) => void>();
+  /** The runs' stretch-off listeners, forwarded the same way. */
+  const stretchOffListeners = new Set<(voice: LegName) => void>();
   /** One live `attach()` at a time. */
   let attached = false;
 
@@ -182,12 +187,13 @@ export function createAppSession(options: AppSessionOptions = {}): AppSession {
     replayAudio: appReplayAudio,
     micMuted: appMicMuted,
     participantSpeech: appParticipantSpeech,
+    speed: appSpeed,
     openSource: async (leg, signal) => {
       await audio();
       return openLeg!(leg, signal);
     },
     playback: {
-      audio: (leg, ref, pcm, voice) => playback?.audio(leg, ref, pcm, voice) ?? [],
+      audio: (leg, ref, pcm, voice, facts) => playback?.audio(leg, ref, pcm, voice, facts) ?? [],
       held: (held) => playback?.held(held),
       clear: () => playback?.clear(),
       live: (on) => playback?.live(on),
@@ -195,6 +201,15 @@ export function createAppSession(options: AppSessionOptions = {}): AppSession {
         voiceIdleListeners.add(listener);
         return () => { voiceIdleListeners.delete(listener); };
       },
+      onClipReport: (listener) => {
+        clipReportListeners.add(listener);
+        return () => { clipReportListeners.delete(listener); };
+      },
+      onStretchOff: (listener) => {
+        stretchOffListeners.add(listener);
+        return () => { stretchOffListeners.delete(listener); };
+      },
+      backlogS: (voice) => playback?.backlogS?.(voice) ?? 0,
     },
     analytics: decorateSessionAnalytics(() => bridges.track, { frames, startInputs: () => appStartInputs(punctuation.lastReady) }),
     frames: teeFrames(frames.port, options.observeFrames),
@@ -584,6 +599,9 @@ export function createAppSession(options: AppSessionOptions = {}): AppSession {
         });
         playback = app.playback;
         playback.onVoiceIdle((voice) => { for (const listener of [...voiceIdleListeners]) listener(voice); });
+        // Optional chaining: a stand-in playback (tests, previews) may not report clips.
+        playback.onClipReport?.((r) => { for (const listener of [...clipReportListeners]) listener(r); });
+        playback.onStretchOff?.((voice) => { for (const listener of [...stretchOffListeners]) listener(voice); });
         openLeg = options.capture ? options.capture(capture.openSource) : capture.openSource;
         if (!karaokeReal) {
           const real = createKaraoke(app.playback.queues, view, clock);

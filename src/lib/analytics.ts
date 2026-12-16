@@ -5,6 +5,7 @@ import type { LegName } from './conversation/types';
 import { reportWarning } from './diagnostics/report';
 import { describeCause } from './diagnostics/describeCause';
 import type { ReconnectAnalyticsEvents } from './session/reconnectEvents';
+import type { PlaybackSpeedProperties } from './session/speedEvents';
 
 // Analytics event types - Comprehensive product metrics for namdv-trans
 export interface AnalyticsEvents extends ReconnectAnalyticsEvents {
@@ -83,6 +84,8 @@ export interface AnalyticsEvents extends ReconnectAnalyticsEvents {
     reconnect_down_ms?: number;
     reconnect_failed?: boolean;
   };
+  /** One per voice that played, at the run's end, just before `translation_session_end` (docs/ANALYTICS_EVENTS.md). Numbers and booleans only. */
+  'playback_speed': { session_id: string; provider: string; channel: LegName } & PlaybackSpeedProperties;
   'translation_completed': {
     session_id: string;
     source_language: string;

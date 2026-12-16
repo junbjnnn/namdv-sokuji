@@ -440,7 +440,18 @@
     "captionMine": "Söylediklerim, sesli",
     "captionTheirs": "Karşı tarafın söyledikleri, sesli",
     "defaultPlaybackAid": "Bir satır kendi cihazını belirtmedikçe benim tarafımdaki sesler burada çalar; kendi cihazı çıkarılmış bir ses de burada çalar.",
-    "captionReplay": "Tekrar dinleme"
+    "captionReplay": "Tekrar dinleme",
+    "captionSpeed": "Oynatma hızı",
+    "speed": "Çevrilen konuşmanın hızı",
+    "speedTip": "Otomatik hız: Uzun duraklamaları her zaman kısaltır; çeviri 2 saniyeden fazla geride kaldığında ayrıca belirlediğiniz en yüksek hıza kadar hızlandırır; ses perdesi değişmez, hiçbir şey atlanmaz. Sabit hız: Oturumun tamamını tek bir hızda, aynı ses perdesiyle ve duraklamalar korunarak oynatır.",
+    "speedNothingSpoken": "Sesli okunan bir şey yok, bu yüzden ayarlanacak hız yok. Ayarınız korunur.",
+    "speedAuto": "Otomatik hız",
+    "speedFixed": "Sabit hız",
+    "speedMax": "En yüksek hız",
+    "speedFixedValue": "Hız",
+    "speedAutoNote": "Uzun duraklamaları her zaman kısaltır; çeviri geride kaldığında bu hıza kadar hızlandırır.",
+    "speedFixedNote": "Oturumun tamamı bu hızda oynatılır; duraklamalar korunur. 1,0× normal hızdır.",
+    "speedLimited": "{{service}} çevrilmiş konuşmasını yalnızca belirli bir hıza kadar gönderir: sabit hızda en fazla {{max}}× oynatılır."
   },
   "auth": {
     "signIn": "Giriş Yap",

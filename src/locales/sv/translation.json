@@ -440,7 +440,18 @@
     "captionMine": "Det jag säger, som tal",
     "captionTheirs": "Det den andra sidan säger, som tal",
     "defaultPlaybackAid": "Ljud på min sida spelas här om inte en rad anger en egen enhet; ett ljud vars egen enhet kopplats ur spelas också här.",
-    "captionReplay": "Uppspelning"
+    "captionReplay": "Uppspelning",
+    "captionSpeed": "Uppspelningshastighet",
+    "speed": "Hastighet på det översatta talet",
+    "speedTip": "Automatisk hastighet: förkortar alltid långa pauser; när översättningen ligger mer än 2 sekunder efter går uppspelningen dessutom snabbare, upp till din maxhastighet, med samma tonhöjd och utan att hoppa över något. Fast hastighet: hela sessionen spelas upp i en enda hastighet, med samma tonhöjd och med pauserna kvar.",
+    "speedNothingSpoken": "Inget talas, så det finns ingen hastighet att ställa in. Din inställning behålls.",
+    "speedAuto": "Automatisk hastighet",
+    "speedFixed": "Fast hastighet",
+    "speedMax": "Maxhastighet",
+    "speedFixedValue": "Hastighet",
+    "speedAutoNote": "Förkortar alltid långa pauser; går snabbare medan översättningen ligger efter, upp till denna hastighet.",
+    "speedFixedNote": "Hela sessionen spelas upp i denna hastighet; pauserna behålls. 1,0× är normal hastighet.",
+    "speedLimited": "{{service}} skickar sitt översatta tal bara upp till en viss hastighet: med fast hastighet spelas det upp högst {{max}}×."
   },
   "auth": {
     "signIn": "Logga in",

@@ -3,6 +3,7 @@
  * generic code knows about it (spec: "The provider definition"). Types only.
  */
 import type { WordEntry } from '../words/list';
+import type { PlaybackSpeed } from '../audio/speed/setting';
 import type { ComponentType } from 'react';
 import type { PreviewClip } from '../audio/playback';
 import type { Adapter, SessionContext } from '../contract/adapter';
@@ -143,6 +144,8 @@ export interface SharedSettings {
   models: readonly ModelOption[];
   /** The app's word list and session background, read at start (spec §9): each builder sends what `wordsFor` gives its service. Absent: none. */
   words?: SessionWords;
+  /** Playback speed setting frozen at start (auto or fixed). Absent: normal speed. */
+  speed?: PlaybackSpeed;
 }
 
 /** The word list as a run reads it at start. */

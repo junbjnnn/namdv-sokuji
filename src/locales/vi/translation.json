@@ -440,7 +440,18 @@
     "captionMine": "Điều tôi nói, thành tiếng",
     "captionTheirs": "Điều phía bên kia nói, thành tiếng",
     "defaultPlaybackAid": "Âm thanh phía tôi phát ở đây, trừ khi một hàng chọn thiết bị riêng; âm thanh có thiết bị riêng bị rút ra cũng phát ở đây.",
-    "captionReplay": "Phát lại"
+    "captionReplay": "Phát lại",
+    "captionSpeed": "Tốc độ phát",
+    "speed": "Tốc độ giọng dịch",
+    "speedTip": "Tự động chỉnh tốc độ: luôn rút ngắn các quãng nghỉ dài; khi bản dịch trễ hơn 2 giây, ứng dụng còn phát nhanh hơn, tối đa đến mức bạn đặt, giữ nguyên cao độ và không bỏ sót gì. Tốc độ cố định: phát cả phiên ở một tốc độ, giữ nguyên cao độ và các quãng nghỉ.",
+    "speedNothingSpoken": "Không có gì được đọc to nên không có tốc độ nào để chỉnh. Cài đặt của bạn vẫn được giữ.",
+    "speedAuto": "Tự động chỉnh tốc độ",
+    "speedFixed": "Tốc độ cố định",
+    "speedMax": "Tốc độ tối đa",
+    "speedFixedValue": "Tốc độ",
+    "speedAutoNote": "Luôn rút ngắn các quãng nghỉ dài; phát nhanh hơn khi bản dịch đang trễ, tối đa đến tốc độ này.",
+    "speedFixedNote": "Cả phiên được phát ở tốc độ này; các quãng nghỉ được giữ nguyên. 1,0× là tốc độ bình thường.",
+    "speedLimited": "{{service}} gửi giọng dịch với tốc độ có giới hạn: ở tốc độ cố định, phát tối đa {{max}}×."
   },
   "auth": {
     "signIn": "Đăng nhập",

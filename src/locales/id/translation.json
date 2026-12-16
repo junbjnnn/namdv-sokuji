@@ -440,7 +440,18 @@
     "captionMine": "Yang saya ucapkan, sebagai suara",
     "captionTheirs": "Yang diucapkan pihak lain, sebagai suara",
     "defaultPlaybackAid": "Suara di sisi saya diputar di sini kecuali sebuah baris menyebut perangkatnya sendiri; suara yang perangkatnya dicabut juga diputar di sini.",
-    "captionReplay": "Putar ulang"
+    "captionReplay": "Putar ulang",
+    "captionSpeed": "Kecepatan pemutaran",
+    "speed": "Kecepatan suara terjemahan",
+    "speedTip": "Kecepatan otomatis: selalu mempersingkat jeda yang panjang; saat terjemahan tertinggal lebih dari 2 detik, pemutaran juga dipercepat hingga batas maksimum Anda, dengan nada yang sama dan tanpa melewatkan apa pun. Kecepatan tetap: seluruh sesi diputar dengan satu kecepatan, dengan nada yang sama dan jeda tetap dipertahankan.",
+    "speedNothingSpoken": "Tidak ada yang diucapkan, jadi tidak ada kecepatan yang perlu diatur. Pengaturan Anda tetap tersimpan.",
+    "speedAuto": "Kecepatan otomatis",
+    "speedFixed": "Kecepatan tetap",
+    "speedMax": "Kecepatan maksimum",
+    "speedFixedValue": "Kecepatan",
+    "speedAutoNote": "Selalu mempersingkat jeda yang panjang; mempercepat selama terjemahan tertinggal, hingga kecepatan ini.",
+    "speedFixedNote": "Seluruh sesi diputar dengan kecepatan ini; jeda tetap dipertahankan. 1,0× adalah kecepatan normal.",
+    "speedLimited": "{{service}} hanya mengirim suara terjemahannya hingga kecepatan tertentu: pada kecepatan tetap, pemutaran paling cepat {{max}}×."
   },
   "auth": {
     "signIn": "Masuk",

@@ -34,7 +34,7 @@ import { useProviderStore } from '../../stores/providerStore';
 import { useSettingsStore } from '../../stores/settingsStore';
 import { useTurnModeStore } from '../../stores/turnModeStore';
 import { useRoutingStore } from '../../stores/routingStore';
-import { appMicMuted, appParticipantSpeech, ensureReadyFromStores, faceToFaceFromStores, legsFor, liveGate, persistIfUnchanged, readShapeFromStores, screenContextWanted, speechFromStores, speechInputsFromStores, watchLegsFromStores, watchSpeechFromStores } from './appShape';
+import { appSpeed, appMicMuted, appParticipantSpeech, ensureReadyFromStores, faceToFaceFromStores, legsFor, liveGate, persistIfUnchanged, readShapeFromStores, screenContextWanted, speechFromStores, speechInputsFromStores, watchLegsFromStores, watchSpeechFromStores } from './appShape';
 import { setUseOwnBalance } from './payerChoice';
 import type { RunShape } from './types';
 
@@ -89,6 +89,17 @@ describe('readShapeFromStores', () => {
     // The participant's direction is the pair's reverse; instructions are no longer the shape's (Stage 2 Gemini, ruling 4).
     expect(shape.shared.reversed({ source: 'ja', target: 'en' })).toBe(true);
     expect(shape.shared).not.toHaveProperty('instructions');
+  });
+
+  it("freezes the speed setting at Start: the shared settings carry it as it stood, and a later change does not move them", () => {
+    useProviderStore.setState({ selected: 'fake', entries: { fake: { settings: FAKE_DEFAULTS, credentials: { apiKey: 'k' }, pair: { source: 'en', target: 'ja' } } } });
+    useSettingsStore.setState({ playbackSpeedMode: 'auto', autoMaxSpeed: 1.5, fixedSpeed: 1 });
+    const auto = readShapeFromStores(auth)!;
+    useSettingsStore.setState({ playbackSpeedMode: 'fixed', autoMaxSpeed: 1.8, fixedSpeed: 1.2 });
+    const fixed = readShapeFromStores(auth)!;
+    expect([auto.shared.speed, fixed.shared.speed]).toEqual([{ mode: 'auto', max: 1.5, fixed: 1 }, { mode: 'fixed', max: 1.8, fixed: 1.2 }]);
+    useSettingsStore.setState({ playbackSpeedMode: 'auto' });
+    expect(fixed.shared.speed).toEqual({ mode: 'fixed', max: 1.8, fixed: 1.2 });
   });
 
   it('freezes who pays at Start: a member\'s choice, nothing for a non-member', () => {
@@ -525,4 +536,16 @@ it('appMicMuted reads the microphone mute as it stands', () => {
   expect(appMicMuted.get()).toBe(true);
   useAudioStore.setState({ isMicMuted: false });
   expect(appMicMuted.get()).toBe(false);
+});
+
+it('appSpeed reads the speed setting as it stands', () => {
+  useSettingsStore.setState({ playbackSpeedMode: 'fixed', autoMaxSpeed: 1.8, fixedSpeed: 0.7 });
+  expect(appSpeed.read()).toEqual({ mode: 'fixed', max: 1.8, fixed: 0.7 });
+  useSettingsStore.setState({ playbackSpeedMode: 'auto' });
+  expect(appSpeed.read().mode).toBe('auto');
+});
+
+it('appSpeed.read returns a valid setting even when the store holds a stray value', () => {
+  useSettingsStore.setState({ playbackSpeedMode: 'fixed', autoMaxSpeed: 7, fixedSpeed: Number.NaN });
+  expect(appSpeed.read()).toEqual({ mode: 'fixed', max: 2, fixed: 1 });
 });

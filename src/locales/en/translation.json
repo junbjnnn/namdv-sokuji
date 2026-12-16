@@ -440,7 +440,18 @@
     "captionMine": "What I say, as speech",
     "captionTheirs": "What the other side says, as speech",
     "defaultPlaybackAid": "Sounds on my side play here unless a row names its own device; a sound whose own device is unplugged plays here too.",
-    "captionReplay": "Replay"
+    "captionReplay": "Replay",
+    "captionSpeed": "Playback speed",
+    "speed": "Speed of the translated speech",
+    "speedTip": "Auto speed: always shortens long pauses; when the translation is more than 2 seconds behind, also speeds up, up to your maximum, at the same pitch, skipping nothing. Fixed speed: plays the whole session at one speed, at the same pitch, with pauses kept.",
+    "speedNothingSpoken": "Nothing is spoken, so there is no speed to set. Your setting is kept.",
+    "speedAuto": "Auto speed",
+    "speedFixed": "Fixed speed",
+    "speedMax": "Maximum speed",
+    "speedFixedValue": "Speed",
+    "speedAutoNote": "Always shortens long pauses; speeds up while the translation is behind, up to this speed.",
+    "speedFixedNote": "The whole session plays at this speed; pauses are kept. 1.0× is normal speed.",
+    "speedLimited": "{{service}} sends its translated speech only so fast: fixed speed plays at most {{max}}×."
   },
   "auth": {
     "signIn": "Sign In",

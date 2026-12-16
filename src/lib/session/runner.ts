@@ -146,6 +146,10 @@ export function createRunner(rawDeps: RunnerDeps): Runner {
             run.shape.legs.forEach((leg) => deps.analytics.track('connection_status', { status: 'disconnected', provider, duration_ms: duration, channel: leg }));
             // Read once the run has closed: a reconnect its end cut short is in.
             const totals = run.reconnectTotals();
+            // One per voice that played, before the session's own end: the app's decorator reads the end last.
+            for (const { voice, ...summary } of run.speedSummaries()) {
+              deps.analytics.track('playback_speed', { session_id: run.id, provider, channel: voice, ...summary });
+            }
             deps.analytics.track('translation_session_end', {
               session_id: run.id, duration, provider,
               reconnect_count: totals.count, reconnect_down_ms: totals.downMs, reconnect_failed: totals.failed,

@@ -5,6 +5,8 @@
  * runner owns the phases and ends a run through `close()`.
  */
 import type { AnalyticsEvents } from '../analytics';
+import { SPEED_OFF, type PlaybackSpeed } from '../audio/speed/setting';
+import type { ClipFacts } from '../audio/speed/stage';
 import type { AdapterEvents, AdapterSession, Punctuator, StartRequest } from '../contract/adapter';
 import { LegStartError } from '../contract/adapter';
 import { eventsFrom, type AdapterEvent } from '../contract/events';
@@ -22,6 +24,7 @@ import type { RunnerDeps } from './ports';
 import { FLAP_WINDOW_MS } from './reconnect';
 import { reconnectClient } from './reconnectEvents';
 import { contextsFor, gate, type Refusal } from './shape';
+import { SpeedFacts, type PlaybackSpeedSummary } from './speedFacts';
 import type { Source } from './source';
 import { ResourceStack } from './stack';
 import { Turn } from './turn';
@@ -125,6 +128,11 @@ export class Run {
    * so the analytics, the totals and the network's return act on the speaker's alone, as channel `shared`.
    */
   private sharedConnection = false;
+  /** The playback speed frozen at start (auto or fixed). */
+  private readonly speed: PlaybackSpeed;
+  private readonly speedFacts: SpeedFacts;
+  private factsFailing = false;
+  private recordFailing = false;
 
   /** Keeps `task` among the opens `close()` waits for. */
   private opened<T>(task: Promise<T>): Promise<T> {
@@ -161,6 +169,21 @@ export class Run {
       micOpen: () => !muted() && (shape.turnMode === 'auto' || this.turn?.isOpen === true),
       session: (leg) => this.sessions.get(leg),
       report: (error) => reportError('SessionRunner', `A session did not take agent text: ${describeCause(error)}`, { cause: error, dedupeKey: 'agentText' }),
+    });
+    this.speed = (() => {
+      try {
+        return deps.speed?.read() ?? shape.shared.speed ?? SPEED_OFF;
+      } catch (error) {
+        reportWarning('SessionRunner', `Reading the playback speed failed: ${describeCause(error)}`, { cause: error, dedupeKey: 'port:speed' });
+        return SPEED_OFF;
+      }
+    })();
+    this.speedFacts = new SpeedFacts({
+      conversation: (leg) => this.conversations.get(leg),
+      speed: () => this.speed,
+      backlogS: (voice) => deps.playback.backlogS?.(voice) ?? 0,
+      clock: deps.clock,
+      frame: (leg, frame) => deps.frames?.frame(leg, frame),
     });
   }
 
@@ -220,7 +243,7 @@ export class Run {
 
     const contexts = contextsFor(shape);
     // Whether any leg speaks, told to every builder: Soniox asks for agent text on it when its own setting is on (spec 2026-11-05 §4.3).
-    const shared: SharedSettings = { ...shape.shared, models: readiness.models, speaks: shape.legs.some((leg) => contexts[leg]!.speech) };
+    const shared: SharedSettings = { ...shape.shared, speed: this.speed, models: readiness.models, speaks: shape.legs.some((leg) => contexts[leg]!.speech) };
     const configs: Partial<Record<LegName, unknown>> = {};
     for (const leg of shape.legs) {
       // Which leg this is, told outright: a same-language pair (en → en) gives both legs one direction, which no direction test can tell apart.
@@ -260,6 +283,26 @@ export class Run {
     // `close()`, so a stop still closes an open segment while the sessions are open.
     const offVoiceIdle = deps.playback.onVoiceIdle?.((voice) => this.agentTextFeed.voiceIdle(voice));
     if (offVoiceIdle) this.stack.defer('agent text', offVoiceIdle);
+    const offClipReport = deps.playback.onClipReport?.((r) => {
+      try {
+        this.speedFacts.report(r);
+        this.recordFailing = false;
+      } catch (error) {
+        if (!this.recordFailing) {
+          this.recordFailing = true;
+          reportWarning('SessionRunner', `A speed report could not be recorded: ${describeCause(error)}`, { cause: error, dedupeKey: 'speed:record' });
+        }
+      }
+    });
+    if (offClipReport) this.stack.defer('speed reports', offClipReport);
+    const offStretchOff = deps.playback.onStretchOff?.((voice) => {
+      try {
+        this.speedFacts.stretchOff(voice);
+      } catch (error) {
+        reportWarning('SessionRunner', `A speed stretch-off could not be recorded: ${describeCause(error)}`, { cause: error, dedupeKey: 'speed:record' });
+      }
+    });
+    if (offStretchOff) this.stack.defer('speed stretch-off', offStretchOff);
     const punctuate = this.punctuatorForRun();
     for (const leg of shape.legs) {
       this.conversations.set(leg, new Conversation({
@@ -349,6 +392,7 @@ export class Run {
       clock: deps.clock,
       signal: this.signal,
       punctuate,
+      pacing: this.speedFacts,
       // One source for both legs: in Both either side may refer to the screen (spec 2026-10-22 §3.1).
       ...(shape.frames ? { frames: shape.frames } : {}),
     }])) as Record<LegName, StartRequest<unknown, unknown>>;
@@ -392,6 +436,7 @@ export class Run {
     await this.awaitOpening();
     await this.stack.unwind();
     for (const conversation of this.conversations.values()) conversation.finalizeAll();
+    this.frameSpeed();
     this.frameStopped(result, endedAt);
     // Fill-in lands through `Conversation`'s own jobs, not `onEvent`; nothing
     // legitimate depends on the run still accepting events past this point.
@@ -481,6 +526,25 @@ export class Run {
     const progress: Partial<Record<LegName, ReconnectProgress>> = {};
     for (const [leg, drop] of this.drops) if (drop.attempt !== undefined) progress[leg] = { attempt: drop.attempt, since: drop.since };
     return progress;
+  }
+
+  /** The `playback_speed` events the run owes at its end: one per voice that played. Pure; the runner sends them. */
+  speedSummaries(): PlaybackSpeedSummary[] {
+    try {
+      return this.speedFacts.summaries(this.speed);
+    } catch (error) {
+      reportWarning('SessionRunner', `The speed summaries could not be made: ${describeCause(error)}`, { cause: error, dedupeKey: 'speed:summaries' });
+      return [];
+    }
+  }
+
+  /** The ref still open and each voice's summary, into the session log, once the unwind is done. */
+  private frameSpeed(): void {
+    try {
+      this.speedFacts.emitSummaryFrames();
+    } catch (error) {
+      reportWarning('SessionRunner', `The speed summary could not be logged: ${describeCause(error)}`, { cause: error, dedupeKey: 'speed:frames' });
+    }
   }
 
   /** For `translation_session_end`: the reconnects that came back, the time down across them, and whether the run ended because one gave up. */
@@ -607,6 +671,21 @@ export class Run {
     }
   }
 
+  /** A clip's speed facts. The speed-up may be lost, the speech may not: a failure plays the clip with none. */
+  private clipFacts(leg: LegName, ref: number | undefined, pcm: Int16Array, voice: LegName, speed?: number): ClipFacts {
+    try {
+      const facts = this.speedFacts.facts(leg, ref, pcm, voice, speed);
+      this.factsFailing = false;
+      return facts;
+    } catch (error) {
+      if (!this.factsFailing) {
+        this.factsFailing = true;
+        reportWarning('SessionRunner', `The speed facts of a clip could not be made; it plays without them: ${describeCause(error)}`, { cause: error, dedupeKey: 'speed:facts' });
+      }
+      return this.speed.mode === 'fixed' ? {} : { engine: this.speed.max };
+    }
+  }
+
   private eventsFor(leg: LegName): AdapterEvents {
     return eventsFrom((event) => this.onEvent(leg, event));
   }
@@ -628,10 +707,13 @@ export class Run {
       case 'segmentText':
         this.agentTextFeed.rowText(leg, event.payload.ref, event.payload.text);
         return;
-      case 'audio':
+      case 'audio': {
+        const { ref, pcm, voice, speed } = event.payload;
+        const facts = this.clipFacts(leg, ref, pcm, voice ?? leg, speed);
         // The outlets the clip plays on decide whether, and where, its text goes (spec 2026-11-05 §4.1).
-        this.agentTextFeed.audio(leg, event.payload, playback.audio(leg, event.payload.ref, event.payload.pcm, event.payload.voice));
+        this.agentTextFeed.audio(leg, event.payload, playback.audio(leg, ref, pcm, voice, facts));
         return;
+      }
       case 'speechRanges':
         this.agentTextFeed.ranges(leg, event.payload);
         return;

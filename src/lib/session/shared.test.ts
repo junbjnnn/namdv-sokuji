@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest';
+import { SPEED_OFF } from '../audio/speed/setting';
 import { buildSharedSettings } from './shared';
 
 /** The participant's direction for the pair en → ja, as `reversedPair` gives it by the plain swap. */
@@ -36,5 +37,10 @@ describe('buildSharedSettings', () => {
     expect(buildSharedSettings(participant, pauses, segmentation, false, words).words).toEqual(words);
     expect(buildSharedSettings(participant, pauses, segmentation, false, { entries: [], background: ' ' })).not.toHaveProperty('words');
     expect(buildSharedSettings(participant, pauses, segmentation)).not.toHaveProperty('words');
+  });
+  it('carries the speed setting as it stood at start, off when not given', () => {
+    const fixed = { mode: 'fixed' as const, max: 1.8, fixed: 1.2 };
+    expect(buildSharedSettings(participant, pauses, segmentation, false, undefined, fixed).speed).toEqual(fixed);
+    expect(buildSharedSettings(participant, pauses, segmentation).speed).toEqual(SPEED_OFF);
   });
 });
