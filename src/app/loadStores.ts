@@ -17,7 +17,8 @@ import { useLineUpStore } from '../stores/lineUpStore';
 import { useLlmTranslationStore } from '../stores/llmTranslationStore';
 import { useRoutingStore } from '../stores/routingStore';
 import { useSegmentationStore } from '../stores/segmentationStore';
-import { useTurnModeStore } from '../stores/turnModeStore';
+import { PUSH_KEY, useTurnModeStore } from '../stores/turnModeStore';
+import { storedPushKey } from '../lib/turn/pushKey';
 
 /** The stored provider, selected in memory — a load never writes, and a value this build does not offer stays stored for Stage 2 (1e-3 ruling 2). A selection the page already made wins. Its entry loads with it. */
 export async function loadSelectedProvider(service: Pick<ISettingsService, 'getSetting'>, offered: readonly AnyProvider[]): Promise<void> {
@@ -35,12 +36,18 @@ export async function loadSelectedProvider(service: Pick<ISettingsService, 'getS
   await useProviderStore.getState().load(provider);
 }
 
-/** The global turn mode, migrated once from the stored provider's slice (1e-3 ruling 3); written only by that migration. */
+/**
+ * The global turn mode, migrated once from the stored provider's slice (1e-3 ruling 3); written only by that migration.
+ * The push key comes with it.
+ */
 export async function loadTurnMode(service: Pick<ISettingsService, 'getSetting'>): Promise<void> {
-  const [common, storedProvider] = await Promise.all([
+  const [common, storedProvider, pushKey] = await Promise.all([
     service.getSetting('settings.common.turnMode', ''),
     service.getSetting('settings.common.provider', ''),
+    service.getSetting<unknown>(PUSH_KEY, ''),
   ]);
+  // The key that holds a turn: read, never written here; one a hold cannot take reads as Space.
+  useTurnModeStore.setState({ pushKey: storedPushKey(pushKey) });
   const key = legacyTurnModeKey(storedProvider);
   const legacy = key ? await service.getSetting(key, '') : undefined;
   const { turnMode, write } = migrateTurnMode(common, legacy);
