@@ -59,6 +59,7 @@ const escape = (text: string) => text.replace(/[&<>"']/g, (c) => ({ '&': '&amp;'
  * headings and list. The same parts and marks as `notesMarkdown`.
  */
 export function notesHtml(body: NotesBody, words: NotesWords): string {
+  // A line started with Shift+Enter stays a line: HTML would fold it into a space (PR review).
   const html = (text: string) => escape(text).replace(/\r?\n/g, '<br>');
   const out = [`<h1>${html(body.title)}</h1>`];
   if (body.overview.text) out.push(`<p>${html(body.overview.text)}</p>`);
