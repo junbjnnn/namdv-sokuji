@@ -76,6 +76,18 @@ graph LR
 
 ---
 
+## Install Chrome / Edge Extension (Pre-built)
+
+Download the latest `namdv-sokuji-extension-*.zip` from the **[Releases page](https://github.com/junbjnnn/namdv-sokuji/releases)**:
+
+1. Extract the zip file into a permanent folder (do not delete this folder after loading).
+2. Open `chrome://extensions/` (or `edge://extensions/`) and enable **Developer mode**.
+3. Click **Load unpacked** and select the extracted folder.
+
+> When updating to a newer release, extract the new zip **over the same folder** and click **Reload** in `chrome://extensions/` to preserve your settings, Meeting Glossaries, and cached models.
+
+---
+
 ## Build & Install from Source
 
 ### Prerequisites

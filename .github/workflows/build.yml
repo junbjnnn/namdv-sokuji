@@ -1,8 +1,9 @@
-name: Extension CI
+name: Extension CI & Release
 
 on:
   push:
     branches: [main]
+    tags: ['v*']
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -12,7 +13,7 @@ permissions:
 
 concurrency:
   group: extension-ci-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}
 
 jobs:
   test:
@@ -73,9 +74,84 @@ jobs:
           node scripts/check-reading-assets.mjs extension/dist
           node scripts/check-stretch-assets.mjs extension/dist
 
+      - name: Package Chrome extension zip
+        id: package
+        run: |
+          if [[ "${GITHUB_REF}" == refs/tags/* ]]; then
+            VERSION="${GITHUB_REF_NAME}"
+          else
+            VERSION="v$(node -p "require('./package.json').version")-${GITHUB_SHA::7}"
+          fi
+          ZIP_NAME="namdv-sokuji-extension-${VERSION}.zip"
+          mkdir -p release-assets
+          (cd extension/dist && zip -r -q "../../release-assets/${ZIP_NAME}" .)
+          echo "zip_name=${ZIP_NAME}" >> "$GITHUB_OUTPUT"
+          ls -lh "release-assets/${ZIP_NAME}"
+
       - name: Upload Chrome extension artifact
         uses: actions/upload-artifact@v4
         with:
           name: namdv-sokuji-extension
           path: extension/dist
           retention-days: 14
+
+      - name: Upload packaged extension zip
+        uses: actions/upload-artifact@v4
+        with:
+          name: namdv-sokuji-extension-zip
+          path: release-assets/*.zip
+          retention-days: 14
+
+  release:
+    name: Publish Chrome Extension Release
+    needs: [test, build-extension]
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - name: Download packaged extension
+        uses: actions/download-artifact@v4
+        with:
+          name: namdv-sokuji-extension-zip
+          path: release-assets
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          ZIP_FILE="$(ls release-assets/namdv-sokuji-extension-*.zip | head -n 1)"
+          ZIP_BASENAME="$(basename "$ZIP_FILE")"
+          node -e '
+            const fs = require("node:fs");
+            const tag = process.env.TAG;
+            const zip = process.argv[1];
+            const notes = [
+              `## Chrome / Edge Extension (\`${tag}\`)`,
+              "",
+              "### Cài đặt nhanh (Chrome / Edge)",
+              `1. Tải file **\`${zip}\`** bên dưới và giải nén ra một thư mục cố định *(không xóa thư mục này sau khi cài)*.`,
+              "2. Mở `chrome://extensions/` (hoặc `edge://extensions/`) và bật **Developer mode** (góc trên bên phải).",
+              "3. Bấm **Load unpacked** và chọn thư mục vừa giải nén.",
+              "",
+              "### Khi cập nhật phiên bản mới",
+              "Giải nén bản mới **đè vào đúng thư mục cũ**, rồi bấm nút **Reload** trên `chrome://extensions/` — toàn bộ API key, Meeting Glossary và model WebGPU đã tải sẽ được giữ nguyên.",
+              "",
+              "---",
+              "*Personal fork of [kizuna-ai-lab/sokuji](https://github.com/kizuna-ai-lab/sokuji), licensed under AGPL-3.0.*",
+            ].join("\n");
+            fs.writeFileSync("release-notes.md", notes, "utf8");
+          ' "$ZIP_BASENAME"
+
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$ZIP_FILE" --clobber --repo "$GITHUB_REPOSITORY"
+            gh release edit "$TAG" --notes-file release-notes.md --repo "$GITHUB_REPOSITORY"
+          else
+            gh release create "$TAG" "$ZIP_FILE" \
+              --repo "$GITHUB_REPOSITORY" \
+              --title "namdv-sokuji ${TAG} (Chrome Extension)" \
+              --notes-file release-notes.md \
+              --latest
+          fi
